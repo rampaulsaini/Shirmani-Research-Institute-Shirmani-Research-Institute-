@@ -19,7 +19,8 @@ for (const file of files) {
   test(file + " has syntactically valid inline JavaScript and responsive viewport", () => {
     const html = fs.readFileSync(new URL(file, root), "utf8");
     assert.match(html, /name="viewport"/);
-    assert.match(html, /No server required|not uploaded|not been uploaded|stays in this browser|stays on this device|not uploaded/i);
+    assert.doesNotMatch(html, /<script[^>]+src=["\x27]https?:/i);
+    assert.doesNotMatch(html, /fetch\s*\(|XMLHttpRequest/);
     const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map(x => x[1]).filter(x => x.trim());
     assert.ok(scripts.length > 0, "inline script exists");
     for (const script of scripts) new vm.Script(script, { filename: file });
