@@ -11,12 +11,29 @@ SRI has useful working assets but is currently a **collection of small browser t
 ## SRI baseline observed in the repository
 
 - Eight micro browser tools are listed in \`products/micro-product-manifest.json\`, with status \`WORKING_ASSET\`.
-- The eight source files are self-contained and have no external script/style dependency.
+- The eight source files are self-contained and have no external script/style dependency. Ten more micro-tool pages exist outside the manifest; their presence must not inflate the verified product count.
 - The original tools had minimal controls, no export on most tools, very limited validation, and no automated test suite tied to their actual user-visible behavior.
 - The public catalog contains 25 offers, but records have mixed evidence/readiness statuses. A catalog entry is not a working product or a completed sale.
 - The service catalogue dated 1 Nov 2026 explicitly calls seven AI service lines proposed specifications, not deployed integrations.
 - API exposes enquiry, auth, marketplace, AI-task and legacy order/payment endpoints. The payment webhook intentionally returns 503 until a provider-specific signature verifier and idempotency ledger exist.
 - Public status/capability routes explicitly distinguish architecture, MVP, live and independently verified states. Preserve this honesty.
+
+## Inventory reconciliation finding
+
+The eight-item public manifest is not the full HTML asset inventory. The repository tree also contains ten additional micro-tool pages that are not listed in the eight-item manifest or the public eight-tool landing page:
+
+- Invoice Calculator
+- JSON Shape Checker
+- Reading Time Calculator
+- Regex Tester
+- Text Diff Studio
+- UTM Builder
+- Nishpaksh Understanding Brief Studio
+- Yatharth Clarity & Evidence Mapper
+- Yatharth Listing & Offer Studio
+- Yatharth Product Passport Studio
+
+These are **unregistered assets**, not ten additional verified sale-ready products. Several are very small prototypes; each needs source review, functional test, privacy/security review, accessibility review, documented limits and product-owner approval before it can be promoted into the public catalogue. This inventory mismatch itself is a serious discoverability and governance defect: maintain one canonical registry, and make the public pages render only from that registry.
 
 ## Market benchmark: capabilities users now expect
 
