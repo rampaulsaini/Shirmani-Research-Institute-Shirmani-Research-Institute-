@@ -77,7 +77,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#071522;padding:10px;
 (function(){
 "use strict";
 const API=(document.querySelector('meta[name="shirmani-api-base"]')||{}).content||"";
-let accessToken="";
+let accessToken="",guestLifecycleReady=false;
 const $=id=>document.getElementById(id);
 const safe=value=>String(value==null?"":value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 function show(id,message,kind){const el=$(id);el.textContent=message;el.className="status "+(kind||"");}
@@ -96,10 +96,11 @@ async function checkRuntime(){
   const statusResponse=await fetch(API+"/api/status",{cache:"no-store"});
   const s=await statusResponse.json().catch(()=>({}));
   const guestReady=s.tables&&s.tables.guest_service_orders==="READY"&&s.tables.guest_service_payment_proofs==="READY";
+  guestLifecycleReady=Boolean(ready.ok&&guestReady);
   const lines=["API readiness: "+(r.ready?"READY":"BLOCKED"),"Database: "+((r.checks&&r.checks.database)||s.database||"UNKNOWN"),"Guest order tables: "+(guestReady?"READY":"NOT READY / NOT DEPLOYED"),"Payment provider webhook: NOT CONFIGURED"];
   if(!guestReady)lines.push("Owner order actions disabled until guest-service migrations 005–006 are deployed.");
   show("runtimeStatus",lines.join("\n"),guestReady?"ok":"warn");
-  return Boolean(ready.ok&&guestReady);
+  return guestLifecycleReady;
  }catch(e){show("runtimeStatus","API उपलब्धता सत्यापित नहीं हुई: "+e.message+"\nProduction order actions को अभी उपयोग न करें।","bad");return false;}
 }
 function evidenceRef(value){return /^private:\/\/[A-Za-z0-9/_-]{1,960}$/.test(String(value||"").trim());}
@@ -123,9 +124,10 @@ function renderEnquiries(items){
    "<div><button type='submit'>Create accepted service order</button></div></form>"+
    "<p class='muted'>This creates an order only after written customer acceptance exists. It does not send a quote or message.</p>";
   root.appendChild(card);
+  if(!guestLifecycleReady)card.querySelectorAll("form.convert input,form.convert textarea,form.convert button").forEach(el=>el.disabled=true);
  });
  root.querySelectorAll("form.convert").forEach(form=>form.addEventListener("submit",async e=>{
-  e.preventDefault();const data=new FormData(form);const amount=Math.round(Number(data.get("amount"))*100);
+  e.preventDefault();if(!guestLifecycleReady){show("ownerStatus","Guest service-order migrations अभी production API में उपलब्ध नहीं हैं।","warn");return;}const data=new FormData(form);const amount=Math.round(Number(data.get("amount"))*100);
   if(!Number.isSafeInteger(amount)||amount<=0){show("ownerStatus","सही INR amount दर्ज करें।","bad");return;}
   const ref=String(data.get("acceptance")||"").trim();
   if(!evidenceRef(ref)||!data.get("evidenceConfirmed")){show("ownerStatus","वास्तविक private written-acceptance evidence की पुष्टि आवश्यक है।","bad");return;}
@@ -191,13 +193,11 @@ function renderOrders(items){
  }));
 }
 async function refreshAll(){
- await checkRuntime();
- const [enquiries,orders]=await Promise.all([
-  call("/v1/owner/enquiries?limit=100"),
-  call("/api/owner/service-orders?limit=100")
- ]);
+ const ready=await checkRuntime();
+ const enquiries=await call("/v1/owner/enquiries?limit=100");
  renderEnquiries(enquiries.items||[]);
- renderOrders(orders.items||[]);
+ if(ready){const orders=await call("/api/owner/service-orders?limit=100");renderOrders(orders.items||[]);}
+ else{$("orderCount").textContent="BLOCKED";$("orders").textContent="Guest service-order migrations और readiness checks सफल होने तक order/payment/delivery actions बंद हैं।";}
 }
 $("loginForm").addEventListener("submit",async e=>{
  e.preventDefault();show("ownerStatus","Secure login…");
@@ -217,6 +217,7 @@ $("logout").addEventListener("click",()=>{
 });
 $("acceptForm").addEventListener("submit",async e=>{
  e.preventDefault();const token=$("acceptToken").value.trim();
+ const ready=await checkRuntime();if(!ready){show("acceptResult","यह acceptance service अभी production में उपलब्ध/ready नहीं है। SRI से संपर्क करें।","warn");return;}
  if(!/^[A-Za-z0-9_-]{40,60}$/.test(token)||!$("acceptConfirm").checked){show("acceptResult","Valid token और स्पष्ट acceptance आवश्यक है।","bad");return;}
  const button=$("acceptForm").querySelector("button");button.disabled=true;
  try{
