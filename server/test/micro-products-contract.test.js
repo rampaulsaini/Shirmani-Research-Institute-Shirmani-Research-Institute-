@@ -111,4 +111,5 @@ test("ten additional micro-tool HTML assets are inventoried but not mislabelled 
     for (const script of scripts) new vm.Script(script, { filename: file });
     assert.ok(audit.toLowerCase().includes(file.replace(".html", "").replaceAll("-", " ").split(" ").slice(0, 2).join(" ")), file + " is documented in the audit");
   }
+  assert.ok(audit.includes("JSON Schema / Shape Checker"));
 });
