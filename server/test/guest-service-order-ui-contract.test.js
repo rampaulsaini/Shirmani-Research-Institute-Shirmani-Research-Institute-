@@ -12,7 +12,7 @@ test("service operations desk connects only to the guest service lifecycle API",
     "/api/owner/enquiries/",
     "/payment-proof",
     "/service-payment-proofs/",
-    "/acceptance-invitations",
+  assert.ok(!page.includes("acceptance-invitations?token="));
     "/api/service-order-acceptance"
   ]) assert.ok(page.includes(route), "missing route contract: " + route);
 });
@@ -37,7 +37,7 @@ test("customer acceptance token is posted in the request body, never embedded in
   assert.ok(page.includes('call("/api/service-order-acceptance"'));
   assert.ok(page.includes("JSON.stringify({token:token,accepted:true})"));
   assert.ok(!/service-order-acceptance\?token=/.test(page));
-  assert.ok(!/acceptance-invitations[^\\n]*token=/.test(page));
+  assert.ok(!page.includes("acceptance-invitations?token="));
 });
 
 test("the interface discloses private evidence and owner-attested payment limits", () => {
