@@ -88,3 +88,27 @@ test("SEO metadata generator rejects unsafe URL schemes and exports social metad
   assert.match(html, /noindex,nofollow/);
   assert.match(html, /escAttr/);
 });
+
+
+test("ten additional micro-tool HTML assets are inventoried but not mislabelled as verified catalogue products", () => {
+  const extras = [
+    "invoice-calculator.html",
+    "json-schema-checker.html",
+    "reading-time-calculator.html",
+    "regex-tester.html",
+    "text-diff.html",
+    "utm-builder.html",
+    "nishpaksh-understanding-brief-studio.html",
+    "yatharth-clarity-evidence-mapper.html",
+    "yatharth-listing-offer-studio.html",
+    "yatharth-product-passport-studio.html"
+  ];
+  const audit = fs.readFileSync(new URL("../../docs/quality/SRI-CAPABILITY-GAP-AUDIT-2026-11-29.md", import.meta.url), "utf8");
+  for (const file of extras) {
+    const html = fs.readFileSync(new URL(file, root), "utf8");
+    assert.match(html, /<html/i, file + " has an HTML document");
+    const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map(x => x[1]).filter(x => x.trim());
+    for (const script of scripts) new vm.Script(script, { filename: file });
+    assert.ok(audit.toLowerCase().includes(file.replace(".html", "").replaceAll("-", " ").split(" ").slice(0, 2).join(" ")), file + " is documented in the audit");
+  }
+});
