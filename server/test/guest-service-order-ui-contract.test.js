@@ -12,7 +12,7 @@ test("service operations desk connects only to the guest service lifecycle API",
     "/api/owner/enquiries/",
     "/payment-proof",
     "/service-payment-proofs/",
-  assert.ok(!page.includes("acceptance-invitations?token="));
+    "/acceptance-invitations",
     "/api/service-order-acceptance"
   ]) assert.ok(page.includes(route), "missing route contract: " + route);
 });
