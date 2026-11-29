@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 
 const page = fs.readFileSync(new URL("../../showroom/service-operations-desk.html", import.meta.url), "utf8");
+const acceptancePage = fs.readFileSync(new URL("../../service-order-acceptance.html", import.meta.url), "utf8");
 
 test("service operations desk connects only to the guest service lifecycle API", () => {
   for (const route of [
@@ -51,4 +52,17 @@ test("dynamic enquiry and order fields are escaped before HTML rendering", () =>
   assert.ok(page.includes("const safe=value=>"));
   assert.ok(page.includes("safe(item.topic)"));
   assert.ok(page.includes("safe(item.email||item.phone"));
+});
+
+
+test("customer receives a separate acceptance page without owner controls or PII collection", () => {
+  assert.ok(page.includes('new URL("../service-order-acceptance.html",location.href)'));
+  assert.ok(acceptancePage.includes("/api/service-order-acceptance"));
+  assert.ok(acceptancePage.includes("JSON.stringify({token:token,accepted:true})"));
+  assert.ok(!acceptancePage.includes("ownerPassword"));
+  assert.ok(!acceptancePage.includes("ownerEmail"));
+  assert.ok(!acceptancePage.includes("localStorage"));
+  assert.ok(!acceptancePage.includes("sessionStorage"));
+  assert.ok(!acceptancePage.includes("service-order-acceptance?token="));
+  assert.ok(acceptancePage.includes("कानूनी पहचान का स्वतंत्र सत्यापन नहीं"));
 });
