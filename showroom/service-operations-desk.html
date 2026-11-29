@@ -185,7 +185,8 @@ function renderOrders(items){
  root.querySelectorAll("button.invite").forEach(btn=>btn.addEventListener("click",async()=>{
   try{
    const r=await call("/api/owner/service-orders/"+encodeURIComponent(btn.dataset.id)+"/acceptance-invitations",{method:"POST",body:"{}"});
-   const text="Customer acceptance page: "+location.origin+location.pathname+"#customer\nOne-time token (send privately): "+r.token+"\nExpires: "+r.expires_at+"\nToken possession is not identity verification.";
+   const acceptanceUrl=new URL("../service-order-acceptance.html",location.href).href;
+   const text="Customer acceptance page: "+acceptanceUrl+"\nOne-time token (send privately): "+r.token+"\nExpires: "+r.expires_at+"\nToken possession is not identity verification.";
    show("ownerStatus",text,"ok");
    const copy=document.createElement("button");copy.textContent="Copy invitation details";copy.className="secondary";copy.onclick=()=>navigator.clipboard.writeText(text).then(()=>show("ownerStatus","Invitation details copied. Share only through a private channel.","ok")).catch(()=>show("ownerStatus","Copy unavailable; select and copy the invitation details manually.","warn"));
    btn.parentNode.appendChild(copy);
