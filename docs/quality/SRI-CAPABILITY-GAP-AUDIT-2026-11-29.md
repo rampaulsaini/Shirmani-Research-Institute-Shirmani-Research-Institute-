@@ -23,7 +23,7 @@ SRI has useful working assets but is currently a **collection of small browser t
 The eight-item public manifest is not the full HTML asset inventory. The repository tree also contains ten additional micro-tool pages that are not listed in the eight-item manifest or the public eight-tool landing page:
 
 - Invoice Calculator
-- JSON Shape Checker
+- JSON Schema / Shape Checker
 - Reading Time Calculator
 - Regex Tester
 - Text Diff Studio
