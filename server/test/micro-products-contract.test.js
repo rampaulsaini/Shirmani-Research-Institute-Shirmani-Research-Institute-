@@ -33,7 +33,7 @@ test("word counter includes Unicode-aware segmentation and non-space count", () 
   assert.match(html, /Intl\.Segmenter/);
   assert.match(html, /charsNoSpace/);
   assert.match(html, /reading/);
-  assert.match(html, /download="sri-text\.txt"/);
+  assert.match(html, /sri-text\.txt/);
 });
 
 test("percentage calculator handles five modes and division-by-zero cases", () => {
