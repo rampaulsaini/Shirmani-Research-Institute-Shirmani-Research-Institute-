@@ -76,7 +76,7 @@ footer{color:#cbd5e1;font-size:.9rem}
       const segmenter = new Intl.Segmenter("hi", { granularity: "sentence" });
       return [...segmenter.segment(value)].filter(part => /[\p{L}\p{N}]/u.test(part.segment)).length;
     }
-    return (value.match(/[^.!?।]+[.!?।]+|[^.!?।]+$/gu) || []).filter(part => part.trim()).length;
+    return (value.match(/[^.!?।\r\n]+[.!?।]+|[^.!?।\r\n]+/gu) || []).filter(part => part.trim()).length;
   }
 
   function updateCounts() {
