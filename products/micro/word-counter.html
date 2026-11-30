@@ -74,7 +74,7 @@ footer{color:#cbd5e1;font-size:.9rem}
   function countSentences(value) {
     if (typeof Intl !== "undefined" && Intl.Segmenter) {
       const segmenter = new Intl.Segmenter("hi", { granularity: "sentence" });
-      return [...segmenter.segment(value)].filter(part => part.segment.trim().length > 0).length;
+      return [...segmenter.segment(value)].filter(part => /[\\p{L}\\p{N}]/u.test(part.segment)).length;
     }
     return (value.match(/[^.!?।]+[.!?।]+|[^.!?।]+$/gu) || []).filter(part => part.trim()).length;
   }
