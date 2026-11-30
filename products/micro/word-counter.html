@@ -60,7 +60,7 @@ footer{color:#cbd5e1;font-size:.9rem}
       const segmenter = new Intl.Segmenter("hi", { granularity: "word" });
       return [...segmenter.segment(value)].filter(part => part.isWordLike).length;
     }
-    return (value.trim().match(/\S+/gu) || []).length;
+    return (value.match(/[\p{L}\p{M}\p{N}]+/gu) || []).length;
   }
 
   function countCharacters(value) {
@@ -76,7 +76,7 @@ footer{color:#cbd5e1;font-size:.9rem}
       const segmenter = new Intl.Segmenter("hi", { granularity: "sentence" });
       return [...segmenter.segment(value)].filter(part => /[\p{L}\p{N}]/u.test(part.segment)).length;
     }
-    return (value.match(/[^.!?।\r\n]+[.!?।]+|[^.!?।\r\n]+/gu) || []).filter(part => part.trim()).length;
+    return (value.match(/[^.!?।\r\n]+[.!?।]+|[^.!?।\r\n]+/gu) || []).filter(part => /[\p{L}\p{N}]/u.test(part)).length;
   }
 
   function updateCounts() {
