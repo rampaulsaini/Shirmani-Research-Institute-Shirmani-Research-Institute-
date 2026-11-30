@@ -1,1 +1,94 @@
-<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Word & Character Counter — SHIRMANI Micro Product</title><style>body{margin:0;background:#0b0d14;color:#f4f6f8;font-family:system-ui,sans-serif;line-height:1.6}main{max-width:900px;margin:auto;padding:24px 16px 70px}h1,h2{color:#e7c45f}.card{background:#121722;border:1px solid #334155;border-radius:16px;padding:18px;margin:14px 0}input,textarea,select,button{font:inherit;padding:10px;border-radius:9px;border:1px solid #475569;background:#0b1220;color:#fff;width:100%;box-sizing:border-box;margin:5px 0}button{background:#e7c45f;color:#111;font-weight:800;cursor:pointer}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.result{font-size:1.3rem;font-weight:800;color:#67e8f9}.back{color:#e7c45f}</style></head><body><main><p><a class="back" href="../micro-digital-products.html">← Micro Digital Products</a></p><h1>Word & Character Counter</h1><div class="card"><textarea id="t" rows="12"></textarea><div class="grid"><div class="card"><div class="result" id="w">0</div>Words</div><div class="card"><div class="result" id="c">0</div>Characters</div><div class="card"><div class="result" id="s">0</div>Sentences</div></div></div><script>const t=document.querySelector('#t');function f(){const x=t.value;w.textContent=(x.trim().match(/\S+/g)||[]).length;c.textContent=x.length;s.textContent=(x.match(/[.!?]+/g)||[]).length}t.addEventListener('input',f)</script><footer><p>SHIRMANI Research Institute · Self-contained browser product · No server required.</p></footer></main></body></html>
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Hindi and English word, character and sentence counter. Runs locally in your browser.">
+<title>Word & Character Counter — SHIRMANI Micro Product</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#0b0d14;color:#f4f6f8;font-family:system-ui,sans-serif;line-height:1.6}
+main{max-width:900px;margin:auto;padding:24px 16px 70px}
+h1,h2{color:#e7c45f}
+.card{background:#121722;border:1px solid #334155;border-radius:16px;padding:18px;margin:14px 0}
+textarea{font:inherit;padding:12px;border-radius:9px;border:1px solid #475569;background:#0b1220;color:#fff;width:100%;resize:vertical}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.metric{background:#0b1220;border:1px solid #334155;border-radius:12px;padding:14px}
+.result{font-size:1.5rem;font-weight:800;color:#67e8f9}
+.metric-label{font-size:.95rem}
+.note{color:#cbd5e1;font-size:.9rem}
+.back{color:#e7c45f}
+footer{color:#cbd5e1;font-size:.9rem}
+</style>
+</head>
+<body>
+<main>
+<p><a class="back" href="../micro-digital-products.html">← Micro Digital Products</a></p>
+<h1>Word & Character Counter</h1>
+<p>हिंदी और English पाठ के शब्द, दिखाई देने वाले अक्षर और वाक्य गिनें।</p>
+<section class="card" aria-label="Text input and counts">
+<label for="text-input">अपना पाठ यहाँ लिखें या चिपकाएँ</label>
+<textarea id="text-input" rows="12" placeholder="यहाँ अपना पाठ लिखें…"></textarea>
+<div class="grid" aria-live="polite" aria-atomic="true">
+<div class="metric"><div class="result" id="word-count">0</div><div class="metric-label">Words / शब्द</div></div>
+<div class="metric"><div class="result" id="character-count">0</div><div class="metric-label">Characters / अक्षर</div></div>
+<div class="metric"><div class="result" id="sentence-count">0</div><div class="metric-label">Sentences / वाक्य</div></div>
+</div>
+</section>
+<section class="card">
+<h2>गिनती का तरीका</h2>
+<ul>
+<li><strong>Words:</strong> ब्राउज़र की भाषा-संवेदनशील Unicode word segmentation से शब्द-जैसे भाग गिने जाते हैं।</li>
+<li><strong>Characters:</strong> खाली स्थान सहित दिखाई देने वाली Unicode grapheme इकाइयाँ गिनी जाती हैं; एक संयुक्त अक्षर या emoji समूह सामान्यतः एक इकाई माना जाता है।</li>
+<li><strong>Sentences:</strong> ब्राउज़र की भाषा-संवेदनशील sentence segmentation से गैर-खाली वाक्य-खंड गिने जाते हैं।</li>
+</ul>
+<p class="note">गिनती आपके ब्राउज़र में होती है। यह पेज पाठ को किसी सर्वर पर नहीं भेजता। पुराने ब्राउज़र में सीमित fallback नियम लागू हो सकते हैं।</p>
+</section>
+<footer><p>SHIRMANI Research Institute · Self-contained browser product · No server required.</p></footer>
+</main>
+<script>
+(() => {
+  "use strict";
+  const input = document.querySelector("#text-input");
+  const wordOutput = document.querySelector("#word-count");
+  const characterOutput = document.querySelector("#character-count");
+  const sentenceOutput = document.querySelector("#sentence-count");
+
+  function countWords(value) {
+    if (typeof Intl !== "undefined" && Intl.Segmenter) {
+      const segmenter = new Intl.Segmenter("hi", { granularity: "word" });
+      return [...segmenter.segment(value)].filter(part => part.isWordLike).length;
+    }
+    return (value.trim().match(/\S+/gu) || []).length;
+  }
+
+  function countCharacters(value) {
+    if (typeof Intl !== "undefined" && Intl.Segmenter) {
+      const segmenter = new Intl.Segmenter("hi", { granularity: "grapheme" });
+      return [...segmenter.segment(value)].length;
+    }
+    return Array.from(value).length;
+  }
+
+  function countSentences(value) {
+    if (typeof Intl !== "undefined" && Intl.Segmenter) {
+      const segmenter = new Intl.Segmenter("hi", { granularity: "sentence" });
+      return [...segmenter.segment(value)].filter(part => part.segment.trim().length > 0).length;
+    }
+    return (value.match(/[^.!?।]+[.!?।]+|[^.!?।]+$/gu) || []).filter(part => part.trim()).length;
+  }
+
+  function updateCounts() {
+    const value = input.value;
+    wordOutput.textContent = String(countWords(value));
+    characterOutput.textContent = String(countCharacters(value));
+    sentenceOutput.textContent = String(countSentences(value));
+  }
+
+  input.addEventListener("input", updateCounts);
+  updateCounts();
+})();
+</script>
+</body>
+</html>
