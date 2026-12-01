@@ -16,3 +16,5 @@ exclude:
   - generated/verse-corpus.jsonl
   - generated/audio-prompts.jsonl
   - generated/PRODUCT-PRODUCTION-QUEUE.jsonl
+  - generated/CATALOG.md
+  - generated/certificates/*.md
