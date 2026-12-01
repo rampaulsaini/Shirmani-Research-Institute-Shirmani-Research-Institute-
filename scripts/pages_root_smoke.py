@@ -33,6 +33,10 @@ ROUTES = [
     ("writing and research service enquiry", BASE + "/services/writing-research-enquiry.html", ("Writing & Research Services", "Writing & Research Enquiry", 'data-offer="research-summary" data-price="₹1,999"', 'data-offer="website-blog" data-price="₹2,999"')),
     ("product order route retired", BASE + "/product-order.html", ("SHIRMANI — Orders Paused", "ऑर्डर और भुगतान अस्थायी रूप से बंद हैं")),
     ("legacy public showroom retired", BASE + "/showroom.html", ("SHIRMANI — Legacy Showroom Retired", "पुराना public showroom निष्क्रिय है")),
+    ("legacy funding appeal retired", BASE + "/funding-appeal.html", ("SHIRMANI — Funding Route Paused", "पुराना public funding route निष्क्रिय है")),
+    ("legacy public telemetry route retired", BASE + "/public-production-live.html", ("SHIRMANI — Public Telemetry Route Paused", "पुराना public telemetry/payment route निष्क्रिय है")),
+    ("legacy production portal retired", BASE + "/supreme-public-production-portal.html", ("SHIRMANI — Public Portal Paused", "पुराना public production portal निष्क्रिय है")),
+    ("legacy omniverse archive retired", BASE + "/omniverse-digital-archive.html", ("SHIRMANI — Public Archive Route Paused", "पुराना public archive/support route निष्क्रिय है")),
     (
         "income-first revenue control center",
         BASE + "/revenue-first-control-center.html",
