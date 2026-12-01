@@ -97,56 +97,38 @@ def content_hash(text):
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 def repair_generated_corpus_metadata():
-    """Migrate legacy generated rows to the current framework metadata contract.
+    """Inspect legacy rows without mutating the tracked corpus.
 
-    Canonical/source records are untouched. Derived verse text is redacted for
-    payment/contact identifiers and its content hash/provenance metadata refreshed.
+    The existing JSONL is retained byte-for-byte. Sanitized text is produced
+    only in memory by corpus_rows() for downstream draft generation.
     """
     if not CORPUS.exists():
         return 0
     policy = framework_policy()
     allowed_classes = set(policy.get("claim_classes", []))
     methods = list(policy.get("method_stack", []))
-    rows = []
-    changed = 0
+    needs_attention = 0
     with CORPUS.open(encoding="utf-8") as f:
         for line in f:
             if not line.strip():
                 continue
             row = json.loads(line)
             original_text = row.get("text", "")
-            sanitized_text = sanitize_public_source_text(original_text)
-            text_was_sanitized = sanitized_text != original_text
-            if text_was_sanitized:
-                row["text"] = sanitized_text
-            old_methods = row.get("method_trace")
+            framework = row.get("framework")
+            if not isinstance(framework, dict):
+                framework = {}
             metadata_needs_repair = (
-                text_was_sanitized
-                or old_methods != methods
-                or row.get("framework", {}).get("framework_id") != policy.get("framework_id")
+                sanitize_public_source_text(original_text) != original_text
+                or row.get("method_trace") != methods
+                or framework.get("framework_id") != policy.get("framework_id")
                 or row.get("claim_class") not in allowed_classes
                 or row.get("evidence_status") != "requires_independent_verification"
                 or row.get("human_review_required") is not True
-                or row.get("content_hash") != content_hash(row.get("text", ""))
+                or row.get("content_hash") != content_hash(original_text)
             )
             if metadata_needs_repair:
-                row["framework"] = framework_meta()
-                row["method_trace"] = methods
-                if row.get("claim_class") not in allowed_classes:
-                    row["claim_class"] = "unverified_claim"
-                row["evidence_status"] = "requires_independent_verification"
-                row["human_review_required"] = True
-                row["content_hash"] = content_hash(row.get("text", ""))
-                changed += 1
-            rows.append(row)
-    if changed:
-        tmp = CORPUS.with_suffix(".jsonl.repair.tmp")
-        tmp.write_text(
-            "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows),
-            encoding="utf-8",
-        )
-        tmp.replace(CORPUS)
-    return changed
+                needs_attention += 1
+    return needs_attention
 
 def source_rows():
     if not SOURCE_UNITS.exists():
@@ -162,9 +144,22 @@ def source_rows():
     return rows
 
 def corpus_rows():
+    """Return sanitized in-memory derivatives without rewriting the source JSONL."""
     if not CORPUS.exists():
         return []
-    return [json.loads(x) for x in CORPUS.read_text(encoding="utf-8").splitlines() if x.strip()]
+    rows = []
+    for line in CORPUS.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        row = json.loads(line)
+        original_text = row.get("text")
+        if isinstance(original_text, str):
+            sanitized_text = sanitize_public_source_text(original_text)
+            if sanitized_text != original_text:
+                row["text"] = sanitized_text
+                row["content_hash"] = content_hash(sanitized_text)
+        rows.append(row)
+    return rows
 
 def next_ids(data, kind, target, limit):
     done = set(data.get("completed", {}).get(kind, []))
@@ -316,7 +311,7 @@ def main():
     rows = source_rows()
     target = CFG["products"]
     limit = max(1, args.batch_size)
-    summary = {"legacy_metadata_repaired": repaired_metadata, "agent_orientation": "shirmani-heart-view", "orientation_loaded": bool(shirmani_orientation()),
+    summary = {"legacy_metadata_repair_required": repaired_metadata, "agent_orientation": "shirmani-heart-view", "orientation_loaded": bool(shirmani_orientation()),
         "framework_id": framework_meta()["framework_id"],
         "framework_loaded": bool(framework_policy()),
         "continuity_policy": "canonical-preservation-first; resumable; provenance-required"}
