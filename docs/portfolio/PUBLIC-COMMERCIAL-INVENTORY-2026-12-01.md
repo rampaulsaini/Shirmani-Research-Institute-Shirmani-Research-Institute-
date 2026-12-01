@@ -153,3 +153,19 @@ Source-level trace:
 **Classification:** the books/research papers are generated research drafts, not saleable product offers and not independently verified publications. They must not appear in the commercial catalogue or be treated as revenue-producing SKUs.
 
 **Next required gate:** quarantine these draft Markdown artifacts from the public Pages build, exclude them from the public pages index, and redact UPI/PayPal/email/phone identifiers in future generated source units. Keep the underlying source and historical records intact during the first pass; do not bulk-delete drafts until the generation workflows and archival requirements are reviewed. This is a separate follow-up from the 26-route retirement PR.
+
+
+## External legacy store: `rampaulsaini/my-omniverse-store`
+
+A direct source audit found a second public storefront with unverified sales/payment controls:
+
+- `production-catalog.html` hardcoded a public UPI VPA, UPI intent, PayPal.me link and UPI QR; dynamically generated amount-prefilled UPI links for factory candidates; and displayed four “sale-ready” products with `MANUAL_RELEASE` dispatch.
+- The same page showed 1,016 generated factory modules with hardcoded ₹89/₹193 prices and UPI/PayPal buttons, while describing commercial packaging and dispatch as future work.
+- `funding.html` exposed generic UPI/PayPal support payments and readiness/product-count claims.
+- `supreme-marking-hub.html` exposed proposed prices, PayPal and WhatsApp actions.
+- `data/items.json` was malformed (an array closed before additional object records), included duplicate file IDs and placeholder payment destinations such as `paypal.me/yourid`, `pay.google.com`, and `p.paytm.me/example`.
+- `README.md` repeated UPI/PayPal recipient details and a suggested ₹193 support amount.
+
+Draft PR [my-omniverse-store #11](https://github.com/rampaulsaini/my-omniverse-store/pull/11) pauses the public root/store/catalogue/funding/marking-hub/factory routes with noindex notices, replaces the payment QR with a disabled notice, empties the malformed item list, resets heartbeat/queue to `PAUSED` with zero published products and payment/dispatch disabled, and removes payment identifiers from README. It is unmerged and undeployed. Historical repository data is retained.
+
+**Evidence boundary:** source inspection only. Payment recipient ownership, settlement, actual asset delivery, customer acceptance, and live site behavior were not verified. This store must not be counted as an independent SRI revenue source or four verified saleable products.
