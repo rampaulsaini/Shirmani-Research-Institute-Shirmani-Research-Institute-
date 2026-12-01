@@ -6,8 +6,11 @@ on:
   push:
     branches: [main]
     paths:
+      - "factory/catalog_admission.py"
       - "factory/product-catalog.json"
       - "factory/product_catalog_materializer.py"
+      - "tests/product_catalog_admission_test.py"
+      - ".github/workflows/real-product-catalog.yml"
 permissions:
   contents: write
   pull-requests: write
@@ -19,8 +22,29 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Materialize real product catalog
+      - name: Test fail-closed commercial admission rules
+        run: python3 -m unittest discover -s tests -p 'product_catalog_admission_test.py'
+      - name: Materialize approved autonomous product catalog
         run: python3 factory/product_catalog_materializer.py
+      - name: Verify public output contains admitted offers only
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          public = json.loads(Path("generated/product-catalog-public.json").read_text(encoding="utf-8"))
+          page = Path("products.html").read_text(encoding="utf-8")
+          assert public["offer_count"] == len(public["offers"])
+          assert all(item.get("commercial_admission") == "APPROVED_AUTONOMOUS" for item in public["offers"])
+          assert all(item.get("payment_mode") == "AUTOMATED_PROVIDER_CHECKOUT" for item in public["offers"])
+          assert all(item.get("delivery_mode") == "AUTOMATED_VERIFIED" for item in public["offers"])
+          if not public["offers"]:
+              assert "अभी कोई उत्पाद स्वचालित बिक्री के लिए प्रमाणित नहीं है" in page
+              assert "₹499 proposed" not in page
+              assert "₹1,499 proposed" not in page
+              assert "₹999 proposed" not in page
+          print(f"Approved public offers: {public['offer_count']}")
+          PY
       - name: Propose catalog artifacts through a pull request
         uses: peter-evans/create-pull-request@v7
         with:
@@ -28,12 +52,12 @@ jobs:
           branch: automation/real-product-catalog
           base: main
           delete-branch: false
-          commit-message: "chore: materialize real product catalog"
-          title: "Automission: refresh public product catalog"
+          commit-message: "chore: materialize approved autonomous product catalog"
+          title: "Automission: refresh approved autonomous product catalog"
           body: |
-            Automated product-catalog materialization.
-            Review the generated catalog and preview checks before merging.
-            This workflow does not push directly to protected main.
+            Automated catalogue materialization after the fail-closed commercial admission tests.
+            Only owner-approved offers with evidence for buyer need, deliverable, QC, rights, privacy, cost, checkout, delivery, support and release are included.
+            Unapproved candidates remain private and are not copied into the public catalogue.
           add-paths: |
             products.html
             generated/product-catalog-public.json
