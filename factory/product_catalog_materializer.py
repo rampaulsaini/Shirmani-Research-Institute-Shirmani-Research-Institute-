@@ -55,7 +55,7 @@ else:
       <h2>अभी कोई उत्पाद स्वचालित बिक्री के लिए प्रमाणित नहीं है</h2>
       <p>अधूरे, परीक्षणाधीन, निःशुल्क demo और manual-dispatch candidates इस सार्वजनिक बिक्री सूची में नहीं दिखाए जाते।</p>
       <p>हर सूची को वास्तविक खरीदार की जरूरत, कार्यशील deliverable, गुणवत्ता, अधिकार, गोपनीयता, लागत, सुरक्षित checkout और स्वचालित delivery के प्रमाण के बाद ही प्रकाशित किया जाएगा।</p>
-      <p class="note">वर्तमान में ग्राहक enquiry और भुगतान मार्ग बंद हैं। इन्हें data-retention/deletion, service scope, quality checks और verified delivery व्यवस्था पूरी होने के बाद ही खोला जाएगा।</p>
+      <p class="note">ग्राहक enquiry और भुगतान मार्ग बंद हैं। कोई सेवा, मूल्य या order तब तक उपलब्ध नहीं है जब तक privacy, scope, quality, payment और delivery की सभी जाँच पूरी न हों।</p>
     </section>
     """
 
