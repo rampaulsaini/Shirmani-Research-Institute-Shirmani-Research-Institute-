@@ -145,3 +145,28 @@ PR #3859 was expanded after inspecting nested routes. In addition to the six pay
 The same PR updates the unit, deployed-runtime and Pages root smoke checks for these retirements. Source inspection at head `99c43d3375dc384da1b3274be899628e5a64228d` confirmed all 14 retired routes have `noindex,nofollow` and contain none of the searched direct payment/contact markers (`upi://pay`, `paypal.me/`, `wa.me/`, `mailto:`, published UPI VPA, or email recipient). This is repository-source evidence, not a live deployed-site check.
 
 **Still not covered:** the repository contains many additional showroom/demo/production pages (the prior inventory counted 94 showroom pages and 1,000 generated concrete product pages). These remain a separate public-surface review; the PR does not delete them or claim they are all private. The canonical buyer page continues to show zero approved autonomous offers until the strict admission evidence is complete.
+
+
+### Final expanded buyer-surface pass — 26 legacy routes and PWA entry
+
+The audit found additional alternate public entry points that still exposed old service offers, catalogue-derived prices, product-order paths, or production/demo interfaces. PR #3859 now retires these seven pages too:
+
+- `supreme-clean-showroom.html`
+- `public-showroom.html`
+- `supreme-showroom.html`
+- `showroom-supreme-public-view.html`
+- `showroom-public-interface.html`
+- `public-interface-v3.html`
+- `showroom-public.html`
+
+It also retires three more direct product-showroom routes:
+
+- `supreme-public-production-showroom.html`
+- `showroom/public-product-showroom.html`
+- `supreme-marking-hub.html`
+
+The PR therefore covers **26 legacy public routes** in total, counting the two root-level pilot/enquiry pages already retired by its parent PR #3857. The current PR head also updates `manifest.webmanifest` and `sw.js` so the installed PWA launches `index.html`, caches `products.html`, and uses the canonical buyer entry as its offline fallback rather than the retired Heart-View showroom.
+
+Regression coverage has been rewritten accordingly: public-interface checks now enforce `noindex,nofollow`, retirement notices, and absence of old offers/forms/payment/contact actions instead of requiring unapproved pilot prices to remain visible. The root Pages smoke and deployed runtime smoke now include the retired routes.
+
+**Remaining scope:** this does not retire every demo, research, education, production, or internal operations page in the repository. Such pages remain a separate classification/access-control task; `noindex` is not authentication or privacy protection. The public product catalogue still correctly reports zero approved autonomous offers.
