@@ -24,6 +24,8 @@ PAGES = (
     ROOT / "supreme-clean-showroom.html",
     ROOT / "showroom-public-interface.html",
     ROOT / "supreme-public-production-showroom.html",
+    ROOT / "showroom/public-product-showroom.html",
+    ROOT / "supreme-marking-hub.html",
     ROOT / "writing-research-enquiry.html",
     ROOT / "first-paid-pilot-offer.html",
     ROOT / "outreach-income-workbench.html",
@@ -129,6 +131,9 @@ def main() -> int:
         ROOT / "supreme-showroom.html",
         ROOT / "showroom-public-interface.html",
         ROOT / "showroom-public.html",
+        ROOT / "supreme-public-production-showroom.html",
+        ROOT / "showroom/public-product-showroom.html",
+        ROOT / "supreme-marking-hub.html",
     )
     for page in direct_customer_pages:
         parse_html(page, errors, parsed)
@@ -172,6 +177,9 @@ def main() -> int:
         "showroom-public-interface.html": "पुराना public showroom interface निष्क्रिय है",
         "public-interface-v3.html": "पुराना public interface v3 निष्क्रिय है",
         "showroom-public.html": "पुराना public showroom निष्क्रिय है",
+        "supreme-public-production-showroom.html": "पुराना Public Production Showroom निष्क्रिय है",
+        "showroom/public-product-showroom.html": "पुराना Public Product Showroom निष्क्रिय है",
+        "supreme-marking-hub.html": "पुराना Supreme Marking Hub निष्क्रिय है",
     }
     forbidden_public_controls = (
         "<form", "upi://pay", "paypal.me/", "wa.me/", "mailto:",
