@@ -81,3 +81,14 @@ The default-branch `product-order.html` also contains a dynamic UPI payment-inte
 5. Verify deployed GitHub Pages output only after a reviewed merge and authorized release; repository source and passing CI do not prove the deployed site has changed.
 
 **Current disposition:** no merge or deployment. PR #3851 has the fail-closed catalogue change in its current head; PR #3853 still leaves direct legacy sales/enquiry routes in its head and has an older base snapshot. These are separate issues and both need resolution before a public storefront release.
+
+
+### Dynamic order-page gate review
+
+The default-branch `product-order.html` hides its payment section by default and displays it only when the selected product record has `commercial_status === "PRICE_APPROVED"` and a positive finite `price_inr`. If that condition is met, it creates a UPI intent with the amount prefilled and reveals a WhatsApp order-acknowledgement action. Otherwise it labels the amount indicative/quote-required and keeps payment hidden.
+
+The corresponding `factory/supreme_public_production_sync.py` copies the same `commercial_status` and price from `generated/1000-digital-products.json` into the public production overlay. Its `has_approved_price()` function checks only the status string and positive finite amount. The unit test proves this boolean logic using a synthetic approved record; it does not prove that any real product has a properly authorized owner approval, verified checkout recipient, complete commercial terms, or working fulfilment.
+
+**Risk:** this older `PRICE_APPROVED` flag is a separate and weaker activation path than the evidence-backed admission contract introduced in PR #3851. A product could potentially expose an amount-prefilled UPI intent if the source record is marked `PRICE_APPROVED`, without the order page itself checking the full buyer-need, rights, privacy, cost, payment-provider, support, delivery-test, and release-approval evidence set.
+
+**Required resolution:** reconcile or replace the legacy `PRICE_APPROVED` path so that `product-order.html`, `showroom.html`, the production overlay, and every order/payment CTA consume the same strict admission result. Until then, keep the generic product-order/payment route closed; do not infer that a unit test of the status flag authorizes real payment collection.
