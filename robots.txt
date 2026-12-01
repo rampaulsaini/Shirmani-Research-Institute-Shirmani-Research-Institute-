@@ -1,3 +1,9 @@
 User-agent: *
 Allow: /
-Sitemap: https://rampaulsaini.github.io/Shirmani-Research-Paper/sitemap.xml
+Disallow: /generated/book-
+Disallow: /generated/research-paper-draft-
+Disallow: /generated/source-units.jsonl
+Disallow: /generated/verse-corpus.jsonl
+Disallow: /generated/audio-prompts.jsonl
+Disallow: /generated/PRODUCT-PRODUCTION-QUEUE.jsonl
+Sitemap: https://rampaulsaini.github.io/Shirmani-Research-Institute-Shirmani-Research-Institute-/sitemap.xml
