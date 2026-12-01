@@ -200,6 +200,18 @@ def main() -> int:
             if forbidden.casefold() in source:
                 errors.append(f"{relative} still exposes retired commercial control: {forbidden}")
 
+    # PWA install/offline entry must follow the canonical product buyer route,
+    # not the retired legacy Heart-View showroom.
+    manifest_source = (ROOT / "manifest.webmanifest").read_text(encoding="utf-8")
+    service_worker_source = (ROOT / "sw.js").read_text(encoding="utf-8")
+    if '"start_url": "./index.html"' not in manifest_source or '"id": "./index.html"' not in manifest_source:
+        errors.append("manifest.webmanifest must launch the canonical buyer entry")
+    if "./supreme-clean-showroom.html" in manifest_source or "./supreme-clean-showroom.html" in service_worker_source:
+        errors.append("PWA manifest/service worker must not launch or fall back to a retired showroom")
+    for required in ('"./index.html"', '"./products.html"', 'caches.match("./index.html")'):
+        if required not in service_worker_source:
+            errors.append(f"sw.js is missing canonical offline shell requirement: {required}")
+
     # Institutional outreach is an internal, manually operated draft tool;
     # it must continue to disclose that messages are not sent automatically.
     outreach = ROOT / "institutional-outreach-kit.html"
