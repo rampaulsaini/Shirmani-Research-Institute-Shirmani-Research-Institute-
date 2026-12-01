@@ -69,3 +69,60 @@ This PR adds documentation only. It does not alter or delete catalogue/product a
 - `generated/concrete-product-asset-status.json`
 - `generated/concrete-product-manifest.json`
 - `factory/product-catalog.json`, `factory/product_catalog_materializer.py`
+
+
+## Representative functional inspection — all 25 families
+
+A representative concrete product page, `products/concrete/SP-0001.html` through `SP-0025.html`, was inspected for every one of the 25 families. This is a 25-page representative sample, not an exhaustive runtime test of all 4,716 pages.
+
+### Common implementation pattern
+
+- Each inspected page has one primary action and a small inline JavaScript runner (`emit()` + `run()`).
+- The runner reads form fields and emits a JSON object into the page. The product ID, engine label, QC code, gate, and `dispatch_no: "NO"` are metadata in that output.
+- Across all 25 inspected pages, the inline runner contains no `fetch()` call, no `/api/` or `/v1/` invocation, and no external AI/model endpoint. The checked page scripts do not demonstrate cloud AI/ML execution.
+- These pages do not contain a canvas drawing implementation or file download/Blob export in the inspected inline script.
+
+### What the sampled family engines actually do
+
+| Family / sample | Observed local behavior | What is not evidenced |
+|---|---|---|
+| Counting & Math / SP-0001 | Basic arithmetic | Broader math product suite |
+| Text & Language / SP-0002 | Character, word, line and basic unique-word counts | Translation, language model or advanced NLP |
+| SEO & Web / SP-0003 | Builds a small title/description/slug JSON pack | Search-engine validation, crawl or live SEO analysis |
+| Data Tools / SP-0004 | Attempts JSON parse and counts lines on invalid input | Spreadsheet/data pipeline, database or file import/export |
+| Sketch & Drawing / SP-0005 | Emits a visual production specification | Actual drawing canvas or exported visual asset |
+| Painting & Pixel Art / SP-0006 | Emits a visual production specification | Pixel editor, painting engine or exported image |
+| Mini Games / SP-0007 | Emits a fixed board representation | Interactive game loop, win/loss rules or scoring |
+| Education / SP-0008 | Emits a planning structure | Adaptive learning, assessment or course delivery |
+| Research / SP-0009 | Formats user-entered claim/source/evidence as a QC record | Source retrieval, fact-checking or independent research |
+| Productivity / SP-0010 | Emits a planning structure | Calendar/task integration or workflow execution |
+| Audio & Media / SP-0011 | Emits a generic production package | Audio/video generation or playback workflow |
+| Commerce / SP-0012 | Emits a generic production package | Cart, checkout, payment or order fulfillment |
+| Accessibility / SP-0013 | Emits a generic structured result | Accessibility audit, assistive-technology test or conformance report |
+| Visualization / SP-0014 | Emits a visual production specification | Chart/render/export implementation |
+| Security & Quality / SP-0015 | Formats user-entered evidence as a QC record | Security scan, vulnerability detection or independent QA |
+| AI Prompt Tools / SP-0016 | Emits a generic production package | Model call, prompt evaluation or AI-generated result |
+| ML/NLP Tools / SP-0017 | Basic local text statistics (same family branch as text) | Trained model, inference, classification or language understanding |
+| Quantum-Inspired / SP-0018 | Emits a record labelled classical simulation with `hardware: "NONE"` | Quantum hardware, quantum algorithm implementation or validated simulation |
+| Engineering / SP-0019 | Basic arithmetic branch | Engineering solver, constraints or domain validation |
+| Knowledge / SP-0020 | Basic local text statistics | Knowledge retrieval, indexing or semantic search |
+| Calendar & Time / SP-0021 | Emits a planning structure | Calendar/time-zone service or scheduling integration |
+| Files & Formats / SP-0022 | JSON inspection branch | File conversion, parsing of uploaded files or downloadable output |
+| Marketing / SP-0023 | Small SEO-style title/description/slug pack | Campaign execution, analytics or channel integration |
+| Creator Tools / SP-0024 | Generic production package | Media/content creation pipeline |
+| Nature & Earth / SP-0025 | Generic production package | Environmental data, measurement or scientific conversion |
+
+### Consequence for product status
+
+These 25 samples are **browser-side prototype utilities / structured-output forms**, not 25 demonstrated full commercial products. In particular:
+- AI and ML/NLP catalogue labels must not be represented as live AI/ML services based on these pages.
+- Quantum-inspired output explicitly identifies no hardware; describe it only as a metadata stub until an actual classical algorithm and validation are supplied.
+- Research and security outputs are user-entered evidence formatting, not independent verification.
+- Commerce has no evidenced checkout/payment path in these pages.
+- Visual and audio/media families do not demonstrate actual media generation/export in the inspected code.
+
+The 25 samples should remain in **quarantine / repair**, not be advertised as completed specialist products. This conclusion applies to the representative pages and shared engine pattern observed; it is not a claim that every one of the 5,000 generated records has been separately executed in a browser.
+
+### Next safe build priority
+
+Rather than multiplying 200 near-identical pages per family, select only a few high-demand workflows that have an evidenced buyer need and build one genuinely useful, accessible, mobile-tested tool or service per workflow. Promote each only after a real task test, reproducible output, delivery route, buyer-facing scope and price, and end-to-end order/payment/acceptance evidence. Keep AI/ML claims disabled unless a real model integration is configured, tested, cost-controlled and disclosed.
