@@ -2,6 +2,7 @@
 import json,re,subprocess,hashlib,os,sys,shutil
 from pathlib import Path
 from datetime import datetime,timezone
+from factory.public_text_sanitizer import sanitize_public_source_text
 ROOT=Path(__file__).resolve().parents[1]
 CFG=json.loads((ROOT/"factory/repos.json").read_text(encoding="utf-8"))
 WORK=ROOT/"factory/_sources"; OUT=ROOT/"generated"
