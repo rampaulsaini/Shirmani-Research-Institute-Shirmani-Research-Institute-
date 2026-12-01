@@ -27,11 +27,12 @@ ROUTES = [
     ("character studio", BASE + "/showroom/heart-view-character-studio.html", ("<html",)),
     ("human presentation studio", BASE + "/showroom/shirmani-human-presentation-studio.html", ("<html",)),
     ("product demo production desk", BASE + "/showroom/product-demo-video-production-desk.html", ("<html",)),
-    ("public product catalog", BASE + "/products.html", ("SHIRMANI Real Product Catalog", "24 registered offers")),
+    ("public product catalog", BASE + "/products.html", ("SHIRMANI — Approved Digital Products & Services", "0 approved autonomous offers")),
     ("global service and sales desk", BASE + "/showroom/global-product-sales-desk.html", ("SHIRMANI | Global Service & Sales Desk", "Open First Client Pilot Desk")),
     ("first-client pilot desk", BASE + "/showroom/first-client-pilot-desk.html", ("SHIRMANI — First Client Pilot Desk", "WhatsApp")),
     ("writing and research service enquiry", BASE + "/services/writing-research-enquiry.html", ("Writing & Research Services", "Writing & Research Enquiry", 'data-offer="research-summary" data-price="₹1,999"', 'data-offer="website-blog" data-price="₹2,999"')),
-    ("product order page", BASE + "/product-order.html", ("SHIRMANI Product Order", "Order / Payment")),
+    ("product order route retired", BASE + "/product-order.html", ("SHIRMANI — Orders Paused", "ऑर्डर और भुगतान अस्थायी रूप से बंद हैं")),
+    ("legacy public showroom retired", BASE + "/showroom.html", ("SHIRMANI — Legacy Showroom Retired", "पुराना public showroom निष्क्रिय है")),
     (
         "income-first revenue control center",
         BASE + "/revenue-first-control-center.html",
@@ -42,12 +43,12 @@ ROUTES = [
             "₹2,999 · Website/blog pack",
         ),
     ),
-    ("first paid pilot offer", BASE + "/first-paid-pilot-offer.html", ("Research & Writing — First Client Pilot", "₹999", "₹1,999", "₹2,999")),
+    ("first paid pilot route retired", BASE + "/first-paid-pilot-offer.html", ("यह पुराना सेवा-पृष्ठ अब सक्रिय नहीं है", "कोई enquiry, order या payment स्वीकार नहीं किया जाता")),
     ("income client pipeline", BASE + "/income-client-pipeline.html", ("Client Pipeline & Delivery Tracker", "Measurable pipeline", "Add a real prospect / customer")),
     ("income client outreach desk", BASE + "/income-client-outreach-desk.html", ("Client Outreach & Delivery Desk", "Current service offer", "Seven-day measurable sprint")),
     ("live production state JSON", BASE + "/generated/live-production-state.json", ('"schema_version"', '"concrete_repository_assets"', '"dispatch_released"', '"payment_claimed"', '"truth_boundary"')),
     ("independent verification state JSON", BASE + "/generated/independent-verification-status.json", ('"queue_total"', '"verified_records"', '"verification_policy": "FAIL_CLOSED"', '"human_review_required_for_verified_promotion": true')),
-    ("writing and research enquiry", BASE + "/writing-research-enquiry.html", ("Writing & Research Enquiry", "₹999", "₹1,999", "₹2,999")),
+    ("writing and research route retired", BASE + "/writing-research-enquiry.html", ("यह पुराना सेवा-पृष्ठ अब सक्रिय नहीं है", "कोई enquiry, order या payment स्वीकार नहीं किया जाता")),
 ]
 
 class PageParser(HTMLParser):
