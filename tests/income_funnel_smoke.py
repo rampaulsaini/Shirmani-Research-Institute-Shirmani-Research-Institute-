@@ -160,11 +160,8 @@ def main() -> int:
     ):
         if marker.casefold() not in showroom_pipeline_source.casefold():
             errors.append(f"Current showroom income pipeline is missing duplicate/payment/truth-boundary control: {marker}")
-    showroom_text = " ".join(showroom.text)
-    if "Public Showroom" not in showroom_text:
-        errors.append("Public showroom title/content is missing")
-    if "dispatch" not in showroom_source.casefold():
-        errors.append("Public showroom must expose dispatch state")
+    if "निष्क्रिय" not in showroom_source or "कोई enquiry, order, payment" not in showroom_source:
+        errors.append("Legacy showroom-public-interface route must remain retired and non-transactional")
 
     if errors:
         print("INCOME FUNNEL SMOKE CHECK: FAILED")
