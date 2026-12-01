@@ -127,3 +127,21 @@ A separate source review found these pages still publicly addressable on the def
 These do not directly collect payment or submit a server-side order in the inspected versions, but they continue to advertise unapproved proposed prices and enable manual contact/enquiry drafting. The root homepage no longer links to the retired root-level pilot/enquiry routes; however, direct nested URLs remain. The anonymous server-backed enquiry retention/deletion gap remains a separate blocker. Do not reopen or promote these routes until the offer, privacy, scope, price and delivery evidence are approved.
 
 **Evidence boundary:** GitHub source search and file inspection only. No live browser deployment, provider settlement, customer transaction, or production customer-data audit was performed.
+
+
+### Follow-up: unapproved service-entry routes retired in PR #3859
+
+PR #3859 was expanded after inspecting nested routes. In addition to the six payment/showroom/funding routes listed above, it now retires these public-facing legacy service and enquiry routes with `noindex,nofollow` notices and removes their forms, proposed prices, and email/WhatsApp draft actions:
+
+- `services/writing-research-enquiry.html`
+- `services-writing-research.html`
+- `writing-research-sales.html`
+- `writing-research-portfolio.html`
+- `showroom/public-order-scope-builder.html`
+- `showroom/first-client-pilot-desk.html`
+- `showroom/revenue-first-service-desk.html`
+- `showroom/global-product-sales-desk.html`
+
+The same PR updates the unit, deployed-runtime and Pages root smoke checks for these retirements. Source inspection at head `99c43d3375dc384da1b3274be899628e5a64228d` confirmed all 14 retired routes have `noindex,nofollow` and contain none of the searched direct payment/contact markers (`upi://pay`, `paypal.me/`, `wa.me/`, `mailto:`, published UPI VPA, or email recipient). This is repository-source evidence, not a live deployed-site check.
+
+**Still not covered:** the repository contains many additional showroom/demo/production pages (the prior inventory counted 94 showroom pages and 1,000 generated concrete product pages). These remain a separate public-surface review; the PR does not delete them or claim they are all private. The canonical buyer page continues to show zero approved autonomous offers until the strict admission evidence is complete.
