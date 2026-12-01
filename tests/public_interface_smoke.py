@@ -154,6 +154,12 @@ def main() -> int:
         errors.append("products.html must keep enquiry closed until privacy/deletion readiness passes")
 
     retired_public_routes = {
+        "contact.html": "यह पुराना public contact route निष्क्रिय है",
+        "funding-proposal.html": "पुराना funding / support route निष्क्रिय है",
+        "first-revenue-launch.html": "पुराना revenue-launch route निष्क्रिय है",
+        "production-activation.html": "पुराना production-activation route निष्क्रिय है",
+        "showroom/public-production-board.html": "production board सार्वजनिक buyer route नहीं है",
+        "showroom/income-first-client-pipeline.html": "पुराना client-pipeline tool सार्वजनिक नहीं है",
         "first-paid-pilot-offer.html": "यह पुराना सेवा-पृष्ठ अब सक्रिय नहीं है",
         "writing-research-enquiry.html": "यह पुराना सेवा-पृष्ठ अब सक्रिय नहीं है",
         "product-order.html": "ऑर्डर और भुगतान अस्थायी रूप से बंद हैं",
