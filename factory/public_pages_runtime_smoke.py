@@ -25,6 +25,19 @@ ROUTES = (
     "product-order.html",
     "showroom.html",
     "showroom-product.html",
+    "supreme-public-production-showroom.html",
+    "supreme-public-production-portal.html",
+    "public-production-live.html",
+    "funding-appeal.html",
+    "omniverse-digital-archive.html",
+    "supreme-marking-hub.html",
+    "legacy-index.html",
+    "production-mission-control.html",
+    "supreme-clean-showroom.html",
+    "supreme-showroom.html",
+    "showroom-public.html",
+    "public-showroom.html",
+    "showroom-public-interface.html",
     "showroom/public-order-scope-builder.html",
     "showroom/global-product-sales-desk.html",
     "writing-research-enquiry.html",
@@ -114,7 +127,14 @@ for route in ROUTES:
 
 # Legacy direct storefront/order routes must be inert until the strict
 # catalogue admission, privacy, provider checkout, and delivery gates are met.
-for route in ("product-order.html", "showroom.html", "showroom-product.html"):
+for route in (
+    "product-order.html", "showroom.html", "showroom-product.html",
+    "supreme-public-production-showroom.html", "supreme-public-production-portal.html",
+    "public-production-live.html", "funding-appeal.html", "omniverse-digital-archive.html",
+    "supreme-marking-hub.html", "legacy-index.html", "production-mission-control.html",
+    "supreme-clean-showroom.html", "supreme-showroom.html", "showroom-public.html",
+    "public-showroom.html", "showroom-public-interface.html",
+):
     page = responses[route].decode("utf-8", errors="replace")
     for required in ("निष्क्रिय", "कोई enquiry, order, payment"):
         if required not in page:
