@@ -55,8 +55,7 @@ else:
       <h2>अभी कोई उत्पाद स्वचालित बिक्री के लिए प्रमाणित नहीं है</h2>
       <p>अधूरे, परीक्षणाधीन, निःशुल्क demo और manual-dispatch candidates इस सार्वजनिक बिक्री सूची में नहीं दिखाए जाते।</p>
       <p>हर सूची को वास्तविक खरीदार की जरूरत, कार्यशील deliverable, गुणवत्ता, अधिकार, गोपनीयता, लागत, सुरक्षित checkout और स्वचालित delivery के प्रमाण के बाद ही प्रकाशित किया जाएगा।</p>
-      <a class="btn" href="writing-research-enquiry.html">केवल scope review के लिए enquiry</a>
-      <p class="note">यह enquiry ऑर्डर या भुगतान नहीं बनाती। अंतिम सेवा, scope, मूल्य और delivery की पुष्टि अलग से आवश्यक है।</p>
+      <p class="note">ग्राहक enquiry और भुगतान मार्ग बंद हैं। कोई सेवा, मूल्य या order तब तक उपलब्ध नहीं है जब तक privacy, scope, quality, payment और delivery की सभी जाँच पूरी न हों।</p>
     </section>
     """
 
