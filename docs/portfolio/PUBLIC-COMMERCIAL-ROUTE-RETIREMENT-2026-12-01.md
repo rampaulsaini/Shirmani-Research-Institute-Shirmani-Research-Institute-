@@ -35,6 +35,7 @@ The pages are not deleted. Their prior contents remain in Git history. Each curr
 - `manifest.webmanifest` now starts at `index.html`.
 - `sw.js` uses a new cache version and caches `index.html` plus `products.html`, invalidating the previous showroom app shell.
 - `404.html` no longer routes visitors to legacy sales/showroom pages.
+- `sitemap.xml` now lists only the canonical root, `index.html`, and `products.html`; `robots.txt` points to the correct repository sitemap and allows crawlers to read noindex retirement notices.
 
 ## Verification
 
