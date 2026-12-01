@@ -36,9 +36,9 @@ The 13 records in `products/catalog.json` comprise 9 `preview`, 2 `built-preview
 
 ## Commercial evidence interpretation
 
-### External catalogue records — hold from public claims
+### External catalogue records — conflicting status; manual verification required
 
-Four records (two audio works, one certificate entry, and one short-audio entry) point to a common external store URL and carry `EXTERNAL_PATH_UNVERIFIED`. Their prices are catalogue metadata only. The external path, actual asset availability, checkout, payment, fulfilment, licensing, and buyer acceptance have not been independently verified in this inspection. Do not treat these as proven sellable inventory until each individual asset and checkout/delivery route is tested.
+The SRI `showroom-products.json` marks four external records (two audio works, one certificate entry, and one short-audio entry) with `EXTERNAL_PATH_UNVERIFIED`. However, `factory/product-catalog.json` marks four corresponding offers as `VERIFIED_EXTERNAL_STORE_MANIFEST` and supplies external product IDs; the linked external `production-catalog.html` also hardcodes four published-product cards with Drive-folder artifact routes and labels dispatch as manual release. This is stronger static catalogue evidence than a bare URL, but it does not independently verify that each underlying file is accessible, correctly licensed, complete, playable/downloadable, or that checkout/payment reconciliation and fulfilment work end-to-end. Treat these four as **externally listed, manual-dispatch candidates with conflicting repository evidence states**, not as verified autonomous sale/delivery. The remaining audio/creator entries in the factory registry have `NOT_IN_REPOSITORY` or no asset evidence and must remain private/rework.
 
 ### Browser micro-tools — keep as candidate utilities, not proven revenue products
 
@@ -99,3 +99,14 @@ The repository currently has 120 workflow files. Treat them as internal infrastr
 5. Prepare a separate reversible storefront-only change. Keep this PR draft until the complete route map and browser checks are available.
 
 No source files, customer records, workflows, payment systems, production databases, or deployments were changed by this inventory.
+
+
+## External store follow-up evidence
+
+A read-only check of the linked `rampaulsaini/my-omniverse-store` repository found:
+- `production-catalog.html` hardcodes four published product cards and uses public payment links, with manual dispatch language. It does not demonstrate automated order fulfilment.
+- The same page loads the main SRI repository's `generated/1000-digital-products.json` for factory variants, then offers local browser-module links and enquiry links. This is a generated factory catalogue, not a verified paid-order ledger.
+- `data/items.json` is malformed as JSON: after an initial array closes, additional standalone objects follow. The visible records also repeat file IDs and include placeholder checkout URLs. This file is not referenced by `production-catalog.html` in the inspected page, so the precise impact on other store routes remains to be mapped. It is a data-quality blocker for any route that consumes it.
+- No live checkout transaction, payment credit, actual Drive asset download/playback, dispatch event, or buyer acceptance was performed or verified.
+
+Therefore, retain the four externally listed items only as **manual-dispatch candidates** pending asset-by-asset and payment/delivery tests. Do not claim autonomous checkout, instant delivery, or verified revenue.
