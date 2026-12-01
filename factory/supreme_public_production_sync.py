@@ -19,20 +19,21 @@ def qc(pid: str) -> str:
 
 
 def has_approved_price(product: dict) -> bool:
-    """Only an explicit approval plus a positive finite price enables ordering."""
-    if product.get("commercial_status") != "PRICE_APPROVED":
-        return False
-    try:
-        amount = float(product.get("price_inr"))
-    except (TypeError, ValueError):
-        return False
-    return math.isfinite(amount) and amount > 0
+    """Legacy PRICE_APPROVED flags are never sufficient to enable public payment.
+
+    Public checkout is now admitted only through the strict autonomous catalogue
+    gate. This production overlay has no authenticated binding to that approved
+    offer record, so every legacy product remains quote-required and payment-off.
+    """
+    return False
 
 
 def build_product_row(product: dict, artifact_url: str, produced_at: str | None = None) -> dict:
     """Build a public row with clear identity and a fail-closed commercial state."""
     pid = product["id"]
-    approved = has_approved_price(product)
+    # Legacy production rows are not bound to the evidence-backed commercial
+    # admission record. Never promote a price/status flag into payment authority.
+    approved = False
     name = product.get("name") or product.get("title") or product.get("product_name") or product.get("label") or pid
     row = {
         "id": pid,
@@ -43,7 +44,8 @@ def build_product_row(product: dict, artifact_url: str, produced_at: str | None 
         "production_state": "PRODUCED",
         "sale_state": "READY_FOR_ORDER" if approved else "QUOTE_REQUIRED",
         "commercial_status": "PRICE_APPROVED" if approved else "QUOTE_REQUIRED",
-        "payment_enabled": approved,
+        "payment_enabled": False,
+        "payment_gate": "DISABLED_STRICT_CATALOG_BINDING_REQUIRED",
         "artifact_url": artifact_url,
         "production_batch": "PUBLIC-PRODUCTION-SYNC",
         "produced_at": produced_at or datetime.now(timezone.utc).isoformat(),
