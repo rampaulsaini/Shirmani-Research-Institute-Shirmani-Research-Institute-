@@ -53,3 +53,31 @@ Everything else belongs in an authenticated/private operator workspace, a separa
 - Keep internal dashboards reachable to operators but remove them from public buyer navigation.
 - Test every local link, mobile layout, accessibility, enquiry consent, and empty-catalogue state before any Pages release.
 - Only after public de-listing is stable should a separate file-by-file archive/removal proposal be prepared.
+
+
+## Direct-URL and payment-route follow-up — 2026-12-01
+
+A second source-level pass checked direct routes and payment-related links rather than only the root homepage. This is a source inspection of the repository default branch and PR #3853 head; it is not a live deployment/browser confirmation.
+
+### Confirmed legacy routes still contain active sales/enquiry material in PR #3853 head
+
+- `writing-research-enquiry.html`: contains a consented enquiry form that POSTs to `/v1/enquiries`, plus email/WhatsApp draft actions and proposed ₹999 / ₹2,999 service prices. The form's API response says no order or payment is created.
+- `first-paid-pilot-offer.html`: contains proposed ₹999 / ₹1,999 / ₹2,999 offers, UPI/PayPal payment instructions, a ₹999 Razorpay link, and email/WhatsApp contact drafts. Provider ownership, settlement, order reconciliation, and delivery are not established by this page.
+- `portfolio/writing-research-sample.html` and `showroom/writing-research-sample-portfolio.html` link directly to the enquiry/pilot routes.
+- The PR #3853 homepage removes links to these legacy pages, but the pages themselves remain addressable by direct URL. Hiding a link does not retire a route.
+
+### Additional public payment surfaces found on the default branch
+
+A GitHub source search found payment/support routes including `public-production-live.html`, `funding-appeal.html`, `showroom.html`, `supreme-public-production-portal.html`, and `omniverse-digital-archive.html`. These expose UPI and/or PayPal support/funding instructions. They are not proof of product checkout, paid orders, or settlement and must be classified separately from a commercial product catalogue. Do not silently treat donation/funding routes as product sales.
+
+The default-branch `product-order.html` also contains a dynamic UPI payment-intent builder and WhatsApp order-acknowledgement flow. Its actual release condition and data source require a separate source review; it must not be assumed safe merely because it is a generic order page.
+
+### Release blockers and safe disposition
+
+1. Keep all public enquiry, payment, order, and fulfilment paths closed or clearly non-transactional until the anonymous-enquiry retention/deletion gap, approved commercial terms, payment-provider verification/reconciliation, and tested delivery evidence are resolved.
+2. Before retiring legacy routes, inspect inbound links and tests. Replace customer-facing legacy pages with a clear retired/paused notice and one canonical buyer-entry link; preserve source/history and do not delete files in the first pass.
+3. Update smoke tests to assert that retired routes contain no active forms, proposed prices, UPI intents, Razorpay/PayPal checkout, or WhatsApp/email sales CTAs. Tests must not continue to require the legacy offers they are meant to retire.
+4. Audit public funding/support surfaces separately. Any decision to retain, relabel, or retire them must distinguish voluntary support from payment for a product or service.
+5. Verify deployed GitHub Pages output only after a reviewed merge and authorized release; repository source and passing CI do not prove the deployed site has changed.
+
+**Current disposition:** no merge or deployment. PR #3851 has the fail-closed catalogue change in its current head; PR #3853 still leaves direct legacy sales/enquiry routes in its head and has an older base snapshot. These are separate issues and both need resolution before a public storefront release.
