@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "purpose": "Only the reviewed buyer entry, approved-offer catalogue page, and its strict public catalogue feed may enter the GitHub Pages artifact.",
+  "allowed_files": [
+    "index.html",
+    "products.html",
+    "generated/product-catalog-public.json"
+  ]
+}
