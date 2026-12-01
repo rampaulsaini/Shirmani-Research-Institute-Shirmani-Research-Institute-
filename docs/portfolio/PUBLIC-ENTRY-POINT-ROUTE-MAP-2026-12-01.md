@@ -101,3 +101,29 @@ The earlier stacked buyer-entry PR #3853 was closed unmerged and explicitly supe
 At the time of this check, all five workflow runs associated with PR #3857 head `2549f551334777cb9d0c32126f76e3236e1ff4cc` completed successfully: Workflow Noise Audit — Read Only, Income Funnel Smoke Gate, Public Interface Smoke Check, Public Surface Security Layer, and Public link integrity. This remains source/CI evidence only; the PR is still draft, unmerged, and undeployed.
 
 The legacy `product-order.html` / `PRICE_APPROVED` bypass risk documented above is **not** shown as fixed by PR #3857 and remains a separate blocker.
+
+
+## Legacy public payment surfaces — expanded audit and follow-up PR
+
+A repository code search for direct UPI payment intents identified these public HTML surfaces on the default branch:
+
+- `product-order.html`: product-specific UPI amount builder, PayPal link, WhatsApp order-acknowledgement CTA; it trusted only the legacy `PRICE_APPROVED` flag and a positive amount.
+- `showroom.html`: generic UPI/PayPal funding QR plus a 5,000-item legacy rack, proposed writing/research pilot card, and buy links.
+- `funding-appeal.html`: generic public UPI/PayPal support routes and QR.
+- `public-production-live.html`: production telemetry page with generic UPI/PayPal links and QR.
+- `supreme-public-production-portal.html`: public portal with generic UPI/PayPal payment links and QR.
+- `omniverse-digital-archive.html`: public archive with generic UPI/PayPal support links.
+
+Draft PR #3859 retires all six pages with `noindex,nofollow` notices, removes their direct payment/contact controls without deleting source/history, and changes the legacy production-sync to always emit `QUOTE_REQUIRED`, `payment_enabled: false`, and null price fields. It also adds unit/runtime/root-route smoke assertions. PR #3859 is stacked on PR #3857, which is stacked on PR #3851; none should be treated as deployed until the stack is reviewed and merged in dependency order.
+
+### Remaining non-payment service/enquiry surfaces
+
+A separate source review found these pages still publicly addressable on the default branch and still expose proposed service prices or browser-local enquiry/email/WhatsApp drafting controls:
+
+- `services/writing-research-enquiry.html`
+- `services-writing-research.html`
+- `showroom/public-order-scope-builder.html`
+
+These do not directly collect payment or submit a server-side order in the inspected versions, but they continue to advertise unapproved proposed prices and enable manual contact/enquiry drafting. The root homepage no longer links to the retired root-level pilot/enquiry routes; however, direct nested URLs remain. The anonymous server-backed enquiry retention/deletion gap remains a separate blocker. Do not reopen or promote these routes until the offer, privacy, scope, price and delivery evidence are approved.
+
+**Evidence boundary:** GitHub source search and file inspection only. No live browser deployment, provider settlement, customer transaction, or production customer-data audit was performed.
