@@ -126,3 +126,36 @@ The 25 samples should remain in **quarantine / repair**, not be advertised as co
 ### Next safe build priority
 
 Rather than multiplying 200 near-identical pages per family, select only a few high-demand workflows that have an evidenced buyer need and build one genuinely useful, accessible, mobile-tested tool or service per workflow. Promote each only after a real task test, reproducible output, delivery route, buyer-facing scope and price, and end-to-end order/payment/acceptance evidence. Keep AI/ML claims disabled unless a real model integration is configured, tested, cost-controlled and disclosed.
+
+
+## Separate review of the 8 registered micro-tools
+
+Eight files referenced by the real product registry were inspected: `products/micro/word-counter.html`, `percentage-calculator.html`, `unit-converter.html`, `json-formatter.html`, `color-palette-generator.html`, `drawing-board.html`, `markdown-preview.html`, and `seo-meta-generator.html`.
+
+These are materially more concrete than the 5,000 SP wrappers: each contains a small, local browser-side implementation and describes itself as self-contained/no server required. Static code inspection found no external API or `fetch()` use in these eight pages.
+
+| Tool | Source-level function | Limitations / QA gap |
+|---|---|---|
+| Word & Character Counter | Live whitespace word count, JS string character count, punctuation-based sentence count | No grapheme-aware count; no labels on textarea; no export |
+| Percentage Calculator | Calculates A × B / 100 | No empty/invalid-input messaging or explanatory result |
+| Length Unit Converter | Converts m, km, cm, ft, in to a common base and displays conversions | Only five length units; result uses `innerHTML` with numeric-derived values; no validation or labels |
+| JSON Formatter & Validator | Parses JSON and pretty-prints valid JSON; shows parse error | No file import/export; no copy/download action |
+| Color Palette Generator | Creates five random hex color blocks | No lock/save/copy/export or contrast/accessibility checks |
+| Simple Digital Drawing Board | Pointer-event canvas drawing; clear canvas; `touch-action:none` | No undo, brush controls, save/export, or accessibility alternative |
+| Markdown Preview | Small safe subset: headings, bold, hyphen bullets, paragraph breaks | Not a full Markdown renderer; no export; requires real browser XSS regression test before broader use |
+| SEO Meta Draft Generator | Builds title, description and keyword meta-tag text | No length guidance, validation, SERP preview or copy/download action |
+
+### Commercial conclusion
+
+- **8/8 have a concrete local browser-side task implementation in source.**
+- **0/8 demonstrate a paid checkout, quote/order workflow, delivery tracking, or customer acceptance path.**
+- These can be retained as **free utility / discovery assets** if they remain useful and pass browser, mobile, accessibility, and security QA. They must not be counted as paid products or income sources without a deliberate commercial offer and an evidenced payment/delivery path.
+- No page was executed in a real browser in this audit; findings above are source-level inspection only. Do not call these runtime-tested or independently verified.
+- Before release: add visible labels and validation; test keyboard and mobile pointer interactions; add appropriate copy/export features only where useful; run browser tests and XSS checks; confirm analytics/consent/privacy behavior; and decide whether the tool is a free lead-in or a paid deliverable.
+
+## Revised evidence-based disposition
+
+1. **Keep as repair candidates:** 8 micro-tools with real local functionality, not yet proven as revenue-generating.
+2. **Quarantine from paid-product claims:** 5,000 SP records and their 25 representative family templates until real product-specific capability and QA exist.
+3. **Do not delete automatically:** preserve utility assets until usage, inbound links, dependency and buyer-demand evidence have been checked.
+4. **Revenue proof remains separate:** no source-level code review establishes a paying customer, settled payment, delivered order, or accepted customer outcome.
