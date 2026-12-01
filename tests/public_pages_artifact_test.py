@@ -1,0 +1,64 @@
+#!/usr/bin/env python3
+"""Regression tests proving the Pages artifact is constructed only from its manifest."""
+from __future__ import annotations
+
+import json
+import tempfile
+from pathlib import Path
+
+from factory.build_public_pages_artifact import build_public_pages_artifact
+
+
+def make_fixture(root: Path) -> None:
+    (root / "factory").mkdir(parents=True)
+    (root / "generated").mkdir()
+    (root / "factory" / "public_pages_manifest.json").write_text(json.dumps({
+        "schema_version": 1,
+        "allowed_files": ["index.html", "products.html", "generated/product-catalog-public.json"]
+    }), encoding="utf-8")
+    (root / "index.html").write_text('<a href="products.html">Catalogue</a>', encoding="utf-8")
+    (root / "products.html").write_text('<a href="index.html">Home</a><a href="generated/product-catalog-public.json">Feed</a>', encoding="utf-8")
+    (root / "generated" / "product-catalog-public.json").write_text(json.dumps({
+        "schema_version": 2,
+        "admission_status": "NO_APPROVED_AUTONOMOUS_OFFERS",
+        "offer_count": 0,
+        "offers": []
+    }), encoding="utf-8")
+    (root / "generated" / "customer-review-ledger.json").write_text('{"private":"must not ship"}', encoding="utf-8")
+    (root / "generated" / "research-paper-draft-001.md").write_text("internal draft", encoding="utf-8")
+    (root / "factory" / "internal-config.json").write_text('{"secret":"not deployed"}', encoding="utf-8")
+
+
+def main() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        make_fixture(root)
+        destination = root / "_site"
+        paths = build_public_pages_artifact(root, destination)
+        expected = [
+            "generated/product-catalog-public.json",
+            "index.html",
+            "products.html",
+        ]
+        assert paths == expected, paths
+        assert sorted(str(p.relative_to(destination)) for p in destination.rglob("*") if p.is_file()) == expected
+        assert not (destination / "generated" / "customer-review-ledger.json").exists()
+        assert not (destination / "generated" / "research-paper-draft-001.md").exists()
+        assert not (destination / "factory" / "internal-config.json").exists()
+
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        make_fixture(root)
+        (root / "products.html").write_text('<a href="../outside.html">escape</a>', encoding="utf-8")
+        try:
+            build_public_pages_artifact(root, root / "_site")
+        except SystemExit as exc:
+            assert "link escapes artifact" in str(exc)
+        else:
+            raise AssertionError("escaping local link must fail closed")
+
+    print("PUBLIC_PAGES_ARTIFACT_TEST: PASS")
+
+
+if __name__ == "__main__":
+    main()
