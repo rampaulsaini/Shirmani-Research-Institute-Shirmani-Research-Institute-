@@ -51,6 +51,7 @@ def main() -> int:
 
     try:
         index_source, index = load("index.html")
+        catalog_source, catalog = load("products.html")
         offer_source, offer = load("first-paid-pilot-offer.html")
         sales_desk_source, sales_desk = load("showroom/global-product-sales-desk.html")
         enquiry_source, enquiry = load("writing-research-enquiry.html")
@@ -63,14 +64,37 @@ def main() -> int:
         print(f"INCOME FUNNEL SMOKE CHECK: FAILED\n- {exc}")
         return 1
 
-    # One canonical entry page must point to the live offer, showroom and income workspace.
-    for route in (
+    # The buyer front door now exposes only the fail-closed product catalogue.
+    index_routes = [urlsplit(link).path for link in index.links]
+    if index_routes != ["products.html"]:
+        errors.append(f"index.html must link only to products.html; found: {index_routes}")
+    for retired_route in (
         "first-paid-pilot-offer.html",
         "showroom-public-interface.html",
         "income-action-center.html",
+        "public-interface-v3.html",
+        "supreme-clean-showroom.html",
     ):
-        if route not in [urlsplit(link).path for link in index.links]:
-            errors.append(f"index.html is missing canonical route: {route}")
+        if retired_route in index_routes:
+            errors.append(f"Buyer entry must not expose legacy/internal route: {retired_route}")
+    if "अभी 0 autonomous offers बिक्री के लिए स्वीकृत हैं" not in index_source:
+        errors.append("index.html must disclose that zero autonomous offers are approved")
+    if "enquiry" in index_source.casefold() or "<form" in index_source.casefold():
+        errors.append("Buyer entry must not collect enquiries or payment before privacy/delivery gates pass")
+
+    # The public catalogue itself must be fail-closed and must not expose old draft prices.
+    for marker in (
+        "0 approved autonomous offers",
+        "अभी कोई उत्पाद स्वचालित बिक्री के लिए प्रमाणित नहीं है",
+        "ग्राहक enquiry और भुगतान मार्ग बंद हैं",
+    ):
+        if marker.casefold() not in catalog_source.casefold():
+            errors.append(f"Public catalogue is missing fail-closed status marker: {marker}")
+    for draft_price in ("₹499 proposed", "₹999 proposed", "₹1,499 proposed", "₹1,999 proposed", "₹2,999 proposed"):
+        if draft_price.casefold() in catalog_source.casefold():
+            errors.append(f"Unapproved proposed price remains in public catalogue: {draft_price}")
+    if "writing-research-enquiry.html" in catalog_source:
+        errors.append("Public catalogue must not reopen enquiry before privacy/deletion readiness")
 
     offer_text = " ".join(offer.text)
     for phrase in ("₹999", "500 words", "scope", "payment terms", "not an order", "sale"):
@@ -190,7 +214,7 @@ def main() -> int:
         return 1
 
     print("INCOME FUNNEL SMOKE CHECK: PASS")
-    print("Canonical entry, public showroom, priced starter offer, email/WhatsApp enquiry routes, CSV tracker backup, and no-false-sale disclosures are present.")
+    print("Buyer entry, fail-closed public catalogue, privacy-first enquiry closure, legacy funnel source regression, and payment-evidence controls are present.")
     print("This source-level gate does not verify live message delivery, customer acceptance, dispatch, payment, or deployed Pages output.")
     return 0
 
