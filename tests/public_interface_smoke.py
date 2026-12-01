@@ -73,12 +73,8 @@ REQUIRED_TEXT = {
     ),
 }
 REQUIRED_SHOWROOM_ROUTES = (
-    "supreme-showroom.html",
-    "writing-research-enquiry.html",
-    "showroom/product-demo-test-drive-hub.html",
-    "production-progress-map.html",
-    "heart-view-preview.html",
-    "voice-to-presentation-studio.html",
+    "index.html",
+    "products.html",
 )
 
 
@@ -312,38 +308,10 @@ def main() -> int:
             if required.casefold() not in outreach_source.casefold():
                 errors.append(f"institutional-outreach-kit.html is missing safe email handoff requirement: {required}")
 
-    # The production showroom is a second high-traffic entry point. Keep its
-    # visible counters, paid-service route, and commercial truth boundary under
-    # regression test without pretending a source check proves live deployment.
-    showroom_path = ROOT / "showroom-public-interface.html"
-    if not showroom_path.is_file():
-        errors.append("Missing production showroom: showroom-public-interface.html")
-    else:
-        showroom_source = showroom_path.read_text(encoding="utf-8")
-        for required in (
-            'id="count"',
-            'id="produced"',
-            'id="qc"',
-            'id="dispatch"',
-            'id="cyclesToday"',
-            'id="dailyTelemetry"',
-            'id="continuousTelemetry"',
-            'generated/daily-automission-report.json',
-            'generated/product-qc-gate.json',
-            'const qcGateValid=',
-            'const qcPassed=',
-            '$("qc").textContent=qcPassed',
-            'first-paid-pilot-offer.html',
-            'writing-research-enquiry.html',
-            'wa.me/918082935186',
-            'PRODUCED ≠ SOLD',
-            'QC PASS ≠ PAYMENT',
-        ):
-            if required.casefold() not in showroom_source.casefold():
-                errors.append(
-                    "showroom-public-interface.html is missing production/income contract: "
-                    + required
-                )
+    # The former production/income showroom is now a noindex retirement notice.
+    retired_interface = (ROOT / "showroom-public-interface.html").read_text(encoding="utf-8")
+    if "निष्क्रिय" not in retired_interface or "कोई enquiry, order, payment" not in retired_interface:
+        errors.append("showroom-public-interface.html must remain retired and non-transactional")
 
     # Check every local target and every fragment on HTML pages, not only the
     # two pages that are the main focus of this smoke suite.
