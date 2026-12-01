@@ -23,6 +23,8 @@ ROUTES = (
     "showroom/shirmani-supreme-character-studio.html",
     "showroom/shirmani-supreme-heart-view-preview.html",
     "product-order.html",
+    "showroom.html",
+    "showroom-product.html",
     "showroom/public-order-scope-builder.html",
     "showroom/global-product-sales-desk.html",
     "writing-research-enquiry.html",
@@ -110,13 +112,16 @@ for route in ROUTES:
     responses[route] = body
     print(f"ROUTE_PASS {route or '/'} bytes={len(body)} content_type={content_type}")
 
-# Exercise the customer-facing commercial path as part of the deployed smoke:
-# product pages must gate payment on an explicitly approved price, and the
-# enquiry builder must clearly disclose that it does not send or confirm orders.
-order_html = responses["product-order.html"].decode("utf-8", errors="replace")
-for required in ('function approvedPrice(p)', 'p.commercial_status==="PRICE_APPROVED"', "PAYMENT PAUSED"):
-    if required not in order_html:
-        raise SystemExit(f"PAGES_RUNTIME_SMOKE_FAIL: product-order.html missing commercial guard {required!r}")
+# Legacy direct storefront/order routes must be inert until the strict
+# catalogue admission, privacy, provider checkout, and delivery gates are met.
+for route in ("product-order.html", "showroom.html", "showroom-product.html"):
+    page = responses[route].decode("utf-8", errors="replace")
+    for required in ("निष्क्रिय", "कोई enquiry, order, payment"):
+        if required not in page:
+            raise SystemExit(f"PAGES_RUNTIME_SMOKE_FAIL: {route} is missing retirement marker {required!r}")
+    for forbidden in ("upi://pay", "paypal.me", "rzp.io", "wa.me/", "mailto:", "<form"):
+        if forbidden.casefold() in page.casefold():
+            raise SystemExit(f"PAGES_RUNTIME_SMOKE_FAIL: {route} still exposes a payment/contact action {forbidden!r}")
 enquiry_html = responses["showroom/public-order-scope-builder.html"].decode("utf-8", errors="replace")
 for required in ("Enquiry draft only", "not sent", "no payment recorded"):
     if required.lower() not in enquiry_html.lower():
