@@ -2,7 +2,6 @@
 import json,re,subprocess,hashlib,os,sys,shutil
 from pathlib import Path
 from datetime import datetime,timezone
-from factory.public_text_sanitizer import sanitize_public_source_text
 ROOT=Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
