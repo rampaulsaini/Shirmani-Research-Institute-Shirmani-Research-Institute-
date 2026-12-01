@@ -102,7 +102,7 @@ def main() -> int:
         ("first-paid-pilot-offer.html", offer_source),
         ("writing-research-enquiry.html", enquiry_source),
     ):
-        if "यह पुराना सेवा-पृष्ठ अब सक्रिय नहीं है" not in source:
+        if "यह पुराना सेवा-पृष्ठ निष्क्रिय है" not in source:
             errors.append(f"{retired_route} must display the retirement notice")
         for forbidden in ("<form", "wa.me/", "mailto:", "₹999", "₹1,999", "₹2,999"):
             if forbidden.casefold() in source.casefold():
