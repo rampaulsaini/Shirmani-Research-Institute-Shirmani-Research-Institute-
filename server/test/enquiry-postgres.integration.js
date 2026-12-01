@@ -85,6 +85,8 @@ test("PostgreSQL-backed enquiry API persists consented leads and keeps owner inb
 
     const orders = await db.query("select count(*)::int as count from orders");
     assert.equal(orders.rows[0].count, 0, "a public enquiry must not create an order");
+    const transactions = await db.query("select count(*)::int as count from transactions");
+    assert.equal(transactions.rows[0].count, 0, "a public enquiry must not create a payment transaction");
 
     const unauthenticated = await fetch(`${base}/v1/owner/enquiries`);
     assert.equal(unauthenticated.status, 401);
