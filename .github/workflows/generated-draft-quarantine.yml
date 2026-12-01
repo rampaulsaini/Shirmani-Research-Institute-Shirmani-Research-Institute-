@@ -36,3 +36,5 @@ jobs:
           test ! -f _site/generated/CATALOG.md
           test ! -f _site/generated/certificates/certificate-0001.md
           echo "Jekyll build excludes internal drafts and unapproved product data."
+      - name: Test actual production artifact allowlist builder
+        run: python3 tests/public_pages_artifact_test.py
