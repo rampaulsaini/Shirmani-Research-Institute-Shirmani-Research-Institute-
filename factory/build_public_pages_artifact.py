@@ -30,7 +30,9 @@ def _validated_manifest(root: Path) -> list[str]:
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
         raise SystemExit(f"PUBLIC_ARTIFACT_FAIL: publication manifest unreadable: {exc}")
-    allowed = manifest.get("allowed_files") if isinstance(manifest, dict) else None
+    if not isinstance(manifest, dict):
+        raise SystemExit("PUBLIC_ARTIFACT_FAIL: publication manifest must be an object")
+    allowed = manifest.get("allowed_files")
     if manifest.get("schema_version") != 1 or not isinstance(allowed, list) or not allowed:
         raise SystemExit("PUBLIC_ARTIFACT_FAIL: invalid publication manifest")
     if any(not isinstance(path, str) or not path for path in allowed):
