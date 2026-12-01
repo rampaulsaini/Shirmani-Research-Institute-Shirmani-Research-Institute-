@@ -97,10 +97,14 @@ class LeadAgentTests(unittest.TestCase):
         ):
             score,_=agent.score_lead(self.buyer(**changes))
             self.assertEqual(score,0)
-    def test_http_and_https_evidence_urls_are_accepted(self):
-        for url in ("https://acme.example/evidence", "http://acme.example/evidence"):
+    def test_evidence_urls_require_https(self):
+        for url in ("https://acme.example/evidence",):
             score,_=agent.score_lead(self.buyer(buyer_evidence_url=url))
             self.assertGreater(score,0)
+        for url in ("http://acme.example/evidence", "javascript://acme.example/evidence",
+                    "ftp://acme.example/evidence", "https://user:secret@acme.example/evidence"):
+            score,_=agent.score_lead(self.buyer(buyer_evidence_url=url))
+            self.assertEqual(score,0)
 
     def test_verified_active_use_is_an_accepted_buyer_evidence_class(self):
         score,_=agent.score_lead(self.buyer(buyer_evidence_type="verified_active_use"))
