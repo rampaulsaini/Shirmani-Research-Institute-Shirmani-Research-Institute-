@@ -278,8 +278,8 @@ class LegacyCommerceRouteTests(unittest.TestCase):
             "supreme-public-production-showroom.html": "पुराना Public Production Showroom निष्क्रिय है",
             "showroom/public-product-showroom.html": "पुराना Public Product Showroom निष्क्रिय है",
             "supreme-marking-hub.html": "पुराना Supreme Marking Hub निष्क्रिय है",
-            "first-paid-pilot-offer.html": "यह पुराना सेवा-पृष्ठ अब सक्रिय नहीं है",
-            "writing-research-enquiry.html": "यह पुराना सेवा-पृष्ठ अब सक्रिय नहीं है",
+            "first-paid-pilot-offer.html": "यह पुराना सेवा-पृष्ठ निष्क्रिय है",
+            "writing-research-enquiry.html": "यह पुराना सेवा-पृष्ठ निष्क्रिय है",
         }
         forbidden = (
             "<form", "upi://pay", "paypal.me/", "wa.me/", "mailto:",
