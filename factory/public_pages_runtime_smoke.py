@@ -41,7 +41,6 @@ ROUTES = (
     "showroom-supreme-public-view.html",
     "showroom-public-interface.html",
     "public-interface-v3.html",
-    "showroom-public.html",
     "showroom/public-order-scope-builder.html",
     "writing-research-enquiry.html",
     "global-outreach-and-service-sales-workbench.html",
