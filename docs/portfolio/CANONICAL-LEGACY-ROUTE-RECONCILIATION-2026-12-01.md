@@ -127,3 +127,36 @@ publication boundary, not access control for a public Git repository.
 
 This document records the reconciliation decision and evidence inventory only.
 No route files have been copied, retired, deleted, or deployed by this commit.
+
+## Critical shared-file comparison — fail-closed choice
+
+A direct source comparison of `factory/supreme_public_production_sync.py` found a meaningful
+difference:
+
+- #3858 keeps the legacy product `offer`, `price_inr`, and `offer_price_inr` values in
+  the public production overlay. Its current function returns `False` for price approval,
+  but its row schema still carries a `READY_FOR_ORDER` / `PRICE_APPROVED` conditional
+  branch and legacy price fields.
+- #3859 always emits `sale_state=QUOTE_REQUIRED` and
+  `commercial_status=QUOTE_REQUIRED`, sets `payment_enabled=false`, and writes both
+  approved price fields as null.
+
+For the canonical branch, use the stricter #3859 behavior as the starting point, then
+add tests that assert no legacy price, offer price, or order-ready state leaks into the
+public overlay. Do not accept the #3858 implementation as-is.
+
+## Telemetry and large-page disposition
+
+- The #3859 change to `income-command-center.html` is a single navigation-link change
+  from the legacy sales page to `products.html`; it does not retire the 74 KB page.
+- The #3859 change to `public-interface-v3.html` replaces a 41 KB operational/public
+  interface with a 27-line retirement notice. Its original main-branch content includes
+  status/telemetry UI. Keep the original source/evidence recoverable and explicitly decide
+  whether a separate non-buyer operations view is required before treating that UI as retired.
+- #3858 also retires `production-mission-control.html`, which contains live production
+  snapshot sections and legacy public showroom/funding links. The replacement for public
+  buyers is the strict catalogue status; the underlying JSON production evidence remains
+  separate and must not be marketed as independent verification or sales.
+- The current Pages allowlist deliberately excludes these legacy pages, so they need not be
+  deployed to keep source history intact. The public repository itself remains public.
+
