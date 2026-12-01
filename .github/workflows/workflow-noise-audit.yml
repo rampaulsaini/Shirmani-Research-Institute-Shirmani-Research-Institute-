@@ -8,6 +8,14 @@ on:
       - "scripts/validate_supreme_architecture.py"
       - "tests/test_workflow_noise_audit.py"
       - "docs/WORKFLOW-NOISE-FILTER-ZERO-LOSS.md"
+      - "factory/catalog_admission.py"
+      - "factory/product-catalog.json"
+      - "factory/product_catalog_materializer.py"
+      - "tests/product_catalog_admission_test.py"
+      - "factory/catalog_admission.py"
+      - "factory/product-catalog.json"
+      - "factory/product_catalog_materializer.py"
+      - "tests/product_catalog_admission_test.py"
   schedule:
     - cron: "17 3 * * *"
   workflow_dispatch:
@@ -36,6 +44,26 @@ jobs:
         run: python -m unittest tests/test_workflow_noise_audit.py -v
       - name: Validate architecture contract
         run: python scripts/validate_supreme_architecture.py
+      - name: Test fail-closed autonomous product admission
+        run: python -m unittest discover -s tests -p 'product_catalog_admission_test.py' -v
+      - name: Materialize public catalogue in the disposable runner workspace
+        run: python factory/product_catalog_materializer.py
+      - name: Verify unapproved candidates stay out of public outputs
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          public = json.loads(Path("generated/product-catalog-public.json").read_text(encoding="utf-8"))
+          page = Path("products.html").read_text(encoding="utf-8")
+          assert public["offer_count"] == len(public["offers"])
+          assert all(item.get("commercial_admission") == "APPROVED_AUTONOMOUS" for item in public["offers"])
+          if not public["offers"]:
+              assert "अभी कोई उत्पाद स्वचालित बिक्री के लिए प्रमाणित नहीं है" in page
+              assert "₹499 proposed" not in page
+              assert "₹1,499 proposed" not in page
+              assert "₹999 proposed" not in page
+          print("Public autonomous offers:", public["offer_count"])
+          PY
       - name: Build read-only workflow inventory
         run: python scripts/workflow_noise_audit.py > workflow-noise-audit.json
       - name: Upload audit report
