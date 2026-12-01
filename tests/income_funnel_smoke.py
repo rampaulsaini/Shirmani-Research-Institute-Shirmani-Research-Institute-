@@ -160,11 +160,16 @@ def main() -> int:
     ):
         if marker.casefold() not in showroom_pipeline_source.casefold():
             errors.append(f"Current showroom income pipeline is missing duplicate/payment/truth-boundary control: {marker}")
-    showroom_text = " ".join(showroom.text)
-    if "Public Showroom" not in showroom_text:
-        errors.append("Public showroom title/content is missing")
-    if "dispatch" not in showroom_source.casefold():
-        errors.append("Public showroom must expose dispatch state")
+    # Legacy public showroom and sales-desk routes must not expose unapproved offers.
+    for route, source, marker in (
+        ("showroom/global-product-sales-desk.html", sales_desk_source, "पुराना Global Product Sales Desk निष्क्रिय है"),
+        ("showroom-public-interface.html", showroom_source, "पुराना public showroom interface निष्क्रिय है"),
+    ):
+        if "noindex,nofollow" not in source.casefold() or marker.casefold() not in source.casefold():
+            errors.append(f"{route} must be a noindex retirement notice")
+        for forbidden in ("<form", "wa.me/", "mailto:", "₹999", "₹1,999", "₹2,999", "upi://pay", "paypal.me/"):
+            if forbidden.casefold() in source.casefold():
+                errors.append(f"{route} still exposes an unapproved commercial control: {forbidden}")
 
     if errors:
         print("INCOME FUNNEL SMOKE CHECK: FAILED")
