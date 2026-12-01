@@ -248,5 +248,27 @@ class CommercialReadinessTests(unittest.TestCase):
             self.assertFalse(row["payment_enabled"])
 
 
+
+
+class LegacyCommerceRouteTests(unittest.TestCase):
+    def test_legacy_order_and_showroom_pages_are_non_transactional(self):
+        root = Path(__file__).resolve().parents[1]
+        expectations = {
+            "product-order.html": "ऑर्डर और भुगतान अस्थायी रूप से बंद हैं",
+            "showroom.html": "पुराना public showroom निष्क्रिय है",
+        }
+        forbidden = (
+            "<form", "upi://pay", "paypal.me/", "wa.me/", "mailto:",
+            "showroom-payment-qr", "qr payment", "price_approved",
+            "9622254967@ptyes",
+        )
+        for relative, marker in expectations.items():
+            source = (root / relative).read_text(encoding="utf-8").casefold()
+            self.assertIn("noindex,nofollow", source, relative)
+            self.assertIn(marker.casefold(), source, relative)
+            for token in forbidden:
+                self.assertNotIn(token, source, f"{relative} must not expose {token!r}")
+
+
 if __name__ == "__main__":
     unittest.main()
