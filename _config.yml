@@ -17,4 +17,6 @@ exclude:
   - generated/audio-prompts.jsonl
   - generated/PRODUCT-PRODUCTION-QUEUE.jsonl
   - generated/CATALOG.md
+  - generated/1000-digital-products.json
+  - generated/concrete-production-overlay.json
   - generated/certificates/*.md
