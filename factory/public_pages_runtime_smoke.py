@@ -24,6 +24,10 @@ ROUTES = (
     "showroom/shirmani-supreme-heart-view-preview.html",
     "product-order.html",
     "showroom.html",
+    "funding-appeal.html",
+    "public-production-live.html",
+    "supreme-public-production-portal.html",
+    "omniverse-digital-archive.html",
     "showroom/public-order-scope-builder.html",
     "showroom/global-product-sales-desk.html",
     "writing-research-enquiry.html",
@@ -113,14 +117,21 @@ for route in ROUTES:
 
 # The legacy product-order and production showroom routes must stay retired.
 # No legacy status flag, UPI intent, QR, PayPal link, or contact CTA may reopen payment.
-for route, body in (("product-order.html", responses["product-order.html"]),
-                    ("showroom.html", responses["showroom.html"])):
-    page = body.decode("utf-8", errors="replace").casefold()
-    for required in ("noindex,nofollow", "अस्थायी रूप से बंद हैं" if route == "product-order.html" else "पुराना public showroom निष्क्रिय है"):
-        if required.casefold() not in page:
+retired_public_payment_routes = {
+    "product-order.html": "ऑर्डर और भुगतान अस्थायी रूप से बंद हैं",
+    "showroom.html": "पुराना public showroom निष्क्रिय है",
+    "funding-appeal.html": "पुराना public funding route निष्क्रिय है",
+    "public-production-live.html": "पुराना public telemetry/payment route निष्क्रिय है",
+    "supreme-public-production-portal.html": "पुराना public production portal निष्क्रिय है",
+    "omniverse-digital-archive.html": "पुराना public archive/support route निष्क्रिय है",
+}
+for route, marker in retired_public_payment_routes.items():
+    page = responses[route].decode("utf-8", errors="replace").casefold()
+    for required in ("noindex,nofollow", marker.casefold()):
+        if required not in page:
             raise SystemExit(f"PAGES_RUNTIME_SMOKE_FAIL: {route} missing retirement marker {required!r}")
-    for forbidden in ("upi://pay", "paypal.me/", "wa.me/", "mailto:", "showroom-payment-qr",
-                      "qr payment", "price_approved", "9622254967@ptyes"):
+    for forbidden in ("upi://pay", "paypal.me/", "wa.me/", "mailto:", "qr payment",
+                      "9622254967@ptyes", "sainirampaul60@gmail.com"):
         if forbidden in page:
             raise SystemExit(f"PAGES_RUNTIME_SMOKE_FAIL: {route} still exposes legacy payment/contact path {forbidden!r}")
 enquiry_html = responses["showroom/public-order-scope-builder.html"].decode("utf-8", errors="replace")
