@@ -281,8 +281,6 @@ create table if not exists verification_reviews (
   notes text not null default '',
   created_at timestamptz not null default now()
 );
-
-
 -- Social interaction primitives.
 create table if not exists follows (
   follower_id uuid not null references accounts(id) on delete cascade,
