@@ -4,7 +4,7 @@
   "short_name": "SHIRMANI",
   "description": "SHIRMANI Research Institute — evidence-gated digital product catalogue.",
   "lang": "hi",
-  "start_url": "./supreme-clean-showroom.html",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "display_override": [
