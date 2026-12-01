@@ -11,6 +11,7 @@ const otherId = "00000000-0000-4000-8000-000000000002";
 const secret = "ci-only-integration-secret-not-for-deployment";
 const port = 18787;
 const email = "ci-buyer@example.invalid";
+const ownerAccountEmail = "ci-owner@example.invalid";
 
 test("PostgreSQL-backed enquiry API persists consented leads and keeps owner inbox private", async () => {
   assert.ok(process.env.DATABASE_URL, "DATABASE_URL must point to the disposable CI PostgreSQL service");
@@ -20,6 +21,11 @@ test("PostgreSQL-backed enquiry API persists consented leads and keeps owner inb
 
   try {
     await db.query("delete from client_enquiries where email=$1", [email]);
+    await db.query("delete from privacy_requests where account_id=$1", [ownerId]);
+    await db.query(
+      "insert into accounts(id,email,password_hash) values($1,$2,$3) on conflict(id) do nothing",
+      [ownerId, ownerAccountEmail, "ci-only-placeholder-hash"]
+    );
     server = spawn(process.execPath, ["src/index.js"], {
       cwd,
       env: {
@@ -111,6 +117,30 @@ test("PostgreSQL-backed enquiry API persists consented leads and keeps owner inb
     const inboxBody = await inbox.json();
     assert.equal(inboxBody.access, "owner_only");
     assert.ok(inboxBody.items.some(item => item.id === created.id));
+
+ 
+    const privacyRequest = await fetch(`${base}/v1/privacy-requests`, {
+      method: "POST",
+      headers: { "content-type": "application/json", authorization: `Bearer ${ownerToken}` },
+      body: JSON.stringify({ request_type: "delete", details: "Synthetic CI privacy request" })
+    });
+    assert.equal(privacyRequest.status, 202);
+    const privacyBody = await privacyRequest.json();
+    assert.equal(privacyBody.status, "requested");
+
+    const privacyUnauthenticated = await fetch(`${base}/v1/owner/privacy-requests`);
+    assert.equal(privacyUnauthenticated.status, 401);
+    const privacyForbidden = await fetch(`${base}/v1/owner/privacy-requests`, {
+      headers: { authorization: `Bearer ${otherToken}` }
+    });
+    assert.equal(privacyForbidden.status, 403);
+    const privacyInbox = await fetch(`${base}/v1/owner/privacy-requests`, {
+      headers: { authorization: `Bearer ${ownerToken}` }
+    });
+    assert.equal(privacyInbox.status, 200);
+    const privacyInboxBody = await privacyInbox.json();
+    assert.equal(privacyInboxBody.access, "owner_only");
+    assert.ok(privacyInboxBody.items.some(item => item.id === privacyBody.id));
   } finally {
     if (server && server.exitCode === null) {
       server.kill("SIGTERM");
@@ -120,6 +150,8 @@ test("PostgreSQL-backed enquiry API persists consented leads and keeps owner inb
       });
     }
     await db.query("delete from client_enquiries where email=$1", [email]).catch(() => {});
+    await db.query("delete from privacy_requests where account_id=$1", [ownerId]).catch(() => {});
+    await db.query("delete from accounts where id=$1", [ownerId]).catch(() => {});
     await db.end();
   }
 });
