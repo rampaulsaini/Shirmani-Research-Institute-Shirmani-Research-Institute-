@@ -224,7 +224,6 @@ def main() -> int:
         "income-client-outreach-desk.html",
         "global-client-outreach-workbench.html",
         "showroom-public-interface.html",
-        "products.html",
         "income-first.html",
         "showroom/revenue-first-service-desk.html",
         "first-client-proposal-kit.html",
@@ -243,6 +242,21 @@ def main() -> int:
         for superseded in ("₹499", "₹1,499"):
             if superseded in offer_source:
                 errors.append(f"{relative} still displays superseded pilot price: {superseded}")
+
+    # The public catalogue is now evidence-gated, not a copy of draft pilot prices.
+    catalogue_source = (ROOT / "products.html").read_text(encoding="utf-8")
+    for required in (
+        "0 approved autonomous offers",
+        "अभी कोई उत्पाद स्वचालित बिक्री के लिए प्रमाणित नहीं है",
+        "ग्राहक enquiry और भुगतान मार्ग बंद हैं",
+    ):
+        if required.casefold() not in catalogue_source.casefold():
+            errors.append(f"products.html is missing fail-closed catalogue marker: {required}")
+    for unapproved_price in ("₹499 proposed", "₹999 proposed", "₹1,499 proposed", "₹1,999 proposed", "₹2,999 proposed"):
+        if unapproved_price.casefold() in catalogue_source.casefold():
+            errors.append(f"products.html exposes an unapproved draft price: {unapproved_price}")
+    if "writing-research-enquiry.html" in catalogue_source:
+        errors.append("products.html must keep enquiry closed until privacy/deletion readiness passes")
 
     # Institutional outreach must offer a manual email-app handoff while
     # rejecting non-email contacts; draft creation is not message delivery.
