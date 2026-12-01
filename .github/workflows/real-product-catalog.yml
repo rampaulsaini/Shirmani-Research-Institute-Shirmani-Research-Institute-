@@ -3,14 +3,6 @@ on:
   schedule:
     - cron: "*/10 * * * *"
   workflow_dispatch:
-  pull_request:
-    branches: [main]
-    paths:
-      - "factory/catalog_admission.py"
-      - "factory/product-catalog.json"
-      - "factory/product_catalog_materializer.py"
-      - "tests/product_catalog_admission_test.py"
-      - ".github/workflows/real-product-catalog.yml"
   push:
     branches: [main]
     paths:
@@ -54,7 +46,6 @@ jobs:
           print(f"Approved public offers: {public['offer_count']}")
           PY
       - name: Propose catalog artifacts through a pull request
-        if: github.event_name != 'pull_request'
         uses: peter-evans/create-pull-request@v7
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
