@@ -8,7 +8,7 @@ on:
       - "config/social-publishing-manifest.json"
       - "config/social-accounts.json"
       - "generated/anant-studio-v2-language-drafts.json"
-      - "generated/product-catalog-public.json"
+      - "factory/product-catalog.json"
       - ".github/workflows/anant-studio-v2-readiness.yml"
   push:
     branches: [main]
@@ -17,7 +17,7 @@ on:
       - "config/social-publishing-manifest.json"
       - "config/social-accounts.json"
       - "generated/anant-studio-v2-language-drafts.json"
-      - "generated/product-catalog-public.json"
+      - "factory/product-catalog.json"
       - ".github/workflows/anant-studio-v2-readiness.yml"
   workflow_dispatch:
 
@@ -47,9 +47,15 @@ jobs:
           drafts = load("generated/anant-studio-v2-language-drafts.json")
           manifest = load("config/social-publishing-manifest.json")
           accounts = load("config/social-accounts.json")
-          catalog = load("generated/product-catalog-public.json")
+          catalog = load("factory/product-catalog.json")
 
-          offers = catalog.get("offers", [])
+          # Commercial publication is intentionally filtered. Studio readiness
+          # checks the private candidate registry, not the approved public feed.
+          offers = [
+              item
+              for lane in catalog.get("lanes", [])
+              for item in lane.get("offers", [])
+          ]
           offer = next((item for item in offers if item.get("id") == "P-STUDIO-001"), None)
           translations = drafts.get("translations", [])
           language_codes = [item.get("code") for item in translations]
