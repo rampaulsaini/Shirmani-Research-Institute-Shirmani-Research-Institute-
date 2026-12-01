@@ -119,3 +119,21 @@ Therefore, retain the four externally listed items only as **manual-dispatch can
 The four external-store listings remain possible **manual-dispatch candidates**, not verified autonomous offers. The eight micro-tools remain useful free/browser utility candidates but have no demonstrated paying-buyer demand or independent browser acceptance in this audit. SRI-SVC-001 remains a service candidate with scope/price agreement outstanding. No paid order, credited payment, customer-accepted delivery, or repeat purchase was established by the repository inspection.
 
 The first product-admission milestone is therefore not to expand the catalogue. It is to select one genuinely distinct, already-used buyer workflow, verify the deliverable and its rights, agree the exact scope/price, and demonstrate the full order → credited payment → delivery → customer acceptance path with test data and then an explicitly authorized pilot.
+
+
+## Micro-tool source inspection
+
+The eight micro-tool HTML files were inspected at source level. Each is a self-contained browser page with no detected external URL, network request, local/session storage, or server dependency in its inline script. They are small utilities, not connected AI services or hosted institutional workflow products.
+
+| Tool | Observed function | Readiness issue |
+|---|---|---|
+| Word & Character Counter | Counts whitespace-delimited words, UTF-16 code units, and punctuation-based sentence marks | No document upload/export or institutional workflow; Unicode grapheme counts need improvement |
+| Percentage Calculator | Computes a percentage of a number | Very generic utility; no differentiated buyer workflow |
+| Length Unit Converter | Converts metres, km, cm, feet, inches | Limited unit set; no domain-specific standards or batch conversion |
+| JSON Formatter & Validator | Parses and pretty-prints JSON | Minimal utility; no schema validation, large-file workflow, or structured error guidance |
+| Color Palette Generator | Generates five random hexadecimal colours | No saved palettes/export or brand/accessibility workflow |
+| Simple Digital Drawing Board | Pointer-based canvas drawing and clear | No save/export, undo, brush controls, or tested mobile pointer-cancel behavior |
+| Markdown Preview | Escaped basic headings, bold text, and bullet markers | Limited Markdown subset; no export, tables, links, code blocks, or formal compatibility tests |
+| SEO Meta Draft Generator | Builds title/description/keywords markup as text | Draft-only; no search engine validation, length warnings, SERP preview, or CMS integration |
+
+These pages may be useful as internal building blocks or free lead magnets, but they do not meet the current requirement for a paid institutional product or autonomous AI service. Keep them **REWORK / PRIVATE** until a real buyer workflow, differentiated value, full functional/mobile/accessibility/security test, export/persistence model, support plan, and price/cost case are proven. Do not delete their source during the first cleanup pass.
