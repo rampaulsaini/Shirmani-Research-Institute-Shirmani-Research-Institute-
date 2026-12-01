@@ -60,7 +60,6 @@ def main() -> int:
         outreach_source, outreach = load("global-client-outreach-workbench.html")
         pipeline_source, _ = load("income-client-pipeline.html")
         showroom_pipeline_source, _ = load("showroom/income-first-client-pipeline.html")
-        order_source, order = load("product-order.html")
     except (AssertionError, OSError, UnicodeError) as exc:
         print(f"INCOME FUNNEL SMOKE CHECK: FAILED\n- {exc}")
         return 1
@@ -97,22 +96,26 @@ def main() -> int:
     if "writing-research-enquiry.html" in catalog_source:
         errors.append("Public catalogue must not reopen enquiry before privacy/deletion readiness")
 
-    # The legacy order route must stay inert until every offer uses the unified,
-    # evidence-backed commercial admission contract. A legacy status flag alone
-    # must never expose UPI, PayPal, QR, or manual order-confirmation actions.
-    for marker in (
-        "यह order/payment पृष्ठ अस्थायी रूप से निष्क्रिय है",
-        "कोई भी offer तभी सार्वजनिक होगा",
-        "कोई autonomous offer बिक्री के लिए स्वीकृत नहीं है",
+    # Legacy direct offer and enquiry URLs are retired; neither may collect data
+    # or expose draft prices/contact CTAs while privacy and delivery gates remain open.
+    for retired_route, source in (
+        ("first-paid-pilot-offer.html", offer_source),
+        ("writing-research-enquiry.html", enquiry_source),
     ):
-        if marker.casefold() not in order_source.casefold():
-            errors.append(f"product-order.html is missing fail-closed notice: {marker}")
-    for forbidden in (
-        "<form", "upi://pay", "paypal.me/", "wa.me/", "mailto:",
-        "rzp.io/", "PRICE_APPROVED", "paymentSection", "payment_enabled",
-    ):
-        if forbidden.casefold() in order_source.casefold():
-            errors.append(f"product-order.html still exposes legacy order/payment capability: {forbidden}")
+        if "यह पुराना सेवा-पृष्ठ अब सक्रिय नहीं है" not in source:
+            errors.append(f"{retired_route} must display the retirement notice")
+        for forbidden in ("<form", "wa.me/", "mailto:", "₹999", "₹1,999", "₹2,999"):
+            if forbidden.casefold() in source.casefold():
+                errors.append(f"{retired_route} still exposes a retired offer/enquiry element: {forbidden}")
+
+    # Outreach must use the same prices as the canonical first-client offer.
+    # Editing is ₹999, website/blog copy is ₹2,999, and source-based research is ₹1,999.
+    if "Source-linked Research Summary — proposed ₹1,999 pilot" not in outreach_source:
+        errors.append("Outreach research-summary price must match the canonical ₹1,999 offer")
+    if "Website / Blog Content — proposed ₹2,999 pilot" not in outreach_source:
+        errors.append("Outreach website/blog price must match the canonical ₹2,999 offer")
+    if "Hindi/English Writing & Editing — proposed ₹999 pilot" not in outreach_source:
+        errors.append("Outreach editing price must match the canonical ₹999 offer")
 
     # The income tracker must support a portable backup without presenting local entries as verified payments.
     for marker in ('id="export"', 'CSV प्रमाण-बैकअप डाउनलोड करें', 'exported_at_utc',
@@ -157,11 +160,16 @@ def main() -> int:
     ):
         if marker.casefold() not in showroom_pipeline_source.casefold():
             errors.append(f"Current showroom income pipeline is missing duplicate/payment/truth-boundary control: {marker}")
-    showroom_text = " ".join(showroom.text)
-    if "Public Showroom" not in showroom_text:
-        errors.append("Public showroom title/content is missing")
-    if "dispatch" not in showroom_source.casefold():
-        errors.append("Public showroom must expose dispatch state")
+    # Legacy public showroom and sales-desk routes must not expose unapproved offers.
+    for route, source, marker in (
+        ("showroom/global-product-sales-desk.html", sales_desk_source, "पुराना Global Product Sales Desk निष्क्रिय है"),
+        ("showroom-public-interface.html", showroom_source, "पुराना public showroom interface निष्क्रिय है"),
+    ):
+        if "noindex,nofollow" not in source.casefold() or marker.casefold() not in source.casefold():
+            errors.append(f"{route} must be a noindex retirement notice")
+        for forbidden in ("<form", "wa.me/", "mailto:", "₹999", "₹1,999", "₹2,999", "upi://pay", "paypal.me/"):
+            if forbidden.casefold() in source.casefold():
+                errors.append(f"{route} still exposes an unapproved commercial control: {forbidden}")
 
     if errors:
         print("INCOME FUNNEL SMOKE CHECK: FAILED")

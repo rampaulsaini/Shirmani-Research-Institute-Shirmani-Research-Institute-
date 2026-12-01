@@ -1,7 +1,8 @@
 "use strict";
-const CACHE_NAME = "sri-pwa-shell-v1";
+const CACHE_NAME = "sri-pwa-shell-v2";
 const APP_SHELL = [
-  "./supreme-clean-showroom.html",
+  "./index.html",
+  "./products.html",
   "./manifest.webmanifest",
   "./icons/sri-app.svg"
 ];
@@ -18,6 +19,6 @@ self.addEventListener("fetch", event => {
     event.respondWith(fetch(request).then(response => {
       if (response.ok) caches.open(CACHE_NAME).then(cache => cache.put(request, response.clone()));
       return response;
-    }).catch(async () => (await caches.match(request)) || (await caches.match("./supreme-clean-showroom.html"))));
+    }).catch(async () => (await caches.match(request)) || (await caches.match("./index.html"))));
   }
 });
