@@ -5,11 +5,10 @@ from __future__ import annotations
 import json
 import shutil
 from html.parser import HTMLParser
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-MANIFEST = ROOT / "factory" / "public_pages_manifest.json"
 
 
 class LocalLinkParser(HTMLParser):
@@ -25,45 +24,79 @@ class LocalLinkParser(HTMLParser):
                 self.links.append(value)
 
 
-def build_public_pages_artifact(root: Path = ROOT, destination: Path | None = None) -> list[str]:
-    root = Path(root).resolve()
-    destination = Path(destination or (root / "_site")).resolve()
+def _validated_manifest(root: Path) -> list[str]:
     manifest_path = root / "factory" / "public_pages_manifest.json"
-    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    allowed = manifest.get("allowed_files")
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise SystemExit(f"PUBLIC_ARTIFACT_FAIL: publication manifest unreadable: {exc}")
+    allowed = manifest.get("allowed_files") if isinstance(manifest, dict) else None
     if manifest.get("schema_version") != 1 or not isinstance(allowed, list) or not allowed:
         raise SystemExit("PUBLIC_ARTIFACT_FAIL: invalid publication manifest")
-    if len(allowed) != len(set(allowed)) or any(not isinstance(p, str) for p in allowed):
-        raise SystemExit("PUBLIC_ARTIFACT_FAIL: manifest paths must be unique strings")
+    if any(not isinstance(path, str) or not path for path in allowed):
+        raise SystemExit("PUBLIC_ARTIFACT_FAIL: manifest paths must be non-empty strings")
 
-    if destination == root or root in destination.parents:
-        # _site is the sole supported in-repository destination.
-        if destination != root / "_site":
-            raise SystemExit("PUBLIC_ARTIFACT_FAIL: unsafe staging destination")
+    canonical: list[str] = []
+    for relative in allowed:
+        path = PurePosixPath(relative)
+        if (
+            path.is_absolute()
+            or relative != path.as_posix()
+            or any(part in ("", ".", "..") for part in path.parts)
+            or "\\" in relative
+        ):
+            raise SystemExit(f"PUBLIC_ARTIFACT_FAIL: non-canonical manifest path: {relative!r}")
+        canonical.append(relative)
+    if len(canonical) != len(set(canonical)) or len(canonical) != len({p.casefold() for p in canonical}):
+        raise SystemExit("PUBLIC_ARTIFACT_FAIL: manifest paths must be unique, including case")
+    return canonical
+
+
+def build_public_pages_artifact(root: Path = ROOT, destination: Path | None = None) -> list[str]:
+    root = Path(root).resolve()
+    destination_arg = Path(destination) if destination is not None else root / "_site"
+    if not destination_arg.is_absolute():
+        destination_arg = root / destination_arg
+    # Never recursively delete a caller-selected directory. The only permitted
+    # destination is the dedicated staging directory inside this repository root.
+    if destination_arg.resolve() != root / "_site" or destination_arg.is_symlink():
+        raise SystemExit("PUBLIC_ARTIFACT_FAIL: unsafe staging destination")
+    destination = root / "_site"
+    allowed = _validated_manifest(root)
+
     if destination.exists():
+        if destination.is_symlink() or not destination.is_dir():
+            raise SystemExit("PUBLIC_ARTIFACT_FAIL: staging destination must be a real directory")
         shutil.rmtree(destination)
     destination.mkdir(parents=True)
 
     for relative in allowed:
-        source = (root / relative).resolve()
-        if not source.is_relative_to(root) or not source.is_file() or (root / relative).is_symlink():
-            raise SystemExit(f"PUBLIC_ARTIFACT_FAIL: missing, symlinked, or unsafe source: {relative}")
+        source = root
+        for part in PurePosixPath(relative).parts:
+            source = source / part
+            if source.is_symlink():
+                raise SystemExit(f"PUBLIC_ARTIFACT_FAIL: symlinked source path: {relative}")
+        resolved_source = source.resolve()
+        if not resolved_source.is_relative_to(root) or not resolved_source.is_file():
+            raise SystemExit(f"PUBLIC_ARTIFACT_FAIL: missing or unsafe source: {relative}")
         target = destination / relative
         target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(source, target)
+        shutil.copy2(resolved_source, target)
 
     feed_path = destination / "generated" / "product-catalog-public.json"
     try:
         feed = json.loads(feed_path.read_text(encoding="utf-8"))
     except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
         raise SystemExit(f"PUBLIC_ARTIFACT_FAIL: public catalogue feed invalid: {exc}")
+    if not isinstance(feed, dict):
+        raise SystemExit("PUBLIC_ARTIFACT_FAIL: public catalogue feed must be an object")
     offers = feed.get("offers")
     if not isinstance(offers, list) or feed.get("offer_count") != len(offers):
         raise SystemExit("PUBLIC_ARTIFACT_FAIL: catalogue offer_count does not match offers")
     if not isinstance(feed.get("admission_status"), str):
         raise SystemExit("PUBLIC_ARTIFACT_FAIL: catalogue admission status missing")
 
-    # Every local link in the published HTML must resolve inside this exact artifact.
+    # Every local href/src in the published HTML must resolve inside this artifact.
     for relative in allowed:
         if not relative.endswith(".html"):
             continue
@@ -96,7 +129,7 @@ def build_public_pages_artifact(root: Path = ROOT, destination: Path | None = No
         "result": "PASS",
         "files": actual,
         "approved_offer_count": len(offers),
-        "truth_boundary": "Only the three manifest paths are deployed; repository history and Git blobs remain separately public."
+        "truth_boundary": "Only the manifest paths are deployed; repository history and Git blobs remain separately public."
     }, ensure_ascii=False))
     return actual
 
