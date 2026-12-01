@@ -223,13 +223,21 @@ class CommercialReadinessTests(unittest.TestCase):
         self.assertFalse(row["payment_enabled"])
         self.assertFalse(has_approved_price(product))
 
-    def test_approved_price_requires_explicit_flag_and_positive_amount(self):
-        approved = {"id": "SP-0002", "name": "Research Tool", "price_inr": 199, "commercial_status": "PRICE_APPROVED"}
-        row = build_product_row(approved, "products/production/sp-0002.html", "2026-10-21T00:00:00+00:00")
-        self.assertEqual(row["sale_state"], "READY_FOR_ORDER")
-        self.assertEqual(row["commercial_status"], "PRICE_APPROVED")
-        self.assertTrue(row["payment_enabled"])
-        self.assertTrue(has_approved_price(approved))
+    def test_legacy_price_approved_flag_never_enables_order_or_payment(self):
+        legacy_approved = {
+            "id": "SP-0002", "name": "Research Tool", "price_inr": 199,
+            "commercial_status": "PRICE_APPROVED",
+        }
+        row = build_product_row(
+            legacy_approved, "products/production/sp-0002.html",
+            "2026-10-21T00:00:00+00:00",
+        )
+        self.assertEqual(row["sale_state"], "QUOTE_REQUIRED")
+        self.assertEqual(row["commercial_status"], "QUOTE_REQUIRED")
+        self.assertFalse(row["payment_enabled"])
+        self.assertIsNone(row["price_inr"])
+        self.assertIsNone(row["offer_price_inr"])
+        self.assertFalse(has_approved_price(legacy_approved))
 
     def test_zero_or_invalid_price_cannot_be_approved(self):
         for amount in (0, -1, None, "not-a-price", float("nan"), float("inf")):
@@ -238,6 +246,52 @@ class CommercialReadinessTests(unittest.TestCase):
             row = build_product_row(product, "products/production/sp-0003.html", "2026-10-21T00:00:00+00:00")
             self.assertEqual(row["sale_state"], "QUOTE_REQUIRED")
             self.assertFalse(row["payment_enabled"])
+
+
+
+
+class LegacyCommerceRouteTests(unittest.TestCase):
+    def test_legacy_order_and_showroom_pages_are_non_transactional(self):
+        root = Path(__file__).resolve().parents[1]
+        expectations = {
+            "product-order.html": "ऑर्डर और भुगतान अस्थायी रूप से बंद हैं",
+            "showroom.html": "पुराना public showroom निष्क्रिय है",
+            "funding-appeal.html": "पुराना public funding route निष्क्रिय है",
+            "public-production-live.html": "पुराना public telemetry/payment route निष्क्रिय है",
+            "supreme-public-production-portal.html": "पुराना public production portal निष्क्रिय है",
+            "omniverse-digital-archive.html": "पुराना public archive/support route निष्क्रिय है",
+            "services/writing-research-enquiry.html": "पुराना service enquiry route निष्क्रिय है",
+            "services-writing-research.html": "पुराना Writing & Research service page निष्क्रिय है",
+            "writing-research-sales.html": "पुराना Writing & Research sales page निष्क्रिय है",
+            "writing-research-portfolio.html": "पुराना public Writing & Research portfolio निष्क्रिय है",
+            "showroom/public-order-scope-builder.html": "पुराना public order/scope builder निष्क्रिय है",
+            "showroom/first-client-pilot-desk.html": "पुराना First Client Pilot Desk निष्क्रिय है",
+            "showroom/revenue-first-service-desk.html": "पुराना Revenue-First Service Desk निष्क्रिय है",
+            "showroom/global-product-sales-desk.html": "पुराना Global Product Sales Desk निष्क्रिय है",
+            "supreme-clean-showroom.html": "पुराना Heart-View showroom निष्क्रिय है",
+            "public-showroom.html": "पुराना public showroom निष्क्रिय है",
+            "supreme-showroom.html": "पुराना Supreme Showroom निष्क्रिय है",
+            "showroom-supreme-public-view.html": "पुराना Supreme Public View निष्क्रिय है",
+            "showroom-public-interface.html": "पुराना public showroom interface निष्क्रिय है",
+            "public-interface-v3.html": "पुराना public interface v3 निष्क्रिय है",
+            "showroom-public.html": "पुराना public showroom निष्क्रिय है",
+            "supreme-public-production-showroom.html": "पुराना Public Production Showroom निष्क्रिय है",
+            "showroom/public-product-showroom.html": "पुराना Public Product Showroom निष्क्रिय है",
+            "supreme-marking-hub.html": "पुराना Supreme Marking Hub निष्क्रिय है",
+            "first-paid-pilot-offer.html": "यह पुराना सेवा-पृष्ठ अब सक्रिय नहीं है",
+            "writing-research-enquiry.html": "यह पुराना सेवा-पृष्ठ अब सक्रिय नहीं है",
+        }
+        forbidden = (
+            "<form", "upi://pay", "paypal.me/", "wa.me/", "mailto:",
+            "showroom-payment-qr", "qr payment", "price_approved",
+            "9622254967@ptyes",
+        )
+        for relative, marker in expectations.items():
+            source = (root / relative).read_text(encoding="utf-8").casefold()
+            self.assertIn("noindex,nofollow", source, relative)
+            self.assertIn(marker.casefold(), source, relative)
+            for token in forbidden:
+                self.assertNotIn(token, source, f"{relative} must not expose {token!r}")
 
 
 if __name__ == "__main__":
