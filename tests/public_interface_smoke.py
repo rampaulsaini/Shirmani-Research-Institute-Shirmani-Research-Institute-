@@ -7,6 +7,7 @@ This is not a browser rendering, accessibility, deployment, or security audit.
 from __future__ import annotations
 
 from collections import Counter
+import json
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -291,6 +292,25 @@ def main() -> int:
                 errors.append(f"{retired_route} still exposes an active enquiry/offer/payment element: {forbidden}")
         if "यह पुराना" not in retired_source or "निष्क्रिय" not in retired_source:
             errors.append(f"{retired_route} must clearly identify itself as retired")
+
+    # PWA and crawler entry points must use only the canonical buyer catalogue.
+    manifest = json.loads((ROOT / "manifest.webmanifest").read_text(encoding="utf-8"))
+    if manifest.get("id") != "./index.html" or manifest.get("start_url") != "./index.html":
+        errors.append("PWA manifest must start at the canonical buyer-only index.html")
+    service_worker = (ROOT / "sw.js").read_text(encoding="utf-8")
+    for required in ('sri-pwa-shell-v2', '"./index.html"', '"./products.html"', 'caches.match("./index.html")'):
+        if required not in service_worker:
+            errors.append(f"Service worker is missing canonical buyer app-shell control: {required}")
+    if "supreme-clean-showroom.html" in service_worker:
+        errors.append("Service worker must not cache or fall back to the retired showroom")
+    sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+    if "Shirmani-Research-Institute-Shirmani-Research-Institute-" not in sitemap or "products.html" not in sitemap:
+        errors.append("Sitemap must identify this repository and include the public product catalogue")
+    if any(route in sitemap for route in ("funding-appeal.html", "product-order.html", "supreme-clean-showroom.html")):
+        errors.append("Sitemap must not publish retired funding/order/showroom routes")
+    robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
+    if "Shirmani-Research-Institute-Shirmani-Research-Institute-/sitemap.xml" not in robots:
+        errors.append("robots.txt must reference this repository's canonical sitemap")
 
     # Institutional outreach must offer a manual email-app handoff while
     # rejecting non-email contacts; draft creation is not message delivery.
