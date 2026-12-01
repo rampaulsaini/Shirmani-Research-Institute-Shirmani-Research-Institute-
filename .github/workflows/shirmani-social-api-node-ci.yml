@@ -74,25 +74,17 @@ jobs:
       - name: Verify migrated schema contracts
         working-directory: server
         run: |
-          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 <<'SQL'
-          DO $
-          BEGIN
-            IF to_regclass('public.paid_orders') IS NULL THEN
-              RAISE EXCEPTION 'migration 003 did not create paid_orders';
-            END IF;
-            IF to_regclass('public.yatharth_account_registry') IS NULL
-               OR to_regclass('public.yatharth_accounts') IS NULL THEN
-              RAISE EXCEPTION 'Yatharth registry migrations did not create expected tables';
-            END IF;
-            IF NOT EXISTS (
+          schema_contracts="$(psql "$DATABASE_URL" -At -v ON_ERROR_STOP=1 -c "SELECT
+            (to_regclass('public.paid_orders') IS NOT NULL)::int::text ||
+            (to_regclass('public.yatharth_account_registry') IS NOT NULL)::int::text ||
+            (to_regclass('public.yatharth_accounts') IS NOT NULL)::int::text ||
+            (EXISTS (
               SELECT 1 FROM information_schema.columns
               WHERE table_schema='public' AND table_name='orders'
                 AND column_name='customer_accepted_at'
-            ) THEN
-              RAISE EXCEPTION 'delivery acceptance migration did not add customer_accepted_at';
-            END IF;
-          END $;
-          SQL
+            ))::int::text")"
+          echo "Migrated schema contract flags: $schema_contracts"
+          test "$schema_contracts" = "1111"
       - name: Check server entrypoint syntax
         working-directory: server
         run: npm run check
