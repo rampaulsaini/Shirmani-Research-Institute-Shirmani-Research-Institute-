@@ -20,6 +20,8 @@ ROUTES = (
     "",
     "showroom/public-product-showroom.html",
     "showroom-public.html",
+    "supreme-public-production-showroom.html",
+    "supreme-marking-hub.html",
     "showroom/shirmani-supreme-character-studio.html",
     "showroom/shirmani-supreme-heart-view-preview.html",
     "product-order.html",
@@ -148,6 +150,9 @@ retired_public_payment_routes = {
     "showroom-public-interface.html": "पुराना public showroom interface निष्क्रिय है",
     "public-interface-v3.html": "पुराना public interface v3 निष्क्रिय है",
     "showroom-public.html": "पुराना public showroom निष्क्रिय है",
+    "supreme-public-production-showroom.html": "पुराना Public Production Showroom निष्क्रिय है",
+    "showroom/public-product-showroom.html": "पुराना Public Product Showroom निष्क्रिय है",
+    "supreme-marking-hub.html": "पुराना Supreme Marking Hub निष्क्रिय है",
 }
 for route, marker in retired_public_payment_routes.items():
     page = responses[route].decode("utf-8", errors="replace").casefold()
