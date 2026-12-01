@@ -19,6 +19,8 @@ def approved_offer():
         "commercial_admission": APPROVED_STATUS,
         "payment_mode": APPROVED_PAYMENT_MODE,
         "delivery_mode": APPROVED_DELIVERY_MODE,
+        "checkout_url": "https://checkout.example.invalid/test",
+        "delivery_route": "products/deliverables/test-001",
     }
     offer.update({field: f"evidence/{field}.md" for field in REQUIRED_EVIDENCE_FIELDS})
     return offer
