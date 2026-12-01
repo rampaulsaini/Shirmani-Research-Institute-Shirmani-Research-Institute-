@@ -239,6 +239,24 @@ def main() -> int:
         if publication_index.get("quarantined_draft_count") != 2:
             errors.append("Publication index must report the quarantined draft count")
 
+    for source_path in (
+        ROOT / "factory/build_factory.py",
+        ROOT / "factory/batch_worker.py",
+        ROOT / "factory/publish_index.py",
+        ROOT / "factory/publisher.py",
+    ):
+        try:
+            compile(source_path.read_text(encoding="utf-8"), str(source_path), "exec")
+        except SyntaxError as exc:
+            errors.append(f"{source_path.relative_to(ROOT)} has invalid Python syntax: {exc}")
+
+    current_pages_index = json.loads((ROOT / "generated/pages-index.json").read_text(encoding="utf-8"))
+    current_publication_index = json.loads((ROOT / "generated/publication-index.json").read_text(encoding="utf-8"))
+    if current_pages_index.get("entries") != []:
+        errors.append("generated/pages-index.json must not expose draft artifact paths")
+    if current_publication_index.get("items") != []:
+        errors.append("generated/publication-index.json must not expose unapproved draft paths")
+
     jekyll_config = (ROOT / "_config.yml").read_text(encoding="utf-8")
     robots_source = (ROOT / "robots.txt").read_text(encoding="utf-8")
     for required in (
