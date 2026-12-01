@@ -60,6 +60,7 @@ def main() -> int:
         outreach_source, outreach = load("global-client-outreach-workbench.html")
         pipeline_source, _ = load("income-client-pipeline.html")
         showroom_pipeline_source, _ = load("showroom/income-first-client-pipeline.html")
+        order_source, order = load("product-order.html")
     except (AssertionError, OSError, UnicodeError) as exc:
         print(f"INCOME FUNNEL SMOKE CHECK: FAILED\n- {exc}")
         return 1
@@ -123,6 +124,24 @@ def main() -> int:
         errors.append("Canonical offer must disclose that it does not create/claim an order")
     if not any(phrase in offer_source.casefold() for phrase in ("no message is sent automatically", "does not send email/whatsapp", "do not automatically send")):
         errors.append("Canonical offer must disclose that contact drafts are not automatically sent")
+
+
+    # The legacy order route must stay inert until every offer uses the unified,
+    # evidence-backed commercial admission contract. A legacy status flag alone
+    # must never expose UPI, PayPal, QR, or manual order-confirmation actions.
+    for marker in (
+        "यह order/payment पृष्ठ अस्थायी रूप से निष्क्रिय है",
+        "कोई भी offer तभी सार्वजनिक होगा",
+        "कोई autonomous offer बिक्री के लिए स्वीकृत नहीं है",
+    ):
+        if marker.casefold() not in order_source.casefold():
+            errors.append(f"product-order.html is missing fail-closed notice: {marker}")
+    for forbidden in (
+        "<form", "upi://pay", "paypal.me/", "wa.me/", "mailto:",
+        "rzp.io/", "PRICE_APPROVED", "paymentSection", "payment_enabled",
+    ):
+        if forbidden.casefold() in order_source.casefold():
+            errors.append(f"product-order.html still exposes legacy order/payment capability: {forbidden}")
 
     # Outreach must use the same prices as the canonical first-client offer.
     # Editing is ₹999, website/blog copy is ₹2,999, and source-based research is ₹1,999.
