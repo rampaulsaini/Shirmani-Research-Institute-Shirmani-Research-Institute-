@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import hashlib
 import json
-import math
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -19,20 +18,22 @@ def qc(pid: str) -> str:
 
 
 def has_approved_price(product: dict) -> bool:
-    """Only an explicit approval plus a positive finite price enables ordering."""
-    if product.get("commercial_status") != "PRICE_APPROVED":
-        return False
-    try:
-        amount = float(product.get("price_inr"))
-    except (TypeError, ValueError):
-        return False
-    return math.isfinite(amount) and amount > 0
+    """Legacy PRICE_APPROVED flags are never sufficient for commercial admission.
+
+    The strict evidence-backed catalogue gate is the only future authority for
+    public offers. Until every downstream consumer uses that same gate, this
+    legacy production overlay must remain non-transactional.
+    """
+    return False
 
 
 def build_product_row(product: dict, artifact_url: str, produced_at: str | None = None) -> dict:
     """Build a public row with clear identity and a fail-closed commercial state."""
     pid = product["id"]
-    approved = has_approved_price(product)
+    # Deliberately ignore legacy PRICE_APPROVED fields. They do not carry the
+    # evidence references or owner-reviewed release approval required by the
+    # strict autonomous commercial catalogue gate.
+    approved = False
     name = product.get("name") or product.get("title") or product.get("product_name") or product.get("label") or pid
     row = {
         "id": pid,
@@ -41,17 +42,19 @@ def build_product_row(product: dict, artifact_url: str, produced_at: str | None 
         "family": product.get("family") or product.get("category") or "Unclassified",
         "engine": product.get("engine") or "Not recorded",
         "production_state": "PRODUCED",
-        "sale_state": "READY_FOR_ORDER" if approved else "QUOTE_REQUIRED",
-        "commercial_status": "PRICE_APPROVED" if approved else "QUOTE_REQUIRED",
-        "payment_enabled": approved,
+        "sale_state": "QUOTE_REQUIRED",
+        "commercial_status": "QUOTE_REQUIRED",
+        "payment_enabled": False,
         "artifact_url": artifact_url,
         "production_batch": "PUBLIC-PRODUCTION-SYNC",
         "produced_at": produced_at or datetime.now(timezone.utc).isoformat(),
         "qc_code": product.get("qc_code") or qc(pid),
         "gate_no": product.get("gate_no") or f"GATE-{int(pid.split('-')[-1]):04d}",
         "dispatch_no": "NO",
-        "price_inr": product.get("price_inr"),
-        "offer_price_inr": product.get("offer_price_inr"),
+        # Historical catalogue prices are not approved customer prices.
+        # Do not copy them into the public production overlay.
+        "price_inr": None,
+        "offer_price_inr": None,
         "offer": product.get("offer"),
         "guarantee": product.get("guarantee"),
         "packing": product.get("packing"),
