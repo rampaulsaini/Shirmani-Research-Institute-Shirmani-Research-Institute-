@@ -130,7 +130,7 @@ def main() -> int:
             continue
         if "noindex,nofollow" not in source:
             errors.append(f"{relative} must be noindex,nofollow")
-        if not any(word in source for word in ("निष्क्रिय", "सार्वजनिक buyer route नहीं है", "retired", "paused")):
+        if not any(word in source for word in ("निष्क्रिय", "सार्वजनिक नहीं है", "retired", "paused")):
             errors.append(f"{relative} must show an explicit retirement notice")
         for token in public_entry_forbidden + ("<form", "₹999", "₹1,999", "₹2,999", "PRICE_APPROVED"):
             if token.casefold() in source:
