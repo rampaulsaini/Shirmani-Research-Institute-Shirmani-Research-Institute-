@@ -35,6 +35,9 @@ jobs:
           test ! -f _site/generated/verse-corpus.jsonl
           test ! -f _site/generated/CATALOG.md
           test ! -f _site/generated/certificates/certificate-0001.md
-          echo "Jekyll build excludes internal drafts and unapproved product data."
+          echo "Jekyll exclusion fixture checks passed."
+
       - name: Test actual production artifact allowlist builder
+        env:
+          PYTHONPATH: .
         run: python3 tests/public_pages_artifact_test.py
