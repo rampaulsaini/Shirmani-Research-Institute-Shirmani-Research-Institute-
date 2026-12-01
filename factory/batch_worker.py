@@ -16,6 +16,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from factory.state import load, save
+from factory.public_text_sanitizer import sanitize_public_source_text
 
 CFG = json.loads((ROOT / "factory" / "agent_config.json").read_text(encoding="utf-8"))
 SHIRMANI_AGENT = ROOT / "factory" / "agents" / "shirmani-heart-view-agent.md"
@@ -87,7 +88,7 @@ def claim_record(text, source_id=None):
 
 def research_question(text):
     """Create a deterministic research question without external model dependencies."""
-    cleaned = " ".join(str(text).split())
+    cleaned = sanitize_public_source_text(" ".join(str(text).split()))
     if not cleaned:
         return "उपलब्ध स्रोत-सामग्री से कौन-सा प्रश्न स्वतंत्र रूप से जाँचा जा सकता है?"
     return f"उपलब्ध स्रोत-सामग्री के आधार पर यह कथन किस सीमा तक सत्यापन योग्य है: {cleaned[:600]}?"
@@ -113,9 +114,15 @@ def repair_generated_corpus_metadata():
             if not line.strip():
                 continue
             row = json.loads(line)
+            original_text = row.get("text", "")
+            sanitized_text = sanitize_public_source_text(original_text)
+            text_was_sanitized = sanitized_text != original_text
+            if text_was_sanitized:
+                row["text"] = sanitized_text
             old_methods = row.get("method_trace")
             metadata_needs_repair = (
-                old_methods != methods
+                text_was_sanitized
+                or old_methods != methods
                 or row.get("framework", {}).get("framework_id") != policy.get("framework_id")
                 or row.get("claim_class") not in allowed_classes
                 or row.get("evidence_status") != "requires_independent_verification"
@@ -144,7 +151,15 @@ def repair_generated_corpus_metadata():
 def source_rows():
     if not SOURCE_UNITS.exists():
         return []
-    return [json.loads(x) for x in SOURCE_UNITS.read_text(encoding="utf-8").splitlines() if x.strip()]
+    rows = []
+    for line in SOURCE_UNITS.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        row = json.loads(line)
+        if isinstance(row.get("text"), str):
+            row["text"] = sanitize_public_source_text(row["text"])
+        rows.append(row)
+    return rows
 
 def corpus_rows():
     if not CORPUS.exists():
