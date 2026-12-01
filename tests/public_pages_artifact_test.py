@@ -29,6 +29,15 @@ def make_fixture(root: Path) -> None:
     (root / "factory" / "internal-config.json").write_text('{"secret":"not deployed"}', encoding="utf-8")
 
 
+def must_fail(root: Path, expected: str, destination: Path | None = None) -> None:
+    try:
+        build_public_pages_artifact(root, destination)
+    except SystemExit as exc:
+        assert expected in str(exc), (expected, str(exc))
+    else:
+        raise AssertionError(f"expected fail-closed error containing {expected!r}")
+
+
 def main() -> None:
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
@@ -50,12 +59,41 @@ def main() -> None:
         root = Path(tmp)
         make_fixture(root)
         (root / "products.html").write_text('<a href="../outside.html">escape</a>', encoding="utf-8")
-        try:
-            build_public_pages_artifact(root, root / "_site")
-        except SystemExit as exc:
-            assert "link escapes artifact" in str(exc)
-        else:
-            raise AssertionError("escaping local link must fail closed")
+        must_fail(root, "link escapes artifact")
+
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        make_fixture(root)
+        manifest = root / "factory" / "public_pages_manifest.json"
+        payload = json.loads(manifest.read_text(encoding="utf-8"))
+        payload["allowed_files"] = ["../outside.html"]
+        manifest.write_text(json.dumps(payload), encoding="utf-8")
+        must_fail(root, "non-canonical manifest path")
+
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        make_fixture(root)
+        manifest = root / "factory" / "public_pages_manifest.json"
+        payload = json.loads(manifest.read_text(encoding="utf-8"))
+        payload["allowed_files"] = [{"path": "index.html"}]
+        manifest.write_text(json.dumps(payload), encoding="utf-8")
+        must_fail(root, "non-empty strings")
+
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        make_fixture(root)
+        must_fail(root, "unsafe staging destination", root / "unsafe")
+
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        make_fixture(root)
+        (root / "linked.html").write_text("do not copy through symlink", encoding="utf-8")
+        (root / "alias.html").symlink_to(root / "linked.html")
+        manifest = root / "factory" / "public_pages_manifest.json"
+        payload = json.loads(manifest.read_text(encoding="utf-8"))
+        payload["allowed_files"] = ["alias.html", "products.html", "generated/product-catalog-public.json"]
+        manifest.write_text(json.dumps(payload), encoding="utf-8")
+        must_fail(root, "symlinked source path")
 
     print("PUBLIC_PAGES_ARTIFACT_TEST: PASS")
 
