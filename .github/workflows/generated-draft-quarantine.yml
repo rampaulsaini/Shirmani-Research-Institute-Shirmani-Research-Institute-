@@ -41,3 +41,8 @@ jobs:
         env:
           PYTHONPATH: .
         run: python3 tests/public_pages_artifact_test.py
+
+      - name: Prove generated corpus remains immutable during sanitization
+        env:
+          PYTHONPATH: .
+        run: python3 tests/immutable_corpus_sanitization_test.py
