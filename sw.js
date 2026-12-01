@@ -1,5 +1,5 @@
 "use strict";
-const CACHE_NAME = "sri-pwa-shell-v1";
+const CACHE_NAME = "sri-pwa-shell-v2";
 const APP_SHELL = [
   "./index.html",
   "./products.html",
