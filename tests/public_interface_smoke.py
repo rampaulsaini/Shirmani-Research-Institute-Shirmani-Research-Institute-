@@ -44,18 +44,12 @@ PAGES = (
 )
 REQUIRED_TEXT = {
     "showroom-public.html": (
-        "Public Showroom",
-        "Writing / Research काम दें",
-        "Heart-View Preview",
-        "Product Catalogue",
+        "यह पुराना public showroom निष्क्रिय है",
+        "कोई enquiry, order, payment",
     ),
     "public-showroom.html": (
-        "SHIRMANI Supreme Public Showroom",
-        "Start a writing/research enquiry",
-        "WhatsApp: discuss a paid pilot",
-        "Production command centre",
-        "Heart-View & evidence dashboard",
-        "Indicative prices are not binding quotes.",
+        "यह पुराना public showroom निष्क्रिय है",
+        "कोई enquiry, order, payment",
     ),
     "heart-view-preview.html": (
         "Heart-View Preview",
@@ -235,7 +229,6 @@ def main() -> int:
         "showroom/global-product-sales-desk.html",
         "income-client-outreach-desk.html",
         "global-client-outreach-workbench.html",
-        "showroom-public-interface.html",
         "income-first.html",
         "showroom/revenue-first-service-desk.html",
         "first-client-proposal-kit.html",
