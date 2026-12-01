@@ -12,6 +12,9 @@ on:
       - 'schemas/shirmani-supreme-character-v2.schema.json'
       - '.github/workflows/shirmani-supreme-character-contract-qc.yml'
 
+permissions:
+  contents: read
+
 jobs:
   contract-qc:
     runs-on: ubuntu-latest
