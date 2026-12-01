@@ -9,15 +9,18 @@ from __future__ import annotations
 from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import unquote, urlsplit
 import json
+import sys
 import tempfile
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 from factory.public_text_sanitizer import sanitize_public_source_text
 from factory.publish_index import build_index as build_public_pages_index
 from factory.publisher import build_index as build_publication_index
-from urllib.parse import unquote, urlsplit
-
-ROOT = Path(__file__).resolve().parents[1]
 PAGES = (
     ROOT / "showroom-public.html",
     ROOT / "public-showroom.html",
