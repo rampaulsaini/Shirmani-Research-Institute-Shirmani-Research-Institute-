@@ -212,6 +212,47 @@ def main() -> int:
         if required not in service_worker_source:
             errors.append(f"sw.js is missing canonical offline shell requirement: {required}")
 
+    # Generated source-derived drafts must not leak payment/contact identifiers
+    # or appear in public publication indexes.
+    unsafe_sample = (
+        "UPI 9622254967@ptyes PayPal paypal.me/sainirampaul60 "
+        "email sainirampaul60@gmail.com phone 8082935186 "
+        "upi://pay?pa=9622254967@ptyes&am=999"
+    )
+    safe_sample = sanitize_public_source_text(unsafe_sample)
+    for unsafe in ("9622254967@ptyes", "sainirampaul60@gmail.com", "paypal.me/", "upi://pay", "8082935186"):
+        if unsafe.casefold() in safe_sample.casefold():
+            errors.append(f"Generated source sanitizer leaked a payment/contact identifier: {unsafe}")
+
+    with tempfile.TemporaryDirectory() as temp_root:
+        temp = Path(temp_root)
+        generated = temp / "generated"
+        generated.mkdir()
+        (generated / "book-001.md").write_text("draft with payment id", encoding="utf-8")
+        (generated / "research-paper-draft-001.md").write_text("draft", encoding="utf-8")
+        public_index = build_public_pages_index(temp)
+        publication_index = build_publication_index(temp)
+        if public_index.get("entries") != []:
+            errors.append("Public pages index must not list generated book/research drafts")
+        if publication_index.get("items") != []:
+            errors.append("Publication index must not list unapproved generated drafts")
+        if publication_index.get("quarantined_draft_count") != 2:
+            errors.append("Publication index must report the quarantined draft count")
+
+    jekyll_config = (ROOT / "_config.yml").read_text(encoding="utf-8")
+    robots_source = (ROOT / "robots.txt").read_text(encoding="utf-8")
+    for required in (
+        "generated/book-*.md",
+        "generated/research-paper-draft-*.md",
+        "generated/source-units.jsonl",
+        "generated/verse-corpus.jsonl",
+    ):
+        if required not in jekyll_config:
+            errors.append(f"_config.yml must exclude internal generated artifact: {required}")
+    for required in ("/generated/book-", "/generated/research-paper-draft-", "/generated/source-units.jsonl"):
+        if required not in robots_source:
+            errors.append(f"robots.txt must disallow crawling of internal artifact: {required}")
+
     # Institutional outreach is an internal, manually operated draft tool;
     # it must continue to disclose that messages are not sent automatically.
     outreach = ROOT / "institutional-outreach-kit.html"
