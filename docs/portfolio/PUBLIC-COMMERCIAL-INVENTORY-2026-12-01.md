@@ -137,3 +137,19 @@ The eight micro-tool HTML files were inspected at source level. Each is a self-c
 | SEO Meta Draft Generator | Builds title/description/keywords markup as text | Draft-only; no search engine validation, length warnings, SERP preview, or CMS integration |
 
 These pages may be useful as internal building blocks or free lead magnets, but they do not meet the current requirement for a paid institutional product or autonomous AI service. Keep them **REWORK / PRIVATE** until a real buyer workflow, differentiated value, full functional/mobile/accessibility/security test, export/persistence model, support plan, and price/cost case are proven. Do not delete their source during the first cleanup pass.
+
+
+## Additional finding: generated research drafts contain copied payment identifiers
+
+A targeted sample inspection of `generated/book-001.md`, `generated/book-024.md`, and `generated/research-paper-draft-001.md` found copied external-store content including the UPI VPA `9622254967@ptyes`, PayPal recipient `sainirampaul60@gmail.com`, and generic payment/support claims. These are not product deliverables or evidence of an authorized SRI checkout. The draft documents also include unverified legacy claims such as “sale-ready products” and production counts from the external store.
+
+Source-level trace:
+- `factory/build_factory.py` clones configured repositories, extracts text from Markdown/HTML/JSON/YAML, strips scripts/styles/tags/URLs, and writes `generated/source-units.jsonl`. It does not redact payment identifiers or recipient details before extraction.
+- `factory/batch_worker.py` uses `source-units.jsonl` to generate `generated/book-*.md` and `generated/research-paper-draft-*.md` without a payment-identifier sanitization step.
+- `factory/publish_index.py` indexes every Markdown file in `generated/` and labels the index `INDEXED`, with book entries marked `DRAFT`.
+- `factory/publisher.py` creates a separate `INDEXED_NOT_PUBLISHED` publication index with `draft_only: true` for book/research drafts.
+- `robots.txt` currently allows all crawlers. No `_config.yml` or `.nojekyll` file was found at the repository root during this inspection.
+
+**Classification:** the books/research papers are generated research drafts, not saleable product offers and not independently verified publications. They must not appear in the commercial catalogue or be treated as revenue-producing SKUs.
+
+**Next required gate:** quarantine these draft Markdown artifacts from the public Pages build, exclude them from the public pages index, and redact UPI/PayPal/email/phone identifiers in future generated source units. Keep the underlying source and historical records intact during the first pass; do not bulk-delete drafts until the generation workflows and archival requirements are reviewed. This is a separate follow-up from the 26-route retirement PR.
