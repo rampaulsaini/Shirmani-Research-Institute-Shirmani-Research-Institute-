@@ -42,6 +42,12 @@ def is_publicly_admitted(offer: dict[str, Any]) -> bool:
         return False
     if not isinstance(offer.get("delivery"), str) or not offer["delivery"].strip():
         return False
+    checkout_url = offer.get("checkout_url")
+    if not isinstance(checkout_url, str) or not checkout_url.startswith("https://"):
+        return False
+    delivery_route = offer.get("delivery_route")
+    if not isinstance(delivery_route, str) or not delivery_route.strip():
+        return False
     price = offer.get("price_inr")
     if isinstance(price, bool) or not isinstance(price, (int, float)) or price <= 0:
         return False
