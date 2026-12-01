@@ -79,7 +79,7 @@ def main() -> int:
             errors.append(f"Buyer entry must not expose legacy/internal route: {retired_route}")
     if "अभी 0 autonomous offers बिक्री के लिए स्वीकृत हैं" not in index_source:
         errors.append("index.html must disclose that zero autonomous offers are approved")
-    if "enquiry" in index_source.casefold() or "<form" in index_source.casefold():
+    if "<form" in index_source.casefold() or any("enquiry" in route.casefold() or "payment" in route.casefold() for route in index_routes):
         errors.append("Buyer entry must not collect enquiries or payment before privacy/delivery gates pass")
 
     # The public catalogue itself must be fail-closed and must not expose old draft prices.
