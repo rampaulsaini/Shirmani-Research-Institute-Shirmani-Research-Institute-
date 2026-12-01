@@ -256,6 +256,10 @@ class LegacyCommerceRouteTests(unittest.TestCase):
         expectations = {
             "product-order.html": "ऑर्डर और भुगतान अस्थायी रूप से बंद हैं",
             "showroom.html": "पुराना public showroom निष्क्रिय है",
+            "funding-appeal.html": "पुराना public funding route निष्क्रिय है",
+            "public-production-live.html": "पुराना public telemetry/payment route निष्क्रिय है",
+            "supreme-public-production-portal.html": "पुराना public production portal निष्क्रिय है",
+            "omniverse-digital-archive.html": "पुराना public archive/support route निष्क्रिय है",
         }
         forbidden = (
             "<form", "upi://pay", "paypal.me/", "wa.me/", "mailto:",
