@@ -35,6 +35,13 @@ ROUTES = (
     "showroom/first-client-pilot-desk.html",
     "showroom/revenue-first-service-desk.html",
     "showroom/global-product-sales-desk.html",
+    "supreme-clean-showroom.html",
+    "public-showroom.html",
+    "supreme-showroom.html",
+    "showroom-supreme-public-view.html",
+    "showroom-public-interface.html",
+    "public-interface-v3.html",
+    "showroom-public.html",
     "showroom/public-order-scope-builder.html",
     "writing-research-enquiry.html",
     "global-outreach-and-service-sales-workbench.html",
@@ -135,6 +142,13 @@ retired_public_payment_routes = {
     "showroom/first-client-pilot-desk.html": "पुराना First Client Pilot Desk निष्क्रिय है",
     "showroom/revenue-first-service-desk.html": "पुराना Revenue-First Service Desk निष्क्रिय है",
     "showroom/global-product-sales-desk.html": "पुराना Global Product Sales Desk निष्क्रिय है",
+    "supreme-clean-showroom.html": "पुराना Heart-View showroom निष्क्रिय है",
+    "public-showroom.html": "पुराना public showroom निष्क्रिय है",
+    "supreme-showroom.html": "पुराना Supreme Showroom निष्क्रिय है",
+    "showroom-supreme-public-view.html": "पुराना Supreme Public View निष्क्रिय है",
+    "showroom-public-interface.html": "पुराना public showroom interface निष्क्रिय है",
+    "public-interface-v3.html": "पुराना public interface v3 निष्क्रिय है",
+    "showroom-public.html": "पुराना public showroom निष्क्रिय है",
 }
 for route, marker in retired_public_payment_routes.items():
     page = responses[route].decode("utf-8", errors="replace").casefold()
