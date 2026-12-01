@@ -62,6 +62,37 @@ jobs:
           JWT_SECRET: ci-only-integration-secret-not-for-deployment
           OWNER_ACCOUNT_ID: 00000000-0000-4000-8000-000000000001
         run: npm run test:integration
+      - name: Apply reviewed migrations to disposable CI database
+        working-directory: server
+        run: |
+          # Explicit filenames are intentional: two distinct migrations share the 004 prefix.
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f sql/migrations/002_platform_hardening.sql
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f sql/migrations/003_private_income_proof.sql
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f sql/migrations/004_delivery_acceptance_evidence.sql
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f sql/migrations/004_yatharth_genesis_account_registry.sql
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f sql/migrations/005_yatharth_public_verification.sql
+      - name: Verify migrated schema contracts
+        working-directory: server
+        run: |
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 <<'SQL'
+          DO $
+          BEGIN
+            IF to_regclass('public.paid_orders') IS NULL THEN
+              RAISE EXCEPTION 'migration 003 did not create paid_orders';
+            END IF;
+            IF to_regclass('public.yatharth_account_registry') IS NULL
+               OR to_regclass('public.yatharth_accounts') IS NULL THEN
+              RAISE EXCEPTION 'Yatharth registry migrations did not create expected tables';
+            END IF;
+            IF NOT EXISTS (
+              SELECT 1 FROM information_schema.columns
+              WHERE table_schema='public' AND table_name='orders'
+                AND column_name='customer_accepted_at'
+            ) THEN
+              RAISE EXCEPTION 'delivery acceptance migration did not add customer_accepted_at';
+            END IF;
+          END $;
+          SQL
       - name: Check server entrypoint syntax
         working-directory: server
         run: npm run check
