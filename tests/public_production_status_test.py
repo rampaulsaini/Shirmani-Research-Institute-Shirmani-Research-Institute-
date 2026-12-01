@@ -275,6 +275,9 @@ class LegacyCommerceRouteTests(unittest.TestCase):
             "showroom-public-interface.html": "पुराना public showroom interface निष्क्रिय है",
             "public-interface-v3.html": "पुराना public interface v3 निष्क्रिय है",
             "showroom-public.html": "पुराना public showroom निष्क्रिय है",
+            "supreme-public-production-showroom.html": "पुराना Public Production Showroom निष्क्रिय है",
+            "showroom/public-product-showroom.html": "पुराना Public Product Showroom निष्क्रिय है",
+            "supreme-marking-hub.html": "पुराना Supreme Marking Hub निष्क्रिय है",
             "first-paid-pilot-offer.html": "यह पुराना सेवा-पृष्ठ अब सक्रिय नहीं है",
             "writing-research-enquiry.html": "यह पुराना सेवा-पृष्ठ अब सक्रिय नहीं है",
         }
