@@ -23,7 +23,7 @@ jobs:
         uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - name: Check deployed root, direct index, showroom, and character studio
+      - name: Check strict buyer entry, product catalogue, and allowlisted public feed
         env:
           PAGES_BASE_URL: https://rampaulsaini.github.io/Shirmani-Research-Institute-Shirmani-Research-Institute-
         run: python scripts/pages_root_smoke.py
