@@ -23,6 +23,7 @@ ROUTES = (
     "showroom/shirmani-supreme-character-studio.html",
     "showroom/shirmani-supreme-heart-view-preview.html",
     "product-order.html",
+    "showroom.html",
     "showroom/public-order-scope-builder.html",
     "showroom/global-product-sales-desk.html",
     "writing-research-enquiry.html",
@@ -110,13 +111,18 @@ for route in ROUTES:
     responses[route] = body
     print(f"ROUTE_PASS {route or '/'} bytes={len(body)} content_type={content_type}")
 
-# Exercise the customer-facing commercial path as part of the deployed smoke:
-# product pages must gate payment on an explicitly approved price, and the
-# enquiry builder must clearly disclose that it does not send or confirm orders.
-order_html = responses["product-order.html"].decode("utf-8", errors="replace")
-for required in ('function approvedPrice(p)', 'p.commercial_status==="PRICE_APPROVED"', "PAYMENT PAUSED"):
-    if required not in order_html:
-        raise SystemExit(f"PAGES_RUNTIME_SMOKE_FAIL: product-order.html missing commercial guard {required!r}")
+# The legacy product-order and production showroom routes must stay retired.
+# No legacy status flag, UPI intent, QR, PayPal link, or contact CTA may reopen payment.
+for route, body in (("product-order.html", responses["product-order.html"]),
+                    ("showroom.html", responses["showroom.html"])):
+    page = body.decode("utf-8", errors="replace").casefold()
+    for required in ("noindex,nofollow", "अस्थायी रूप से बंद हैं" if route == "product-order.html" else "पुराना public showroom निष्क्रिय है"):
+        if required.casefold() not in page:
+            raise SystemExit(f"PAGES_RUNTIME_SMOKE_FAIL: {route} missing retirement marker {required!r}")
+    for forbidden in ("upi://pay", "paypal.me/", "wa.me/", "mailto:", "showroom-payment-qr",
+                      "qr payment", "price_approved", "9622254967@ptyes"):
+        if forbidden in page:
+            raise SystemExit(f"PAGES_RUNTIME_SMOKE_FAIL: {route} still exposes legacy payment/contact path {forbidden!r}")
 enquiry_html = responses["showroom/public-order-scope-builder.html"].decode("utf-8", errors="replace")
 for required in ("Enquiry draft only", "not sent", "no payment recorded"):
     if required.lower() not in enquiry_html.lower():
