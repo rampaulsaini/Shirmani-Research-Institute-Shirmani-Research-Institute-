@@ -159,3 +159,35 @@ These are materially more concrete than the 5,000 SP wrappers: each contains a s
 2. **Quarantine from paid-product claims:** 5,000 SP records and their 25 representative family templates until real product-specific capability and QA exist.
 3. **Do not delete automatically:** preserve utility assets until usage, inbound links, dependency and buyer-demand evidence have been checked.
 4. **Revenue proof remains separate:** no source-level code review establishes a paying customer, settled payment, delivered order, or accepted customer outcome.
+
+
+## Cross-repository verification of the 4 audio/certificate showroom listings
+
+The linked public store repository `rampaulsaini/my-omniverse-store` was inspected at its current `main` tree. Its `data/public-production-manifest.json` contains four records marked `PUBLISHED` (SV1001–SV1004), with listed prices and a manual-release dispatch policy. The public `production-catalog.html` repeats these four prices and labels the Drive-folder buttons “Preview / Order route”.
+
+### What is actually evidenced
+
+- The store repository contains one committed audio asset at `assets/audio.mp3`, a bilingual preview PDF, and the four product records point to Google Drive preview folders.
+- The repository README describes the material as “Free to read & listen” and says support is optional. This is inconsistent with treating every listed amount as a verified purchase price.
+- On the public showroom page, the product buttons open Google Drive preview folders; they do not identify a product-specific checkout, order form, transaction reference, receipt, or delivery acceptance flow.
+- A generic UPI/PayPal support panel is present at the top of the showroom, but the inspected product cards do not bind their listed item/price to a unique payment/order record.
+- The product manifest sets `dispatch_policy: manual-release`; that is a process declaration, not evidence that any dispatch has occurred.
+- A separate legacy `js/buy.js` uses an empty Gumroad URL and a generic PayPal link with a time-modulated displayed amount. It is not referenced by the inspected current product-catalog page and does not establish a product-specific purchase path.
+
+### Revised status of SV1001–SV1004
+
+**Publicly listed with preview/source pointers; commercial transaction and fulfillment are unverified.** Do not classify these four as independently verified sale-ready products or claim that their listed prices are successfully purchasable until each has:
+1. A verified product-specific order/checkout or explicit quote workflow;
+2. Correct fixed price and currency presented consistently with the order;
+3. Reconciled payment evidence before marking paid;
+4. A defined delivery/access method and manual-release owner;
+5. A delivery record and customer acceptance/issue process.
+
+This is a source-and-flow audit only. No Google Drive contents were accessed, no payment account was opened, no payment was initiated, and no buyer was contacted. The existence of `assets/audio.mp3` does not by itself prove that it is the complete deliverable for SV1001, SV1002, or SV1004.
+
+### Current conservative commercial classification
+
+- SV1001–SV1004: public preview listings; payment/order/delivery unverified.
+- M001–M008: eight concrete free browser utilities; no paid conversion path evidenced.
+- SP-0001–SP-5000: generated factory catalogue candidates; representative pages are generic browser-side prototypes, not verified specialist products.
+- Service offers in `factory/product-catalog.json`: service names are registered, but scope, price, quote/order, delivery and acceptance must be proven per offer before public paid status.
