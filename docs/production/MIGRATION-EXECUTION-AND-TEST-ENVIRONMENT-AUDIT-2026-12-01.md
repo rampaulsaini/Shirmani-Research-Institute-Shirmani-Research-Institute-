@@ -57,6 +57,11 @@ For example, the health and public-platform contract tests read `src/index.js` a
 | Node CI | Workflow definition inspected | PostgreSQL integration coverage |
 | Existing tests | Test source inspected | Live DB persistence/security behavior |
 
+
+## Supabase Preview check boundary
+
+The Supabase Preview check on the audit pull request reported **skipped** with the message that this Git branch is not associated with a Supabase Branch. The repository root inventory inspected for this audit contains no `supabase/` directory or `config.toml`. This does not establish whether a separate Supabase project exists, nor does it establish that Supabase migrations are being used for this API. The skipped check is not a database preview, migration execution, or database test result.
+
 ## Safe next engineering step
 
 Before implementing a migration runner or renaming either `004_` file:
