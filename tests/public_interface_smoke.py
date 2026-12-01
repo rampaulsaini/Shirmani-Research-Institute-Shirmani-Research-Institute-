@@ -259,6 +259,14 @@ def main() -> int:
         except SyntaxError as exc:
             errors.append(f"{source_path.relative_to(ROOT)} has invalid Python syntax: {exc}")
 
+    build_factory_source = (ROOT / "factory/build_factory.py").read_text(encoding="utf-8")
+    batch_worker_source = (ROOT / "factory/batch_worker.py").read_text(encoding="utf-8")
+    if "s=sanitize_public_source_text(s)" not in build_factory_source:
+        errors.append("build_factory.py must redact identifiers before creating source units")
+    for required in ("sanitize_public_source_text(original_text)", 'sanitize_public_source_text(row["text"])'):
+        if required not in batch_worker_source:
+            errors.append(f"batch_worker.py is missing source sanitization control: {required}")
+
     current_pages_index = json.loads((ROOT / "generated/pages-index.json").read_text(encoding="utf-8"))
     current_publication_index = json.loads((ROOT / "generated/publication-index.json").read_text(encoding="utf-8"))
     if current_pages_index.get("entries") != []:
