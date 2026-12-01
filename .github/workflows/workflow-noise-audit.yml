@@ -12,10 +12,6 @@ on:
       - "factory/product-catalog.json"
       - "factory/product_catalog_materializer.py"
       - "tests/product_catalog_admission_test.py"
-      - "factory/catalog_admission.py"
-      - "factory/product-catalog.json"
-      - "factory/product_catalog_materializer.py"
-      - "tests/product_catalog_admission_test.py"
   schedule:
     - cron: "17 3 * * *"
   workflow_dispatch:
