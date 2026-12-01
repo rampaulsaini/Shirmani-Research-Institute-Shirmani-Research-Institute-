@@ -20,15 +20,31 @@ ROUTES = (
     "",
     "showroom/public-product-showroom.html",
     "showroom-public.html",
+    "supreme-public-production-showroom.html",
+    "supreme-marking-hub.html",
     "showroom/shirmani-supreme-character-studio.html",
     "showroom/shirmani-supreme-heart-view-preview.html",
     "product-order.html",
-    "showroom/public-order-scope-builder.html",
-    "showroom/global-product-sales-desk.html",
-    "writing-research-enquiry.html",
-    "writing-research-sales.html",
+    "showroom.html",
+    "funding-appeal.html",
+    "public-production-live.html",
+    "supreme-public-production-portal.html",
+    "omniverse-digital-archive.html",
+    "services/writing-research-enquiry.html",
     "services-writing-research.html",
+    "writing-research-sales.html",
     "writing-research-portfolio.html",
+    "showroom/first-client-pilot-desk.html",
+    "showroom/revenue-first-service-desk.html",
+    "showroom/global-product-sales-desk.html",
+    "supreme-clean-showroom.html",
+    "public-showroom.html",
+    "supreme-showroom.html",
+    "showroom-supreme-public-view.html",
+    "showroom-public-interface.html",
+    "public-interface-v3.html",
+    "showroom/public-order-scope-builder.html",
+    "writing-research-enquiry.html",
     "global-outreach-and-service-sales-workbench.html",
     "outreach-income-workbench.html",
     "showroom/first-client-deliverable-studio.html",
@@ -110,41 +126,49 @@ for route in ROUTES:
     responses[route] = body
     print(f"ROUTE_PASS {route or '/'} bytes={len(body)} content_type={content_type}")
 
-# The legacy product-order route is intentionally inert until the unified,
-# evidence-backed admission gate is integrated and independently tested.
-order_html = responses["product-order.html"].decode("utf-8", errors="replace")
-for required in (
-    "यह order/payment पृष्ठ अस्थायी रूप से निष्क्रिय है",
-    "कोई autonomous offer बिक्री के लिए स्वीकृत नहीं है",
-):
-    if required not in order_html:
-        raise SystemExit(f"PAGES_RUNTIME_SMOKE_FAIL: product-order.html missing fail-closed notice {required!r}")
-for forbidden in ("upi://pay", "paypal.me/", "wa.me/", "mailto:", "rzp.io/", "PRICE_APPROVED", "paymentSection"):
-    if forbidden.casefold() in order_html.casefold():
-        raise SystemExit(f"PAGES_RUNTIME_SMOKE_FAIL: product-order.html exposes legacy payment/order marker {forbidden!r}")
-enquiry_html = responses["showroom/public-order-scope-builder.html"].decode("utf-8", errors="replace")
-for required in ("Enquiry draft only", "not sent", "no payment recorded"):
-    if required.lower() not in enquiry_html.lower():
-        raise SystemExit(f"PAGES_RUNTIME_SMOKE_FAIL: public order scope builder missing truth disclosure {required!r}")
+# The legacy product-order and production showroom routes must stay retired.
+# No legacy status flag, UPI intent, QR, PayPal link, or contact CTA may reopen payment.
+retired_public_payment_routes = {
+    "product-order.html": "ऑर्डर और भुगतान अस्थायी रूप से बंद हैं",
+    "showroom.html": "पुराना public showroom निष्क्रिय है",
+    "funding-appeal.html": "पुराना public funding route निष्क्रिय है",
+    "public-production-live.html": "पुराना public telemetry/payment route निष्क्रिय है",
+    "supreme-public-production-portal.html": "पुराना public production portal निष्क्रिय है",
+    "omniverse-digital-archive.html": "पुराना public archive/support route निष्क्रिय है",
+    "services/writing-research-enquiry.html": "पुराना service enquiry route निष्क्रिय है",
+    "services-writing-research.html": "पुराना Writing & Research service page निष्क्रिय है",
+    "writing-research-sales.html": "पुराना Writing & Research sales page निष्क्रिय है",
+    "writing-research-portfolio.html": "पुराना public Writing & Research portfolio निष्क्रिय है",
+    "showroom/public-order-scope-builder.html": "पुराना public order/scope builder निष्क्रिय है",
+    "showroom/first-client-pilot-desk.html": "पुराना First Client Pilot Desk निष्क्रिय है",
+    "showroom/revenue-first-service-desk.html": "पुराना Revenue-First Service Desk निष्क्रिय है",
+    "showroom/global-product-sales-desk.html": "पुराना Global Product Sales Desk निष्क्रिय है",
+    "supreme-clean-showroom.html": "पुराना Heart-View showroom निष्क्रिय है",
+    "public-showroom.html": "पुराना public showroom निष्क्रिय है",
+    "supreme-showroom.html": "पुराना Supreme Showroom निष्क्रिय है",
+    "showroom-supreme-public-view.html": "पुराना Supreme Public View निष्क्रिय है",
+    "showroom-public-interface.html": "पुराना public showroom interface निष्क्रिय है",
+    "public-interface-v3.html": "पुराना public interface v3 निष्क्रिय है",
+    "showroom-public.html": "पुराना public showroom निष्क्रिय है",
+    "supreme-public-production-showroom.html": "पुराना Public Production Showroom निष्क्रिय है",
+    "showroom/public-product-showroom.html": "पुराना Public Product Showroom निष्क्रिय है",
+    "supreme-marking-hub.html": "पुराना Supreme Marking Hub निष्क्रिय है",
+}
+for route, marker in retired_public_payment_routes.items():
+    page = responses[route].decode("utf-8", errors="replace").casefold()
+    for required in ("noindex,nofollow", marker.casefold()):
+        if required not in page:
+            raise SystemExit(f"PAGES_RUNTIME_SMOKE_FAIL: {route} missing retirement marker {required!r}")
+    for forbidden in ("upi://pay", "paypal.me/", "wa.me/", "mailto:", "qr payment",
+                      "9622254967@ptyes", "sainirampaul60@gmail.com"):
+        if forbidden in page:
+            raise SystemExit(f"PAGES_RUNTIME_SMOKE_FAIL: {route} still exposes legacy payment/contact path {forbidden!r}")
 
 # Verify the actual public income path as well as the production catalogue.
 # These checks prove that the pages are reachable and contain the expected
 # human-operated contact paths and honest capability boundaries; they do not
 # prove a customer replied, a sale occurred, or payment was received.
 commercial_checks = {
-    "services-writing-research.html": (
-        "mailto:sainirampaul60@gmail.com",
-        "wa.me/918082935186",
-        "proposed starting",
-    ),
-    "writing-research-sales.html": (
-        "writing-research-enquiry.html",
-        "not verified market rates",
-    ),
-    "writing-research-portfolio.html": (
-        "illustrative",
-        "writing-research-enquiry.html",
-    ),
     "global-outreach-and-service-sales-workbench.html": (
         "does not contact customers",
         "does not verify bank receipts",

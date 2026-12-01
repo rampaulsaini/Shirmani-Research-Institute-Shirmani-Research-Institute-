@@ -1,10 +1,10 @@
 {
-  "id": "./supreme-clean-showroom.html",
+  "id": "./index.html",
   "name": "Shirmani Research Institute",
   "short_name": "SHIRMANI",
-  "description": "SHIRMANI Research Institute — public showroom and services.",
+  "description": "SHIRMANI Research Institute — evidence-approved digital products, tools, and AI services.",
   "lang": "hi",
-  "start_url": "./supreme-clean-showroom.html",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "display_override": [
