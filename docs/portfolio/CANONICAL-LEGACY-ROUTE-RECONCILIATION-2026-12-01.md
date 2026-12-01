@@ -206,3 +206,22 @@ product page. Existing corpus handling therefore remains a separate audit/remedi
 - Do not rewrite Git history or change repository visibility as part of this draft migration
   without a separate explicit, reviewed decision.
 
+
+## Follow-up changes already staged on canonical PR #3862
+
+The initial seven uncovered public routes have now been replaced on the canonical draft
+branch with noindex retirement notices, with their original source retained in Git history:
+
+```
+contact.html
+funding-proposal.html
+first-revenue-launch.html
+production-activation.html
+income-action-center.html
+showroom/public-production-board.html
+showroom/income-first-client-pipeline.html
+```
+
+The public-interface smoke test now checks these routes for their retirement markers and
+absence of legacy forms, email/WhatsApp, UPI/payment links, and old price flags. CI is still
+the required independent check; source inspection alone is not a pass.
