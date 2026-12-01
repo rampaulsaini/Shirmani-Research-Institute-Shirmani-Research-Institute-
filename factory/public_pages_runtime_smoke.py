@@ -28,6 +28,13 @@ ROUTES = (
     "public-production-live.html",
     "supreme-public-production-portal.html",
     "omniverse-digital-archive.html",
+    "services/writing-research-enquiry.html",
+    "services-writing-research.html",
+    "writing-research-sales.html",
+    "writing-research-portfolio.html",
+    "showroom/first-client-pilot-desk.html",
+    "showroom/revenue-first-service-desk.html",
+    "showroom/global-product-sales-desk.html",
     "showroom/public-order-scope-builder.html",
     "showroom/global-product-sales-desk.html",
     "writing-research-enquiry.html",
@@ -124,6 +131,14 @@ retired_public_payment_routes = {
     "public-production-live.html": "पुराना public telemetry/payment route निष्क्रिय है",
     "supreme-public-production-portal.html": "पुराना public production portal निष्क्रिय है",
     "omniverse-digital-archive.html": "पुराना public archive/support route निष्क्रिय है",
+    "services/writing-research-enquiry.html": "पुराना service enquiry route निष्क्रिय है",
+    "services-writing-research.html": "पुराना Writing & Research service page निष्क्रिय है",
+    "writing-research-sales.html": "पुराना Writing & Research sales page निष्क्रिय है",
+    "writing-research-portfolio.html": "पुराना public Writing & Research portfolio निष्क्रिय है",
+    "showroom/public-order-scope-builder.html": "पुराना public order/scope builder निष्क्रिय है",
+    "showroom/first-client-pilot-desk.html": "पुराना First Client Pilot Desk निष्क्रिय है",
+    "showroom/revenue-first-service-desk.html": "पुराना Revenue-First Service Desk निष्क्रिय है",
+    "showroom/global-product-sales-desk.html": "पुराना Global Product Sales Desk निष्क्रिय है",
 }
 for route, marker in retired_public_payment_routes.items():
     page = responses[route].decode("utf-8", errors="replace").casefold()
@@ -134,29 +149,12 @@ for route, marker in retired_public_payment_routes.items():
                       "9622254967@ptyes", "sainirampaul60@gmail.com"):
         if forbidden in page:
             raise SystemExit(f"PAGES_RUNTIME_SMOKE_FAIL: {route} still exposes legacy payment/contact path {forbidden!r}")
-enquiry_html = responses["showroom/public-order-scope-builder.html"].decode("utf-8", errors="replace")
-for required in ("Enquiry draft only", "not sent", "no payment recorded"):
-    if required.lower() not in enquiry_html.lower():
-        raise SystemExit(f"PAGES_RUNTIME_SMOKE_FAIL: public order scope builder missing truth disclosure {required!r}")
 
 # Verify the actual public income path as well as the production catalogue.
 # These checks prove that the pages are reachable and contain the expected
 # human-operated contact paths and honest capability boundaries; they do not
 # prove a customer replied, a sale occurred, or payment was received.
 commercial_checks = {
-    "services-writing-research.html": (
-        "mailto:sainirampaul60@gmail.com",
-        "wa.me/918082935186",
-        "proposed starting",
-    ),
-    "writing-research-sales.html": (
-        "writing-research-enquiry.html",
-        "not verified market rates",
-    ),
-    "writing-research-portfolio.html": (
-        "illustrative",
-        "writing-research-enquiry.html",
-    ),
     "global-outreach-and-service-sales-workbench.html": (
         "does not contact customers",
         "does not verify bank receipts",
