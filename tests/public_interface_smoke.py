@@ -215,8 +215,6 @@ def main() -> int:
     canonical_offer_pages = (
         "revenue-first-control-center.html",
         "public-interface-v3.html",
-        "writing-research-enquiry.html",
-        "first-paid-pilot-offer.html",
         "showroom/first-client-pilot-desk.html",
         "services-writing-research.html",
         "income-action-center.html",
@@ -224,7 +222,6 @@ def main() -> int:
         "income-client-outreach-desk.html",
         "global-client-outreach-workbench.html",
         "showroom-public-interface.html",
-        "products.html",
         "income-first.html",
         "showroom/revenue-first-service-desk.html",
         "first-client-proposal-kit.html",
@@ -243,6 +240,30 @@ def main() -> int:
         for superseded in ("₹499", "₹1,499"):
             if superseded in offer_source:
                 errors.append(f"{relative} still displays superseded pilot price: {superseded}")
+
+    # The public catalogue is now evidence-gated, not a copy of draft pilot prices.
+    catalogue_source = (ROOT / "products.html").read_text(encoding="utf-8")
+    for required in (
+        "0 approved autonomous offers",
+        "अभी कोई उत्पाद स्वचालित बिक्री के लिए प्रमाणित नहीं है",
+        "ग्राहक enquiry और भुगतान मार्ग बंद हैं",
+    ):
+        if required.casefold() not in catalogue_source.casefold():
+            errors.append(f"products.html is missing fail-closed catalogue marker: {required}")
+    for unapproved_price in ("₹499 proposed", "₹999 proposed", "₹1,499 proposed", "₹1,999 proposed", "₹2,999 proposed"):
+        if unapproved_price.casefold() in catalogue_source.casefold():
+            errors.append(f"products.html exposes an unapproved draft price: {unapproved_price}")
+    if "writing-research-enquiry.html" in catalogue_source:
+        errors.append("products.html must keep enquiry closed until privacy/deletion readiness passes")
+
+    # Legacy direct buyer URLs must be inert retirement notices, not active offers.
+    for retired_route in ("first-paid-pilot-offer.html", "writing-research-enquiry.html"):
+        retired_source = (ROOT / retired_route).read_text(encoding="utf-8")
+        for forbidden in ("<form", "wa.me/", "mailto:", "₹999", "₹1,999", "₹2,999", "Generate proposal", "Build enquiry"):
+            if forbidden.casefold() in retired_source.casefold():
+                errors.append(f"{retired_route} still exposes an active enquiry/offer element: {forbidden}")
+        if "यह पुराना सेवा-पृष्ठ अब सक्रिय नहीं है" not in retired_source:
+            errors.append(f"{retired_route} must clearly identify itself as retired")
 
     # Institutional outreach must offer a manual email-app handoff while
     # rejecting non-email contacts; draft creation is not message delivery.

@@ -70,6 +70,14 @@ class CatalogAdmissionTests(unittest.TestCase):
         self.assertEqual(result[0]["lane"], "institutional-tools")
         self.assertEqual(result[0]["priority"], 1)
 
+    def test_empty_public_catalogue_keeps_enquiry_and_payment_closed(self):
+        from pathlib import Path
+
+        root = Path(__file__).resolve().parents[1]
+        source = (root / "factory/product_catalog_materializer.py").read_text(encoding="utf-8")
+        self.assertNotIn("writing-research-enquiry.html", source)
+        self.assertIn("ग्राहक enquiry और भुगतान मार्ग बंद हैं", source)
+
     def test_current_registry_fails_closed_until_evidence_is_approved(self):
         import json
         from pathlib import Path

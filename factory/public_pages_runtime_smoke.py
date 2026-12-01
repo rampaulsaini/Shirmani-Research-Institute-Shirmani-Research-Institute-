@@ -110,13 +110,18 @@ for route in ROUTES:
     responses[route] = body
     print(f"ROUTE_PASS {route or '/'} bytes={len(body)} content_type={content_type}")
 
-# Exercise the customer-facing commercial path as part of the deployed smoke:
-# product pages must gate payment on an explicitly approved price, and the
-# enquiry builder must clearly disclose that it does not send or confirm orders.
+# The legacy product-order route is intentionally inert until the unified,
+# evidence-backed admission gate is integrated and independently tested.
 order_html = responses["product-order.html"].decode("utf-8", errors="replace")
-for required in ('function approvedPrice(p)', 'p.commercial_status==="PRICE_APPROVED"', "PAYMENT PAUSED"):
+for required in (
+    "यह order/payment पृष्ठ अस्थायी रूप से निष्क्रिय है",
+    "कोई autonomous offer बिक्री के लिए स्वीकृत नहीं है",
+):
     if required not in order_html:
-        raise SystemExit(f"PAGES_RUNTIME_SMOKE_FAIL: product-order.html missing commercial guard {required!r}")
+        raise SystemExit(f"PAGES_RUNTIME_SMOKE_FAIL: product-order.html missing fail-closed notice {required!r}")
+for forbidden in ("upi://pay", "paypal.me/", "wa.me/", "mailto:", "rzp.io/", "PRICE_APPROVED", "paymentSection"):
+    if forbidden.casefold() in order_html.casefold():
+        raise SystemExit(f"PAGES_RUNTIME_SMOKE_FAIL: product-order.html exposes legacy payment/order marker {forbidden!r}")
 enquiry_html = responses["showroom/public-order-scope-builder.html"].decode("utf-8", errors="replace")
 for required in ("Enquiry draft only", "not sent", "no payment recorded"):
     if required.lower() not in enquiry_html.lower():
