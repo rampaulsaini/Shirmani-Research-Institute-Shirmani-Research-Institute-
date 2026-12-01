@@ -273,10 +273,12 @@ def main() -> int:
         "generated/research-paper-draft-*.md",
         "generated/source-units.jsonl",
         "generated/verse-corpus.jsonl",
+        "generated/1000-digital-products.json",
+        "generated/concrete-production-overlay.json",
     ):
         if required not in jekyll_config:
             errors.append(f"_config.yml must exclude internal generated artifact: {required}")
-    for required in ("/generated/book-", "/generated/research-paper-draft-", "/generated/source-units.jsonl"):
+    for required in ("/generated/book-", "/generated/research-paper-draft-", "/generated/source-units.jsonl", "/generated/1000-digital-products.json", "/generated/concrete-production-overlay.json"):
         if required not in robots_source:
             errors.append(f"robots.txt must disallow crawling of internal artifact: {required}")
 
