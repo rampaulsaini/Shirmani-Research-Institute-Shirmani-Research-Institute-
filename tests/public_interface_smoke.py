@@ -25,6 +25,9 @@ PAGES = (
     ROOT / "writing-research-enquiry.html",
     ROOT / "first-paid-pilot-offer.html",
     ROOT / "outreach-income-workbench.html",
+    ROOT / "showroom.html",
+    ROOT / "showroom-product.html",
+    ROOT / "product-order.html",
 )
 REQUIRED_TEXT = {
     "showroom-public.html": (
@@ -189,10 +192,8 @@ def main() -> int:
             elif not target.is_file():
                 errors.append(f"showroom-supreme-public-view.html has a broken local route: {href}")
 
-    # The root showroom's single entry tile must also point to the canonical editing price.
-    showroom_root = (ROOT / "showroom.html").read_text(encoding="utf-8")
-    if "₹999" not in showroom_root or "₹499" in showroom_root:
-        errors.append("showroom.html has a stale first-client editing entry price")
+    # Legacy showroom/product/order routes are retired until strict commercial
+    # admission, privacy, checkout, and delivery evidence are bound end-to-end.
 
     # The primary public entry must keep the paid-pilot path visible and honest.
     public_v3_source = (ROOT / "public-interface-v3.html").read_text(encoding="utf-8")
@@ -257,12 +258,23 @@ def main() -> int:
         errors.append("products.html must keep enquiry closed until privacy/deletion readiness passes")
 
     # Legacy direct buyer URLs must be inert retirement notices, not active offers.
-    for retired_route in ("first-paid-pilot-offer.html", "writing-research-enquiry.html"):
+    retired_routes = (
+        "first-paid-pilot-offer.html",
+        "writing-research-enquiry.html",
+        "showroom.html",
+        "showroom-product.html",
+        "product-order.html",
+    )
+    for retired_route in retired_routes:
         retired_source = (ROOT / retired_route).read_text(encoding="utf-8")
-        for forbidden in ("<form", "wa.me/", "mailto:", "₹999", "₹1,999", "₹2,999", "Generate proposal", "Build enquiry"):
+        for forbidden in (
+            "<form", "wa.me/", "mailto:", "upi://pay", "paypal.me", "rzp.io",
+            "₹999", "₹1,999", "₹2,999", "Generate proposal", "Build enquiry",
+            "Order / Payment", "Buy / Order",
+        ):
             if forbidden.casefold() in retired_source.casefold():
-                errors.append(f"{retired_route} still exposes an active enquiry/offer element: {forbidden}")
-        if "यह पुराना सेवा-पृष्ठ अब सक्रिय नहीं है" not in retired_source:
+                errors.append(f"{retired_route} still exposes an active enquiry/offer/payment element: {forbidden}")
+        if "यह पुराना" not in retired_source or "निष्क्रिय" not in retired_source:
             errors.append(f"{retired_route} must clearly identify itself as retired")
 
     # Institutional outreach must offer a manual email-app handoff while
