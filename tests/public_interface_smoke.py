@@ -157,6 +157,7 @@ def main() -> int:
         "contact.html": "यह पुराना public contact route निष्क्रिय है",
         "funding-proposal.html": "पुराना funding / support route निष्क्रिय है",
         "first-revenue-launch.html": "पुराना revenue-launch route निष्क्रिय है",
+        "income-action-center.html": "पुराना public income-action center निष्क्रिय है",
         "production-activation.html": "पुराना production-activation route निष्क्रिय है",
         "showroom/public-production-board.html": "production board सार्वजनिक buyer route नहीं है",
         "showroom/income-first-client-pipeline.html": "पुराना client-pipeline tool सार्वजनिक नहीं है",
