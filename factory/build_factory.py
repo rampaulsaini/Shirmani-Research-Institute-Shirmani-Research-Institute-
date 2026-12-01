@@ -4,6 +4,10 @@ from pathlib import Path
 from datetime import datetime,timezone
 from factory.public_text_sanitizer import sanitize_public_source_text
 ROOT=Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from factory.public_text_sanitizer import sanitize_public_source_text
+
 CFG=json.loads((ROOT/"factory/repos.json").read_text(encoding="utf-8"))
 WORK=ROOT/"factory/_sources"; OUT=ROOT/"generated"
 WORK.mkdir(parents=True,exist_ok=True); OUT.mkdir(parents=True,exist_ok=True)
