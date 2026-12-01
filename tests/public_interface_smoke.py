@@ -28,6 +28,19 @@ PAGES = (
     ROOT / "showroom.html",
     ROOT / "showroom-product.html",
     ROOT / "product-order.html",
+    ROOT / "supreme-public-production-showroom.html",
+    ROOT / "supreme-public-production-portal.html",
+    ROOT / "public-production-live.html",
+    ROOT / "funding-appeal.html",
+    ROOT / "omniverse-digital-archive.html",
+    ROOT / "supreme-marking-hub.html",
+    ROOT / "legacy-index.html",
+    ROOT / "production-mission-control.html",
+    ROOT / "supreme-clean-showroom.html",
+    ROOT / "supreme-showroom.html",
+    ROOT / "showroom-public.html",
+    ROOT / "public-showroom.html",
+    ROOT / "showroom-public-interface.html",
 )
 REQUIRED_TEXT = {
     "showroom-public.html": (
@@ -264,6 +277,19 @@ def main() -> int:
         "showroom.html",
         "showroom-product.html",
         "product-order.html",
+        "supreme-public-production-showroom.html",
+        "supreme-public-production-portal.html",
+        "public-production-live.html",
+        "funding-appeal.html",
+        "omniverse-digital-archive.html",
+        "supreme-marking-hub.html",
+        "legacy-index.html",
+        "production-mission-control.html",
+        "supreme-clean-showroom.html",
+        "supreme-showroom.html",
+        "showroom-public.html",
+        "public-showroom.html",
+        "showroom-public-interface.html",
     )
     for retired_route in retired_routes:
         retired_source = (ROOT / retired_route).read_text(encoding="utf-8")
