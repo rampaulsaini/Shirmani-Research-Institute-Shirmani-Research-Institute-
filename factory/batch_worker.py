@@ -99,8 +99,8 @@ def content_hash(text):
 def repair_generated_corpus_metadata():
     """Migrate legacy generated rows to the current framework metadata contract.
 
-    Canonical/source records are untouched. Only derived verse metadata is
-    repaired so QC can distinguish legacy output from current provenance rules.
+    Canonical/source records are untouched. Derived verse text is redacted for
+    payment/contact identifiers and its content hash/provenance metadata refreshed.
     """
     if not CORPUS.exists():
         return 0
