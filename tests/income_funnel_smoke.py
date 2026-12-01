@@ -60,6 +60,7 @@ def main() -> int:
         outreach_source, outreach = load("global-client-outreach-workbench.html")
         pipeline_source, _ = load("income-client-pipeline.html")
         showroom_pipeline_source, _ = load("showroom/income-first-client-pipeline.html")
+        order_source, order = load("product-order.html")
     except (AssertionError, OSError, UnicodeError) as exc:
         print(f"INCOME FUNNEL SMOKE CHECK: FAILED\n- {exc}")
         return 1
@@ -96,17 +97,51 @@ def main() -> int:
     if "writing-research-enquiry.html" in catalog_source:
         errors.append("Public catalogue must not reopen enquiry before privacy/deletion readiness")
 
-    # Legacy direct offer and enquiry URLs are retired; neither may collect data
-    # or expose draft prices/contact CTAs while privacy and delivery gates remain open.
-    for retired_route, source in (
-        ("first-paid-pilot-offer.html", offer_source),
-        ("writing-research-enquiry.html", enquiry_source),
+    offer_text = " ".join(offer.text)
+    for phrase in ("₹999", "500 words", "scope", "payment terms", "not an order", "sale"):
+        if phrase.casefold() not in offer_text.casefold() and phrase.casefold() not in offer_source.casefold():
+            errors.append(f"Sales desk is missing clear offer/truth-boundary text: {phrase}")
+
+    # Keep a single canonical offer section so mobile visitors do not see duplicate prices/CTAs.
+    if "<h2>Service menu</h2>" in sales_desk_source:
+        errors.append("Legacy sales desk repeats the starter offers in a second service-menu section")
+    starter_section = offer_source.split("<h2>Starter offers</h2>", 1)
+    if len(starter_section) != 2:
+        errors.append("Canonical first-client offer is missing the starter-offers section")
+    else:
+        starter_cards = starter_section[1].split("<h2>Prepare a client enquiry</h2>", 1)[0]
+        if starter_cards.count('<article class="offer">') != 3:
+            errors.append("Canonical first-client offer must expose exactly three priced starter offers")
+    if sales_desk_source.count("data-offer=") != 3:
+        errors.append("Legacy sales desk must retain exactly three canonical priced offer actions")
+
+    offer_urls = offer.links
+    if not any(urlsplit(link).scheme == "mailto" for link in offer_urls):
+        errors.append("Sales desk has no email enquiry action")
+    if not any("wa.me/" in link for link in offer_urls):
+        errors.append("Sales desk has no WhatsApp enquiry action")
+    if not any(phrase in offer_source.casefold() for phrase in ("no order is placed", "no order is claimed", "does not create an order")):
+        errors.append("Canonical offer must disclose that it does not create/claim an order")
+    if not any(phrase in offer_source.casefold() for phrase in ("no message is sent automatically", "does not send email/whatsapp", "do not automatically send")):
+        errors.append("Canonical offer must disclose that contact drafts are not automatically sent")
+
+
+    # The legacy order route must stay inert until every offer uses the unified,
+    # evidence-backed commercial admission contract. A legacy status flag alone
+    # must never expose UPI, PayPal, QR, or manual order-confirmation actions.
+    for marker in (
+        "यह order/payment पृष्ठ अस्थायी रूप से निष्क्रिय है",
+        "कोई भी offer तभी सार्वजनिक होगा",
+        "कोई autonomous offer बिक्री के लिए स्वीकृत नहीं है",
     ):
-        if "यह पुराना सेवा-पृष्ठ अब सक्रिय नहीं है" not in source:
-            errors.append(f"{retired_route} must display the retirement notice")
-        for forbidden in ("<form", "wa.me/", "mailto:", "₹999", "₹1,999", "₹2,999"):
-            if forbidden.casefold() in source.casefold():
-                errors.append(f"{retired_route} still exposes a retired offer/enquiry element: {forbidden}")
+        if marker.casefold() not in order_source.casefold():
+            errors.append(f"product-order.html is missing fail-closed notice: {marker}")
+    for forbidden in (
+        "<form", "upi://pay", "paypal.me/", "wa.me/", "mailto:",
+        "rzp.io/", "PRICE_APPROVED", "paymentSection", "payment_enabled",
+    ):
+        if forbidden.casefold() in order_source.casefold():
+            errors.append(f"product-order.html still exposes legacy order/payment capability: {forbidden}")
 
     # Outreach must use the same prices as the canonical first-client offer.
     # Editing is ₹999, website/blog copy is ₹2,999, and source-based research is ₹1,999.
@@ -160,6 +195,31 @@ def main() -> int:
     ):
         if marker.casefold() not in showroom_pipeline_source.casefold():
             errors.append(f"Current showroom income pipeline is missing duplicate/payment/truth-boundary control: {marker}")
+    # Payment guidance must remain consent-first and must not prefill an amount.
+    offer_lower = offer_source.casefold()
+    if "payment — only after written agreement" not in offer_lower:
+        errors.append("Canonical offer must label payment as occurring only after written agreement")
+    if "पहले लिखित सहमति" not in offer_source:
+        errors.append("Canonical offer must explain written consent before payment")
+    upi_links = [link for link in offer_urls if urlsplit(link).scheme == "upi"]
+    if not upi_links:
+        errors.append("Canonical offer must expose the documented UPI payment-intent link")
+    elif any("am" in parse_qs(urlsplit(link).query) for link in upi_links):
+        errors.append("UPI payment intent must not prefill an amount before written agreement")
+    if "paypal" not in offer_lower or "transaction reference" not in offer_lower:
+        errors.append("Canonical offer must include PayPal guidance and transaction-reference follow-up")
+    if "does not" not in offer_lower or "process payments" not in offer_lower:
+        errors.append("Canonical offer must disclose that the static page does not process payments")
+
+    enquiry_text = " ".join(enquiry.text)
+    for phrase in ("₹999", "₹1,999", "₹2,999", "WhatsApp", "लिखित", "भुगतान"):
+        if phrase.casefold() not in enquiry_text.casefold() and phrase.casefold() not in enquiry_source.casefold():
+            errors.append(f"Enquiry page is missing service/pricing/process text: {phrase}")
+    if "mailto:" not in enquiry_source or "wa.me/" not in enquiry_source:
+        errors.append("Enquiry page must provide email and WhatsApp draft actions")
+    if "अपने-आप कोई संदेश नहीं भेजता" not in enquiry_source and "अपने आप कोई संदेश नहीं भेजता" not in enquiry_source:
+        errors.append("Enquiry page must state that messages are not sent automatically")
+
     showroom_text = " ".join(showroom.text)
     if "Public Showroom" not in showroom_text:
         errors.append("Public showroom title/content is missing")
