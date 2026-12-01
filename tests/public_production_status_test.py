@@ -223,13 +223,21 @@ class CommercialReadinessTests(unittest.TestCase):
         self.assertFalse(row["payment_enabled"])
         self.assertFalse(has_approved_price(product))
 
-    def test_approved_price_requires_explicit_flag_and_positive_amount(self):
-        approved = {"id": "SP-0002", "name": "Research Tool", "price_inr": 199, "commercial_status": "PRICE_APPROVED"}
-        row = build_product_row(approved, "products/production/sp-0002.html", "2026-10-21T00:00:00+00:00")
-        self.assertEqual(row["sale_state"], "READY_FOR_ORDER")
-        self.assertEqual(row["commercial_status"], "PRICE_APPROVED")
-        self.assertTrue(row["payment_enabled"])
-        self.assertTrue(has_approved_price(approved))
+    def test_legacy_price_approved_flag_never_enables_order_or_payment(self):
+        legacy_approved = {
+            "id": "SP-0002", "name": "Research Tool", "price_inr": 199,
+            "commercial_status": "PRICE_APPROVED",
+        }
+        row = build_product_row(
+            legacy_approved, "products/production/sp-0002.html",
+            "2026-10-21T00:00:00+00:00",
+        )
+        self.assertEqual(row["sale_state"], "QUOTE_REQUIRED")
+        self.assertEqual(row["commercial_status"], "QUOTE_REQUIRED")
+        self.assertFalse(row["payment_enabled"])
+        self.assertIsNone(row["price_inr"])
+        self.assertIsNone(row["offer_price_inr"])
+        self.assertFalse(has_approved_price(legacy_approved))
 
     def test_zero_or_invalid_price_cannot_be_approved(self):
         for amount in (0, -1, None, "not-a-price", float("nan"), float("inf")):
