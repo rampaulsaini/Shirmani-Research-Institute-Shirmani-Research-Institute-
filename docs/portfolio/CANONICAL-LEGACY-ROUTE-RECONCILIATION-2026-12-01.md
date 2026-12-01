@@ -160,3 +160,49 @@ public overlay. Do not accept the #3858 implementation as-is.
 - The current Pages allowlist deliberately excludes these legacy pages, so they need not be
   deployed to keep source history intact. The public repository itself remains public.
 
+
+## Additional default-branch exposure discovered after the first route union
+
+A repository code-search pass found further active public surfaces outside the #3858/#3859
+file sets. These are not covered by the current route union and must be dispositioned
+before calling the public-surface audit complete:
+
+```
+contact.html
+funding-proposal.html
+first-revenue-launch.html
+production-activation.html
+income-action-center.html
+showroom/public-production-board.html
+showroom/income-first-client-pipeline.html
+```
+
+Source inspection confirmed that several of these pages currently contain live contact,
+WhatsApp, UPI/payment, funding, or service-enquiry content. They are not included in the
+three-file Pages allowlist, but their tracked Git files remain retrievable from a public
+repository until separately retired or repository visibility/history is changed.
+
+The same code-search pass found many generated corpus files containing repeated contact
+and UPI identifiers, including `generated/book-001.md` and
+`generated/research-paper-draft-001.md`. The inspected book file is approximately
+223 KB and contains repeated contact/payment identifiers; the research draft also
+contains contact/payment identifiers. These are draft/source artifacts, not admitted
+commercial offers. Do not publish them through Pages. The generated-draft quarantine
+workflow in #3861 tests Jekyll/Pages exclusion and the strict artifact allowlist; it does
+not remove raw GitHub file access or purge historical Git blobs.
+
+The #3861 sanitizer protects newly materialized text where it is invoked. It does not
+retroactively redact every already-committed generated book, research draft, or existing
+product page. Existing corpus handling therefore remains a separate audit/remediation item.
+
+## Current public exposure boundary — precise wording
+
+- Pages artifact isolation is a deploy-time control.
+- `noindex`, `robots.txt`, and retired HTML notices are not repository access controls.
+- A public repository exposes tracked files and Git history independently of Pages.
+- Existing email, UPI, and phone identifiers found in source are not automatically classified
+  as leaked credentials; they are contact/payment identifiers that require owner intent
+  and exposure review. Do not publish their literal values in audit reports.
+- Do not rewrite Git history or change repository visibility as part of this draft migration
+  without a separate explicit, reviewed decision.
+
