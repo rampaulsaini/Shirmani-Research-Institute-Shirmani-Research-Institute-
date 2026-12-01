@@ -32,6 +32,23 @@ def norm_domain(url):
     except ValueError:
         return ""
 
+
+def is_https_url(url):
+    """Require a credential-free HTTPS URL for evidence and permission records."""
+    raw = clean(url)
+    if not raw:
+        return False
+    try:
+        parsed = urlparse(raw)
+        if parsed.scheme.lower() != "https" or not parsed.hostname:
+            return False
+        if parsed.username is not None or parsed.password is not None:
+            return False
+        _ = parsed.port
+        return True
+    except ValueError:
+        return False
+
 def connect():
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     db = sqlite3.connect(DB_PATH)
@@ -208,14 +225,14 @@ def buyer_gate(row):
     missing = [label for key, label in required.items() if not clean(value(key))]
     if missing:
         return False, ["missing: " + ", ".join(missing)]
-    if not norm_domain(value("buyer_evidence_url")):
-        return False, ["buyer evidence URL is invalid"]
-    if not norm_domain(value("sri_product_match_url")):
-        return False, ["SRI product match URL is invalid"]
-    if not norm_domain(value("permission_evidence_url")):
-        return False, ["permission evidence URL is invalid"]
-    if not norm_domain(value("comparison_evidence_url")):
-        return False, ["comparison evidence URL is invalid"]
+    if not is_https_url(value("buyer_evidence_url")):
+        return False, ["buyer evidence URL must be a valid HTTPS URL"]
+    if not is_https_url(value("sri_product_match_url")):
+        return False, ["SRI product match URL must be a valid HTTPS URL"]
+    if not is_https_url(value("permission_evidence_url")):
+        return False, ["permission evidence URL must be a valid HTTPS URL"]
+    if not is_https_url(value("comparison_evidence_url")):
+        return False, ["comparison evidence URL must be a valid HTTPS URL"]
     if clean(value("product_category")).casefold() != clean(value("sri_product_category")).casefold():
         return False, ["SRI product category does not exactly match the buyer's current category"]
     if clean(value("quality_comparison_result")).lower() != "better":
