@@ -281,7 +281,6 @@ create table if not exists verification_reviews (
   notes text not null default '',
   created_at timestamptz not null default now()
 );
-);
 
 
 -- Social interaction primitives.
