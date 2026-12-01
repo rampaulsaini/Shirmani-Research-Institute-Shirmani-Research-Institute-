@@ -281,10 +281,7 @@ create table if not exists verification_reviews (
   notes text not null default '',
   created_at timestamptz not null default now()
 );
-),
-  payment_id text not null unique,
-  upi_ref text not null unique,
-  screenshot_url text not null check (screenshot_url ~ '^private://[A-Za-z0-9/_-]{1,960}
+);
 
 
 -- Social interaction primitives.
