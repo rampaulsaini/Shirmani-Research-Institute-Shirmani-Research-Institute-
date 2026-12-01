@@ -268,6 +268,15 @@ class LegacyCommerceRouteTests(unittest.TestCase):
             "showroom/first-client-pilot-desk.html": "पुराना First Client Pilot Desk निष्क्रिय है",
             "showroom/revenue-first-service-desk.html": "पुराना Revenue-First Service Desk निष्क्रिय है",
             "showroom/global-product-sales-desk.html": "पुराना Global Product Sales Desk निष्क्रिय है",
+            "supreme-clean-showroom.html": "पुराना Heart-View showroom निष्क्रिय है",
+            "public-showroom.html": "पुराना public showroom निष्क्रिय है",
+            "supreme-showroom.html": "पुराना Supreme Showroom निष्क्रिय है",
+            "showroom-supreme-public-view.html": "पुराना Supreme Public View निष्क्रिय है",
+            "showroom-public-interface.html": "पुराना public showroom interface निष्क्रिय है",
+            "public-interface-v3.html": "पुराना public interface v3 निष्क्रिय है",
+            "showroom-public.html": "पुराना public showroom निष्क्रिय है",
+            "first-paid-pilot-offer.html": "यह पुराना सेवा-पृष्ठ अब सक्रिय नहीं है",
+            "writing-research-enquiry.html": "यह पुराना सेवा-पृष्ठ अब सक्रिय नहीं है",
         }
         forbidden = (
             "<form", "upi://pay", "paypal.me/", "wa.me/", "mailto:",
