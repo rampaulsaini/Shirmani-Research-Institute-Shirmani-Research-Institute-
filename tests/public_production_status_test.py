@@ -260,6 +260,14 @@ class LegacyCommerceRouteTests(unittest.TestCase):
             "public-production-live.html": "पुराना public telemetry/payment route निष्क्रिय है",
             "supreme-public-production-portal.html": "पुराना public production portal निष्क्रिय है",
             "omniverse-digital-archive.html": "पुराना public archive/support route निष्क्रिय है",
+            "services/writing-research-enquiry.html": "पुराना service enquiry route निष्क्रिय है",
+            "services-writing-research.html": "पुराना Writing & Research service page निष्क्रिय है",
+            "writing-research-sales.html": "पुराना Writing & Research sales page निष्क्रिय है",
+            "writing-research-portfolio.html": "पुराना public Writing & Research portfolio निष्क्रिय है",
+            "showroom/public-order-scope-builder.html": "पुराना public order/scope builder निष्क्रिय है",
+            "showroom/first-client-pilot-desk.html": "पुराना First Client Pilot Desk निष्क्रिय है",
+            "showroom/revenue-first-service-desk.html": "पुराना Revenue-First Service Desk निष्क्रिय है",
+            "showroom/global-product-sales-desk.html": "पुराना Global Product Sales Desk निष्क्रिय है",
         }
         forbidden = (
             "<form", "upi://pay", "paypal.me/", "wa.me/", "mailto:",
