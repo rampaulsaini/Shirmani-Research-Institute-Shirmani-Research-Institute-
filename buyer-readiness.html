@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SHIRMANI — Buyer Trust & Readiness</title>
+<style>
+:root{color-scheme:dark;--bg:#08111c;--panel:#102238;--line:#34516a;--gold:#f1d38a;--cyan:#91e5d4;--muted:#c2ccd7}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f7fa;font:16px/1.7 system-ui,"Noto Sans Devanagari",sans-serif}main{max-width:850px;margin:auto;padding:22px 16px 60px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;margin:14px 0}h1,h2{color:var(--gold)}.state{color:var(--cyan);font-weight:800}.muted{color:var(--muted)}a{color:var(--cyan)}.warn{border-left:4px solid var(--gold);padding:12px 14px;background:#172537}
+</style></head><body><main>
+<p><a href="index.html">← मुख्य पृष्ठ</a></p><h1>खरीदार भरोसा और readiness स्थिति</h1>
+<p class="muted">यह स्थिति-पत्र है, कानूनी privacy policy, terms of sale या service guarantee नहीं। जहाँ नियंत्रण अधूरे हैं, वहाँ उन्हें अधूरा ही बताया गया है।</p>
+<section class="panel"><h2>वर्तमान सत्यापित स्थिति</h2>
+<ul>
+<li><span class="state">उत्पाद admission:</span> fail-closed gate तैयार; वर्तमान registry में autonomous sale के लिए स्वीकृत offers शून्य।</li>
+<li><span class="state">Payment:</span> provider webhook signature verification और idempotency ledger पूर्ण रूप से configured/verified नहीं; automated payment confirmation उपलब्ध घोषित नहीं।</li>
+<li><span class="state">Delivery:</span> end-to-end automated fulfilment का प्रमाण नहीं; किसी demo या catalogue record को paid deliverable न मानें।</li>
+<li><span class="state">Customer data:</span> enquiry consent और owner-only access के disposable PostgreSQL tests सफल; production migration/retention/deletion का प्रमाण अभी अधूरा।</li>
+<li><span class="state">Privacy requests:</span> authenticated accounts के लिए request flow का परीक्षण हुआ; anonymous public enquirers के लिए self-service deletion/redaction और retention deadline अभी पूर्ण नहीं।</li>
+<li><span class="state">Human review:</span> Writing & Research pilot अभी scope, price, payment और delivery की मानव समीक्षा पर निर्भर है।</li>
+</ul></section>
+<section class="panel"><h2>खरीदारों के लिए सावधानी</h2>
+<p class="warn">कृपया अभी इस साइट के enquiry forms में संवेदनशील, गोपनीय, स्वास्थ्य, वित्तीय, पहचान या तीसरे पक्ष का निजी डेटा न भेजें। जब तक सार्वजनिक privacy notice, retention अवधि और deletion/redaction प्रक्रिया प्रकाशित और परीक्षणित न हो, customer-data intake को पूर्ण रूप से production-ready नहीं माना जाएगा।</p>
+<ul><li>केवल सार्वजनिक/गैर-संवेदनशील brief तैयार करें।</li><li>काम शुरू होने से पहले deliverable, exclusions, final price, deadline, revisions, cancellation/refund और payment terms लिखित रूप में तय करें।</li><li>भुगतान recipient और राशि अपने payment provider में स्वतंत्र रूप से जाँचें।</li><li>कोई भी प्रस्ताव, draft या enquiry order अथवा payment confirmation नहीं है।</li></ul>
+</section>
+<section class="panel"><h2>आगे की release शर्तें</h2>
+<ol><li>Anonymous enquiry deletion/redaction और retention workflow लागू व परीक्षणित हो।</li><li>सार्वजनिक privacy notice, terms, refund/cancellation और support contact प्रकाशित हों।</li><li>Payment provider signature verification, idempotency और settlement reconciliation का end-to-end परीक्षण हो।</li><li>प्रत्येक उत्पाद का working deliverable, rights, QC, secure checkout और automated delivery independently verify हो।</li><li>एक वास्तविक ग्राहक order, credited payment, accepted delivery और repeat-use evidence के बाद ही scale claim किया जाए।</li></ol>
+</section>
+<p><a href="products.html">उत्पाद सूची</a> · <a href="services-writing-research.html">Writing & Research</a> · <a href="first-paid-pilot-offer.html">Pilot scope</a></p>
+</main></body></html>
