@@ -9,7 +9,7 @@ _PATTERNS = (
     # Matches both email addresses and UPI virtual payment addresses.
     (re.compile(r"(?i)\b[\w.+-]{2,}@[a-z0-9.-]{2,}\b"), "[EMAIL_OR_PAYMENT_ID_REDACTED]"),
     # Indian mobile numbers, optionally prefixed with +91.
-    (re.compile(r"(?<!\\d)(?:\\+91[\\s-]?)?[6-9]\\d{4}[\\s-]?\\d{5}(?!\\d)"), "[PHONE_NUMBER_REDACTED]"),
+    (re.compile(r"(?<!\d)(?:\+91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}(?!\d)"), "[PHONE_NUMBER_REDACTED]"),
 )
 
 
