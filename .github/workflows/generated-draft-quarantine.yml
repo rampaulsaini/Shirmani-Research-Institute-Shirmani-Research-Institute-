@@ -1,0 +1,48 @@
+name: Generated Draft Pages Quarantine
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  jekyll-exclusion:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build GitHub Pages with Jekyll
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+
+      - name: Assert only approved public catalogue data is included
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f _site/index.html
+          test -f _site/products.html
+          test -f _site/generated/product-catalog-public.json
+          test ! -f _site/generated/book-001.md
+          test ! -f _site/generated/research-paper-draft-001.md
+          test ! -f _site/generated/1000-digital-products.json
+          test ! -f _site/generated/concrete-production-overlay.json
+          test ! -f _site/generated/source-units.jsonl
+          test ! -f _site/generated/verse-corpus.jsonl
+          test ! -f _site/generated/CATALOG.md
+          test ! -f _site/generated/certificates/certificate-0001.md
+          echo "Jekyll exclusion fixture checks passed."
+
+      - name: Test actual production artifact allowlist builder
+        env:
+          PYTHONPATH: .
+        run: python3 tests/public_pages_artifact_test.py
+
+      - name: Prove generated corpus remains immutable during sanitization
+        env:
+          PYTHONPATH: .
+        run: python3 tests/immutable_corpus_sanitization_test.py
