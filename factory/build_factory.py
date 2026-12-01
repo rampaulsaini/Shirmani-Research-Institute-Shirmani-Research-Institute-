@@ -87,6 +87,7 @@ def collect(source_meta):
             s=p.read_text(encoding="utf-8",errors="ignore")
             s=re.sub(r"<script[\s\S]*?</script>"," ",s,flags=re.I); s=re.sub(r"<style[\s\S]*?</style>"," ",s,flags=re.I)
             s=re.sub(r"<[^>]+>"," ",s); s=re.sub(r"https?://\S+"," ",s); s=re.sub(r"\s+"," ",s).strip()
+            s=sanitize_public_source_text(s)
             if len(s)>80:
                 rel=str(p.relative_to(WORK/repo_dir)); out.append({"repository":meta.get("repository",repo_dir),"branch":meta.get("default_branch"),"path":rel,"text":s[:12000],"source_type":classify_source(rel,s),"collected_at":stamp})
     return out
