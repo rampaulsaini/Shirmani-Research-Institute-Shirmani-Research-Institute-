@@ -92,3 +92,12 @@ The corresponding `factory/supreme_public_production_sync.py` copies the same `c
 **Risk:** this older `PRICE_APPROVED` flag is a separate and weaker activation path than the evidence-backed admission contract introduced in PR #3851. A product could potentially expose an amount-prefilled UPI intent if the source record is marked `PRICE_APPROVED`, without the order page itself checking the full buyer-need, rights, privacy, cost, payment-provider, support, delivery-test, and release-approval evidence set.
 
 **Required resolution:** reconcile or replace the legacy `PRICE_APPROVED` path so that `product-order.html`, `showroom.html`, the production overlay, and every order/payment CTA consume the same strict admission result. Until then, keep the generic product-order/payment route closed; do not infer that a unit test of the status flag authorizes real payment collection.
+
+
+### Follow-up PR status correction
+
+The earlier stacked buyer-entry PR #3853 was closed unmerged and explicitly superseded by [Draft PR #3857](https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/pull/3857). PR #3857 is based on the current PR #3851 catalogue-gate head (`76427a33eeb3b12cc8e7c434d159aa76815a9697`) rather than the older base snapshot. Its current head retires both direct legacy URLs with a noindex notice, removes their forms, draft prices, payment links, and contact CTAs, and updates smoke tests to reject those elements.
+
+At the time of this check, all five workflow runs associated with PR #3857 head `2549f551334777cb9d0c32126f76e3236e1ff4cc` completed successfully: Workflow Noise Audit — Read Only, Income Funnel Smoke Gate, Public Interface Smoke Check, Public Surface Security Layer, and Public link integrity. This remains source/CI evidence only; the PR is still draft, unmerged, and undeployed.
+
+The legacy `product-order.html` / `PRICE_APPROVED` bypass risk documented above is **not** shown as fixed by PR #3857 and remains a separate blocker.
