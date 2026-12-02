@@ -3,7 +3,7 @@ name: SHIRMANI Character V2 Continuous Audit
 on:
   # Hourly monitoring preserves 24/7 coverage without flooding Actions with a run every five minutes.
   schedule:
-    - cron: "17 * * * *"
+    - cron: '13 3 * * *'
   workflow_dispatch:
   pull_request:
     branches: [main]
