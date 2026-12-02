@@ -71,11 +71,9 @@ def _validated_manifest(root: Path) -> list[str]:
     allowed = manifest.get("allowed_files")
     if manifest.get("schema_version") != 1 or not isinstance(allowed, list):
         raise SystemExit("PUBLIC_ARTIFACT_FAIL: invalid publication manifest")
-    if tuple(allowed) != REQUIRED_ALLOWED_FILES:
-        raise SystemExit("PUBLIC_ARTIFACT_FAIL: manifest differs from the fixed three-file allowlist")
     for relative in allowed:
         if not isinstance(relative, str) or not relative:
-            raise SystemExit(f"PUBLIC_ARTIFACT_FAIL: non-canonical manifest path: {relative!r}")
+            raise SystemExit("PUBLIC_ARTIFACT_FAIL: manifest paths must be non-empty strings")
         path = PurePosixPath(relative)
         if (
             path.is_absolute()
@@ -84,6 +82,8 @@ def _validated_manifest(root: Path) -> list[str]:
             or "\\\\" in relative
         ):
             raise SystemExit(f"PUBLIC_ARTIFACT_FAIL: non-canonical manifest path: {relative!r}")
+    if tuple(allowed) != REQUIRED_ALLOWED_FILES:
+        raise SystemExit("PUBLIC_ARTIFACT_FAIL: manifest differs from the fixed three-file allowlist")
     return list(REQUIRED_ALLOWED_FILES)
 
 
