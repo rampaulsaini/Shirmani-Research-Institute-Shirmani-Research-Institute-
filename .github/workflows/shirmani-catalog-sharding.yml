@@ -1,8 +1,6 @@
 name: SHIRMANI 150K Catalogue Sharding
 
 on:
-  schedule:
-    - cron: "*/15 * * * *"
   workflow_dispatch:
   push:
     branches: [main]
