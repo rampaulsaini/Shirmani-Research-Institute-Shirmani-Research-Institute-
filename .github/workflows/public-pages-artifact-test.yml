@@ -1,0 +1,41 @@
+name: SHIRMANI Public Pages Artifact Tests
+
+on:
+  push:
+    branches:
+      - migration/strict-pages-artifact-canonical-2026-12-01
+    paths:
+      - "factory/build_public_pages_artifact.py"
+      - "factory/public_pages_manifest.json"
+      - "tests/public_pages_artifact_test.py"
+      - ".github/workflows/public-pages-artifact-test.yml"
+  pull_request:
+    branches:
+      - migration/canonical-retirement-3858-3859-2026-12-01
+      - main
+    paths:
+      - "factory/build_public_pages_artifact.py"
+      - "factory/public_pages_manifest.json"
+      - "tests/public_pages_artifact_test.py"
+      - ".github/workflows/public-pages-artifact-test.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: public-pages-artifact-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  artifact-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Run strict publication allowlist regression tests
+        env:
+          PYTHONPATH: .
+        run: python3 tests/public_pages_artifact_test.py
