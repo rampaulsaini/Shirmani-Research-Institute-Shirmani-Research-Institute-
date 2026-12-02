@@ -16,10 +16,6 @@ on:
         required: false
         default: "0"
         type: string
-  schedule:
-    # Continuous resumable execution: every 5 minutes.
-    - cron: "*/5 * * * *"
-
 permissions:
   contents: write
   pull-requests: write
