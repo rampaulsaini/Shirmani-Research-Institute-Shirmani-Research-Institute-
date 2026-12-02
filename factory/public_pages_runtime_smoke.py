@@ -72,7 +72,7 @@ try:
 except (UnicodeDecodeError, json.JSONDecodeError) as exc:
     raise SystemExit(f"PAGES_RUNTIME_SMOKE_FAIL: public catalogue JSON invalid: {exc}")
 offers = feed.get("offers") if isinstance(feed, dict) else None
-if feed.get("offer_count") != 1 or not isinstance(offers, list) or len(offers) != 1:
+if not isinstance(feed, dict) or feed.get("offer_count") != 1 or not isinstance(offers, list) or len(offers) != 1:
     raise SystemExit("PAGES_RUNTIME_SMOKE_FAIL: public catalogue must contain exactly one pilot enquiry")
 offer = offers[0]
 if (
