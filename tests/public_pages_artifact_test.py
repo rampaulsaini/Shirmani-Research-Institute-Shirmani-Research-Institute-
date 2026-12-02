@@ -88,11 +88,8 @@ def main() -> None:
         root = Path(tmp)
         make_fixture(root)
         (root / "linked.html").write_text("do not copy through symlink", encoding="utf-8")
-        (root / "alias.html").symlink_to(root / "linked.html")
-        manifest = root / "factory" / "public_pages_manifest.json"
-        payload = json.loads(manifest.read_text(encoding="utf-8"))
-        payload["allowed_files"] = ["alias.html", "products.html", "generated/product-catalog-public.json"]
-        manifest.write_text(json.dumps(payload), encoding="utf-8")
+        (root / "index.html").unlink()
+        (root / "index.html").symlink_to(root / "linked.html")
         must_fail(root, "symlinked source path")
 
 
