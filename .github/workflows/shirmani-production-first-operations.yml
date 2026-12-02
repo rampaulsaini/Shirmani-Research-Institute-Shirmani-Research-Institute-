@@ -1,7 +1,5 @@
 name: SHIRMANI Production-First Operations Automission
 on:
-  schedule:
-    - cron: "*/10 * * * *"
   workflow_dispatch:
 concurrency:
   group: shirmani-production-first-operations

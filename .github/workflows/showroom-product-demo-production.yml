@@ -1,16 +1,6 @@
 name: SHIRMANI Product Demo Video Automission
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "*/15 * * * *"
-  push:
-    branches: [main]
-    paths:
-      - "generated/1000-digital-products.json"
-      - "product-demo.html"
-      - "scripts/build_product_demo_manifest.py"
-      - ".github/workflows/showroom-product-demo-production.yml"
-
 permissions:
   contents: write
   pull-requests: write
