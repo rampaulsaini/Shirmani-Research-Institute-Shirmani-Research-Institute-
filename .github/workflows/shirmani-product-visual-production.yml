@@ -2,14 +2,6 @@ name: SHIRMANI Supreme Product Visual Production
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - "factory/product_visual_materializer.py"
-      - "generated/concrete-production-overlay.json"
-      - "generated/1000-digital-products.json"
-      - ".github/workflows/shirmani-product-visual-production.yml"
-
 permissions:
   contents: write
   pull-requests: write
