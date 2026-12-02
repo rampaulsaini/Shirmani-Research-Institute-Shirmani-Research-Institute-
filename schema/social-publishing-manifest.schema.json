@@ -294,7 +294,7 @@
       "const": "factory/product-catalog.json"
     },
     "catalog_product_status": {
-      "const": "SOURCE_RECORD_ADDED_AS_DEMO_PROPOSED"
+      "const": "HIDDEN_FROM_PUBLIC_CATALOG_UNVERIFIED"
     }
   }
 }
