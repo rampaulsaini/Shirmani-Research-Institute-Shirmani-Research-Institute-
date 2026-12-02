@@ -95,6 +95,44 @@ def main() -> None:
         manifest.write_text(json.dumps(payload), encoding="utf-8")
         must_fail(root, "symlinked source path")
 
+
+    # The manifest is not allowed to widen the reviewed publication boundary.
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        make_fixture(root)
+        manifest = root / "factory" / "public_pages_manifest.json"
+        payload = json.loads(manifest.read_text(encoding="utf-8"))
+        payload["allowed_files"].append("generated/research-paper-draft-001.md")
+        manifest.write_text(json.dumps(payload), encoding="utf-8")
+        must_fail(root, "fixed three-file allowlist")
+
+    # No catalogue item can publish until an explicit evidence/approval gate exists.
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        make_fixture(root)
+        feed = root / "generated" / "product-catalog-public.json"
+        payload = json.loads(feed.read_text(encoding="utf-8"))
+        payload["offer_count"] = 1
+        payload["admission_status"] = "APPROVED"
+        payload["offers"] = [{"id": "unverified"}]
+        feed.write_text(json.dumps(payload), encoding="utf-8")
+        must_fail(root, "no offer may publish")
+
+    # Buyer pages must remain inert: no active embeds, forms, event handlers or remote CSS.
+    for unsafe_html in (
+        '<script>alert(1)</script>',
+        '<form action="/collect"><input></form>',
+        '<iframe src="https://example.invalid"></iframe>',
+        '<a onclick="alert(1)" href="index.html">click</a>',
+        '<meta http-equiv="refresh" content="0;url=https://example.invalid">',
+        '<style>body{background:url(https://example.invalid/x)}</style>',
+    ):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            make_fixture(root)
+            (root / "index.html").write_text(unsafe_html, encoding="utf-8")
+            must_fail(root, "forbidden" if any(x in unsafe_html for x in ("script", "form", "iframe", "onclick")) else "forbidden" if "refresh" in unsafe_html else "remote CSS")
+
     print("PUBLIC_PAGES_ARTIFACT_TEST: PASS")
 
 
