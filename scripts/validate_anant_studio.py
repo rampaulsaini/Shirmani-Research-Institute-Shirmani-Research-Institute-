@@ -6,6 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "factory" / "product-catalog.json"
+PUBLIC_CATALOG = ROOT / "generated" / "product-catalog-public.json"
 MANIFEST = ROOT / "config" / "social-publishing-manifest.json"
 SOCIAL_ACCOUNTS = ROOT / "config" / "social-accounts.json"
 SCHEMA = ROOT / "schema" / "social-publishing-manifest.schema.json"
@@ -23,6 +24,7 @@ def load(path: Path):
 
 def main() -> None:
     catalog = load(CATALOG)
+    public_catalog = load(PUBLIC_CATALOG)
     manifest = load(MANIFEST)
     social_directory = load(SOCIAL_ACCOUNTS).get("accounts", [])
     schema = load(SCHEMA)
@@ -42,23 +44,23 @@ def main() -> None:
         if isinstance(offer, dict)
     ]
     matches = [offer for offer in offers if offer.get("id") == STUDIO_ID]
+    public_matches = [offer for offer in public_catalog.get("offers", []) if isinstance(offer, dict) and offer.get("id") == STUDIO_ID]
     errors = []
-    if len(matches) != 1:
-        errors.append(f"expected exactly one {STUDIO_ID} catalog offer; found {len(matches)}")
+    if matches:
+        errors.append(f"{STUDIO_ID} must remain preproduction-only and absent from the saleable factory catalogue")
+    if public_matches:
+        errors.append(f"{STUDIO_ID} must not appear in the public sale catalogue")
     if manifest.get("studio", {}).get("product_id") != STUDIO_ID:
         errors.append("manifest studio.product_id does not match the canonical catalog ID")
     if manifest.get("catalog_source_path") != "factory/product-catalog.json":
         errors.append("manifest must point to factory/product-catalog.json")
-    if matches:
-        offer = matches[0]
-        if offer.get("delivery") != "creative-service":
-            errors.append("Studio must remain a creative-service until a real digital deliverable exists")
-        if offer.get("asset_evidence") != "NOT_IN_REPOSITORY":
-            errors.append("missing Studio media must not be represented as verified")
-        if offer.get("release_status") != "DEMO_PROPOSED":
-            errors.append("Studio release status must remain DEMO_PROPOSED")
-        if offer.get("voice_status") != "ORIGINAL_USER_AUDIO_REQUIRED":
-            errors.append("voice must remain pending until original authorised audio exists")
+    studio = manifest.get("studio", {})
+    if studio.get("release_status") != "DEMO_PROPOSED":
+        errors.append("Studio release status must remain DEMO_PROPOSED")
+    if studio.get("voice_status") != "ORIGINAL_USER_AUDIO_REQUIRED":
+        errors.append("voice must remain pending until original authorised audio exists")
+    if studio.get("pricing", {}).get("premium") != "Paid dialogue service; price and delivery terms to be approved":
+        errors.append("Studio premium pricing must remain unapproved until a written commercial agreement exists")
     publishing = manifest.get("publishing", {})
     if publishing.get("mode") != "DRY_RUN" or publishing.get("live_publish_enabled") is not False:
         errors.append("live publishing must remain disabled")
@@ -93,7 +95,8 @@ def main() -> None:
             print("FAIL:", error)
         raise SystemExit(1)
     print("PASS: Anant Studio catalog and publishing manifest are consistent.")
-    print("PASS: Studio media/voice evidence remains unverified until real assets are supplied.")
+    print("PASS: Anant Studio remains preproduction-only and absent from saleable/public catalogues.")
+    print("PASS: Studio media/voice evidence and premium price remain unapproved until real assets and written terms exist.")
     print("PASS: 20 link records match the source directory; social permissions remain pending and the store is correctly excluded.")
     print("PASS: payment status remains NO_PAYMENT_CLAIMED.")
 

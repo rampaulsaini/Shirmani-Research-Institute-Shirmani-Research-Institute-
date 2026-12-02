@@ -77,18 +77,22 @@ def main() -> int:
         if phrase.casefold() not in offer_text.casefold() and phrase.casefold() not in offer_source.casefold():
             errors.append(f"Sales desk is missing clear offer/truth-boundary text: {phrase}")
 
-    # Keep a single canonical offer section so mobile visitors do not see duplicate prices/CTAs.
-    if "<h2>Service menu</h2>" in sales_desk_source:
-        errors.append("Legacy sales desk repeats the starter offers in a second service-menu section")
-    starter_section = offer_source.split("<h2>Starter offers</h2>", 1)
-    if len(starter_section) != 2:
-        errors.append("Canonical first-client offer is missing the starter-offers section")
+    # The public commercial entry is one enquiry-only pilot, not a multi-package menu.
+    if "<h2>Starter offers</h2>" in offer_source:
+        errors.append("Canonical pilot page must not expose the retired multi-package starter menu")
+    if "SRI-SVC-001" not in offer_source or "₹999" not in offer_source:
+        errors.append("Canonical pilot page must identify the single SRI-SVC-001 ₹999 proposed enquiry")
+    if "₹1,999" in offer_source or "₹2,999" in offer_source:
+        errors.append("Canonical pilot page still exposes an unapproved additional package")
+    pilot_section = offer_source.split("<h2>One pilot offer</h2>", 1)
+    if len(pilot_section) != 2:
+        errors.append("Canonical page must contain the single pilot-offer section")
     else:
-        starter_cards = starter_section[1].split("<h2>Prepare a client enquiry</h2>", 1)[0]
-        if starter_cards.count('<article class="offer">') != 3:
-            errors.append("Canonical first-client offer must expose exactly three priced starter offers")
-    if sales_desk_source.count("data-offer=") != 3:
-        errors.append("Legacy sales desk must retain exactly three canonical priced offer actions")
+        pilot_card_region = pilot_section[1].split("</section>", 1)[0]
+        if pilot_card_region.count('<article class="offer">') != 1:
+            errors.append("Canonical pilot section must contain exactly one service offer")
+    if "₹1,999" in (ROOT / "products.html").read_text(encoding="utf-8") or "₹2,999" in (ROOT / "products.html").read_text(encoding="utf-8"):
+        errors.append("Public products page must not expose unapproved additional packages")
 
     offer_urls = offer.links
     if not any(urlsplit(link).scheme == "mailto" for link in offer_urls):
@@ -169,7 +173,7 @@ def main() -> int:
         errors.append("Canonical offer must disclose that the static page does not process payments")
 
     enquiry_text = " ".join(enquiry.text)
-    for phrase in ("₹999", "₹1,999", "₹2,999", "WhatsApp", "लिखित", "भुगतान"):
+    for phrase in ("WhatsApp", "लिखित", "भुगतान"):
         if phrase.casefold() not in enquiry_text.casefold() and phrase.casefold() not in enquiry_source.casefold():
             errors.append(f"Enquiry page is missing service/pricing/process text: {phrase}")
     if "mailto:" not in enquiry_source or "wa.me/" not in enquiry_source:
@@ -190,7 +194,7 @@ def main() -> int:
         return 1
 
     print("INCOME FUNNEL SMOKE CHECK: PASS")
-    print("Canonical entry, public showroom, priced starter offer, email/WhatsApp enquiry routes, CSV tracker backup, and no-false-sale disclosures are present.")
+    print("Canonical entry, one scoped pilot enquiry, email/WhatsApp draft routes, CSV tracker backup, and no-false-sale disclosures are present.")
     print("This source-level gate does not verify live message delivery, customer acceptance, dispatch, payment, or deployed Pages output.")
     return 0
 
