@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Owner-only SRI service operations and one-time customer delivery acceptance.">
+<meta name="shirmani-api-base" content="https://shirmani-social-api-node.onrender.com">
+<title>SRI Service Operations Desk</title>
+<style>
+:root{color-scheme:dark;--bg:#07111d;--panel:#102238;--line:#35516d;--gold:#f0cf70;--cyan:#83e6f1;--text:#f5f7fb;--muted:#bdcad8;--ok:#8fe0ac;--warn:#ffd27a;--bad:#ff9c9c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#1b3550,var(--bg) 65%);color:var(--text);font:15px/1.6 system-ui,"Noto Sans Devanagari",sans-serif}
+main{max-width:1100px;margin:auto;padding:18px}.panel{background:#102238f2;border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
+h1,h2,h3{color:var(--gold)}h1{font-size:clamp(1.8rem,5vw,2.8rem)}p,.muted,small{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.card{background:#081827;border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}
+label{display:block;font-weight:700;margin:9px 0 4px}input,select,textarea{width:100%;padding:10px;border:1px solid #49647d;border-radius:8px;background:#071522;color:var(--text);font:inherit}
+textarea{min-height:75px}button{border:0;border-radius:8px;padding:10px 13px;margin:6px 6px 0 0;background:var(--gold);color:#15202b;font-weight:850;cursor:pointer}
+button.secondary{background:#19334b;color:var(--cyan);border:1px solid #45637d}button:disabled{opacity:.45;cursor:not-allowed}
+.notice{border-left:4px solid var(--warn);background:#1c2a39;padding:12px}.status{padding:10px;border-radius:8px;background:#071522;white-space:pre-wrap;overflow-wrap:anywhere}.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}
+.hidden{display:none!important}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#071522;padding:10px;border-radius:8px}
+@media(max-width:600px){main{padding:10px}.panel{padding:13px}}
+</style>
+</head>
+<body><main>
+<header class="panel">
+<div class="muted">SHIRMANI RESEARCH INSTITUTE · PRIVATE OPERATIONS</div>
+<h1>Service Operations Desk</h1>
+<p>Enquiry → written scope/acceptance → service order → payment evidence → bank-match review → delivery → customer acceptance.</p>
+<div id="runtimeStatus" class="status">Production readiness जाँची जा रही है…</div>
+</header>
+
+<section class="panel" id="customerAcceptance">
+<h2>ग्राहक: डिलीवरी स्वीकार करें</h2>
+<p>यदि SRI ने आपको निजी रूप से एक one-time acceptance token दिया है, तो उसे यहाँ दर्ज करें। Token URL में न डालें। यह token possession दर्ज करता है; कानूनी पहचान सत्यापित नहीं करता।</p>
+<form id="acceptForm">
+<label for="acceptToken">One-time token</label>
+<input id="acceptToken" autocomplete="off" spellcheck="false" required minlength="40" maxlength="60" placeholder="SRI से निजी रूप से मिला token">
+<label><input id="acceptConfirm" type="checkbox" required style="width:auto"> मैंने डिलीवरी प्राप्त की है और उसे स्वीकार करता/करती हूँ।</label>
+<button type="submit">डिलीवरी स्वीकार करें</button>
+</form>
+<div id="acceptResult" class="status" aria-live="polite">Token 72 घंटे में समाप्त हो सकता है और एक बार ही उपयोग किया जा सकता है।</div>
+</section>
+
+<section class="panel">
+<h2>संस्थान का Owner Desk</h2>
+<p class="notice">यह पृष्ठ केवल owner-authorized account के लिए है। Access token केवल इस पृष्ठ की memory में रहता है और refresh/close पर मिट जाता है। कभी भी password, OTP, UPI PIN या bank login यहाँ दर्ज न करें।</p>
+<form id="loginForm" class="grid">
+<div><label for="ownerEmail">Owner email</label><input id="ownerEmail" type="email" autocomplete="username" required></div>
+<div><label for="ownerPassword">Password</label><input id="ownerPassword" type="password" autocomplete="current-password" required minlength="12"></div>
+<div style="align-self:end"><button type="submit">Secure login</button></div>
+</form>
+<div class="row"><div id="ownerStatus" class="status" style="flex:1">Owner login आवश्यक है।</div><div><button id="refresh" class="secondary" disabled>Refresh</button><button id="logout" class="secondary" disabled>Logout</button></div></div>
+</section>
+
+<section class="panel hidden" id="inboxPanel">
+<div class="row"><h2>Consent-based enquiries</h2><span id="enquiryCount" class="muted">0</span></div>
+<div id="enquiries"><p class="muted">Login के बाद enquiries दिखाई देंगी।</p></div>
+</section>
+
+<section class="panel hidden" id="ordersPanel">
+<div class="row"><h2>Guest service orders</h2><span id="orderCount" class="muted">0</span></div>
+<div id="orders"><p class="muted">अभी कोई order प्रदर्शित नहीं है।</p></div>
+</section>
+
+<section class="panel">
+<h2>महत्वपूर्ण production सीमाएँ</h2>
+<ul>
+<li>यह पृष्ठ ग्राहक दस्तावेज़ upload या सुरक्षित storage नहीं करता। API में private:// locator दर्ज होना, उस दस्तावेज़ के अस्तित्व या privacy का प्रमाण नहीं है। वास्तविक customer evidence के लिए approved private storage और access tests पहले आवश्यक हैं।</li>
+<li>Payment verification तभी करें जब अपने bank statement में वास्तविक credit का मिलान स्वयं कर लिया हो। यह owner-attested bank match है, स्वतंत्र audit या payment-provider verification नहीं।</li>
+<li>कोई email, SMS या WhatsApp संदेश यह पृष्ठ स्वतः नहीं भेजता। Acceptance token को केवल सुरक्षित निजी माध्यम से साझा करें।</li>
+<li>Production में वास्तविक customer data का उपयोग तभी करें जब API deployment, database migrations, owner access, private evidence storage और backup/restore जाँचे जा चुके हों।</li>
+</ul>
+</section>
+<footer class="muted">SRI · Evidence before status · No automatic payment, message or customer claim.</footer>
+</main>
+<script>
+(function(){
+"use strict";
+const API=(document.querySelector('meta[name="shirmani-api-base"]')||{}).content||"";
+let accessToken="",guestLifecycleReady=false;
+const $=id=>document.getElementById(id);
+const safe=value=>String(value==null?"":value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+function show(id,message,kind){const el=$(id);el.textContent=message;el.className="status "+(kind||"");}
+async function call(path,options){
+ const opts=options||{};opts.headers=Object.assign({"Content-Type":"application/json"},opts.headers||{});
+ if(accessToken)opts.headers.Authorization="Bearer "+accessToken;
+ const response=await fetch(API+path,opts);
+ const data=await response.json().catch(()=>({}));
+ if(!response.ok)throw new Error(data.message||data.error||("HTTP "+response.status));
+ return data;
+}
+async function checkRuntime(){
+ try{
+  const ready=await fetch(API+"/api/ready",{cache:"no-store"});
+  const r=await ready.json().catch(()=>({}));
+  const statusResponse=await fetch(API+"/api/status",{cache:"no-store"});
+  const s=await statusResponse.json().catch(()=>({}));
+  const guestReady=s.tables&&s.tables.guest_service_orders==="READY"&&s.tables.guest_service_payment_proofs==="READY";
+  guestLifecycleReady=Boolean(ready.ok&&guestReady);
+  const lines=["API readiness: "+(r.ready?"READY":"BLOCKED"),"Database: "+((r.checks&&r.checks.database)||s.database||"UNKNOWN"),"Guest order tables: "+(guestReady?"READY":"NOT READY / NOT DEPLOYED"),"Payment provider webhook: NOT CONFIGURED"];
+  if(!guestReady)lines.push("Owner order actions disabled until guest-service migrations 005–006 are deployed.");
+  show("runtimeStatus",lines.join("\n"),guestReady?"ok":"warn");
+  return guestLifecycleReady;
+ }catch(e){show("runtimeStatus","API उपलब्धता सत्यापित नहीं हुई: "+e.message+"\nProduction order actions को अभी उपयोग न करें।","bad");return false;}
+}
+function evidenceRef(value){return /^private:\/\/[A-Za-z0-9/_-]{1,960}$/.test(String(value||"").trim());}
+function renderEnquiries(items){
+ $("enquiryCount").textContent=items.length+" enquiries";
+ const root=$("enquiries");root.innerHTML="";
+ if(!items.length){root.textContent="कोई enquiry उपलब्ध नहीं।";return;}
+ items.forEach(item=>{
+  const card=document.createElement("article");card.className="card";
+  card.innerHTML="<h3>"+safe(item.service)+" · "+safe(item.status)+"</h3>"+
+   "<p><b>"+safe(item.name)+"</b> · "+safe(item.email||item.phone||"No contact")+"</p>"+
+   "<p>"+safe(item.language)+" · "+safe(item.topic)+"</p>"+
+   "<p>"+safe(item.goal||"")+"</p><p class='muted'>Enquiry ID: "+safe(item.id)+" · "+safe(item.created_at)+"</p>"+
+   "<form class='convert grid' data-id='"+safe(item.id)+"'>"+
+   "<div><label>Agreed scope</label><textarea name='scope' required maxlength='5000' placeholder='Exact deliverable and exclusions'></textarea></div>"+
+   "<div><label>Final amount (₹)</label><input name='amount' type='number' min='1' step='0.01' required></div>"+
+   "<div><label>Deadline</label><input name='deadline' required maxlength='160' placeholder='Agreed date / working days'></div>"+
+   "<div><label>Revision limit</label><input name='revisions' type='number' min='0' max='10' step='1' value='1' required></div>"+
+   "<div><label>Private written-acceptance reference</label><input name='acceptance' required placeholder='private://...'></div>"+
+   "<div><label><input name='evidenceConfirmed' type='checkbox' required style='width:auto'> I confirm this reference already points to an actual private, access-controlled written acceptance record.</label></div>"+
+   "<div><button type='submit'>Create accepted service order</button></div></form>"+
+   "<p class='muted'>This creates an order only after written customer acceptance exists. It does not send a quote or message.</p>";
+  root.appendChild(card);
+  if(!guestLifecycleReady)card.querySelectorAll("form.convert input,form.convert textarea,form.convert button").forEach(el=>el.disabled=true);
+ });
+ root.querySelectorAll("form.convert").forEach(form=>form.addEventListener("submit",async e=>{
+  e.preventDefault();if(!guestLifecycleReady){show("ownerStatus","Guest service-order migrations अभी production API में उपलब्ध नहीं हैं।","warn");return;}const data=new FormData(form);const amount=Math.round(Number(data.get("amount"))*100);
+  if(!Number.isSafeInteger(amount)||amount<=0){show("ownerStatus","सही INR amount दर्ज करें।","bad");return;}
+  const ref=String(data.get("acceptance")||"").trim();
+  if(!evidenceRef(ref)||!data.get("evidenceConfirmed")){show("ownerStatus","वास्तविक private written-acceptance evidence की पुष्टि आवश्यक है।","bad");return;}
+  try{
+   const result=await call("/api/owner/enquiries/"+encodeURIComponent(form.dataset.id)+"/convert-to-service-order",{method:"POST",body:JSON.stringify({scope:String(data.get("scope")),amount_minor:amount,currency:"INR",deadline:String(data.get("deadline")),revision_limit:Number(data.get("revisions")),written_acceptance_reference:ref})});
+   show("ownerStatus","Service order दर्ज: "+result.id+" · स्थिति: "+result.status,"ok");await refreshAll();
+  }catch(err){show("ownerStatus","Order नहीं बना: "+err.message,"bad");}
+ }));
+}
+function renderOrders(items){
+ $("orderCount").textContent=items.length+" orders";
+ const root=$("orders");root.innerHTML="";
+ if(!items.length){root.textContent="अभी कोई guest service order नहीं।";return;}
+ items.forEach(item=>{
+  const card=document.createElement("article");card.className="card";
+  const amount=(Number(item.amount_minor||0)/100).toFixed(2);
+  let html="<h3>"+safe(item.service||"Service order")+" · "+safe(item.status)+"</h3>"+
+   "<p>"+safe(item.name)+" · "+safe(item.email||item.phone||"")+"</p>"+
+   "<p>₹"+safe(amount)+" · "+safe(item.currency)+" · Deadline: "+safe(item.deadline)+" · Revisions: "+safe(item.revision_limit)+"</p>"+
+   "<p class='muted'>Order ID: "+safe(item.id)+" · Payment: "+safe(item.payment_verification_status||"not recorded")+"</p>";
+  if(item.status==="awaiting_payment"&&!item.payment_proof_id){
+   html+="<form class='proof grid' data-id='"+safe(item.id)+"'><div><label>Payment / UPI reference</label><input name='payment' required maxlength='200'></div>"+
+    "<div><label>Private payment evidence reference</label><input name='evidence' required placeholder='private://...'></div>"+
+    "<div><label>Private customer-consent reference</label><input name='consentRef' required placeholder='private://...'></div>"+
+    "<div><label><input name='consent' type='checkbox' required style='width:auto'> Customer consent for recording this payment evidence is documented.</label></div>"+
+    "<div><button type='submit'>Record pending payment evidence</button></div></form>";
+  }else if(item.status==="awaiting_payment"&&item.payment_proof_id&&item.payment_verification_status==="pending"){
+   html+="<p class='warn'>Payment proof pending: "+safe(item.payment_proof_id)+"</p><button class='verify' data-id='"+safe(item.payment_proof_id)+"'>Confirm actual bank-credit match</button>";
+  }else if(item.status==="paid"){
+   html+="<form class='deliver grid' data-id='"+safe(item.id)+"'><div><label>Private delivery evidence reference</label><input name='delivery' required placeholder='private://...'></div><div><label><input name='confirm' type='checkbox' required style='width:auto'> I confirm the agreed deliverable was actually handed over and this reference is private.</label></div><div><button type='submit'>Record delivery</button></div></form>";
+  }else if(item.status==="delivered"){
+   html+="<button class='invite' data-id='"+safe(item.id)+"'>Create one-time customer acceptance token</button><p class='muted'>Token expires in 72 hours; share privately. It proves token possession, not identity.</p>";
+  }else if(item.status==="completed"){
+   html+="<p class='ok'>Customer acceptance token consumed and order completed.</p>";
+  }
+  card.innerHTML=html;root.appendChild(card);
+ });
+ root.querySelectorAll("form.proof").forEach(form=>form.addEventListener("submit",async e=>{
+  e.preventDefault();const d=new FormData(form),evidence=String(d.get("evidence")||"").trim(),consentRef=String(d.get("consentRef")||"").trim();
+  if(!evidenceRef(evidence)||!evidenceRef(consentRef)||!d.get("consent")){show("ownerStatus","Private evidence और customer consent reference आवश्यक हैं।","bad");return;}
+  try{const r=await call("/api/owner/service-orders/"+encodeURIComponent(form.dataset.id)+"/payment-proof",{method:"POST",body:JSON.stringify({payment_reference:String(d.get("payment")),evidence_reference:evidence,customer_consent_reference:consentRef,customer_consent:true})});show("ownerStatus","Payment evidence pending verification: "+r.id,"ok");await refreshAll();}
+  catch(err){show("ownerStatus","Payment evidence दर्ज नहीं हुआ: "+err.message,"bad");}
+ }));
+ root.querySelectorAll("button.verify").forEach(btn=>btn.addEventListener("click",async()=>{
+  if(!confirm("क्या आपने अपने bank statement में वास्तविक credit, exact amount और reference मिलाया है?"))return;
+  try{await call("/api/owner/service-payment-proofs/"+encodeURIComponent(btn.dataset.id)+"/verify",{method:"POST",body:JSON.stringify({confirm_bank_match:true})});show("ownerStatus","Owner-attested bank match दर्ज। यह independent audit नहीं है।","ok");await refreshAll();}
+  catch(err){show("ownerStatus","Verification नहीं हुई: "+err.message,"bad");}
+ }));
+ root.querySelectorAll("form.deliver").forEach(form=>form.addEventListener("submit",async e=>{
+  e.preventDefault();const d=new FormData(form),ref=String(d.get("delivery")||"").trim();
+  if(!evidenceRef(ref)||!d.get("confirm")){show("ownerStatus","वास्तविक delivery और private evidence reference की पुष्टि आवश्यक है।","bad");return;}
+  try{await call("/api/owner/service-orders/"+encodeURIComponent(form.dataset.id)+"/deliver",{method:"POST",body:JSON.stringify({delivery_reference:ref})});show("ownerStatus","Delivery दर्ज। अब customer acceptance token जारी करें।","ok");await refreshAll();}
+  catch(err){show("ownerStatus","Delivery दर्ज नहीं हुई: "+err.message,"bad");}
+ }));
+ root.querySelectorAll("button.invite").forEach(btn=>btn.addEventListener("click",async()=>{
+  try{
+   const r=await call("/api/owner/service-orders/"+encodeURIComponent(btn.dataset.id)+"/acceptance-invitations",{method:"POST",body:"{}"});
+   const acceptanceUrl=new URL("../service-order-acceptance.html",location.href).href;
+   const text="Customer acceptance page: "+acceptanceUrl+"\nOne-time token (send privately): "+r.token+"\nExpires: "+r.expires_at+"\nToken possession is not identity verification.";
+   show("ownerStatus",text,"ok");
+   const copy=document.createElement("button");copy.textContent="Copy invitation details";copy.className="secondary";copy.onclick=()=>navigator.clipboard.writeText(text).then(()=>show("ownerStatus","Invitation details copied. Share only through a private channel.","ok")).catch(()=>show("ownerStatus","Copy unavailable; select and copy the invitation details manually.","warn"));
+   btn.parentNode.appendChild(copy);
+  }catch(err){show("ownerStatus","Invitation नहीं बनी: "+err.message,"bad");}
+ }));
+}
+async function refreshAll(){
+ const ready=await checkRuntime();
+ const enquiries=await call("/v1/owner/enquiries?limit=100");
+ renderEnquiries(enquiries.items||[]);
+ if(ready){const orders=await call("/api/owner/service-orders?limit=100");renderOrders(orders.items||[]);}
+ else{$("orderCount").textContent="BLOCKED";$("orders").textContent="Guest service-order migrations और readiness checks सफल होने तक order/payment/delivery actions बंद हैं।";}
+}
+$("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();show("ownerStatus","Secure login…");
+ try{
+  const r=await call("/v1/auth/login",{method:"POST",body:JSON.stringify({email:$("ownerEmail").value.trim(),password:$("ownerPassword").value})});
+  accessToken=r.token;$("ownerPassword").value="";
+  $("loginForm").classList.add("hidden");$("inboxPanel").classList.remove("hidden");$("ordersPanel").classList.remove("hidden");
+  $("refresh").disabled=false;$("logout").disabled=false;
+  show("ownerStatus","Login सफल। Owner-only records लोड हो रहे हैं…","ok");await refreshAll();
+ }catch(err){accessToken="";show("ownerStatus","Login विफल: "+err.message,"bad");}
+});
+async function refreshClick(){try{await refreshAll();show("ownerStatus","Owner records refresh हो गए।","ok");}catch(err){show("ownerStatus","Records उपलब्ध नहीं: "+err.message,"bad");}}
+$("refresh").addEventListener("click",refreshClick);
+$("logout").addEventListener("click",()=>{
+ accessToken="";$("loginForm").classList.remove("hidden");$("inboxPanel").classList.add("hidden");$("ordersPanel").classList.add("hidden");
+ $("refresh").disabled=true;$("logout").disabled=true;show("ownerStatus","Logout हो गया। Token memory से मिटा दिया गया।");
+});
+$("acceptForm").addEventListener("submit",async e=>{
+ e.preventDefault();const token=$("acceptToken").value.trim();
+ const ready=await checkRuntime();if(!ready){show("acceptResult","यह acceptance service अभी production में उपलब्ध/ready नहीं है। SRI से संपर्क करें।","warn");return;}
+ if(!/^[A-Za-z0-9_-]{40,60}$/.test(token)||!$("acceptConfirm").checked){show("acceptResult","Valid token और स्पष्ट acceptance आवश्यक है।","bad");return;}
+ const button=$("acceptForm").querySelector("button");button.disabled=true;
+ try{
+  const r=await call("/api/service-order-acceptance",{method:"POST",body:JSON.stringify({token:token,accepted:true})});
+  $("acceptToken").value="";$("acceptConfirm").checked=false;
+  show("acceptResult","आपकी acceptance दर्ज हुई। Order: "+r.id+" · "+r.status+"\nयह one-time token possession की पुष्टि है, कानूनी पहचान की नहीं।","ok");
+ }catch(err){show("acceptResult","Acceptance दर्ज नहीं हुई: "+err.message,"bad");}
+ finally{button.disabled=false;}
+});
+checkRuntime();
+})();
+</script>
+</body></html>

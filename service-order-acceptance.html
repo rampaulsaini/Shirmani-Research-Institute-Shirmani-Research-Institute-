@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Submit a one-time SRI service delivery acceptance token.">
+<meta name="shirmani-api-base" content="https://shirmani-social-api-node.onrender.com">
+<title>SRI Customer Delivery Acceptance</title>
+<style>
+:root{color-scheme:dark;--bg:#081321;--panel:#132b43;--line:#3c5d78;--gold:#f2d17b;--text:#f5f7fb;--muted:#c1cedb;--ok:#91e5ad;--warn:#ffd37a;--bad:#ff9d9d}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#21415d,var(--bg) 65%);color:var(--text);font:16px/1.65 system-ui,"Noto Sans Devanagari",sans-serif;display:grid;place-items:center;padding:16px}
+main{width:min(100%,680px)}section{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,5vw,30px);box-shadow:0 18px 50px #0005}
+h1,h2{color:var(--gold)}label{display:block;margin:14px 0 6px;font-weight:700}input[type=text]{width:100%;padding:13px;border-radius:9px;border:1px solid #617b92;background:#071827;color:var(--text);font:inherit}
+input[type=checkbox]{width:auto;margin-right:8px}button{padding:12px 18px;border:0;border-radius:9px;background:var(--gold);color:#1b2733;font-weight:850;font:inherit;cursor:pointer;margin-top:15px}button:disabled{opacity:.5;cursor:not-allowed}
+.status{white-space:pre-wrap;overflow-wrap:anywhere;background:#071827;border-radius:9px;padding:12px;margin-top:14px;color:var(--muted)}.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}small,.muted{color:var(--muted)}
+</style>
+</head>
+<body><main><section>
+<div class="muted">SHIRMANI RESEARCH INSTITUTE</div>
+<h1>Customer Delivery Acceptance</h1>
+<p>यदि आपने SRI से सेवा प्राप्त कर ली है और SRI ने आपको निजी रूप से एक one-time acceptance token दिया है, तो token यहाँ दर्ज करें।</p>
+<div id="readiness" class="status">सेवा की उपलब्धता जाँची जा रही है…</div>
+<form id="acceptForm">
+<label for="token">One-time acceptance token</label>
+<input id="token" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" minlength="40" maxlength="60" required placeholder="Token यहाँ paste करें">
+<label><input id="accepted" type="checkbox" required> मैं पुष्टि करता/करती हूँ कि सहमत deliverable मुझे प्राप्त हुआ है और मैं उसे स्वीकार करता/करती हूँ।</label>
+<button id="submit" type="submit">Confirm delivery acceptance</button>
+</form>
+<div id="result" class="status" aria-live="polite">Token 72 घंटे में समाप्त हो सकता है और केवल एक बार उपयोग किया जा सकता है।</div>
+<p class="muted"><small>Privacy: यह पृष्ठ नाम, ईमेल, फोन, दस्तावेज़ या भुगतान जानकारी नहीं माँगता। Token URL में नहीं भेजा जाता; वह केवल सुरक्षित POST request body में भेजा जाता है। Token possession दर्ज होना कानूनी पहचान का स्वतंत्र सत्यापन नहीं है।</small></p>
+</section></main>
+<script>
+(function(){
+"use strict";
+const API=(document.querySelector('meta[name="shirmani-api-base"]')||{}).content||"";
+const $=id=>document.getElementById(id);
+let ready=false;
+function show(id,text,kind){const el=$(id);el.textContent=text;el.className="status "+(kind||"");}
+async function check(){
+ try{
+  const [rResponse,sResponse]=await Promise.all([
+   fetch(API+"/api/ready",{cache:"no-store"}),
+   fetch(API+"/api/status",{cache:"no-store"})
+  ]);
+  const r=await rResponse.json().catch(()=>({}));
+  const s=await sResponse.json().catch(()=>({}));
+  const tables=s.tables||{};
+  ready=Boolean(rResponse.ok&&sResponse.ok&&r.ready===true&&tables.guest_service_orders==="READY"&&tables.guest_service_payment_proofs==="READY");
+  show("readiness",ready?"SRI acceptance service is ready.":"SRI acceptance service is not currently available. Do not submit a token until SRI confirms readiness.",ready?"ok":"warn");
+ }catch(error){ready=false;show("readiness","Service availability could not be verified: "+error.message,"bad");}
+}
+$("acceptForm").addEventListener("submit",async event=>{
+ event.preventDefault();
+ if(!ready){await check();if(!ready){show("result","अभी acceptance दर्ज नहीं की जा सकती। कृपया SRI से पुष्टि करें।","warn");return;}}
+ const token=$("token").value.trim();
+ if(!/^[A-Za-z0-9_-]{40,60}$/.test(token)||!$("accepted").checked){show("result","Valid token और स्पष्ट acceptance आवश्यक हैं।","bad");return;}
+ $("submit").disabled=true;
+ try{
+  const response=await fetch(API+"/api/service-order-acceptance",{
+   method:"POST",headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({token:token,accepted:true})
+  });
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(data.error||"HTTP "+response.status);
+  $("token").value="";$("accepted").checked=false;
+  show("result","आपकी delivery acceptance दर्ज हो गई। Order: "+data.id+" · Status: "+data.status+"\nयह one-time token possession की पुष्टि है, कानूनी पहचान की नहीं।","ok");
+ }catch(error){show("result","Acceptance दर्ज नहीं हुई: "+error.message,"bad");}
+ finally{$("submit").disabled=false;}
+});
+check();
+})();
+</script>
+</body></html>
