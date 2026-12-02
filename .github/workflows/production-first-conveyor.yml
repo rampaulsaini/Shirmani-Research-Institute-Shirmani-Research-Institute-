@@ -1,8 +1,6 @@
 name: SHIRMANI Production-First Conveyor
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "*/5 * * * *"
 permissions:
   contents: write
   pull-requests: write
