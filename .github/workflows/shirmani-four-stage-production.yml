@@ -1,7 +1,5 @@
 name: SHIRMANI Four-Stage Production — Institute Factory QC Showroom
 on:
-  schedule:
-    - cron: "*/5 * * * *"
   workflow_dispatch:
     inputs:
       force_refresh:
