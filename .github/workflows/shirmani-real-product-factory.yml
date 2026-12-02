@@ -8,11 +8,7 @@ on:
       - "factory/product_visual_identity_factory.py"
       - "factory/vip_screenshot_factory.py"
       - "factory/production_dashboard.py"
-      - ".github/workflows/shirmani-real-product-factory.yml"
-  schedule:
-    - cron: "*/5 * * * *"
-    - cron: "17 * * * *"
-  workflow_dispatch:
+      - ".github/workflows/shirmani-real-product-factory.yml"  workflow_dispatch:
 permissions:
   actions: read
   contents: write
