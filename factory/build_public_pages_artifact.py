@@ -74,14 +74,14 @@ def _validated_manifest(root: Path) -> list[str]:
     if tuple(allowed) != REQUIRED_ALLOWED_FILES:
         raise SystemExit("PUBLIC_ARTIFACT_FAIL: manifest differs from the fixed three-file allowlist")
     for relative in allowed:
+        if not isinstance(relative, str) or not relative:
+            raise SystemExit(f"PUBLIC_ARTIFACT_FAIL: non-canonical manifest path: {relative!r}")
         path = PurePosixPath(relative)
         if (
-            not isinstance(relative, str)
-            or not relative
-            or path.is_absolute()
+            path.is_absolute()
             or relative != path.as_posix()
             or any(part in ("", ".", "..") for part in path.parts)
-            or "\\" in relative
+            or "\\\\" in relative
         ):
             raise SystemExit(f"PUBLIC_ARTIFACT_FAIL: non-canonical manifest path: {relative!r}")
     return list(REQUIRED_ALLOWED_FILES)
