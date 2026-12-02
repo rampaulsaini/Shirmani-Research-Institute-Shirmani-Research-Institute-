@@ -1,7 +1,5 @@
 name: SHIRMANI Real Product Catalog Production
 on:
-  schedule:
-    - cron: "*/10 * * * *"
   workflow_dispatch:
   push:
     branches: [main]
