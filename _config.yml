@@ -1,0 +1,22 @@
+# Keep internal generated research drafts and source corpora out of the GitHub Pages build.
+exclude:
+  - .bundle
+  - .jekyll-cache
+  - .sass-cache
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor/bundle
+  - vendor/cache
+  - vendor/gems
+  - vendor/ruby
+  - generated/book-*.md
+  - generated/research-paper-draft-*.md
+  - generated/source-units.jsonl
+  - generated/verse-corpus.jsonl
+  - generated/audio-prompts.jsonl
+  - generated/PRODUCT-PRODUCTION-QUEUE.jsonl
+  - generated/CATALOG.md
+  - generated/1000-digital-products.json
+  - generated/concrete-production-overlay.json
+  - generated/certificates/*.md
