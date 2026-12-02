@@ -1,9 +1,16 @@
 name: SHIRMANI Public Route Guard — No Deployment
-
 on:
   push:
     branches:
       - main
+  pull_request:
+    paths:
+      - "index.html"
+      - "products.html"
+      - "first-paid-pilot-offer.html"
+      - "generated/product-catalog-public.json"
+      - "factory/public_pages_manifest.json"
+      - "factory/build_public_pages_artifact.py"
   workflow_dispatch:
 
 permissions:
@@ -14,18 +21,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout the triggering commit
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
-      - name: Check public entry routes exist
+      - name: Validate only the approved public buyer routes
         run: |
           set -euo pipefail
-          test -s showroom/public-product-showroom.html
-          test -s showroom-public.html
-          test -s showroom-public-interface.html
-          test -s writing-research-enquiry.html
-          test -s global-customer-operations.html
-          grep -q 'href="global-customer-operations.html"' supreme-clean-showroom.html
-          echo "Public showroom, customer operations and writing/research entry files exist in the Pages artifact source."
-
-      - name: Confirm canonical publisher owns deployment
-        run: echo "Route guard only; public-production-automission.yml is the sole Pages publisher."
+          test -s index.html
+          test -s products.html
+          test -s first-paid-pilot-offer.html
+          test -s generated/product-catalog-public.json
+          test -s factory/public_pages_manifest.json
+          test -s factory/build_public_pages_artifact.py
+          python3 factory/product_catalog_materializer.py
+          python3 factory/build_public_pages_artifact.py
+          echo "Route guard passed: only the fixed four-file public Pages artifact is eligible for deployment."
