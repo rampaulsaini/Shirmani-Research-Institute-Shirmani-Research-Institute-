@@ -6,10 +6,7 @@ on:
     paths:
       - 'factory/continuous_product_factory.py'
       - 'generated/continuous-production-state.json'
-      - 'products/continuous/**'
-  schedule:
-    - cron: '7,12,17,22,27,32,37,42,47,52,57 * * * *'
-  workflow_dispatch:
+      - 'products/continuous/**'  workflow_dispatch:
 
 concurrency:
   group: shirmani-continuous-product-production
