@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Regression checks for the canonical public customer-to-income path.
+"""Fail-closed checks for the only approved public buyer path.
 
-Run from the repository root: python3 tests/income_funnel_smoke.py
-This checks repository source only; it does not prove Pages deployment, message
-delivery, customer agreement, dispatch, payment, or revenue.
+This checks repository source only; it does not prove deployment, buyer demand,
+message delivery, payment settlement, fulfilment, or customer acceptance.
 """
 from __future__ import annotations
 
+import json
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -30,138 +30,111 @@ class LinksAndText(HTMLParser):
         self.text.append(data)
 
 
-def load(relative: str) -> tuple[str, LinksAndText]:
+def read(relative: str) -> str:
     path = ROOT / relative
     if not path.is_file():
-        raise AssertionError(f"Missing required income-funnel page: {relative}")
-    source = path.read_text(encoding="utf-8")
-    parser = LinksAndText()
-    parser.feed(source)
-    parser.close()
-    return source, parser
-
-
-def require(condition: bool, message: str) -> None:
-    if not condition:
-        raise AssertionError(message)
+        raise AssertionError(f"Missing required file: {relative}")
+    return path.read_text(encoding="utf-8")
 
 
 def main() -> int:
     errors: list[str] = []
-
     try:
-        index_source, index = load("index.html")
-        catalog_source, catalog = load("products.html")
-        offer_source, offer = load("first-paid-pilot-offer.html")
-        sales_desk_source, sales_desk = load("showroom/global-product-sales-desk.html")
-        enquiry_source, enquiry = load("writing-research-enquiry.html")
-        showroom_source, showroom = load("showroom-public-interface.html")
-        income_source, _ = load("income-action-center.html")
-        outreach_source, outreach = load("global-client-outreach-workbench.html")
-        pipeline_source, _ = load("income-client-pipeline.html")
-        showroom_pipeline_source, _ = load("showroom/income-first-client-pipeline.html")
-        order_source, order = load("product-order.html")
-    except (AssertionError, OSError, UnicodeError) as exc:
+        index_source = read("index.html")
+        catalogue_source = read("products.html")
+        feed = json.loads(read("generated/product-catalog-public.json"))
+    except (OSError, UnicodeError, json.JSONDecodeError, AssertionError) as exc:
         print(f"INCOME FUNNEL SMOKE CHECK: FAILED\n- {exc}")
         return 1
 
-    # The buyer front door now exposes only the fail-closed product catalogue.
-    index_routes = [urlsplit(link).path for link in index.links]
-    if index_routes != ["products.html"]:
-        errors.append(f"index.html must link only to products.html; found: {index_routes}")
-    for retired_route in (
-        "first-paid-pilot-offer.html",
-        "showroom-public-interface.html",
-        "income-action-center.html",
-        "public-interface-v3.html",
-        "supreme-clean-showroom.html",
-    ):
-        if retired_route in index_routes:
-            errors.append(f"Buyer entry must not expose legacy/internal route: {retired_route}")
-    if "अभी 0 autonomous offers बिक्री के लिए स्वीकृत हैं" not in index_source:
-        errors.append("index.html must disclose that zero autonomous offers are approved")
-    if "<form" in index_source.casefold() or any("enquiry" in route.casefold() or "payment" in route.casefold() for route in index_routes):
-        errors.append("Buyer entry must not collect enquiries or payment before privacy/delivery gates pass")
+    index = LinksAndText()
+    index.feed(index_source)
+    routes = [urlsplit(link).path for link in index.links]
+    if routes != ["products.html"]:
+        errors.append(f"index.html must link only to products.html; found {routes!r}")
 
-    # The public catalogue itself must be fail-closed and must not expose old draft prices.
+    for marker in (
+        "अभी 0 autonomous offers बिक्री के लिए स्वीकृत हैं",
+        "Evidence-checked product catalogue",
+    ):
+        if marker.casefold() not in index_source.casefold():
+            errors.append(f"index.html is missing buyer-entry truth marker: {marker}")
+
     for marker in (
         "0 approved autonomous offers",
         "अभी कोई उत्पाद स्वचालित बिक्री के लिए प्रमाणित नहीं है",
         "ग्राहक enquiry और भुगतान मार्ग बंद हैं",
     ):
-        if marker.casefold() not in catalog_source.casefold():
-            errors.append(f"Public catalogue is missing fail-closed status marker: {marker}")
-    for draft_price in ("₹499 proposed", "₹999 proposed", "₹1,499 proposed", "₹1,999 proposed", "₹2,999 proposed"):
-        if draft_price.casefold() in catalog_source.casefold():
-            errors.append(f"Unapproved proposed price remains in public catalogue: {draft_price}")
-    if "writing-research-enquiry.html" in catalog_source:
-        errors.append("Public catalogue must not reopen enquiry before privacy/deletion readiness")
+        if marker.casefold() not in catalogue_source.casefold():
+            errors.append(f"products.html is missing fail-closed marker: {marker}")
 
-    # The legacy order route must stay inert until every offer uses the unified,
-    # evidence-backed commercial admission contract. A legacy status flag alone
-    # must never expose UPI, PayPal, QR, or manual order-confirmation actions.
-    for marker in (
-        "यह order/payment पृष्ठ अस्थायी रूप से निष्क्रिय है",
-        "कोई भी offer तभी सार्वजनिक होगा",
-        "कोई autonomous offer बिक्री के लिए स्वीकृत नहीं है",
-    ):
-        if marker.casefold() not in order_source.casefold():
-            errors.append(f"product-order.html is missing fail-closed notice: {marker}")
-    for forbidden in (
+    for price in ("₹499 proposed", "₹999 proposed", "₹1,499 proposed", "₹1,999 proposed", "₹2,999 proposed"):
+        if price.casefold() in catalogue_source.casefold():
+            errors.append(f"Unapproved proposed price remains in public catalogue: {price}")
+
+    if not isinstance(feed, dict) or feed.get("offer_count") != 0 or feed.get("offers") != []:
+        errors.append("generated/product-catalog-public.json must contain exactly zero approved offers")
+
+    public_entry_forbidden = (
         "<form", "upi://pay", "paypal.me/", "wa.me/", "mailto:",
-        "rzp.io/", "PRICE_APPROVED", "paymentSection", "payment_enabled",
-    ):
-        if forbidden.casefold() in order_source.casefold():
-            errors.append(f"product-order.html still exposes legacy order/payment capability: {forbidden}")
+        "9622254967@ptyes", "sainirampaul60@gmail.com",
+    )
+    for label, source in (("index.html", index_source), ("products.html", catalogue_source)):
+        for token in public_entry_forbidden:
+            if token.casefold() in source.casefold():
+                errors.append(f"{label} exposes a disabled contact/payment control: {token}")
 
-    # The income tracker must support a portable backup without presenting local entries as verified payments.
-    for marker in ('id="export"', 'CSV प्रमाण-बैकअप डाउनलोड करें', 'exported_at_utc',
-                   'new Uint8Array([0xEF,0xBB,0xBF])',
-                   'not independently verified'):
-        if marker.casefold() not in income_source.casefold():
-            errors.append(f"Income Action Center is missing backup/truth-boundary marker: {marker}")
-
-    # The client pipeline must not count work-stage labels as proof of payment.
-    for marker in (
-        'id="paymentStatus"',
-        'id="paymentRef"',
-        "const hasPaymentProof=x=>x.paymentStatus==='Payment received — reference recorded'&&String(x.paymentRef||'').trim().length>0",
-        "q('p').textContent=data.filter(hasPaymentProof).length",
-        "q('r').textContent='₹'+data.filter(hasPaymentProof).reduce",
-        "Number(x.amount)>0",
-        "const validImportedRecord=x=>",
-        "!validImportedRecord(x)||ids.has(x.id)",
-        "Invalid payment records and duplicate IDs will be skipped.",
-    ):
-        if marker.casefold() not in pipeline_source.casefold():
-            errors.append(f"Client pipeline is missing payment-evidence gate: {marker}")
-    if "q('p').textContent=data.filter(x=>paid.includes(x.stage)).length" in pipeline_source:
-        errors.append("Client pipeline must not count paid jobs from stage labels alone")
-
-    # The current showroom income pipeline must be included in the smoke gate.
-    # Check its duplicate guard, local-only storage boundary, and honest payment/contact labels.
-    for marker in (
-        "function normalizeContact(v)",
-        "function normalizeOrg(v)",
-        "const duplicate=contactKey?leads.find",
-        "normalizeContact(x.contact)===contactKey",
-        "normalizeOrg(x.org)===orgKey",
-        "x.service===record.service",
-        "if(duplicate)",
-        "localStorage.setItem(key,JSON.stringify(leads))",
-        "अलग device पर अपने-आप sync नहीं होगा",
-        "संदेश अपने-आप नहीं भेजा जाता",
-        'id="paymentRef"',
-        "x.stage==='Payment verified'",
-        "Number(x.amount)>0",
-    ):
-        if marker.casefold() not in showroom_pipeline_source.casefold():
-            errors.append(f"Current showroom income pipeline is missing duplicate/payment/truth-boundary control: {marker}")
-    showroom_text = " ".join(showroom.text)
-    if "Public Showroom" not in showroom_text:
-        errors.append("Public showroom title/content is missing")
-    if "dispatch" not in showroom_source.casefold():
-        errors.append("Public showroom must expose dispatch state")
+    retired_routes = (
+        "contact.html",
+        "funding-proposal.html",
+        "first-revenue-launch.html",
+        "production-activation.html",
+        "income-action-center.html",
+        "first-paid-pilot-offer.html",
+        "writing-research-enquiry.html",
+        "product-order.html",
+        "funding-appeal.html",
+        "public-production-live.html",
+        "supreme-public-production-portal.html",
+        "omniverse-digital-archive.html",
+        "showroom.html",
+        "showroom-product.html",
+        "legacy-index.html",
+        "production-mission-control.html",
+        "public-interface-v3.html",
+        "services-writing-research.html",
+        "services/writing-research-enquiry.html",
+        "showroom-public-interface.html",
+        "showroom-public.html",
+        "showroom-supreme-public-view.html",
+        "showroom/first-client-pilot-desk.html",
+        "showroom/global-product-sales-desk.html",
+        "showroom/public-order-scope-builder.html",
+        "showroom/public-product-showroom.html",
+        "showroom/revenue-first-service-desk.html",
+        "showroom/public-production-board.html",
+        "showroom/income-first-client-pipeline.html",
+        "supreme-clean-showroom.html",
+        "supreme-marking-hub.html",
+        "supreme-public-production-showroom.html",
+        "supreme-showroom.html",
+        "public-showroom.html",
+        "writing-research-portfolio.html",
+        "writing-research-sales.html",
+    )
+    for relative in retired_routes:
+        try:
+            source = read(relative).casefold()
+        except (OSError, UnicodeError, AssertionError) as exc:
+            errors.append(str(exc))
+            continue
+        if "noindex,nofollow" not in source:
+            errors.append(f"{relative} must be noindex,nofollow")
+        if not any(word in source for word in ("निष्क्रिय", "सार्वजनिक नहीं है", "retired", "paused")):
+            errors.append(f"{relative} must show an explicit retirement notice")
+        for token in public_entry_forbidden + ("<form", "₹999", "₹1,999", "₹2,999", "PRICE_APPROVED"):
+            if token.casefold() in source:
+                errors.append(f"{relative} still exposes a retired contact/payment/price control: {token}")
 
     if errors:
         print("INCOME FUNNEL SMOKE CHECK: FAILED")
@@ -170,8 +143,9 @@ def main() -> int:
         return 1
 
     print("INCOME FUNNEL SMOKE CHECK: PASS")
-    print("Buyer entry, fail-closed public catalogue, privacy-first enquiry closure, legacy funnel source regression, and payment-evidence controls are present.")
-    print("This source-level gate does not verify live message delivery, customer acceptance, dispatch, payment, or deployed Pages output.")
+    print(f"Retired legacy routes checked: {len(retired_routes)}")
+    print("Buyer entry: index.html -> products.html; approved offers: 0")
+    print("Truth boundary: no source test proves a sale, payment, dispatch, or customer acceptance.")
     return 0
 
 

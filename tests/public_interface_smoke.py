@@ -21,26 +21,16 @@ PAGES = (
     ROOT / "showroom-supreme-public-view.html",
     ROOT / "income-command-center.html",
     ROOT / "supreme-showroom.html",
+    ROOT / "supreme-clean-showroom.html",
+    ROOT / "showroom-public-interface.html",
     ROOT / "supreme-public-production-showroom.html",
+    ROOT / "showroom/public-product-showroom.html",
+    ROOT / "supreme-marking-hub.html",
     ROOT / "writing-research-enquiry.html",
     ROOT / "first-paid-pilot-offer.html",
     ROOT / "outreach-income-workbench.html",
 )
 REQUIRED_TEXT = {
-    "showroom-public.html": (
-        "Public Showroom",
-        "Writing / Research काम दें",
-        "Heart-View Preview",
-        "Product Catalogue",
-    ),
-    "public-showroom.html": (
-        "SHIRMANI Supreme Public Showroom",
-        "Start a writing/research enquiry",
-        "WhatsApp: discuss a paid pilot",
-        "Production command centre",
-        "Heart-View & evidence dashboard",
-        "Indicative prices are not binding quotes.",
-    ),
     "heart-view-preview.html": (
         "Heart-View Preview",
         "Voice-to-Presentation Studio",
@@ -62,16 +52,6 @@ REQUIRED_TEXT = {
         "Won / paid",
     ),
 }
-REQUIRED_SHOWROOM_ROUTES = (
-    "supreme-showroom.html",
-    "writing-research-enquiry.html",
-    "showroom/product-demo-test-drive-hub.html",
-    "production-progress-map.html",
-    "heart-view-preview.html",
-    "voice-to-presentation-studio.html",
-)
-
-
 class PageParser(HTMLParser):
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
@@ -129,119 +109,36 @@ def main() -> int:
             if phrase.casefold() not in visible_text.casefold():
                 errors.append(f"{page.relative_to(ROOT)} is missing required navigation/content text: {phrase}")
 
-    showroom = ROOT / "showroom-public.html"
-    showroom_parser = parsed.get(showroom)
-    if showroom_parser:
-        local_paths = {
-            unquote(urlsplit(href).path)
-            for href in showroom_parser.links
-            if not urlsplit(href).scheme and not urlsplit(href).netloc and urlsplit(href).path
-        }
-        for required in REQUIRED_SHOWROOM_ROUTES:
-            if required not in local_paths:
-                errors.append(f"showroom-public.html is missing a required customer route: {required}")
-
-    # Public Interface v3 live telemetry contract (without recursively crawling its legacy links).
-    public_v3 = ROOT / "public-interface-v3.html"
-    if not public_v3.is_file():
-        errors.append("Missing required public entry point: public-interface-v3.html")
-    else:
-        source = public_v3.read_text(encoding="utf-8")
-        for required in (
-            'id="cycles24h"', 'id="success24h"', 'id="failed24h"',
-            'id="activeRuns"', 'id="productionFreshness"',
-            'api.github.com/repos/', '/actions/runs?branch=main',
-            'generated/live-production-state.json', 'NOT CONNECTED',
-            'स्वतंत्र QC', 'शून्य नहीं माना गया',
-        ):
-            if required.casefold() not in source.casefold():
-                errors.append(f"public-interface-v3.html is missing telemetry/truth-boundary requirement: {required}")
-        if "setInterval(" in source:
-            errors.append("public-interface-v3.html must not poll GitHub API continuously and risk exhausting unauthenticated rate limits")
-
-    # Check the current canonical income funnel's direct links too. Keep this
-    # deliberately one level deep: legacy pages linked from these entry points
-    # are not recursively crawled, but every CTA target must exist in the repo.
+    # Legacy public commercial/showroom routes are retired; only the evidence-gated
+    # products.html page is the canonical buyer entry. Internal tools are tested
+    # separately and are not treated as saleable public offers.
     direct_customer_pages = (
         ROOT / "public-interface-v3.html",
         ROOT / "showroom-supreme-public-view.html",
         ROOT / "showroom/first-client-pilot-desk.html",
+        ROOT / "showroom/first-client-deliverable-studio.html",
         ROOT / "income-action-center.html",
         ROOT / "showroom/global-product-sales-desk.html",
         ROOT / "services-writing-research.html",
+        ROOT / "services/writing-research-enquiry.html",
+        ROOT / "writing-research-sales.html",
+        ROOT / "writing-research-portfolio.html",
+        ROOT / "showroom/public-order-scope-builder.html",
+        ROOT / "showroom/revenue-first-service-desk.html",
         ROOT / "income-client-outreach-desk.html",
+        ROOT / "supreme-clean-showroom.html",
+        ROOT / "public-showroom.html",
+        ROOT / "supreme-showroom.html",
+        ROOT / "showroom-public-interface.html",
+        ROOT / "showroom-public.html",
+        ROOT / "supreme-public-production-showroom.html",
+        ROOT / "showroom/public-product-showroom.html",
+        ROOT / "supreme-marking-hub.html",
     )
     for page in direct_customer_pages:
         parse_html(page, errors, parsed)
 
-    # Canonical supreme showroom: validate every relative route instead of
-    # allowing a visually polished card to lead visitors to a 404 page.
-    supreme_showroom = ROOT / "showroom-supreme-public-view.html"
-    supreme_parser = parsed.get(supreme_showroom)
-    if supreme_parser:
-        for href in supreme_parser.links:
-            parts = urlsplit(href)
-            if parts.scheme or parts.netloc or not parts.path:
-                continue
-            target = (supreme_showroom.parent / unquote(parts.path)).resolve()
-            if ROOT not in target.parents and target != ROOT:
-                errors.append(f"showroom-supreme-public-view.html has a route outside the repository: {href}")
-            elif not target.is_file():
-                errors.append(f"showroom-supreme-public-view.html has a broken local route: {href}")
-
-    # The root showroom's single entry tile must also point to the canonical editing price.
-    showroom_root = (ROOT / "showroom.html").read_text(encoding="utf-8")
-    if "₹999" not in showroom_root or "₹499" in showroom_root:
-        errors.append("showroom.html has a stale first-client editing entry price")
-
-    # The primary public entry must keep the paid-pilot path visible and honest.
-    public_v3_source = (ROOT / "public-interface-v3.html").read_text(encoding="utf-8")
-    for required in (
-        "id=\"income-first\"",
-        "₹999",
-        "₹1,999",
-        "₹2,999",
-        "showroom/first-client-pilot-desk.html",
-        "income-action-center.html",
-        "wa.me/918082935186",
-        "mailto:sainirampaul60@gmail.com",
-        "वे अपने-आप संदेश नहीं भेजते",
-        "ग्राहक की स्वीकृति",
-    ):
-        if required.casefold() not in public_v3_source.casefold():
-            errors.append(f"public-interface-v3.html is missing income-funnel requirement: {required}")
-
-    # Keep every customer-facing first-client offer aligned with the Revenue Control Center.
-    canonical_offer_pages = (
-        "revenue-first-control-center.html",
-        "public-interface-v3.html",
-        "showroom/first-client-pilot-desk.html",
-        "services-writing-research.html",
-        "income-action-center.html",
-        "showroom/global-product-sales-desk.html",
-        "income-client-outreach-desk.html",
-        "global-client-outreach-workbench.html",
-        "showroom-public-interface.html",
-        "income-first.html",
-        "showroom/revenue-first-service-desk.html",
-        "first-client-proposal-kit.html",
-        "income-client-pipeline.html",
-        "showroom/income-first-client-pipeline.html",
-    )
-    for relative in canonical_offer_pages:
-        offer_path = ROOT / relative
-        if not offer_path.is_file():
-            errors.append(f"Missing canonical customer offer page: {relative}")
-            continue
-        offer_source = offer_path.read_text(encoding="utf-8")
-        for price in ("₹999", "₹1,999", "₹2,999"):
-            if price not in offer_source:
-                errors.append(f"{relative} is missing canonical proposed pilot price: {price}")
-        for superseded in ("₹499", "₹1,499"):
-            if superseded in offer_source:
-                errors.append(f"{relative} still displays superseded pilot price: {superseded}")
-
-    # The public catalogue is now evidence-gated, not a copy of draft pilot prices.
+    # Product catalogue is fail-closed until every commercial evidence gate passes.
     catalogue_source = (ROOT / "products.html").read_text(encoding="utf-8")
     for required in (
         "0 approved autonomous offers",
@@ -256,17 +153,74 @@ def main() -> int:
     if "writing-research-enquiry.html" in catalogue_source:
         errors.append("products.html must keep enquiry closed until privacy/deletion readiness passes")
 
-    # Legacy direct buyer URLs must be inert retirement notices, not active offers.
-    for retired_route in ("first-paid-pilot-offer.html", "writing-research-enquiry.html"):
-        retired_source = (ROOT / retired_route).read_text(encoding="utf-8")
-        for forbidden in ("<form", "wa.me/", "mailto:", "₹999", "₹1,999", "₹2,999", "Generate proposal", "Build enquiry"):
-            if forbidden.casefold() in retired_source.casefold():
-                errors.append(f"{retired_route} still exposes an active enquiry/offer element: {forbidden}")
-        if "यह पुराना सेवा-पृष्ठ अब सक्रिय नहीं है" not in retired_source:
-            errors.append(f"{retired_route} must clearly identify itself as retired")
+    retired_public_routes = {
+        "contact.html": "यह पुराना public contact route निष्क्रिय है",
+        "funding-proposal.html": "पुराना funding / support route निष्क्रिय है",
+        "first-revenue-launch.html": "पुराना revenue-launch route निष्क्रिय है",
+        "income-action-center.html": "पुराना public income-action center निष्क्रिय है",
+        "production-activation.html": "पुराना production-activation route निष्क्रिय है",
+        "showroom/public-production-board.html": "production board सार्वजनिक buyer route नहीं है",
+        "showroom/income-first-client-pipeline.html": "पुराना client-pipeline tool सार्वजनिक नहीं है",
+        "first-paid-pilot-offer.html": "यह पुराना सेवा-पृष्ठ निष्क्रिय है",
+        "writing-research-enquiry.html": "यह पुराना सेवा-पृष्ठ निष्क्रिय है",
+        "product-order.html": "ऑर्डर और भुगतान अस्थायी रूप से बंद हैं",
+        "showroom.html": "पुराना public showroom निष्क्रिय है",
+        "funding-appeal.html": "पुराना public funding route निष्क्रिय है",
+        "public-production-live.html": "पुराना public telemetry/payment route निष्क्रिय है",
+        "supreme-public-production-portal.html": "पुराना public production portal निष्क्रिय है",
+        "omniverse-digital-archive.html": "पुराना public archive/support route निष्क्रिय है",
+        "services/writing-research-enquiry.html": "पुराना service enquiry route निष्क्रिय है",
+        "services-writing-research.html": "पुराना Writing & Research service page निष्क्रिय है",
+        "writing-research-sales.html": "पुराना Writing & Research sales page निष्क्रिय है",
+        "writing-research-portfolio.html": "पुराना public Writing & Research portfolio निष्क्रिय है",
+        "showroom/public-order-scope-builder.html": "पुराना public order/scope builder निष्क्रिय है",
+        "showroom/first-client-pilot-desk.html": "पुराना First Client Pilot Desk निष्क्रिय है",
+        "showroom/revenue-first-service-desk.html": "पुराना Revenue-First Service Desk निष्क्रिय है",
+        "showroom/global-product-sales-desk.html": "पुराना Global Product Sales Desk निष्क्रिय है",
+        "supreme-clean-showroom.html": "पुराना Heart-View showroom निष्क्रिय है",
+        "public-showroom.html": "पुराना public showroom निष्क्रिय है",
+        "supreme-showroom.html": "पुराना Supreme Showroom निष्क्रिय है",
+        "showroom-supreme-public-view.html": "पुराना Supreme Public View निष्क्रिय है",
+        "showroom-public-interface.html": "पुराना public showroom interface निष्क्रिय है",
+        "public-interface-v3.html": "पुराना public interface v3 निष्क्रिय है",
+        "showroom-public.html": "पुराना public showroom निष्क्रिय है",
+        "supreme-public-production-showroom.html": "पुराना Public Production Showroom निष्क्रिय है",
+        "showroom/public-product-showroom.html": "पुराना Public Product Showroom निष्क्रिय है",
+        "supreme-marking-hub.html": "पुराना Supreme Marking Hub निष्क्रिय है",
+    }
+    forbidden_public_controls = (
+        "<form", "upi://pay", "paypal.me/", "wa.me/", "mailto:",
+        "9622254967@ptyes", "sainirampaul60@gmail.com",
+        "₹999", "₹1,999", "₹2,999", "PRICE_APPROVED",
+    )
+    for relative, marker in retired_public_routes.items():
+        retired_path = ROOT / relative
+        if not retired_path.is_file():
+            errors.append(f"Missing retired public route: {relative}")
+            continue
+        source = retired_path.read_text(encoding="utf-8").casefold()
+        if "noindex,nofollow" not in source:
+            errors.append(f"{relative} must be noindex,nofollow")
+        if marker.casefold() not in source:
+            errors.append(f"{relative} must display its retirement notice")
+        for forbidden in forbidden_public_controls:
+            if forbidden.casefold() in source:
+                errors.append(f"{relative} still exposes retired commercial control: {forbidden}")
 
-    # Institutional outreach must offer a manual email-app handoff while
-    # rejecting non-email contacts; draft creation is not message delivery.
+    # PWA install/offline entry must follow the canonical product buyer route,
+    # not the retired legacy Heart-View showroom.
+    manifest_source = (ROOT / "manifest.webmanifest").read_text(encoding="utf-8")
+    service_worker_source = (ROOT / "sw.js").read_text(encoding="utf-8")
+    if '"start_url": "./index.html"' not in manifest_source or '"id": "./index.html"' not in manifest_source:
+        errors.append("manifest.webmanifest must launch the canonical buyer entry")
+    if "./supreme-clean-showroom.html" in manifest_source or "./supreme-clean-showroom.html" in service_worker_source:
+        errors.append("PWA manifest/service worker must not launch or fall back to a retired showroom")
+    for required in ('"./index.html"', '"./products.html"', 'caches.match("./index.html")'):
+        if required not in service_worker_source:
+            errors.append(f"sw.js is missing canonical offline shell requirement: {required}")
+
+    # Institutional outreach is an internal, manually operated draft tool;
+    # it must continue to disclose that messages are not sent automatically.
     outreach = ROOT / "institutional-outreach-kit.html"
     outreach_parser = parse_html(outreach, errors, parsed)
     if outreach_parser:
@@ -280,39 +234,6 @@ def main() -> int:
         ):
             if required.casefold() not in outreach_source.casefold():
                 errors.append(f"institutional-outreach-kit.html is missing safe email handoff requirement: {required}")
-
-    # The production showroom is a second high-traffic entry point. Keep its
-    # visible counters, paid-service route, and commercial truth boundary under
-    # regression test without pretending a source check proves live deployment.
-    showroom_path = ROOT / "showroom-public-interface.html"
-    if not showroom_path.is_file():
-        errors.append("Missing production showroom: showroom-public-interface.html")
-    else:
-        showroom_source = showroom_path.read_text(encoding="utf-8")
-        for required in (
-            'id="count"',
-            'id="produced"',
-            'id="qc"',
-            'id="dispatch"',
-            'id="cyclesToday"',
-            'id="dailyTelemetry"',
-            'id="continuousTelemetry"',
-            'generated/daily-automission-report.json',
-            'generated/product-qc-gate.json',
-            'const qcGateValid=',
-            'const qcPassed=',
-            '$("qc").textContent=qcPassed',
-            'first-paid-pilot-offer.html',
-            'writing-research-enquiry.html',
-            'wa.me/918082935186',
-            'PRODUCED ≠ SOLD',
-            'QC PASS ≠ PAYMENT',
-        ):
-            if required.casefold() not in showroom_source.casefold():
-                errors.append(
-                    "showroom-public-interface.html is missing production/income contract: "
-                    + required
-                )
 
     # Check every local target and every fragment on HTML pages, not only the
     # two pages that are the main focus of this smoke suite.

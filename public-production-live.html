@@ -1,50 +1,26 @@
 <!doctype html>
-<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>꙰ SHIRMANI Public Production — Live</title>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="SHIRMANI legacy public payment route paused pending verified commercial admission.">
+<title>SHIRMANI — Public Telemetry Route Paused</title>
 <style>
-body{margin:0;background:#070b12;color:#eef2f7;font-family:system-ui,sans-serif;line-height:1.55}
-main{max-width:1250px;margin:auto;padding:22px 16px 70px}h1,h2{color:#d4af37}.hero,.card{background:#111827;border:1px solid #334155;border-radius:16px;padding:18px;margin:14px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.big{font-size:2rem;font-weight:800}
-a{color:#67e8f9;text-decoration:none}.pill{display:inline-block;border:1px solid #3b5363;border-radius:999px;padding:4px 9px;font-size:.8rem}
-pre{white-space:pre-wrap;overflow:auto;color:#cbd5e1}.ok{color:#6ee7b7}
-</style></head><body><main>
-<section class="hero"><span class="pill">PUBLIC TELEMETRY • PRODUCTION-FIRST AUTOMISSION</span>
-<h1>꙰ SHIRMANI Public Production — Live</h1>
-<p>यहाँ केवल repository में लिखे गए production artifacts और telemetry दिखाई जाती है। Automission लगातार उत्पादन करता है; verification produced results की downstream quality/evidence layer है।</p>
-<p><a href="production-command-center.html">Command Center</a> · <a href="factory-dashboard.html">Factory</a> · <a href="index.html">Main Hub</a></p></section>
-<section class="grid">
-<div class="card"><h2>Discovered Modules</h2><div class="big" id="modules">—</div></div>
-<div class="card"><h2>Tasks / Cycle</h2><div class="big" id="tasks">—</div></div>
-<div class="card"><h2>Concrete Results</h2><div class="big" id="results">—</div></div>
-<div class="card"><h2>Cadence</h2><div class="big">5 min</div></div></section>
-<section class="card"><h2>Production Lanes</h2><pre id="lanes">Loading…</pre></section>
-<section class="card"><h2>Current Cycle</h2><pre id="cycle">Loading…</pre></section>
-<section class="card"><h2>Public Artifacts</h2><p><a href="generated/public-production-catalog.json">Production Catalog</a> · <a href="generated/public-production-by-module.html">Module-wise Production</a> · <a href="generated/production-results.jsonl">Production Stream</a> · <a href="generated/multi-layer-production-status.json">Telemetry JSON</a></p></section>
-<section class="card"><h2>Integrity Boundary</h2><p class="ok">PRODUCED ≠ INDEPENDENTLY VERIFIED.</p><p>Production output is public and source-bound. Scientific, factual or high-impact claims still require their appropriate evidence and verification process.</p></section>
-<script>
-async function j(p){const r=await fetch(p+"?ts="+Date.now(),{cache:"no-store"});if(!r.ok)throw Error(r.status);return r.json()}
-async function refresh(){
- try{
-  const [s,c,m]=await Promise.all([
-   j("generated/multi-layer-production-status.json"),
-   j("generated/public-production-catalog.json"),
-   j("generated/public-production-module-index.json")
-  ]);
-  document.getElementById("modules").textContent=(m.module_count||0).toLocaleString();
-  document.getElementById("tasks").textContent=(s.production?.processed_batch||s.last_cycle_concrete_results||0).toLocaleString();
-  document.getElementById("results").textContent=(s.last_cycle_concrete_results||c.cycle_results||0).toLocaleString();
-  document.getElementById("lanes").textContent=JSON.stringify(c.lanes||{},null,2);
-  document.getElementById("cycle").textContent=JSON.stringify({
-    observed_at:s.observed_at,
-    generated_at:c.generated_at,
-    cycle_results:c.cycle_results,
-    production_modules:m.production_modules,
-    mode:s.mode,
-    verification:s.verification
-  },null,2);
- }catch(e){
-  document.getElementById("cycle").textContent="PUBLIC_TELEMETRY_UNAVAILABLE: "+e
- }
-}
-refresh();setInterval(refresh,30000);
-</script><section class="rule" id="payment-routes" style="margin:18px 0"><h2>💳 Public Payment — केवल Paytm / UPI + PayPal</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;align-items:center"><div><p><strong>Paytm / UPI:</strong> <code>9622254967@ptyes</code></p><p><strong>PayPal:</strong> <code>sainirampaul60@gmail.com</code></p><p class="muted">भुगतान से पहले अपने app में payee और amount स्वयं verify करें।</p><p><a class="btn" href="funding-appeal.html#upi-funding">Funding / Payment Center →</a></p></div><div style="text-align:center"><img src="assets/funding-upi-qr.png?v=20261006b" alt="Paytm UPI funding QR" width="220" height="220" style="max-width:100%;height:auto"><div class="muted"><small>Scan: Paytm / UPI</small></div></div><div><p><strong>Direct UPI:</strong></p><p><a href="upi://pay?pa=9622254967@ptyes&amp;pn=Shirmani%20Research%20Institute&amp;cu=INR">UPI app खोलें →</a></p><p><strong>PayPal:</strong> recipient email verify करके payment करें।</p></div></div></section></main></body></html>
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:#08111c;color:#f5f7fa;font:16px/1.7 system-ui,"Noto Sans Devanagari",sans-serif}
+main{max-width:760px;padding:28px;border:1px solid #34516a;border-radius:18px;background:#102238}
+h1{color:#f1d38a}p{color:#d2dce7}
+a{display:inline-block;margin:8px 10px 0 0;padding:10px 14px;border-radius:9px;background:#f1d38a;color:#111;text-decoration:none;font-weight:800}
+a.secondary{background:#18334b;color:#dff7ff;border:1px solid #45627b}
+</style>
+</head>
+<body><main>
+<p><strong>SHIRMANI RESEARCH INSTITUTE</strong></p>
+<h1>पुराना public telemetry/payment route निष्क्रिय है</h1>
+<p>इस पुराने public page पर production telemetry के साथ generic UPI/PayPal payment links थे। अब यह सार्वजनिक payment या sales route नहीं है। Production records और internal dashboards को product catalogue से अलग रखा गया है।</p>
+<p>सार्वजनिक catalogue में केवल वही digital products, tools और AI services प्रकाशित होंगे जिनकी वास्तविक buyer need, deliverable, quality, rights, privacy, लागत, secure checkout और verified delivery का प्रमाण स्वीकृत हो। वर्तमान में कोई autonomous offer बिक्री के लिए स्वीकृत नहीं है।</p>
+<p>यह पृष्ठ कोई order, enquiry, payment या customer data स्वीकार नहीं करता। पुराने UPI/PayPal विवरण, QR या funding instructions को भुगतान की अनुमति न मानें।</p>
+<a href="products.html">वर्तमान product catalogue</a>
+<a class="secondary" href="index.html">मुख्य प्रवेश</a>
+</main></body></html>
