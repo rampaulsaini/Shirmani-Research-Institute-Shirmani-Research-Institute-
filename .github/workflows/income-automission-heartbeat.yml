@@ -41,6 +41,7 @@ jobs:
           assert runtime["safety"]["fabrication_forbidden"] is True
           assert runtime["safety"]["irreversible_actions_require_authorization"] is True
           print("Automission runtime contract: VALID")
+          PY
 
       - name: Emit heartbeat receipt
         run: |
