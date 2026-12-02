@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "purpose": "Only the public home, single-pilot catalogue, pilot enquiry page and machine-readable pilot offer may enter the GitHub Pages artifact.",
+  "allowed_files": [
+    "index.html",
+    "products.html",
+    "first-paid-pilot-offer.html",
+    "generated/product-catalog-public.json"
+  ]
+}
