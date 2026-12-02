@@ -1,8 +1,6 @@
 name: SHIRMANI Production State Integrity Repair
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
 permissions:
   contents: write
 concurrency:
