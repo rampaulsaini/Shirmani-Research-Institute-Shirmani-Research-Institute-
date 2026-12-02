@@ -6,7 +6,8 @@ on:
     paths:
       - 'factory/continuous_product_factory.py'
       - 'generated/continuous-production-state.json'
-      - 'products/continuous/**'  workflow_dispatch:
+      - 'products/continuous/**'
+  workflow_dispatch:
 
 concurrency:
   group: shirmani-continuous-product-production
