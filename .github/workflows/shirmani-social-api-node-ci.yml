@@ -20,9 +20,25 @@ concurrency:
 
 jobs:
   node-tests:
-    name: Node.js tests and syntax check
+    name: Node.js tests and disposable PostgreSQL integration
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: shirmani_test
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d shirmani_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DATABASE_URL: postgres://postgres:postgres@localhost:5432/shirmani_test
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -33,9 +49,42 @@ jobs:
       - name: Install server dependencies
         working-directory: server
         run: npm install --no-package-lock --ignore-scripts --no-audit --no-fund
-      - name: Run server test suite
+      - name: Run server unit and contract tests
         working-directory: server
         run: npm test
+      - name: Apply baseline schema to disposable CI database
+        working-directory: server
+        run: |
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f sql/schema.sql
+      - name: Run PostgreSQL-backed enquiry integration test
+        working-directory: server
+        env:
+          JWT_SECRET: ci-only-integration-secret-not-for-deployment
+          OWNER_ACCOUNT_ID: 00000000-0000-4000-8000-000000000001
+        run: npm run test:integration
+      - name: Apply reviewed migrations to disposable CI database
+        working-directory: server
+        run: |
+          # Explicit filenames are intentional: two distinct migrations share the 004 prefix.
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f sql/migrations/002_platform_hardening.sql
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f sql/migrations/003_private_income_proof.sql
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f sql/migrations/004_delivery_acceptance_evidence.sql
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f sql/migrations/004_yatharth_genesis_account_registry.sql
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f sql/migrations/005_yatharth_public_verification.sql
+      - name: Verify migrated schema contracts
+        working-directory: server
+        run: |
+          schema_contracts="$(psql "$DATABASE_URL" -At -v ON_ERROR_STOP=1 -c "SELECT
+            (to_regclass('public.paid_orders') IS NOT NULL)::int::text ||
+            (to_regclass('public.yatharth_account_registry') IS NOT NULL)::int::text ||
+            (to_regclass('public.yatharth_accounts') IS NOT NULL)::int::text ||
+            (EXISTS (
+              SELECT 1 FROM information_schema.columns
+              WHERE table_schema='public' AND table_name='orders'
+                AND column_name='customer_accepted_at'
+            ))::int::text")"
+          echo "Migrated schema contract flags: $schema_contracts"
+          test "$schema_contracts" = "1111"
       - name: Check server entrypoint syntax
         working-directory: server
         run: npm run check
