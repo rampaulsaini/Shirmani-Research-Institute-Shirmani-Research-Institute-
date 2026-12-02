@@ -1,16 +1,6 @@
 name: SHIRMANI Production Scale AutoFactory
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - "factory/incremental_product_production.py"
-      - ".github/workflows/production-scale-autofactory.yml"
-      - "factory/materialize_all_product_assets.py"
-      - "factory/product_visual_identity_factory_v2.py"
-      - "generated/1000-digital-products.json"
-      - "scripts/ensure_product_catalog.py"
-      - "tests/test_catalog_recovery.py"
 permissions:
   contents: write
 concurrency:
