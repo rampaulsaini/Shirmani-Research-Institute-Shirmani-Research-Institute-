@@ -35,35 +35,46 @@ jobs:
           # Avoid scanning this workflow's own documented pattern strings.
           python3 - <<'PY'
           from pathlib import Path
-          import re, sys
-          roots = [Path("assets"), Path("docs"), Path("products"), Path("showroom"), Path("scripts"), Path(".github")]
+          import re, sys, subprocess
+          # Scan every tracked text-like file, including generated/, factory/, and server/.
+          tracked = subprocess.check_output(["git", "ls-files", "-z"]).decode("utf-8").split("\0")
           patterns = [
               (re.compile(r"(?i)-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----"), "private-key header"),
               (re.compile(r"(?i)gh[pousr]_[A-Za-z0-9_]{30,}"), "GitHub token-like value"),
               (re.compile(r"(?i)AKIA[0-9A-Z]{16}"), "AWS access-key-like value"),
+              (re.compile(r"(?i)sk_live_[A-Za-z0-9]{16,}"), "Stripe live-secret-like value"),
+              (re.compile(r"(?i)xox[baprs]-[A-Za-z0-9-]{10,}"), "Slack token-like value"),
           ]
           ignored = {".github/workflows/supreme-security-baseline.yml"}
+          text_suffixes = {
+              ".html", ".js", ".mjs", ".cjs", ".json", ".jsonl", ".yml", ".yaml",
+              ".md", ".py", ".txt", ".env", ".toml", ".ini", ".cfg", ".conf",
+              ".csv", ".xml", ".sql", ".sh", ".pem", ".key", ".crt",
+          }
           findings = []
-          for root in roots:
-              if not root.exists():
+          for item in tracked:
+              if not item:
                   continue
-              for path in root.rglob("*"):
-                  if not path.is_file() or path.as_posix() in ignored:
+              path = Path(item)
+              if item in ignored or path.suffix.lower() not in text_suffixes:
+                  continue
+              try:
+                  if not path.is_file():
                       continue
-                  if path.suffix.lower() not in {".html", ".js", ".mjs", ".cjs", ".json", ".yml", ".yaml", ".md", ".py", ".txt", ".env", ".toml"}:
+                  if path.stat().st_size > 10 * 1024 * 1024:
+                      findings.append(f"{path}: oversized text file requires manual review")
                       continue
-                  try:
-                      data = path.read_text(encoding="utf-8", errors="ignore")
-                  except OSError:
-                      continue
-                  for pattern, label in patterns:
-                      if pattern.search(data):
-                          findings.append(f"{path}: possible {label}")
+                  data = path.read_text(encoding="utf-8", errors="ignore")
+              except OSError:
+                  continue
+              for pattern, label in patterns:
+                  if pattern.search(data):
+                      findings.append(f"{path}: possible {label}")
           if findings:
               print("\n".join(findings))
-              print("Review findings; do not print or commit real secrets.")
+              print("Review findings; matched values are intentionally redacted.")
               sys.exit(1)
-          print("No configured high-risk credential patterns found in scanned paths.")
+          print("No configured high-risk credential patterns found in tracked text files.")
           PY
       - name: Verify no tracked .env files are present
         shell: bash

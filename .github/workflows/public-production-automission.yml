@@ -29,9 +29,10 @@ jobs:
     env:
       PRODUCT_TARGET: "5000"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 1
+          persist-credentials: false
 
       - name: Overlay canonical production-state into public build
         shell: bash
@@ -307,7 +308,7 @@ jobs:
         run: python3 factory/public_production_truth_smoke_gate.py
 
       - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
 
       - name: Build strict allowlisted buyer-facing Pages artifact
         run: python3 factory/build_public_pages_artifact.py
@@ -318,14 +319,14 @@ jobs:
         run: python3 tests/public_pages_artifact_test.py
 
       - name: Upload generated production site
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
         with:
           name: shirmani-pages-${{ github.run_id }}-${{ github.run_attempt }}
           path: _site
 
       - name: Deploy generated production site
         id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
         with:
           artifact_name: shirmani-pages-${{ github.run_id }}-${{ github.run_attempt }}
 

@@ -54,10 +54,12 @@ except (UnicodeDecodeError, json.JSONDecodeError) as exc:
     raise SystemExit(f"PAGES_RUNTIME_SMOKE_FAIL: public catalogue feed invalid: {exc}")
 if not isinstance(feed.get("offers"), list) or feed.get("offer_count") != len(feed["offers"]):
     raise SystemExit("PAGES_RUNTIME_SMOKE_FAIL: public catalogue count mismatch")
-if feed.get("admission_status") not in ("NO_APPROVED_AUTONOMOUS_OFFERS", "APPROVED_OFFERS_AVAILABLE"):
-    raise SystemExit("PAGES_RUNTIME_SMOKE_FAIL: unexpected catalogue admission status")
-if feed.get("offer_count") == 0 and feed.get("admission_status") != "NO_APPROVED_AUTONOMOUS_OFFERS":
-    raise SystemExit("PAGES_RUNTIME_SMOKE_FAIL: empty catalogue has inconsistent admission status")
+if (
+    feed.get("offer_count") != 0
+    or feed.get("offers") != []
+    or feed.get("admission_status") != "NO_APPROVED_AUTONOMOUS_OFFERS"
+):
+    raise SystemExit("PAGES_RUNTIME_SMOKE_FAIL: public catalogue must remain empty and fail-closed")
 print(json.dumps({
     "gate": "BUYER_PAGES_RUNTIME_SMOKE",
     "result": "PASS",
