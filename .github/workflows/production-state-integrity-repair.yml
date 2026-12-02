@@ -1,7 +1,5 @@
 name: SHIRMANI Production State Integrity Repair
 on:
-  schedule:
-    - cron: "*/15 * * * *"
   workflow_dispatch:
   push:
     branches: [main]
