@@ -130,6 +130,15 @@ def main() -> None:
             (root / "index.html").write_text(unsafe_html, encoding="utf-8")
             must_fail(root, "forbidden" if any(x in unsafe_html for x in ("script", "form", "iframe", "onclick")) else "forbidden" if "refresh" in unsafe_html else "remote CSS")
 
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        make_fixture(root)
+        (root / "index.html").write_text(
+            '<link rel="stylesheet" href="https://example.invalid/site.css">',
+            encoding="utf-8",
+        )
+        must_fail(root, "external stylesheet")
+
     print("PUBLIC_PAGES_ARTIFACT_TEST: PASS")
 
 
