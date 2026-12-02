@@ -2,8 +2,6 @@ name: Omniverse Research Factory
 
 on:
   # Rebuild immediately after controlled main-branch changes, then continue on the 5-minute schedule.
-  push:
-    branches: [main]
   workflow_dispatch:
     inputs:
       review_batch_size:
