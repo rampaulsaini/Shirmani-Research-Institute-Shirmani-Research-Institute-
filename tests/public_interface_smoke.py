@@ -7,6 +7,7 @@ This is not a browser rendering, accessibility, deployment, or security audit.
 from __future__ import annotations
 
 from collections import Counter
+import json
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -199,8 +200,6 @@ def main() -> int:
     for required in (
         "id=\"income-first\"",
         "₹999",
-        "₹1,999",
-        "₹2,999",
         "showroom/first-client-pilot-desk.html",
         "income-action-center.html",
         "wa.me/918082935186",
@@ -211,38 +210,38 @@ def main() -> int:
         if required.casefold() not in public_v3_source.casefold():
             errors.append(f"public-interface-v3.html is missing income-funnel requirement: {required}")
 
-    # Keep every customer-facing first-client offer aligned with the Revenue Control Center.
-    canonical_offer_pages = (
-        "revenue-first-control-center.html",
-        "public-interface-v3.html",
-        "writing-research-enquiry.html",
-        "first-paid-pilot-offer.html",
-        "showroom/first-client-pilot-desk.html",
-        "services-writing-research.html",
-        "income-action-center.html",
-        "showroom/global-product-sales-desk.html",
-        "income-client-outreach-desk.html",
-        "global-client-outreach-workbench.html",
-        "showroom-public-interface.html",
-        "products.html",
-        "income-first.html",
-        "showroom/revenue-first-service-desk.html",
-        "first-client-proposal-kit.html",
-        "income-client-pipeline.html",
-        "showroom/income-first-client-pipeline.html",
-    )
+    # Only the one scoped pilot is a public commercial offer.
+    canonical_offer_pages = ("first-paid-pilot-offer.html", "products.html")
     for relative in canonical_offer_pages:
         offer_path = ROOT / relative
         if not offer_path.is_file():
-            errors.append(f"Missing canonical customer offer page: {relative}")
+            errors.append(f"Missing canonical pilot page: {relative}")
             continue
         offer_source = offer_path.read_text(encoding="utf-8")
-        for price in ("₹999", "₹1,999", "₹2,999"):
-            if price not in offer_source:
-                errors.append(f"{relative} is missing canonical proposed pilot price: {price}")
-        for superseded in ("₹499", "₹1,499"):
-            if superseded in offer_source:
-                errors.append(f"{relative} still displays superseded pilot price: {superseded}")
+        if "SRI-SVC-001" not in offer_source or "₹999" not in offer_source:
+            errors.append(f"{relative} must expose the single SRI-SVC-001 pilot enquiry")
+        if any(price in offer_source for price in ("₹1,999", "₹2,999")):
+            errors.append(f"{relative} still exposes an unapproved additional package price")
+        if not any(marker in offer_source.casefold() for marker in ("proposed", "written agreement")):
+            errors.append(f"{relative} must disclose that scope/price require written agreement")
+
+    public_catalog_path = ROOT / "generated" / "product-catalog-public.json"
+    if not public_catalog_path.is_file():
+        errors.append("Missing generated public product catalogue")
+    else:
+        try:
+            public_catalog = json.loads(public_catalog_path.read_text(encoding="utf-8"))
+            offers = public_catalog.get("offers", [])
+            if len(offers) != 1:
+                errors.append(f"Public catalogue must contain exactly one pilot enquiry; found {len(offers)}")
+            elif offers[0].get("id") != "SRI-SVC-001" or offers[0].get("commercial_status") != "PILOT_ENQUIRY_ONLY":
+                errors.append("Public catalogue must contain only SRI-SVC-001 in PILOT_ENQUIRY_ONLY state")
+            if any(item.get("id") == "P-STUDIO-001" for item in offers if isinstance(item, dict)):
+                errors.append("Anant Studio preproduction candidate must not appear in the public sale catalogue")
+            if any(item.get("dispatch") != "NO_AUTOMATIC_DISPATCH" for item in offers if isinstance(item, dict)):
+                errors.append("Public pilot catalogue must keep automatic dispatch disabled")
+        except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+            errors.append(f"Could not validate generated public catalogue: {exc}")
 
     # Institutional outreach must offer a manual email-app handoff while
     # rejecting non-email contacts; draft creation is not message delivery.
