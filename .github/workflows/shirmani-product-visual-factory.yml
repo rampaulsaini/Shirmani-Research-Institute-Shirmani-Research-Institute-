@@ -1,13 +1,6 @@
 name: SHIRMANI Product Visual Factory
 
 on:
-  push:
-    paths:
-      - "products/concrete/**"
-      - "factory/product_visual_identity_factory_v2.py"
-      - "factory/product_qr_asset_factory.py"
-      - "factory/product_visual_qc_gate.py"
-      - ".github/workflows/shirmani-product-visual-factory.yml"
   workflow_dispatch:
 
 permissions:
