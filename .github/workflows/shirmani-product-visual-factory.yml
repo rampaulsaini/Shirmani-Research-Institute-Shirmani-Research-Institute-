@@ -8,8 +8,6 @@ on:
       - "factory/product_qr_asset_factory.py"
       - "factory/product_visual_qc_gate.py"
       - ".github/workflows/shirmani-product-visual-factory.yml"
-  schedule:
-    - cron: "17 * * * *"
   workflow_dispatch:
 
 permissions:
