@@ -1,8 +1,5 @@
 name: SHIRMANI Product Reality Control
 on:
-  push:
-    branches: [main]
-    paths: ["factory/**","products/**",".github/workflows/**"]
   workflow_dispatch:
 permissions:
   contents: write
