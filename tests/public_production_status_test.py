@@ -293,7 +293,7 @@ class LegacyCommerceRouteTests(unittest.TestCase):
             for token in forbidden:
                 self.assertNotIn(token, source, f"{relative} must not expose {token!r}")
             self.assertIsNone(
-                re.search(r"(?i)\\b[a-z0-9._-]{2,}@[a-z0-9.-]+\\b", source),
+                re.search(r"(?i)\b[a-z0-9._-]{2,}@[a-z0-9.-]+\b", source),
                 f"{relative} must not expose an email or payment identifier",
             )
 
