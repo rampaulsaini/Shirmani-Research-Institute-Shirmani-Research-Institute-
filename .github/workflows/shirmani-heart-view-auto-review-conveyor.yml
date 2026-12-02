@@ -1,9 +1,6 @@
 name: SHIRMANI Heart-View Auto Review Conveyor
 
 on:
-  push:
-    branches:
-      - main
   workflow_dispatch:
 
 permissions:
