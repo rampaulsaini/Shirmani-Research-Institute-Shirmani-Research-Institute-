@@ -1,8 +1,6 @@
 name: SHIRMANI VIP Screenshot Production Factory
 
 on:
-  schedule:
-    - cron: "*/5 * * * *"
   workflow_dispatch:
     inputs:
       batch_size:
