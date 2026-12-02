@@ -2,14 +2,6 @@ name: SHIRMANI Production Scale — Sharded Catalogue & Public Directory
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - "generated/1000-digital-products.json"
-      - "generated/PRODUCT-PRODUCTION-CONTRACT.json"
-      - ".github/workflows/production-scale-sharded-catalog.yml"
-      - "global-product-usage-directory.html"
-
 permissions:
   contents: write
   pull-requests: write
