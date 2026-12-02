@@ -2,7 +2,7 @@
   "schema_version": 1,
   "mode": "REAL_PRODUCT_CATALOG",
   "principle": "A product record is not a completed sale; checkout/delivery must remain explicit.",
-  "offer_count": 25,
+  "offer_count": 24,
   "offers": [
     {
       "id": "P001",
@@ -90,17 +90,6 @@
       "delivery": "creator-assets",
       "store": "https://rampaulsaini.github.io/my-omniverse-store/",
       "asset_evidence": "NOT_IN_REPOSITORY",
-      "lane": "digital-assets",
-      "priority": 2
-    },
-    {
-      "id": "P009",
-      "name": "Shirmani Research Paper — PDF Edition",
-      "price_inr": 0,
-      "delivery": "downloadable-pdf",
-      "asset_path": "research-paper.pdf",
-      "store": "research-paper.html",
-      "asset_evidence": "VERIFIED_IN_REPOSITORY",
       "lane": "digital-assets",
       "priority": 2
     },
