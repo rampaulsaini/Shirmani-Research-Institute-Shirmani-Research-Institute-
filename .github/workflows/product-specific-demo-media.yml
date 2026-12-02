@@ -1,8 +1,6 @@
 name: SHIRMANI Product-Specific Demo Media — Continuous Production [Production Acceleration]
 
 on:
-  schedule:
-    - cron: "*/5 * * * *"
   workflow_dispatch:
     inputs:
       batch_size:
