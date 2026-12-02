@@ -48,6 +48,7 @@ jobs:
           mkdir -p artifacts
           python - <<'PY'
           import json, os
+          from pathlib import Path
           from datetime import datetime, timezone
           state = json.loads(Path("income/runtime-state.json").read_text(encoding="utf-8"))
           receipt = {
