@@ -7,14 +7,6 @@ on:
         description: "VIP product screenshots per cycle"
         required: false
         default: "25"
-  push:
-    branches: [main]
-    paths:
-      - "factory/product_vip_screenshot_factory.py"
-      - "product-passport.html"
-      - "generated/1000-digital-products.json"
-      - ".github/workflows/shirmani-vip-product-screenshots.yml"
-
 permissions:
   contents: write
   pull-requests: write
