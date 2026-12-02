@@ -59,6 +59,8 @@ jobs:
       - name: Deploy generated public site
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
+        with:
+          artifact_name: shirmani-pages-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Verify deployed public pilot routes
         env:
