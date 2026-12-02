@@ -1,7 +1,5 @@
 name: SHIRMANI Product Demo Video Production
 on:
-  schedule:
-    - cron: "*/15 * * * *"
   workflow_dispatch:
   push:
     branches: [main]
