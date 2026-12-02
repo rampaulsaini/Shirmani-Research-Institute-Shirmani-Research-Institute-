@@ -1,12 +1,12 @@
-name: Income Automission — 24/7 Heartbeat and Recovery
+name: Income Automission — Contract Validation Receipt (not Runtime Heartbeat)
 
 on:
   workflow_dispatch:
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "0 */6 * * *"
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: income-automission-heartbeat
@@ -41,22 +41,32 @@ jobs:
           assert runtime["safety"]["fabrication_forbidden"] is True
           assert runtime["safety"]["irreversible_actions_require_authorization"] is True
           print("Automission runtime contract: VALID")
+          PY
 
       - name: Emit heartbeat receipt
         run: |
           mkdir -p artifacts
           python - <<'PY'
           import json, os
+          from pathlib import Path
           from datetime import datetime, timezone
+          state = json.loads(Path("income/runtime-state.json").read_text(encoding="utf-8"))
           receipt = {
-            "status": "HEARTBEAT_OK",
+            "status": "CONTRACT_VALIDATED_NO_RUNTIME_HEARTBEAT",
             "runtime": "income-command-center",
-            "mode": "continuous",
-            "desired_state": "RUNNING_24_7_365",
+            "receipt_scope": "CONTRACT_CHECK_ONLY_NOT_PERSISTENT_RUNTIME",
+            "desired_state": state.get("desired_state"),
+            "recorded_observed_state": state.get("observed_state"),
+            "active_workers_recorded": len(state.get("active_workers", [])),
+            "last_heartbeat_recorded": state.get("last_heartbeat"),
+            "queue_depth_recorded": state.get("queue_depth", 0),
+            "verified_opportunities_recorded": state.get("verified_opportunities", 0),
+            "verified_income_recorded": state.get("verified_income", 0),
             "commit": os.environ["GITHUB_SHA"],
             "timestamp_utc": datetime.now(timezone.utc).isoformat(),
             "safety": "fail-closed",
-            "income_claims": "verified-only"
+            "income_claims": "verified-only",
+            "note": "This GitHub Actions receipt validates contracts only; it does not prove a persistent 24/7 worker runtime."
           }
           with open("artifacts/automission-heartbeat.json","w") as f:
               json.dump(receipt,f,indent=2)

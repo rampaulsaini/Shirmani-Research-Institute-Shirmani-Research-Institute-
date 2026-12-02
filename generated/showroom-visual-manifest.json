@@ -13,7 +13,7 @@
   "platform_snapshot": {
     "catalog_identities": 5000,
     "concrete_repository_assets": 5000,
-    "concrete_materialization_percent": 100.0,
+    "concrete_materialization_percent": 100,
     "production_modules": 5000
   },
   "showroom_seed_products": 27,
@@ -61,17 +61,6 @@
       "price_inr": 89,
       "category": "short",
       "source_status": "CATALOG_EXTERNAL"
-    },
-    {
-      "product_id": "SRI-BOOK-001",
-      "visual_identity": "SRI-VIS-7A48A35EE8C6",
-      "visual_format": "3840x2160 SVG / 16:9 / contain",
-      "short_description_on_image": true,
-      "long_description_qr": true,
-      "long_description_route": "research-paper.html",
-      "price_inr": 0,
-      "category": "research",
-      "source_status": "PRODUCED_PUBLIC"
     },
     {
       "product_id": "SRI-TOOL-001",
