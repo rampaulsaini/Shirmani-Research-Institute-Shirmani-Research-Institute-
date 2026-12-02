@@ -7,8 +7,6 @@ on:
       - "generated/PRODUCT-PASSPORTS.jsonl"
       - "factory/build_product_visuals.py"
       - ".github/workflows/showroom-product-visual-production.yml"
-  schedule:
-    - cron: "*/15 * * * *"
   workflow_dispatch:
 jobs:
   visuals:
