@@ -7,13 +7,6 @@ on:
         description: "Product-specific MP4s to create this cycle"
         required: false
         default: "20"
-  push:
-    branches: [main]
-    paths:
-      - "factory/product_specific_demo_video_factory.py"
-      - ".github/workflows/product-specific-demo-media.yml"
-      - "generated/1000-digital-products.json"
-
 permissions:
   contents: write
   pull-requests: write
