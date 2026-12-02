@@ -2,13 +2,6 @@ name: SHIRMANI Product Demo Media Factory — Continuous Production
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - "factory/product_demo_video_factory.py"
-      - ".github/workflows/shirmani-product-demo-media-factory.yml"
-      - "generated/1000-digital-products.json"
-
 permissions:
   contents: write
   pull-requests: write
