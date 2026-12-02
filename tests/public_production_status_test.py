@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Regression tests for the public production status contract."""
 import json
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -284,7 +285,6 @@ class LegacyCommerceRouteTests(unittest.TestCase):
         forbidden = (
             "<form", "upi://pay", "paypal.me/", "wa.me/", "mailto:",
             "showroom-payment-qr", "qr payment", "price_approved",
-            "9622254967@ptyes",
         )
         for relative, marker in expectations.items():
             source = (root / relative).read_text(encoding="utf-8").casefold()
@@ -292,6 +292,10 @@ class LegacyCommerceRouteTests(unittest.TestCase):
             self.assertIn(marker.casefold(), source, relative)
             for token in forbidden:
                 self.assertNotIn(token, source, f"{relative} must not expose {token!r}")
+            self.assertIsNone(
+                re.search(r"(?i)\\b[a-z0-9._-]{2,}@[a-z0-9.-]+\\b", source),
+                f"{relative} must not expose an email or payment identifier",
+            )
 
 
 if __name__ == "__main__":
