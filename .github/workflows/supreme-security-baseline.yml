@@ -12,7 +12,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: supreme-security-${{ github.workflow }}-${{ github.ref }}
+  group: supreme-security-\${{ github.workflow }}-\${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -37,16 +37,16 @@ jobs:
           from pathlib import Path
 
           # Enumerate the complete tracked tree; no directory allowlist.
-          paths = subprocess.check_output(["git", "ls-files", "-z"]).split(b"\\0")
+          paths = subprocess.check_output(["git", "ls-files", "-z"]).split(b"\0")
           patterns = [
               (re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----", re.I), "private-key header"),
-              (re.compile(r"\\bgh[pousr]_[A-Za-z0-9_]{30,}\\b"), "GitHub token"),
-              (re.compile(r"\\bAKIA[0-9A-Z]{16}\\b"), "AWS access key"),
-              (re.compile(r"\\bAIza[0-9A-Za-z_-]{35}\\b"), "Google API key"),
-              (re.compile(r"\\bxox[baprs]-[A-Za-z0-9-]{10,}\\b"), "Slack token"),
-              (re.compile(r"\\b(?:sk|rk)_live_[A-Za-z0-9]{12,}\\b"), "Stripe live secret"),
-              (re.compile(r"\\bsk-(?:proj-)?[A-Za-z0-9_-]{24,}\\b"), "AI provider key-like value"),
-              (re.compile(r"(?i)\\b(?:api[_-]?key|client[_-]?secret|access[_-]?token)\\s*[:=]\\s*['\"]?[A-Za-z0-9_./+=-]{20,}"), "assigned credential-like value"),
+              (re.compile(r"\bgh[pousr]_[A-Za-z0-9_]{30,}\b"), "GitHub token"),
+              (re.compile(r"\bAKIA[0-9A-Z]{16}\b"), "AWS access key"),
+              (re.compile(r"\bAIza[0-9A-Za-z_-]{35}\b"), "Google API key"),
+              (re.compile(r"\bxox[baprs]-[A-Za-z0-9-]{10,}\b"), "Slack token"),
+              (re.compile(r"\b(?:sk|rk)_live_[A-Za-z0-9]{12,}\b"), "Stripe live secret"),
+              (re.compile(r"\bsk-(?:proj-)?[A-Za-z0-9_-]{24,}\b"), "AI provider key-like value"),
+              (re.compile(r"(?i)\b(?:api[_-]?key|client[_-]?secret|access[_-]?token)\s*[:=]\s*['\"]?[A-Za-z0-9_./+=-]{20,}"), "assigned credential-like value"),
           ]
           findings = []
           skipped_binary = 0
@@ -68,7 +68,7 @@ jobs:
               except OSError:
                   findings.append(f"{path}: unreadable tracked file")
                   continue
-              if b"\\x00" in data:
+              if b"\x00" in data:
                   skipped_binary += 1
                   continue
               scanned += 1
@@ -81,7 +81,7 @@ jobs:
           print(f"Binary files skipped: {skipped_binary}")
           print(f"Files over 20 MiB skipped: {skipped_large}")
           if findings:
-              print("\\n".join(findings))
+              print("\n".join(findings))
               print("Potential findings are redacted: inspect locally; never print secret values.")
               sys.exit(1)
           if skipped_large:
@@ -92,7 +92,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if git ls-files -z | python3 -c 'import sys; paths=sys.stdin.buffer.read().split(b"\\0"); bad=[p.decode("utf-8","replace") for p in paths if p and (p.rsplit(b"/",1)[-1] == b".env" or p.rsplit(b"/",1)[-1].startswith(b".env.")) and not p.endswith(b".env.example")]; print("\\n".join(bad)); sys.exit(bool(bad))'; then
+          if git ls-files -z | python3 -c 'import sys; paths=sys.stdin.buffer.read().split(b"\0"); bad=[p.decode("utf-8","replace") for p in paths if p and (p.rsplit(b"/",1)[-1] == b".env" or p.rsplit(b"/",1)[-1].startswith(b".env.")) and not p.endswith(b".env.example")]; print("\n".join(bad)); sys.exit(bool(bad))'; then
             echo "No tracked environment-secret files found."
           else
             echo "Potential environment-secret file is tracked."
