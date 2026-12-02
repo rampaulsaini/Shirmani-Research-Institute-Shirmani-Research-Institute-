@@ -1,38 +1,34 @@
-"""Guard the Pages rebuild cadence against unnecessary full production cycles."""
+"""Guard the public storefront from full-repository and full-production uploads."""
 from pathlib import Path
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 WORKFLOW = ROOT / ".github" / "workflows" / "public-production-automission.yml"
-SMOKE = ROOT / "factory" / "public_pages_runtime_smoke.py"
-LEGACY_PUBLISHERS = (
-    ROOT / ".github" / "workflows" / "github-pages.yml",
-    ROOT / ".github" / "workflows" / "shirmani-multi-layer-production.yml",
-)
-CANONICAL_PUBLISHER = ROOT / ".github" / "workflows" / "public-production-automission.yml"
 
 
 class PublicPagesCadenceTest(unittest.TestCase):
-    def test_full_build_is_hourly_and_code_push_still_deploys(self):
+    def test_public_publisher_is_event_driven_not_hourly_factory(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
-        self.assertIn('cron: "17 * * * *"', workflow)
-        self.assertNotIn('cron: "*/5 * * * *"', workflow)
         self.assertRegex(workflow, r"(?m)^  push:\n    branches: \[main\]")
+        self.assertIn("workflow_dispatch:", workflow)
+        self.assertNotIn("schedule:", workflow)
+        self.assertNotIn("PRODUCT_TARGET", workflow)
+        self.assertNotIn("Generate expanded concrete-product catalog", workflow)
+        self.assertNotIn("Build complete public 4K product visual layer", workflow)
+        self.assertNotIn("Build complete public product QR layer", workflow)
 
-    def test_only_canonical_workflow_deploys_pages(self):
-        canonical = CANONICAL_PUBLISHER.read_text(encoding="utf-8")
-        self.assertIn("actions/deploy-pages@v5", canonical)
-        for path in LEGACY_PUBLISHERS:
-            with self.subTest(path=path.name):
-                legacy = path.read_text(encoding="utf-8")
-                self.assertNotIn("actions/deploy-pages@", legacy)
-                self.assertNotIn("pages: write", legacy)
-                self.assertNotIn("id-token: write", legacy)
+    def test_upload_is_strict_and_small(self):
+        workflow = WORKFLOW.read_text(encoding="utf-8")
+        self.assertIn("factory/build_public_pages_artifact.py", workflow)
+        self.assertIn("path: _site", workflow)
+        self.assertNotIn("path: .", workflow)
 
-    def test_hourly_refresh_fits_runtime_freshness_window(self):
-        smoke = SMOKE.read_text(encoding="utf-8")
-        self.assertIn("age > 7200", smoke)
-        self.assertIn("PAGES_RUNTIME_SMOKE_FAIL: stale/future deployed file", smoke)
+    def test_pages_publisher_has_minimal_permissions(self):
+        workflow = WORKFLOW.read_text(encoding="utf-8")
+        self.assertIn("contents: read", workflow)
+        self.assertIn("pages: write", workflow)
+        self.assertIn("id-token: write", workflow)
+        self.assertNotIn("contents: write", workflow)
 
 
 if __name__ == "__main__":

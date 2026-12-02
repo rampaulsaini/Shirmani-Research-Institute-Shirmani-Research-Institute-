@@ -20,7 +20,7 @@
       "free": "Public introductory experience",
       "premium": "Paid dialogue service; price and delivery terms to be approved"
     },
-    "catalog_lane": "creative-production"
+    "catalog_lane": "internal-demo-only"
   },
   "publishing": {
     "mode": "DRY_RUN",
@@ -257,5 +257,5 @@
   },
   "truth_boundary": "A listed URL is not proof of account ownership, API connection, publishing permission, reach, sale, payment, or delivery.",
   "catalog_source_path": "factory/product-catalog.json",
-  "catalog_product_status": "SOURCE_RECORD_ADDED_AS_DEMO_PROPOSED"
+  "catalog_product_status": "HIDDEN_FROM_PUBLIC_CATALOG_UNVERIFIED"
 }

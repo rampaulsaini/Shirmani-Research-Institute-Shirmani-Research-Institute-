@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fail-closed consistency checks for the Anant Studio product and publishing manifest."""
+"""Fail-closed consistency checks for internal Anant Studio and public sale catalogue."""
 from __future__ import annotations
 import json
 from pathlib import Path
@@ -10,6 +10,8 @@ MANIFEST = ROOT / "config" / "social-publishing-manifest.json"
 SOCIAL_ACCOUNTS = ROOT / "config" / "social-accounts.json"
 SCHEMA = ROOT / "schema" / "social-publishing-manifest.schema.json"
 STUDIO_ID = "P-STUDIO-001"
+PUBLIC_PILOT_ID = "SRI-SVC-001"
+HIDDEN_STATUS = "HIDDEN_FROM_PUBLIC_CATALOG_UNVERIFIED"
 
 
 def load(path: Path):
@@ -35,30 +37,39 @@ def main() -> None:
         raise SystemExit("FAIL: manifest contains top-level fields not allowed by schema: " + ", ".join(sorted(manifest_keys - schema_properties)))
     if not schema_required.issubset(manifest_keys):
         raise SystemExit("FAIL: manifest is missing schema-required top-level fields")
+
     offers = [
         offer
         for lane in catalog.get("lanes", [])
         for offer in lane.get("offers", [])
         if isinstance(offer, dict)
     ]
-    matches = [offer for offer in offers if offer.get("id") == STUDIO_ID]
+    studio_matches = [offer for offer in offers if offer.get("id") == STUDIO_ID]
+    pilot_matches = [offer for offer in offers if offer.get("id") == PUBLIC_PILOT_ID]
     errors = []
-    if len(matches) != 1:
-        errors.append(f"expected exactly one {STUDIO_ID} catalog offer; found {len(matches)}")
+    if studio_matches:
+        errors.append("Anant Studio must remain hidden from the public sale catalogue until media, rights, scope and price are independently verified")
+    if len(offers) != 1 or len(pilot_matches) != 1:
+        errors.append("SRI-SVC-001 must be the only public catalogue source record")
     if manifest.get("studio", {}).get("product_id") != STUDIO_ID:
-        errors.append("manifest studio.product_id does not match the canonical catalog ID")
-    if manifest.get("catalog_source_path") != "factory/product-catalog.json":
-        errors.append("manifest must point to factory/product-catalog.json")
-    if matches:
-        offer = matches[0]
-        if offer.get("delivery") != "creative-service":
-            errors.append("Studio must remain a creative-service until a real digital deliverable exists")
-        if offer.get("asset_evidence") != "NOT_IN_REPOSITORY":
-            errors.append("missing Studio media must not be represented as verified")
-        if offer.get("release_status") != "DEMO_PROPOSED":
-            errors.append("Studio release status must remain DEMO_PROPOSED")
-        if offer.get("voice_status") != "ORIGINAL_USER_AUDIO_REQUIRED":
-            errors.append("voice must remain pending until original authorised audio exists")
+        errors.append("manifest studio.product_id must retain the internal Anant Studio reference")
+    if manifest.get("studio", {}).get("release_status") != "DEMO_PROPOSED":
+        errors.append("Anant Studio must remain DEMO_PROPOSED")
+    if manifest.get("studio", {}).get("voice_status") != "ORIGINAL_USER_AUDIO_REQUIRED":
+        errors.append("voice must remain pending until original authorised audio exists")
+    if manifest.get("catalog_product_status") != HIDDEN_STATUS:
+        errors.append("Anant Studio must be marked hidden from the public catalog until verified")
+    if pilot_matches:
+        pilot = pilot_matches[0]
+        if pilot.get("commercial_status") != "PILOT_ENQUIRY_ONLY":
+            errors.append("SRI-SVC-001 must remain enquiry-only until written order acceptance")
+        if pilot.get("price_inr") != 999 or "proposed" not in str(pilot.get("price_note", "")).lower():
+            errors.append("SRI-SVC-001 price must remain explicitly proposed")
+        if pilot.get("dispatch") != "NO_AUTOMATIC_DISPATCH":
+            errors.append("SRI-SVC-001 must not auto-dispatch")
+        if pilot.get("sales_verified") is not False or pilot.get("payment_verified") is not False:
+            errors.append("SRI-SVC-001 must not claim verified sales or payment")
+
     publishing = manifest.get("publishing", {})
     if publishing.get("mode") != "DRY_RUN" or publishing.get("live_publish_enabled") is not False:
         errors.append("live publishing must remain disabled")
@@ -92,9 +103,9 @@ def main() -> None:
         for error in errors:
             print("FAIL:", error)
         raise SystemExit(1)
-    print("PASS: Anant Studio catalog and publishing manifest are consistent.")
-    print("PASS: Studio media/voice evidence remains unverified until real assets are supplied.")
-    print("PASS: 20 link records match the source directory; social permissions remain pending and the store is correctly excluded.")
+    print("PASS: Anant Studio remains internal/demo-only and is excluded from the public sale catalogue.")
+    print("PASS: SRI-SVC-001 is the only public pilot enquiry; price, sale and payment remain unverified.")
+    print("PASS: social publishing remains DRY_RUN; all 20 link records match and permissions remain pending.")
     print("PASS: payment status remains NO_PAYMENT_CLAIMED.")
 
 
