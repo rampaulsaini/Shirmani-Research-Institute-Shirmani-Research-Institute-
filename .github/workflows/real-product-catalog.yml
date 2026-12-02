@@ -1,11 +1,6 @@
 name: SHIRMANI Real Product Catalog Production
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - "factory/product-catalog.json"
-      - "factory/product_catalog_materializer.py"
 permissions:
   contents: write
   pull-requests: write
