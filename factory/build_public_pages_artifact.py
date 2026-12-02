@@ -1,27 +1,63 @@
 #!/usr/bin/env python3
-"""Build GitHub Pages from a tiny, explicit buyer-facing publication manifest."""
+"""Build a fail-closed, fixed three-file GitHub Pages artifact."""
 from __future__ import annotations
 
 import json
+import re
 import shutil
 from html.parser import HTMLParser
 from pathlib import Path, PurePosixPath
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
+REQUIRED_ALLOWED_FILES = (
+    "index.html",
+    "products.html",
+    "generated/product-catalog-public.json",
+)
+FORBIDDEN_TAGS = {"script", "iframe", "frame", "frameset", "object", "embed", "form", "base", "video", "audio", "source"}
+FORBIDDEN_ATTRS = {"srcdoc", "srcset", "action", "formaction"}
 
 
 class LocalLinkParser(HTMLParser):
+    """Validate buyer HTML before publication and collect local href/src links."""
+
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.links: list[str] = []
+        self.in_style = False
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
-        values = dict(attrs)
+        tag = tag.lower()
+        if tag in FORBIDDEN_TAGS:
+            raise SystemExit(f"PUBLIC_ARTIFACT_FAIL: forbidden HTML element: {tag}")
+        values = {key.lower(): value or "" for key, value in attrs}
+        for key, value in values.items():
+            if key.startswith("on") or key in FORBIDDEN_ATTRS:
+                raise SystemExit(f"PUBLIC_ARTIFACT_FAIL: forbidden HTML attribute: {key}")
+            if re.search(r"(?i)(?:javascript|vbscript|data)\s*:", value):
+                raise SystemExit(f"PUBLIC_ARTIFACT_FAIL: active content URL in {tag}[{key}]")
+            if re.search(r"(?i)(?:url\s*\(|@import)", value):
+                raise SystemExit(f"PUBLIC_ARTIFACT_FAIL: external CSS resource in {tag}[{key}]")
+        if tag == "meta" and values.get("http-equiv", "").strip().lower() == "refresh":
+            raise SystemExit("PUBLIC_ARTIFACT_FAIL: meta refresh is forbidden")
+        if tag == "style":
+            self.in_style = True
         for key in ("href", "src"):
             value = values.get(key)
             if value:
+                parts = urlsplit(value)
+                if key == "src" and (parts.scheme or parts.netloc):
+                    raise SystemExit("PUBLIC_ARTIFACT_FAIL: remote embedded resource is forbidden")
                 self.links.append(value)
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag.lower() == "style":
+            self.in_style = False
+
+    def handle_data(self, data: str) -> None:
+        if self.in_style and re.search(r"(?i)(?:url\s*\(|@import)", data):
+            raise SystemExit("PUBLIC_ARTIFACT_FAIL: remote CSS resource is forbidden")
 
 
 def _validated_manifest(root: Path) -> list[str]:
@@ -33,25 +69,22 @@ def _validated_manifest(root: Path) -> list[str]:
     if not isinstance(manifest, dict):
         raise SystemExit("PUBLIC_ARTIFACT_FAIL: publication manifest must be an object")
     allowed = manifest.get("allowed_files")
-    if manifest.get("schema_version") != 1 or not isinstance(allowed, list) or not allowed:
+    if manifest.get("schema_version") != 1 or not isinstance(allowed, list):
         raise SystemExit("PUBLIC_ARTIFACT_FAIL: invalid publication manifest")
-    if any(not isinstance(path, str) or not path for path in allowed):
-        raise SystemExit("PUBLIC_ARTIFACT_FAIL: manifest paths must be non-empty strings")
-
-    canonical: list[str] = []
+    if tuple(allowed) != REQUIRED_ALLOWED_FILES:
+        raise SystemExit("PUBLIC_ARTIFACT_FAIL: manifest differs from the fixed three-file allowlist")
     for relative in allowed:
         path = PurePosixPath(relative)
         if (
-            path.is_absolute()
+            not isinstance(relative, str)
+            or not relative
+            or path.is_absolute()
             or relative != path.as_posix()
             or any(part in ("", ".", "..") for part in path.parts)
             or "\\" in relative
         ):
             raise SystemExit(f"PUBLIC_ARTIFACT_FAIL: non-canonical manifest path: {relative!r}")
-        canonical.append(relative)
-    if len(canonical) != len(set(canonical)) or len(canonical) != len({p.casefold() for p in canonical}):
-        raise SystemExit("PUBLIC_ARTIFACT_FAIL: manifest paths must be unique, including case")
-    return canonical
+    return list(REQUIRED_ALLOWED_FILES)
 
 
 def build_public_pages_artifact(root: Path = ROOT, destination: Path | None = None) -> list[str]:
@@ -59,8 +92,6 @@ def build_public_pages_artifact(root: Path = ROOT, destination: Path | None = No
     destination_arg = Path(destination) if destination is not None else root / "_site"
     if not destination_arg.is_absolute():
         destination_arg = root / destination_arg
-    # Never recursively delete a caller-selected directory. The only permitted
-    # destination is the dedicated staging directory inside this repository root.
     if destination_arg.resolve() != root / "_site" or destination_arg.is_symlink():
         raise SystemExit("PUBLIC_ARTIFACT_FAIL: unsafe staging destination")
     destination = root / "_site"
@@ -90,15 +121,14 @@ def build_public_pages_artifact(root: Path = ROOT, destination: Path | None = No
         feed = json.loads(feed_path.read_text(encoding="utf-8"))
     except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
         raise SystemExit(f"PUBLIC_ARTIFACT_FAIL: public catalogue feed invalid: {exc}")
-    if not isinstance(feed, dict):
-        raise SystemExit("PUBLIC_ARTIFACT_FAIL: public catalogue feed must be an object")
-    offers = feed.get("offers")
-    if not isinstance(offers, list) or feed.get("offer_count") != len(offers):
-        raise SystemExit("PUBLIC_ARTIFACT_FAIL: catalogue offer_count does not match offers")
-    if not isinstance(feed.get("admission_status"), str):
-        raise SystemExit("PUBLIC_ARTIFACT_FAIL: catalogue admission status missing")
+    if (
+        not isinstance(feed, dict)
+        or feed.get("offer_count") != 0
+        or feed.get("offers") != []
+        or feed.get("admission_status") != "NO_APPROVED_AUTONOMOUS_OFFERS"
+    ):
+        raise SystemExit("PUBLIC_ARTIFACT_FAIL: no offer may publish before the evidence and approval gate is implemented")
 
-    # Every local href/src in the published HTML must resolve inside this artifact.
     for relative in allowed:
         if not relative.endswith(".html"):
             continue
@@ -130,8 +160,8 @@ def build_public_pages_artifact(root: Path = ROOT, destination: Path | None = No
         "gate": "PUBLIC_PAGES_ALLOWLIST_ARTIFACT",
         "result": "PASS",
         "files": actual,
-        "approved_offer_count": len(offers),
-        "truth_boundary": "Only the manifest paths are deployed; repository history and Git blobs remain separately public."
+        "approved_offer_count": 0,
+        "truth_boundary": "Fixed allowlist only; offers remain closed until an explicit evidence gate is implemented."
     }, ensure_ascii=False))
     return actual
 
