@@ -59,7 +59,10 @@ jobs:
               if item in ignored or path.suffix.lower() not in text_suffixes:
                   continue
               try:
-                  if not path.is_file() or path.stat().st_size > 10 * 1024 * 1024:
+                  if not path.is_file():
+                      continue
+                  if path.stat().st_size > 10 * 1024 * 1024:
+                      findings.append(f"{path}: oversized text file requires manual review")
                       continue
                   data = path.read_text(encoding="utf-8", errors="ignore")
               except OSError:
