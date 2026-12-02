@@ -7,14 +7,6 @@ on:
         description: "Product-specific MP4s per cycle"
         required: false
         default: "50"
-  push:
-    branches: [main]
-    paths:
-      - "factory/product_specific_demo_video_factory.py"
-      - "generated/1000-digital-products.json"
-      - "product-demo.html"
-      - ".github/workflows/shirmani-product-specific-demo-videos.yml"
-
 permissions:
   contents: write
   pull-requests: write
