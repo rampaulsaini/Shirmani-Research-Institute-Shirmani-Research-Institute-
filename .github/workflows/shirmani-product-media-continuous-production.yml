@@ -1,7 +1,5 @@
 name: SHIRMANI Product Media & Catalogue Production — Canonical Continuous Lane
 on:
-  schedule:
-    - cron: "*/5 * * * *"
   workflow_dispatch:
     inputs:
       visual_batch:
