@@ -32,6 +32,10 @@ class LocalLinkParser(HTMLParser):
         if tag in FORBIDDEN_TAGS:
             raise SystemExit(f"PUBLIC_ARTIFACT_FAIL: forbidden HTML element: {tag}")
         values = {key.lower(): value or "" for key, value in attrs}
+        if tag == "link" and "stylesheet" in values.get("rel", "").lower().split():
+            stylesheet = urlsplit(values.get("href", ""))
+            if stylesheet.scheme or stylesheet.netloc:
+                raise SystemExit("PUBLIC_ARTIFACT_FAIL: external stylesheet is forbidden")
         for key, value in values.items():
             if key.startswith("on") or key in FORBIDDEN_ATTRS:
                 raise SystemExit(f"PUBLIC_ARTIFACT_FAIL: forbidden HTML attribute: {key}")
