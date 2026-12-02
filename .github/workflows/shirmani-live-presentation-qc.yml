@@ -2,14 +2,6 @@ name: SHIRMANI Live Presentation Subsystem QC
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - "shirmani-live-presentation.html"
-      - "docs/SHIRMANI-LIVE-PRESENTATION-SUBSYSTEM.md"
-      - "config/authorized-voice-integration.json"
-      - ".github/workflows/shirmani-live-presentation-qc.yml"
-
 permissions:
   contents: write
   pull-requests: write
