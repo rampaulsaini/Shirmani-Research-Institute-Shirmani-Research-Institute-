@@ -1,8 +1,6 @@
 name: SHIRMANI Product-Specific Demo Video Factory
 
 on:
-  schedule:
-    - cron: "*/5 * * * *"
   workflow_dispatch:
     inputs:
       batch_size:
