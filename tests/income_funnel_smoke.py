@@ -158,6 +158,10 @@ def main() -> int:
         errors.append("Global product sales desk still exposes inactive service actions")
     if "₹2,999</strong>" in public_v3_source or "₹1,999</strong>" in public_v3_source:
         errors.append("Public interface v3 still exposes inactive priced service cards")
+    if "तीन सीमित paid-pilot सेवाएँ" in public_v3_source:
+        errors.append("Public interface v3 still describes three active pilots")
+    if "bilingual web-content sample, cited research summary" in income_client_desk_source:
+        errors.append("Income sprint still prepares samples for inactive services")
     if "₹1,999</div>" in income_first_source or "₹2,999</div>" in income_first_source:
         errors.append("Income-first page still exposes inactive priced service cards")
     if "Research Summary — proposed ₹1,999 pilot" in service_desk_source or "Website / Blog Content — proposed ₹2,999 pilot" in service_desk_source:
