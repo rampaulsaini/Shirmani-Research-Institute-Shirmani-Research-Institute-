@@ -34,7 +34,7 @@
 <div class="row">
 <div class="field"><label for="org">संस्था / ग्राहक का नाम</label><input id="org" required maxlength="120" placeholder="नाम या संस्था"></div>
 <div class="field"><label for="contact">ग्राहक का सत्यापित email या WhatsApp नंबर (वैकल्पिक)</label><input id="contact" maxlength="160" placeholder="Email या country code सहित नंबर"></div>
-<div class="field"><label for="service">सेवा</label><select id="service"><option value="Editing / proofreading|999">Editing / proofreading — ₹999 प्रस्ताव</option><option value="Website / article copy|2999" disabled>Website / article copy — archived</option><option value="Source-based research brief|1999" disabled>Research brief — archived</option><option value="Custom scope|0">Custom scope — पहले quote तय करें</option></select></div>
+<div class="field"><label for="service">सेवा</label><select id="service"><option value="Editing / proofreading|999">Editing / proofreading — ₹999 प्रस्ताव</option><option value="Website / article copy|2999" disabled>Website / article copy — archived</option><option value="Source-based research brief|1999" disabled>Research brief — archived</option></select></div>
 <div class="field"><label for="stage">वास्तविक स्थिति</label><select id="stage"><option>Lead to contact</option><option>Message prepared</option><option>Enquiry received</option><option>Scope / quote agreed</option><option>Payment verified</option><option>Delivered</option><option>Closed / no response</option></select></div>
 <div class="field"><label for="follow">अगली follow-up तारीख</label><input id="follow" type="date"></div>
 <div class="field"><label for="amount">प्राप्त राशि (₹; वास्तविक भुगतान के बाद ही)</label><input id="amount" type="number" min="0" step="1" value="0"><label for="paymentRef">भुगतान reference / receipt ID (यदि भुगतान हुआ हो)</label><input id="paymentRef" maxlength="120" placeholder="UTR / transaction reference; PIN/OTP नहीं"></div>
@@ -56,7 +56,7 @@
 <div class="row">
 <div class="field"><label for="name">संपर्क व्यक्ति (यदि ज्ञात हो)</label><input id="name" placeholder="Hello / नमस्ते"></div>
 <div class="field"><label for="company">संस्था</label><input id="company" placeholder="संस्था का नाम"></div>
-<div class="field"><label for="offer">सेवा प्रस्ताव</label><select id="offer"><option value="Editing / proofreading|999">Editing / proofreading — ₹999</option><option value="Website / article copy|2999">Website / article copy — ₹2,999</option><option value="Source-based research brief|1999">Research brief — ₹1,999</option></select></div>
+<div class="field"><label for="offer">सेवा प्रस्ताव</label><select id="offer"><option value="Editing / proofreading|999">Editing / proofreading — ₹999</option><option value="Website / article copy|2999" disabled>Website / article copy — archived</option><option value="Source-based research brief|1999" disabled>Research brief — archived</option></select></div>
 </div>
 <div class="field"><label for="message">संदेश (भेजने से पहले सत्यापित व personalize करें)</label><textarea id="message"></textarea></div>
 <button class="primary" id="generate" type="button">संदेश तैयार करें</button><button id="copyMessage" type="button">संदेश copy करें</button><button id="openEmail" type="button">Email draft खोलें</button><button id="openWhatsApp" type="button">WhatsApp draft खोलें</button><p class="small">Email/WhatsApp केवल आपके डिवाइस पर draft खोलते हैं; संदेश अपने-आप नहीं भेजा जाता। गलत या अपुष्ट संपर्क पर न भेजें।</p>
