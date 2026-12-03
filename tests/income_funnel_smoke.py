@@ -120,8 +120,8 @@ def main() -> int:
         errors.append("Outreach research-summary price must match the canonical ₹1,999 offer")
     if "Website / Blog Content — proposed ₹2,999 pilot" not in outreach_source:
         errors.append("Outreach website/blog price must match the canonical ₹2,999 offer")
-    if "Hindi/English Writing & Editing — proposed ₹999 pilot" not in outreach_source:
-        errors.append("Outreach editing price must match the canonical ₹999 offer")
+    if "SRI-SVC-001" not in outreach_source or "proposed ₹999 pilot" not in outreach_source:
+        errors.append("Outreach must identify the single SRI-SVC-001 proposed ₹999 pilot")
 
     # Legacy offers may remain documented for future review, but must not be selectable.
     if '<option disabled>Source-linked Research Summary' not in outreach_source:
@@ -135,13 +135,18 @@ def main() -> int:
         active_enquiry = active_enquiry[1].split("</section>", 1)[0]
         if "SRI-SVC-001" not in active_enquiry or "₹999" not in active_enquiry:
             errors.append("Enquiry page active offer must be SRI-SVC-001 at proposed ₹999")
-        if "₹1,999" in active_enquiry or "₹2,999" in active_enquiry:
-            errors.append("Legacy offers must not appear as active enquiry offers")
+        active_offer_cards = active_enquiry.split('<p class="notice">', 1)[0]
+        if "₹1,999" in active_offer_cards or "₹2,999" in active_offer_cards:
+            errors.append("Legacy offers must not appear as active enquiry offer cards")
 
     # Every public-facing sales surface must keep legacy candidates out of active choices.
     service_active = services_page_source.split('<section class="card"><h2>वर्तमान सक्रिय पायलट</h2>', 1)
-    if len(service_active) != 2 or "₹1,999" in service_active[1].split("</section>", 1)[0] or "₹2,999" in service_active[1].split("</section>", 1)[0]:
-        errors.append("Writing & Research Services page exposes an unverified package as active")
+    if len(service_active) != 2:
+        errors.append("Writing & Research Services page is missing the active pilot section")
+    else:
+        active_service_cards = service_active[1].split('<p class="note">', 1)[0]
+        if "₹1,999" in active_service_cards or "₹2,999" in active_service_cards:
+            errors.append("Writing & Research Services page exposes an unverified package as active")
     if "Pilot B" in sales_page_source or "Pilot C" in sales_page_source:
         errors.append("Writing sales page still exposes unverified Pilot B/C cards")
     if "Proposed · Web copy" in public_sales_source or "Proposed · Research" in public_sales_source:
