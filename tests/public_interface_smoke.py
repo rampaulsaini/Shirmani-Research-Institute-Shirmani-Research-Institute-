@@ -199,8 +199,7 @@ def main() -> int:
     for required in (
         "id=\"income-first\"",
         "₹999",
-        "₹1,999",
-        "₹2,999",
+        "Archived",
         "showroom/first-client-pilot-desk.html",
         "income-action-center.html",
         "wa.me/918082935186",
@@ -237,9 +236,14 @@ def main() -> int:
             errors.append(f"Missing canonical customer offer page: {relative}")
             continue
         offer_source = offer_path.read_text(encoding="utf-8")
-        for price in ("₹999", "₹1,999", "₹2,999"):
-            if price not in offer_source:
-                errors.append(f"{relative} is missing canonical proposed pilot price: {price}")
+        if "₹999" not in offer_source:
+            errors.append(f"{relative} is missing the single proposed SRI-SVC-001 pilot price: ₹999")
+        for archived_price in ("₹1,999", "₹2,999"):
+            if archived_price in offer_source and not any(
+                marker in offer_source.casefold()
+                for marker in ("archived", "not offered", "not currently offered")
+            ):
+                errors.append(f"{relative} mentions {archived_price} without an archive/not-offered status")
         for superseded in ("₹499", "₹1,499"):
             if superseded in offer_source:
                 errors.append(f"{relative} still displays superseded pilot price: {superseded}")
