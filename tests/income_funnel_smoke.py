@@ -117,6 +117,13 @@ def main() -> int:
         errors.append("Outreach research-summary option must be disabled and archived")
     if '<option disabled>Website / Blog Content — archived / not offered</option>' not in outreach_source:
         errors.append("Outreach website/blog option must be disabled and archived")
+    # Generated outreach messages must not advertise disabled legacy services.
+    if "offers Hindi/English writing and editing, source-linked research summaries, and website/blog content" in outreach_source:
+        errors.append("Outreach email draft still advertises archived research and website services")
+    if "offers Hindi/English writing and research summaries" in outreach_source:
+        errors.append("Outreach WhatsApp draft still advertises archived research services")
+    if "one small Hindi/English writing and editing pilot (one language, up to 500 words)" not in outreach_source:
+        errors.append("Outreach email and WhatsApp drafts must describe only the scoped single pilot")
     for source_name, source in (
         ("nested service enquiry", nested_service_source),
         ("public interface", public_v3_source),
