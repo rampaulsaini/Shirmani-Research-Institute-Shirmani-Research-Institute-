@@ -50,15 +50,14 @@ jobs:
           catalog = load("generated/product-catalog-public.json")
 
           offers = catalog.get("offers", [])
-          offer = next((item for item in offers if item.get("id") == "P-STUDIO-001"), None)
+          studio_is_public = any(item.get("id") == "P-STUDIO-001" for item in offers)
           translations = drafts.get("translations", [])
           language_codes = [item.get("code") for item in translations]
           manifest_accounts = manifest.get("accounts", [])
           source_accounts = accounts.get("accounts", [])
 
           checks = {
-              "catalog_offer_exists": offer is not None,
-              "catalog_offer_name_present": bool(offer and offer.get("name")),
+              "studio_candidate_hidden_from_public_catalog": manifest.get("catalog_product_status") == "HIDDEN_FROM_PUBLIC_CATALOG_UNVERIFIED" and not studio_is_public,
               "plan_product_matches": plan.get("product_id") == "P-STUDIO-001",
               "manifest_product_matches": manifest.get("studio", {}).get("product_id") == "P-STUDIO-001",
               "language_total_is_16_targets_plus_source": drafts.get("target_language_count") == 16 and plan.get("languages", {}).get("target_count") == 16 and drafts.get("total_language_count") == 17 and plan.get("languages", {}).get("total_count") == 17 and len(translations) == 17,
