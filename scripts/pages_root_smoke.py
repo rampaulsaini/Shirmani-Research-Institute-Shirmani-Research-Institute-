@@ -28,9 +28,9 @@ ROUTES = [
     ("human presentation studio", BASE + "/showroom/shirmani-human-presentation-studio.html", ("<html",)),
     ("product demo production desk", BASE + "/showroom/product-demo-video-production-desk.html", ("<html",)),
     ("public product catalog", BASE + "/products.html", ("SHIRMANI Real Product Catalog", "24 registered offers")),
-    ("global service and sales desk", BASE + "/showroom/global-product-sales-desk.html", ("SHIRMANI | Global Service & Sales Desk", "Open First Client Pilot Desk")),
+        ("global service and sales desk", BASE + "/showroom/global-product-sales-desk.html", ("SHIRMANI | Global Service & Sales Desk", "Open First Client Pilot Desk", "Archived — not offered")),
     ("first-client pilot desk", BASE + "/showroom/first-client-pilot-desk.html", ("SHIRMANI — First Client Pilot Desk", "WhatsApp")),
-    ("writing and research service enquiry", BASE + "/services/writing-research-enquiry.html", ("Writing & Research Services", "Writing & Research Enquiry", 'data-offer="research-summary" data-price="₹1,999"', 'data-offer="website-blog" data-price="₹2,999"')),
+        ("writing and research service enquiry", BASE + "/services/writing-research-enquiry.html", ("Writing & Research Services", "Writing & Research Enquiry", "SRI-SVC-001", "archived / not offered")),
     ("product order page", BASE + "/product-order.html", ("SHIRMANI Product Order", "Order / Payment")),
     (
         "income-first revenue control center",
@@ -38,16 +38,16 @@ ROUTES = [
         (
             "उत्पादन से वास्तविक आय तक",
             "₹999 · Writing / Editing pilot",
-            "₹1,999 · Research summary",
-            "₹2,999 · Website/blog pack",
+            "Archived · Research summary",
+            "Archived · Website/blog pack",
         ),
     ),
-    ("first paid pilot offer", BASE + "/first-paid-pilot-offer.html", ("Research & Writing — First Client Pilot", "₹999", "₹1,999", "₹2,999")),
+        ("first paid pilot offer", BASE + "/first-paid-pilot-offer.html", ("Research & Writing — First Client Pilot", "SRI-SVC-001", "₹999")),
     ("income client pipeline", BASE + "/income-client-pipeline.html", ("Client Pipeline & Delivery Tracker", "Measurable pipeline", "Add a real prospect / customer")),
     ("income client outreach desk", BASE + "/income-client-outreach-desk.html", ("Client Outreach & Delivery Desk", "Current service offer", "Seven-day measurable sprint")),
     ("live production state JSON", BASE + "/generated/live-production-state.json", ('"schema_version"', '"concrete_repository_assets"', '"dispatch_released"', '"payment_claimed"', '"truth_boundary"')),
     ("independent verification state JSON", BASE + "/generated/independent-verification-status.json", ('"queue_total"', '"verified_records"', '"verification_policy": "FAIL_CLOSED"', '"human_review_required_for_verified_promotion": true')),
-    ("writing and research enquiry", BASE + "/writing-research-enquiry.html", ("Writing & Research Enquiry", "₹999", "₹1,999", "₹2,999")),
+        ("writing and research enquiry", BASE + "/writing-research-enquiry.html", ("Writing & Research Enquiry", "SRI-SVC-001", "₹999", "Archived candidate")),
 ]
 
 class PageParser(HTMLParser):
