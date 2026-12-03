@@ -42,6 +42,10 @@ class LocalLinkParser(HTMLParser):
                 raise SystemExit(f"PUBLIC_ARTIFACT_FAIL: external CSS resource in {tag}[{key}]")
         if tag == "meta" and values.get("http-equiv", "").strip().lower() == "refresh":
             raise SystemExit("PUBLIC_ARTIFACT_FAIL: meta refresh is forbidden")
+        if tag == "link" and "stylesheet" in values.get("rel", "").lower().split():
+            stylesheet = urlsplit(values.get("href", ""))
+            if stylesheet.scheme or stylesheet.netloc:
+                raise SystemExit("PUBLIC_ARTIFACT_FAIL: remote stylesheet is forbidden")
         if tag == "style":
             self.in_style = True
         for key in ("href", "src"):
