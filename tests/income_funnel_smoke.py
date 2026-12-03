@@ -113,6 +113,21 @@ def main() -> int:
     if "Hindi/English Writing & Editing — proposed ₹999 pilot" not in outreach_source:
         errors.append("Outreach editing price must match the canonical ₹999 offer")
 
+    # Legacy offers may remain documented for future review, but must not be selectable.
+    if '<option disabled>Source-linked Research Summary' not in outreach_source:
+        errors.append("Legacy research offer must be disabled in the public outreach selector")
+    if '<option disabled>Website / Blog Content' not in outreach_source:
+        errors.append("Legacy website-copy offer must be disabled in the public outreach selector")
+    active_enquiry = enquiry_source.split('<section class="panel" id="starter-offers">', 1)
+    if len(active_enquiry) != 2:
+        errors.append("Enquiry page must expose a clearly scoped active pilot section")
+    else:
+        active_enquiry = active_enquiry[1].split("</section>", 1)[0]
+        if "SRI-SVC-001" not in active_enquiry or "₹999" not in active_enquiry:
+            errors.append("Enquiry page active offer must be SRI-SVC-001 at proposed ₹999")
+        if "₹1,999" in active_enquiry or "₹2,999" in active_enquiry:
+            errors.append("Legacy offers must not appear as active enquiry offers")
+
     # The income tracker must support a portable backup without presenting local entries as verified payments.
     for marker in ('id="export"', 'CSV प्रमाण-बैकअप डाउनलोड करें', 'exported_at_utc',
                    'new Uint8Array([0xEF,0xBB,0xBF])',
