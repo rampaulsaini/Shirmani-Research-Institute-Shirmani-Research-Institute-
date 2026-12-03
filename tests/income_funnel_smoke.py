@@ -69,6 +69,7 @@ def main() -> int:
         service_desk_source, _ = load("showroom/revenue-first-service-desk.html")
         pilot_desk_source, _ = load("showroom/first-client-pilot-desk.html")
         proposal_kit_source, _ = load("first-client-proposal-kit.html")
+        income_client_desk_source, _ = load("income-client-outreach-desk.html")
     except (AssertionError, OSError, UnicodeError) as exc:
         print(f"INCOME FUNNEL SMOKE CHECK: FAILED\n- {exc}")
         return 1
@@ -165,6 +166,13 @@ def main() -> int:
         errors.append("First-client pilot desk still has selectable unverified offers")
     if 'value="Article / Website Copy"' in proposal_kit_source or 'value="Source-based Research Brief"' in proposal_kit_source:
         errors.append("Proposal kit still allows unverified packages to be selected")
+
+    if '<option>Bilingual content adaptation</option>' in sales_page_source:
+        errors.append("Writing sales page still allows an unverified bilingual adaptation choice")
+    if '<option>अन्य digital product/service</option>' in income_first_source:
+        errors.append("Income-first page still allows an unapproved custom service choice")
+    if '<option>₹2,999 — Article / website copy</option>' in income_client_desk_source or '<option>₹1,999 — Source-based research brief</option>' in income_client_desk_source:
+        errors.append("Income client outreach desk still allows unverified packages to be selected")
 
     # The income tracker must support a portable backup without presenting local entries as verified payments.
     for marker in ('id="export"', 'CSV प्रमाण-बैकअप डाउनलोड करें', 'exported_at_utc',
