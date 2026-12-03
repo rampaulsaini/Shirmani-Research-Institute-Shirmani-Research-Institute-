@@ -195,20 +195,23 @@ def main() -> int:
     ):
         if marker.casefold() not in showroom_pipeline_source.casefold():
             errors.append(f"Current showroom income pipeline is missing duplicate/payment/truth-boundary control: {marker}")
-    # Payment guidance must remain consent-first and must not prefill an amount.
+    # Payment instructions are intentionally withheld until a customer-specific written agreement.
     offer_lower = offer_source.casefold()
     if "payment — only after written agreement" not in offer_lower:
-        errors.append("Canonical offer must label payment as occurring only after written agreement")
+        errors.append("Canonical offer must state that payment follows written agreement")
     if "पहले लिखित सहमति" not in offer_source:
         errors.append("Canonical offer must explain written consent before payment")
-    upi_links = [link for link in offer_urls if urlsplit(link).scheme == "upi"]
-    if not upi_links:
-        errors.append("Canonical offer must expose the documented UPI payment-intent link")
-    elif any("am" in parse_qs(urlsplit(link).query) for link in upi_links):
-        errors.append("UPI payment intent must not prefill an amount before written agreement")
-    if "paypal" not in offer_lower or "transaction reference" not in offer_lower:
-        errors.append("Canonical offer must include PayPal guidance and transaction-reference follow-up")
-    if "does not" not in offer_lower or "process payments" not in offer_lower:
+    if "no payment request" not in offer_lower:
+        errors.append("Canonical offer must say no payment request is issued before written agreement")
+    payment_destinations = [
+        link for link in offer_urls
+        if urlsplit(link).scheme == "upi"
+        or "paypal.me/" in link.casefold()
+        or "rzp.io/" in link.casefold()
+    ]
+    if payment_destinations:
+        errors.append("Canonical enquiry page must not expose generic payment destinations before written agreement")
+    if "does not process payments" not in offer_lower:
         errors.append("Canonical offer must disclose that the static page does not process payments")
 
     enquiry_text = " ".join(enquiry.text)
