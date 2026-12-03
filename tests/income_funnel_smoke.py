@@ -57,6 +57,9 @@ def main() -> int:
         showroom_source, showroom = load("showroom-public-interface.html")
         income_source, _ = load("income-action-center.html")
         outreach_source, outreach = load("global-client-outreach-workbench.html")
+        nested_service_source, _ = load("services/writing-research-enquiry.html")
+        public_v3_source, _ = load("public-interface-v3.html")
+        showroom_sales_source, _ = load("showroom-public-interface.html")
         pipeline_source, _ = load("income-client-pipeline.html")
         showroom_pipeline_source, _ = load("showroom/income-first-client-pipeline.html")
     except (AssertionError, OSError, UnicodeError) as exc:
@@ -111,6 +114,21 @@ def main() -> int:
         errors.append("Outreach research-summary option must be disabled and archived")
     if '<option disabled>Website / Blog Content — archived / not offered</option>' not in outreach_source:
         errors.append("Outreach website/blog option must be disabled and archived")
+    for source_name, source in (
+        ("nested service enquiry", nested_service_source),
+        ("public interface", public_v3_source),
+        ("public showroom", showroom_sales_source),
+    ):
+        if "Not currently offered" not in source and "Archived" not in source:
+            errors.append(f"{source_name} must visibly mark legacy offers as archived")
+    if '<option disabled>Research Summary — archived</option>' not in nested_service_source:
+        errors.append("Nested service enquiry must disable research summary")
+    if '<option disabled>Website/Blog Content — archived</option>' not in nested_service_source:
+        errors.append("Nested service enquiry must disable website/blog content")
+    if '₹2,999</strong>' in public_v3_source or '₹1,999</strong>' in public_v3_source:
+        errors.append("Public interface still exposes an active legacy price")
+    if '₹2,999</div>' in showroom_sales_source or '₹1,999</div>' in showroom_sales_source:
+        errors.append("Public showroom still exposes an active legacy price")
 
     # The income tracker must support a portable backup without presenting local entries as verified payments.
     for marker in ('id="export"', 'CSV प्रमाण-बैकअप डाउनलोड करें', 'exported_at_utc',
