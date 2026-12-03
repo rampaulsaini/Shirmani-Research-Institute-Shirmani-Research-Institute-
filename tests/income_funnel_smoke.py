@@ -104,14 +104,13 @@ def main() -> int:
     if not any(phrase in offer_source.casefold() for phrase in ("no message is sent automatically", "does not send email/whatsapp", "do not automatically send")):
         errors.append("Canonical offer must disclose that contact drafts are not automatically sent")
 
-    # Outreach must use the same prices as the canonical first-client offer.
-    # Editing is ₹999, website/blog copy is ₹2,999, and source-based research is ₹1,999.
-    if "Source-linked Research Summary — proposed ₹1,999 pilot" not in outreach_source:
-        errors.append("Outreach research-summary price must match the canonical ₹1,999 offer")
-    if "Website / Blog Content — proposed ₹2,999 pilot" not in outreach_source:
-        errors.append("Outreach website/blog price must match the canonical ₹2,999 offer")
+    # Outreach must offer only the single active SRI-SVC-001 pilot.
     if "Hindi/English Writing & Editing — proposed ₹999 pilot" not in outreach_source:
-        errors.append("Outreach editing price must match the canonical ₹999 offer")
+        errors.append("Outreach must expose the active SRI-SVC-001 ₹999 pilot")
+    if '<option disabled>Source-linked Research Summary — archived / not offered</option>' not in outreach_source:
+        errors.append("Outreach research-summary option must be disabled and archived")
+    if '<option disabled>Website / Blog Content — archived / not offered</option>' not in outreach_source:
+        errors.append("Outreach website/blog option must be disabled and archived")
 
     # The income tracker must support a portable backup without presenting local entries as verified payments.
     for marker in ('id="export"', 'CSV प्रमाण-बैकअप डाउनलोड करें', 'exported_at_utc',
