@@ -62,12 +62,26 @@ def main() -> int:
         showroom_sales_source, _ = load("showroom-public-interface.html")
         income_first_source, _ = load("income-first.html")
         sample_pack_source, _ = load("showroom/first-revenue-sample-pack.html")
+        pilot_desk_source, pilot_desk = load("showroom/first-client-pilot-desk.html")
+        editing_sample_source, editing_sample = load("editing-proofreading-sample.html")
         quote_calculator_source, _ = load("showroom/revenue-quote-calculator.html")
         pipeline_source, _ = load("income-client-pipeline.html")
         showroom_pipeline_source, _ = load("showroom/income-first-client-pipeline.html")
     except (AssertionError, OSError, UnicodeError) as exc:
         print(f"INCOME FUNNEL SMOKE CHECK: FAILED\n- {exc}")
         return 1
+
+    # The pilot desk must link to a real, in-repository editing sample.
+    if "../editing-proofreading-sample.html" not in pilot_desk.links:
+        errors.append("Pilot desk must link to the existing editing-proofreading sample")
+    if "client-ready-writing-sample.html" in pilot_desk_source:
+        errors.append("Pilot desk still contains the missing client-ready-writing-sample route")
+    if "₹999" not in editing_sample_source or "500 शब्द" not in editing_sample_source:
+        errors.append("Editing sample must match the active ₹999 / 500-word pilot")
+    if "₹499" in editing_sample_source or "700 शब्द" in editing_sample_source:
+        errors.append("Editing sample still advertises a conflicting legacy price or word limit")
+    if not any("Hindi Editing Sample" in item for item in editing_sample.text):
+        errors.append("Editing sample route must identify the Hindi Editing Sample page")
 
     # One canonical entry page must point to the live offer, showroom and income workspace.
     for route in (
