@@ -213,6 +213,15 @@ def main() -> int:
     if payment_destinations:
         errors.append("Enquiry-only canonical offer must not expose direct UPI, PayPal or Razorpay payment destinations")
 
+    # The legacy public showroom must obey the same no-public-payment-destination gate.
+    clean_showroom_source = (ROOT / "supreme-clean-showroom.html").read_text(encoding="utf-8")
+    clean_showroom_lower = clean_showroom_source.casefold()
+    for marker in ("9622254967@ptyes", "sainirampaul60@gmail.com", "upi://", "paypal.me/", "rzp.io/", "razorpay"):
+        if marker.casefold() in clean_showroom_lower:
+            errors.append(f"Public showroom must not expose payment destination or recipient: {marker}")
+    if "दोनों पक्षों की लिखित सहमति के बाद ही सुरक्षित भुगतान निर्देश निजी रूप से साझा किए जाएँगे" not in clean_showroom_source:
+        errors.append("Public showroom must explain that payment instructions are shared privately only after written agreement")
+
     enquiry_text = " ".join(enquiry.text)
     for phrase in ("WhatsApp", "लिखित", "भुगतान"):
         if phrase.casefold() not in enquiry_text.casefold() and phrase.casefold() not in enquiry_source.casefold():
