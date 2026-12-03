@@ -60,6 +60,9 @@ def main() -> int:
         nested_service_source, _ = load("services/writing-research-enquiry.html")
         public_v3_source, _ = load("public-interface-v3.html")
         showroom_sales_source, _ = load("showroom-public-interface.html")
+        income_first_source, _ = load("income-first.html")
+        sample_pack_source, _ = load("showroom/first-revenue-sample-pack.html")
+        quote_calculator_source, _ = load("showroom/revenue-quote-calculator.html")
         pipeline_source, _ = load("income-client-pipeline.html")
         showroom_pipeline_source, _ = load("showroom/income-first-client-pipeline.html")
     except (AssertionError, OSError, UnicodeError) as exc:
@@ -129,6 +132,18 @@ def main() -> int:
         errors.append("Public interface still exposes an active legacy price")
     if '₹2,999</div>' in showroom_sales_source or '₹1,999</div>' in showroom_sales_source:
         errors.append("Public showroom still exposes an active legacy price")
+    for source_name, source in (
+        ("income-first page", income_first_source),
+        ("first revenue sample pack", sample_pack_source),
+    ):
+        if "Archived — not offered" not in source:
+            errors.append(f"{source_name} must visibly archive the retired packages")
+    if '<option disabled>शोध-सार — archived / not offered</option>' not in income_first_source:
+        errors.append("Income-first enquiry must disable the research option")
+    if '<option disabled>वेबसाइट / ब्लॉग ड्राफ्ट — archived / not offered</option>' not in income_first_source:
+        errors.append("Income-first enquiry must disable the website-content option")
+    if 'value="999" selected' not in quote_calculator_source or 'value="499"' in quote_calculator_source or 'value="1499"' in quote_calculator_source or 'value="2999"' in quote_calculator_source:
+        errors.append("Quote calculator must expose only the ₹999 SRI-SVC-001 pilot")
 
     # The income tracker must support a portable backup without presenting local entries as verified payments.
     for marker in ('id="export"', 'CSV प्रमाण-बैकअप डाउनलोड करें', 'exported_at_utc',
