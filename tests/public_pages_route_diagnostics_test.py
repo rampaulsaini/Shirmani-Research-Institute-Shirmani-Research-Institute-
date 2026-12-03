@@ -66,6 +66,13 @@ class PublicPagesRouteDiagnosticsTest(unittest.TestCase):
             self.assertFalse((root / "_site" / ".github").exists())
             self.assertFalse((root / "_site" / "generated" / "internal-queue.json").exists())
 
+    def test_builder_rejects_remote_stylesheets(self):
+        from factory.build_public_pages_artifact import LocalLinkParser
+
+        parser = LocalLinkParser()
+        with self.assertRaises(SystemExit):
+            parser.feed('<link rel="stylesheet" href="https://untrusted.example/style.css">')
+
     def test_builder_rejects_sales_or_payment_claims(self):
         from factory.build_public_pages_artifact import _validate_pilot_feed
 
