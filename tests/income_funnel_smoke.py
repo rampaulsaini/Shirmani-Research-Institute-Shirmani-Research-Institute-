@@ -59,6 +59,16 @@ def main() -> int:
         outreach_source, outreach = load("global-client-outreach-workbench.html")
         pipeline_source, _ = load("income-client-pipeline.html")
         showroom_pipeline_source, _ = load("showroom/income-first-client-pipeline.html")
+        services_page_source, _ = load("services-writing-research.html")
+        sales_page_source, _ = load("writing-research-sales.html")
+        public_sales_source, _ = load("showroom-public.html")
+        service_enquiry_source, _ = load("services/writing-research-enquiry.html")
+        global_sales_source, _ = load("showroom/global-product-sales-desk.html")
+        public_v3_source, _ = load("public-interface-v3.html")
+        income_first_source, _ = load("income-first.html")
+        service_desk_source, _ = load("showroom/revenue-first-service-desk.html")
+        pilot_desk_source, _ = load("showroom/first-client-pilot-desk.html")
+        proposal_kit_source, _ = load("first-client-proposal-kit.html")
     except (AssertionError, OSError, UnicodeError) as exc:
         print(f"INCOME FUNNEL SMOKE CHECK: FAILED\n- {exc}")
         return 1
@@ -127,6 +137,29 @@ def main() -> int:
             errors.append("Enquiry page active offer must be SRI-SVC-001 at proposed ₹999")
         if "₹1,999" in active_enquiry or "₹2,999" in active_enquiry:
             errors.append("Legacy offers must not appear as active enquiry offers")
+
+    # Every public-facing sales surface must keep legacy candidates out of active choices.
+    service_active = services_page_source.split('<section class="card"><h2>वर्तमान सक्रिय पायलट</h2>', 1)
+    if len(service_active) != 2 or "₹1,999" in service_active[1].split("</section>", 1)[0] or "₹2,999" in service_active[1].split("</section>", 1)[0]:
+        errors.append("Writing & Research Services page exposes an unverified package as active")
+    if "Pilot B" in sales_page_source or "Pilot C" in sales_page_source:
+        errors.append("Writing sales page still exposes unverified Pilot B/C cards")
+    if "Proposed · Web copy" in public_sales_source or "Proposed · Research" in public_sales_source:
+        errors.append("Public showroom still exposes unverified web/research offers")
+    if 'data-offer="research-summary"' in service_enquiry_source or 'data-offer="website-blog"' in service_enquiry_source:
+        errors.append("Secondary services must not appear as active cards on the service enquiry page")
+    if 'data-service="Website / Blog Content"' in global_sales_source or 'data-service="Research Summary"' in global_sales_source:
+        errors.append("Global product sales desk still exposes inactive service actions")
+    if "₹2,999</strong>" in public_v3_source or "₹1,999</strong>" in public_v3_source:
+        errors.append("Public interface v3 still exposes inactive priced service cards")
+    if "₹1,999</div>" in income_first_source or "₹2,999</div>" in income_first_source:
+        errors.append("Income-first page still exposes inactive priced service cards")
+    if "Research Summary — proposed ₹1,999 pilot" in service_desk_source or "Website / Blog Content — proposed ₹2,999 pilot" in service_desk_source:
+        errors.append("Revenue-first service desk still offers inactive services")
+    if 'data-pick="Research Summary"' in pilot_desk_source or 'data-pick="Website / Blog Content"' in pilot_desk_source:
+        errors.append("First-client pilot desk still has selectable unverified offers")
+    if 'value="Article / Website Copy"' in proposal_kit_source or 'value="Source-based Research Brief"' in proposal_kit_source:
+        errors.append("Proposal kit still allows unverified packages to be selected")
 
     # The income tracker must support a portable backup without presenting local entries as verified payments.
     for marker in ('id="export"', 'CSV प्रमाण-बैकअप डाउनलोड करें', 'exported_at_utc',
