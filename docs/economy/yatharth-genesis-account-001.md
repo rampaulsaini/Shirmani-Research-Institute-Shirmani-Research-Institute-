@@ -38,4 +38,4 @@ Before operating an exchange, custody, transfer, or fiat/virtual-asset conversio
 
 The canonical identity record is stored in `yatharth_account_registry`, and lifecycle state is derived from `yatharth_account_events`. The public `yatharth_accounts` relation is a read-only compatibility view over that canonical registry. The former verification table is preserved as `yatharth_accounts_legacy` for traceability; its fixed marker is historical compatibility data only.
 
-The public verification endpoint reports `canonical_database_registry_and_event_log_only`. It does not establish cryptographic ownership, independent audit, wallet control, token issuance, or funds. The legacy marker must never be described as a cryptographic hash or signature.
+The public lookup reports `reservation_recorded: true` only when the canonical database identity and event record exist. It deliberately returns `verified: false` because no cryptographic signature, wallet-ownership proof, independent audit, token proof, or funds verification is implemented. The historical fixed marker remains in `yatharth_accounts_legacy` only and is not exposed by the compatibility view as a proof field.
