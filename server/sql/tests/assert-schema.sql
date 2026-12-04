@@ -23,6 +23,18 @@ BEGIN
     RAISE EXCEPTION 'Yatharth current-state view is missing';
   END IF;
 
+  IF (SELECT relkind FROM pg_class WHERE oid = to_regclass('public.yatharth_accounts')) <> 'v' THEN
+    RAISE EXCEPTION 'Public Yatharth compatibility relation must be a view';
+  END IF;
+
+  IF (SELECT relkind FROM pg_class WHERE oid = to_regclass('public.yatharth_accounts_legacy')) <> 'r' THEN
+    RAISE EXCEPTION 'Preserved Yatharth legacy evidence must remain in its archive table';
+  END IF;
+
+  IF to_regclass('public.yatharth_one_account_reserved_event_idx') IS NULL THEN
+    RAISE EXCEPTION 'Unique Genesis reservation-event index is missing';
+  END IF;
+
   IF NOT EXISTS (
     SELECT 1 FROM information_schema.columns
     WHERE table_schema = 'public' AND table_name = 'orders'
@@ -49,11 +61,39 @@ BEGIN
     SELECT 1 FROM yatharth_accounts
     WHERE account_id = 'YTH-0000000001'
       AND status = 'RESERVED_PERMANENT'
-      AND proof_hash = 'GENESIS-2026-11-06-001'
+      AND latest_event = 'ACCOUNT_RESERVED'
   ) THEN
-    RAISE EXCEPTION 'Legacy public verification reservation row is missing or inconsistent';
+    RAISE EXCEPTION 'Canonical public verification view is missing the Genesis reservation state';
+  END IF;
+
+  IF NOT EXISTS (
+    SELECT 1 FROM yatharth_accounts_legacy
+    WHERE account_id = 'YTH-0000000001'
+      AND status = 'RESERVED_PERMANENT'
+      AND legacy_proof_marker = 'GENESIS-2026-11-06-001'
+  ) THEN
+    RAISE EXCEPTION 'Preserved legacy marker record is missing or inconsistent';
   END IF;
 END;
 $$;
 
 SELECT 'SRI PostgreSQL schema assertions passed' AS result;
+
+DO $$
+BEGIN
+  BEGIN
+    INSERT INTO public.yatharth_account_events(account_number, event_type, event_data)
+    VALUES (
+      'YTH-0000000001',
+      'ACCOUNT_RESERVED',
+      '{"state":"RESERVED","funds":"NONE"}'::jsonb
+    );
+    RAISE EXCEPTION 'Duplicate ACCOUNT_RESERVED event was unexpectedly accepted';
+  EXCEPTION
+    WHEN unique_violation THEN
+      NULL;
+  END;
+END;
+$$;
+
+SELECT 'SRI PostgreSQL identity reconciliation assertions passed' AS result;
