@@ -2,9 +2,9 @@
 -- This validates schema creation and safe replay, not production data or API behavior.
 DO $$
 DECLARE
-  table_name text;
+  required_table text;
 BEGIN
-  FOREACH table_name IN ARRAY ARRAY[
+  FOREACH required_table IN ARRAY ARRAY[
     'accounts','profiles','posts','client_enquiries','self_interviews',
     'marketplace_listings','ai_tasks','reports','audit_events','transactions',
     'orders','follows','comments','reactions','notifications','media_assets',
@@ -14,8 +14,8 @@ BEGIN
     'yatharth_accounts'
   ]
   LOOP
-    IF to_regclass('public.' || table_name) IS NULL THEN
-      RAISE EXCEPTION 'Required table missing after migrations: %', table_name;
+    IF to_regclass('public.' || required_table) IS NULL THEN
+      RAISE EXCEPTION 'Required table missing after migrations: %', required_table;
     END IF;
   END LOOP;
 
@@ -50,7 +50,7 @@ BEGIN
 
   IF NOT EXISTS (
     SELECT 1 FROM information_schema.columns
-    WHERE table_schema='public' AND table_name='orders' AND column_name='customer_accepted_at'
+    WHERE table_schema='public' AND information_schema.columns.table_name='orders' AND column_name='customer_accepted_at'
   ) THEN
     RAISE EXCEPTION 'Delivery/acceptance migration columns are missing';
   END IF;
