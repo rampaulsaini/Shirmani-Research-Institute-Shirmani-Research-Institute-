@@ -913,27 +913,22 @@ const verifyYatharthAccount = async (req, res) => {
       [accountId]
     );
     if (!rows[0]) {
-      return res.status(404).json({ account_id: accountId, status: "NOT_FOUND", verified: false });
+      return res.status(404).json({ account_id: accountId, status: "NOT_FOUND", reservation_recorded: false, verified: false });
     }
-    const verified = [
-      "ACCOUNT_RESERVED",
-      "ACCOUNT_ACTIVATED",
-      "WALLET_BOUND",
-      "ACCOUNT_SUSPENDED",
-      "ACCOUNT_REVIEWED"
-    ].includes(rows[0].latest_event);
     return res.status(200).json({
       account_id: rows[0].account_id,
       status: rows[0].status,
-      verified,
-      verification_scope: "canonical_database_registry_and_event_log_only",
+      reservation_recorded: true,
+      // No cryptographic, wallet-ownership, token, funds, or independent proof is performed.
+      verified: false,
+      verification_scope: "canonical_database_registry_and_event_log_record_only",
       created_at: rows[0].created_at
     });
   } catch (error) {
     if (error?.code === "42P01") {
-      return res.status(503).json({ error: "YATHARTH_REGISTRY_NOT_MIGRATED", verified: false });
+      return res.status(503).json({ error: "YATHARTH_REGISTRY_NOT_MIGRATED", reservation_recorded: false, verified: false });
     }
-    return res.status(503).json({ error: "YATHARTH_VERIFICATION_UNAVAILABLE", verified: false });
+    return res.status(503).json({ error: "YATHARTH_VERIFICATION_UNAVAILABLE", reservation_recorded: false, verified: false });
   }
 };
 
