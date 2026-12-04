@@ -76,14 +76,16 @@ jobs:
             server/sql/migrations/003_private_income_proof.sql \
             server/sql/migrations/004_delivery_acceptance_evidence.sql \
             server/sql/migrations/004_yatharth_genesis_account_registry.sql \
-            server/sql/migrations/005_yatharth_public_verification.sql
+            server/sql/migrations/005_yatharth_public_verification.sql \
+            server/sql/migrations/006_yatharth_identity_canonicalization.sql
           do
             psql "$DATABASE_URL" --set ON_ERROR_STOP=1 --file "$migration"
           done
           psql "$DATABASE_URL" --set ON_ERROR_STOP=1 --file server/sql/tests/assert-schema.sql
-      - name: Verify migration replay is idempotent
+      - name: Verify baseline and migrations can be safely replayed
         run: |
           set -euo pipefail
+          psql "$DATABASE_URL" --set ON_ERROR_STOP=1 --file server/sql/schema.sql
           for migration in \
             server/sql/migrations/002_platform_hardening.sql \
             server/sql/migrations/003_private_income_proof.sql \
