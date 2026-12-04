@@ -42,8 +42,10 @@ test("Yatharth public verification uses the canonical event registry, not a fixe
   assert.ok(start >= 0 && end > start, "canonical Yatharth verification route must exist");
   const route = api.slice(start, end);
   assert.match(route, /select account_id, status, latest_event, created_at from yatharth_accounts/);
-  assert.match(route, /canonical_database_registry_and_event_log_only/);
-  assert.doesNotMatch(route, /GENESIS-2026-11-06-001|proof_hash/);
+  assert.match(route, /canonical_database_registry_and_event_log_record_only/);
+  assert.match(route, /reservation_recorded: true/);
+  assert.match(route, /verified: false/);
+  assert.doesNotMatch(route, /GENESIS-2026-11-06-001|proof_hash|const verified/);
 
   const migration = read("../sql/migrations/006_yatharth_identity_canonicalization.sql");
   assert.match(migration, /RENAME TO yatharth_accounts_legacy/);
