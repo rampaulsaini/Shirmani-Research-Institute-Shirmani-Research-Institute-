@@ -147,13 +147,10 @@ SELECT
     WHEN 'ACCOUNT_REVIEWED' THEN 'REVIEWED'
     ELSE current_state.latest_event
   END AS status,
-  legacy.legacy_proof_marker AS proof_hash,
   current_state.latest_event
-FROM public.yatharth_account_current_state current_state
-LEFT JOIN public.yatharth_accounts_legacy legacy
-  ON legacy.account_id = current_state.account_number;
+FROM public.yatharth_account_current_state current_state;
 
 COMMENT ON VIEW public.yatharth_accounts IS
-  'Read-only compatibility view. Canonical identity and lifecycle state come from yatharth_account_registry and yatharth_account_events; proof_hash is a legacy marker only.';
+  'Read-only compatibility view. Canonical identity and lifecycle state come from yatharth_account_registry and yatharth_account_events. Legacy proof markers remain only in yatharth_accounts_legacy and are not exposed as verification proof.';
 
 COMMIT;
