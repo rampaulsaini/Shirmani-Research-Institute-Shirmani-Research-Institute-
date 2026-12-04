@@ -190,7 +190,7 @@ jobs:
                     break;
                   }
                 } catch (error) {
-                  if (error.status !== 404) throw error;
+                  if (error.status !== 404 && !(error.status >= 500 && error.status < 600)) throw error;
                 }
                 core.info(`Waiting for receiver receipt (${attempt}/36): ${target.repository}`);
               }
