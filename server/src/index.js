@@ -900,8 +900,8 @@ app.post("/api/owner/orders/:orderId/customer-acceptance", dbRequired, auth, own
   finally { client.release(); }
 });
 
-// Public Yatharth Genesis registry check. This proves only the database reservation row,
-// not ownership of a wallet, token issuance, funds, legal-tender status, or exchange operation.
+// Public Yatharth verification reads the canonical append-only registry and event-derived view.
+// It confirms only a database identity record, never wallet ownership, token issuance, or funds.
 const verifyYatharthAccount = async (req, res) => {
   const accountId = String(req.params.accountId || "").trim();
   if (!/^YTH-[0-9]{10}$/.test(accountId)) {
@@ -909,19 +909,24 @@ const verifyYatharthAccount = async (req, res) => {
   }
   try {
     const { rows } = await pool.query(
-      "select account_id, status, proof_hash, created_at from yatharth_accounts where account_id=$1",
+      "select account_id, status, latest_event, created_at from yatharth_accounts where account_id=$1",
       [accountId]
     );
     if (!rows[0]) {
       return res.status(404).json({ account_id: accountId, status: "NOT_FOUND", verified: false });
     }
-    const verified = rows[0].status === "RESERVED_PERMANENT" &&
-      rows[0].proof_hash === "GENESIS-2026-11-06-001";
+    const verified = [
+      "ACCOUNT_RESERVED",
+      "ACCOUNT_ACTIVATED",
+      "WALLET_BOUND",
+      "ACCOUNT_SUSPENDED",
+      "ACCOUNT_REVIEWED"
+    ].includes(rows[0].latest_event);
     return res.status(200).json({
       account_id: rows[0].account_id,
       status: rows[0].status,
       verified,
-      verification_scope: "database_reservation_record_only",
+      verification_scope: "canonical_database_registry_and_event_log_only",
       created_at: rows[0].created_at
     });
   } catch (error) {
