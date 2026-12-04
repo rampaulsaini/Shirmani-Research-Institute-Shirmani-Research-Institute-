@@ -37,7 +37,7 @@ test("fresh PostgreSQL database accepts the canonical baseline and migrations", 
       "yatharth_accounts"
     ];
     const tableCheck = await client.query(
-      "select name from unnest($1::text[]) as name where to_regclass('public.' || quote_ident(name)) is null",
+      "select name from unnest($1::text[]) as t(name) where to_regclass('public.' || quote_ident(name)) is null",
       [expectedTables]
     );
     assert.deepEqual(tableCheck.rows, [], "all expected baseline and migration tables must exist");
