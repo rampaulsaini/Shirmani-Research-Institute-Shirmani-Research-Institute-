@@ -1,6 +1,6 @@
 # ꙰ SHIRMANI Multi-Layer Production Status
 
-Generated: 2026-12-05T17:34:18.487211+00:00
+Generated: 2026-12-05T17:38:33.462392+00:00
 
 ## Production-first principle
 Platform work is generated first. Independent verification is downstream evidence/promotion, not the production objective.
@@ -11,14 +11,14 @@ Platform work is generated first. Independent verification is downstream evidenc
 - Total queued tasks: **500**
 
 ## Production lanes
-- **ai-ml-nlp** — 63 tasks in latest cycle
-- **automation** — 229 tasks in latest cycle
-- **content** — 13 tasks in latest cycle
-- **economic** — 9 tasks in latest cycle
-- **federation** — 15 tasks in latest cycle
-- **platform** — 116 tasks in latest cycle
-- **research** — 24 tasks in latest cycle
-- **security-quality** — 22 tasks in latest cycle
+- **ai-ml-nlp** — 45 tasks in latest cycle
+- **automation** — 234 tasks in latest cycle
+- **content** — 10 tasks in latest cycle
+- **economic** — 8 tasks in latest cycle
+- **federation** — 23 tasks in latest cycle
+- **platform** — 133 tasks in latest cycle
+- **research** — 17 tasks in latest cycle
+- **security-quality** — 21 tasks in latest cycle
 - **social-media** — 9 tasks in latest cycle
 
 ## Existing production output
