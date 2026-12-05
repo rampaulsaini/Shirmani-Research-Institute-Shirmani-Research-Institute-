@@ -5,14 +5,12 @@ _Last updated: 2026-10-16_
 Turn the currently advertised Hindi/English writing and research services into trackable, ethical enquiries. This kit is an operating document, not evidence that leads were contacted or revenue earned.
 
 ## Canonical public service offer
-The public-facing services-writing-research.html page is the canonical menu. Keep outreach quotes aligned to it unless a custom scope is explicitly quoted and accepted in writing.
+The public-facing `first-paid-pilot-offer.html` is the canonical SRI-SVC-001 pilot. Keep all outreach and quote tools aligned to that exact scope; all other work is custom-quote only until separately approved and published.
 
-- **Editing / Proofreading — proposed from ₹499:** up to 700 words; one edited version; one revision within the original brief.
-- **Article / Website Copy — proposed from ₹999:** up to 1,000 words; title/headings; one revision.
-- **Source-based Research Brief — proposed from ₹1,499:** about 800–1,200 words; 3–5 credible sources where available; separate facts, interpretation and evidence gaps.
-- **Custom work:** quote only after scope review.
+- **SRI-SVC-001 Writing / Editing — proposed ₹999:** one Hindi OR English deliverable, up to 500 words, one consolidated revision; target 2 working days after complete brief and confirmed payment.
+- **All other work:** custom scope only; quote after review and written confirmation. Research briefs, article packs, translation and bilingual work are not included in SRI-SVC-001.
 
-These are proposed introductory rates, not market-validated prices or guaranteed final quotes. Confirm scope, deadline, deliverables, revision count, source expectations, any applicable taxes, and payment terms in writing before starting. Do not promise expertise, citations, outcomes, or delivery capacity that cannot be supported.
+₹999 is a proposed pilot reference, not a market-validated price, confirmed order or guaranteed final quote. Confirm scope, deadline, deliverables, revision count, exclusions, any applicable taxes and payment terms in writing before starting. Do not promise expertise, citations, outcomes, or delivery capacity that cannot be supported.
 
 **Pricing consistency rule:** do not use the legacy ₹299 / ₹599 / ₹999 menu or any alternative menu as the current public writing/research offer. If a genuinely different product or custom scope uses another price, label it separately and explain the scope.
 
@@ -38,7 +36,7 @@ Start with a small, relevant list—not a mass blast. Use public, official conta
 
 Hello [name/team],
 
-I’m contacting you from SHIRMANI RESEARCH INSTITUTE. We offer scoped Hindi/English writing and editing, product/website copy, source-organised research summaries, and presentation outlines.
+I’m contacting you from SHIRMANI RESEARCH INSTITUTE. Our published pilot is one Hindi OR English writing/editing deliverable up to 500 words, with one consolidated revision; other work is custom-quote only.
 
 I noticed [specific public project/page and relevant detail]. If useful, I can propose a small, clearly scoped pilot for [specific deliverable]. Before work starts, I confirm deliverables, sources, deadline, price, and revision terms in writing.
 
@@ -51,7 +49,7 @@ Website: https://rampaulsaini.github.io/Shirmani-Research-Institute-Shirmani-Res
 Service details: https://rampaulsaini.github.io/Shirmani-Research-Institute-Shirmani-Research-Institute-/services-writing-research.html
 
 ## Outreach message — WhatsApp / contact form
-Hello. I’m reaching out from SHIRMANI RESEARCH INSTITUTE. We provide Hindi/English editing, website/product copy, source-organised research briefs, and presentation outlines. I saw [specific public need] and can send a small, scoped proposal. Deliverables, timeline, price, and payment terms are confirmed before work begins. Would this be relevant to your team?
+Hello. I’m reaching out from SHIRMANI RESEARCH INSTITUTE. Our proposed SRI-SVC-001 pilot is one Hindi OR English writing/editing deliverable up to 500 words, with one consolidated revision. Other work is custom-quote only. I saw [specific public need] and can send a scoped proposal if relevant. Final terms are confirmed in writing before work begins.
 
 ## Prospect tracking fields
 Organisation | Segment | Official website/source URL | Public contact channel | Specific relevant need observed | Proposed deliverable | First-contact date | Status (Researching / Ready / Sent / Replied / Quote requested / Won / Lost / Opted out) | Next action/date | Quoted amount (INR) | Agreed amount (INR) | Payment received (INR) | Delivery status | Notes / opt-out
