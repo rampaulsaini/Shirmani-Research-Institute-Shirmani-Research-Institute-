@@ -20,9 +20,25 @@ concurrency:
 
 jobs:
   node-tests:
-    name: Node.js tests and syntax check
+    name: Node.js tests and PostgreSQL schema integration
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_DB: sri_test
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d sri_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/sri_test
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -33,7 +49,7 @@ jobs:
       - name: Install server dependencies
         working-directory: server
         run: npm install --no-package-lock --ignore-scripts --no-audit --no-fund
-      - name: Run server test suite
+      - name: Run server test suite (includes fresh PostgreSQL schema and migration test)
         working-directory: server
         run: npm test
       - name: Check server entrypoint syntax
