@@ -1,22 +1,12 @@
 name: SHIRMANI Product-Specific Demo Video Factory
 
 on:
-  schedule:
-    - cron: "*/5 * * * *"
   workflow_dispatch:
     inputs:
       batch_size:
         description: "Product-specific MP4s per cycle"
         required: false
         default: "50"
-  push:
-    branches: [main]
-    paths:
-      - "factory/product_specific_demo_video_factory.py"
-      - "generated/1000-digital-products.json"
-      - "product-demo.html"
-      - ".github/workflows/shirmani-product-specific-demo-videos.yml"
-
 permissions:
   contents: write
   pull-requests: write

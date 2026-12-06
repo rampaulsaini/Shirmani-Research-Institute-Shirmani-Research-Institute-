@@ -1,8 +1,6 @@
 name: SHIRMANI Production Persistence & Truth Gate
 
 on:
-  schedule:
-    - cron: "*/15 * * * *"
   workflow_dispatch:
   workflow_run:
     workflows:

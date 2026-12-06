@@ -1,16 +1,7 @@
 name: SHIRMANI 150K Catalogue Sharding
 
 on:
-  schedule:
-    - cron: "*/15 * * * *"
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - "generated/1000-digital-products.json"
-      - "factory/catalog_sharding.py"
-      - ".github/workflows/shirmani-catalog-sharding.yml"
-
 permissions:
   contents: write
   pull-requests: write

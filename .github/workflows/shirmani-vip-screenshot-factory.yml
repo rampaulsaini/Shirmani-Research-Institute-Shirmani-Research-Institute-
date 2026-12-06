@@ -1,23 +1,12 @@
 name: SHIRMANI VIP Screenshot Production Factory
 
 on:
-  schedule:
-    - cron: "*/5 * * * *"
   workflow_dispatch:
     inputs:
       batch_size:
         description: "VIP screenshots per production cycle"
         required: false
         default: "250"
-  push:
-    branches: [main]
-    paths:
-      - "factory/vip_screenshot_factory.py"
-      - "generated/1000-digital-products.json"
-      - "generated/public-production-catalog.json"
-      - "generated/concrete-production-overlay.json"
-      - ".github/workflows/shirmani-vip-screenshot-factory.yml"
-
 permissions:
   contents: write
   pull-requests: write
