@@ -36,7 +36,7 @@ test("delivery requires a paid order and private delivery evidence", () => {
 test("customer acceptance is a separate explicit post-delivery gate", () => {
   const source = read("../src/index.js");
   const start = source.indexOf('app.post("/api/owner/orders/:orderId/customer-acceptance"');
-  const end = source.indexOf("// Public Yatharth Genesis registry check.", start);
+  const end = source.indexOf("// Public Yatharth verification reads the canonical append-only registry", start);
   assert.ok(start >= 0 && end > start, "customer acceptance route must exist");
   const route = source.slice(start, end);
   assert.ok(route.includes("customer_confirmed !== true"));
