@@ -4,7 +4,7 @@
 यह स्वचालित प्रारूप उपलब्ध स्रोत-सामग्री को व्यवस्थित करता है।
 
 ## Research question
-Add source details and accurately summarize the supporting evidence.
+About Omniverse Kit SDK The Omniverse Kit SDK enables developers to build immersive 3D applications.
 
 ## Method
 स्रोत-संग्रह, पाठ-सफाई, वाक्य-खंडन और स्रोत-ट्रेसिंग।
@@ -13,4 +13,4 @@ Add source details and accurately summarize the supporting evidence.
 Draft generated automatically. स्वतंत्र peer review, empirical testing और source verification आवश्यक हैं।
 
 ## Source
-rampaulsaini/my-omniverse-store:evidence-answer-studio.html
+NVIDIA-Omniverse/kit-app-template:README.md

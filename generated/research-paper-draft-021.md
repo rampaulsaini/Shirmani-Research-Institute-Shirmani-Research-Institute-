@@ -4,7 +4,7 @@
 यह स्वचालित प्रारूप उपलब्ध स्रोत-सामग्री को व्यवस्थित करता है।
 
 ## Research question
-A source URL alone does not prove a claim.
+Changed - Updated to `Kit 107.2.0` - [Kit 107.2 Release Notes]( - [Kit 107.2 Release Highlights]( - Remove hard .git dependency from tooling - Exclude `_repo` from packaging operations.
 
 ## Method
 स्रोत-संग्रह, पाठ-सफाई, वाक्य-खंडन और स्रोत-ट्रेसिंग।
@@ -13,4 +13,4 @@ A source URL alone does not prove a claim.
 Draft generated automatically. स्वतंत्र peer review, empirical testing और source verification आवश्यक हैं।
 
 ## Source
-rampaulsaini/my-omniverse-store:evidence-answer-studio.html
+NVIDIA-Omniverse/kit-app-template:CHANGELOG.md
