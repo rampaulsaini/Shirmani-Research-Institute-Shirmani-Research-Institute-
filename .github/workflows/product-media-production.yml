@@ -3,7 +3,7 @@ name: SHIRMANI Product Media Inventory Audit
 on:
   workflow_dispatch:
   schedule:
-    - cron: '*/5 * * * *'
+    - cron: '7 3 * * *'
   push:
     paths:
       - 'generated/1000-digital-products.json'

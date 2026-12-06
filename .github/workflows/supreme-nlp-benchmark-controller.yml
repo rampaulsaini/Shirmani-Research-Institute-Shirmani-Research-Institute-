@@ -3,7 +3,7 @@ name: SHIRMANI Supreme NLP Benchmark Controller
 on:
   workflow_dispatch:
   schedule:
-    - cron: "*/5 * * * *"
+    - cron: '51 3 * * *'
   push:
     branches: [main]
     paths:

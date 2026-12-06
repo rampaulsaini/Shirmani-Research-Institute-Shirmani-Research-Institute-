@@ -9,7 +9,7 @@ on:
       - "factory/supreme_persona_readiness_gate.py"
       - ".github/workflows/shirmani-supreme-persona-readiness.yml"
   schedule:
-    - cron: "*/5 * * * *"
+    - cron: '33 3 * * *'
   push:
     branches: [main]
     paths:
