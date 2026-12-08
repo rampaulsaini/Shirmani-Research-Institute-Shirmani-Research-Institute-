@@ -1,10 +1,6 @@
 {
-  "generated_at": "2026-12-08T02:16:13.076130+00:00",
-  "source_produced_at": "2026-12-08T02:16:12.524871+00:00",
-  "source_latest_produced_at": "2026-12-08T02:16:12.779845+00:00",
-  "source_cycle": 3447,
+  "generated_at": "2026-12-08T02:56:39.211217+00:00",
   "principle": "Production first; verification downstream.",
-  "cycle": 3447,
   "cycle_results": 500,
   "lanes": {
     "ai-ml-nlp": 56,
@@ -27,13 +23,13 @@
     "generated/public-production/research.jsonl",
     "generated/public-production/security-quality.jsonl",
     "generated/public-production/social-media.jsonl",
-    "generated/production-results.jsonl",
+    "generated/public-production-module-index.json",
+    "generated/public-production-by-module.html",
     "generated/public-production/archive/index.json"
   ],
   "integrity": {
     "generated_output_is_concrete": true,
     "source_bound": true,
-    "queue_to_lane_records_one_to_one": true,
     "independent_verification_claim": false
   }
 }
