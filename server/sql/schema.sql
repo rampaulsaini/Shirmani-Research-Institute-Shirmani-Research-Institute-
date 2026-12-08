@@ -281,12 +281,6 @@ create table if not exists verification_reviews (
   notes text not null default '',
   created_at timestamptz not null default now()
 );
-),
-  payment_id text not null unique,
-  upi_ref text not null unique,
-  screenshot_url text not null check (screenshot_url ~ '^private://[A-Za-z0-9/_-]{1,960}
-
-
 -- Social interaction primitives.
 create table if not exists follows (
   follower_id uuid not null references accounts(id) on delete cascade,
@@ -428,24 +422,6 @@ create table if not exists verification_reviews (
   notes text not null default '',
   created_at timestamptz not null default now()
 );
-),
-  customer_consent boolean not null default false,
-  verification_status text not null default 'pending'
-    check (verification_status in ('pending','verified','rejected')),
-  verification_method text,
-  verified_by uuid references accounts(id) on delete restrict,
-  verified_at timestamptz,
-  created_at timestamptz not null default now(),
-  check (
-    (verification_status = 'verified' and verification_method = 'owner_bank_statement'
-      and verified_by is not null and verified_at is not null and customer_consent = true)
-    or verification_status <> 'verified'
-  )
-);
-create index if not exists paid_orders_order_idx on paid_orders(order_id,created_at desc);
-create index if not exists paid_orders_verified_income_idx
-  on paid_orders(currency,verified_at desc)
-  where verification_status='verified' and customer_consent=true;
 
 
 
