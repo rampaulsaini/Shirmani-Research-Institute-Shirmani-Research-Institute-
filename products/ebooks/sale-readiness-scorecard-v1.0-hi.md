@@ -32,6 +32,9 @@
 3. Editorial draft v0.3: products/ebooks/supreme-diamond-core-editorial-draft-v0.3-hi.md
 4. Expanded editorial draft v0.4: products/ebooks/supreme-diamond-core-editorial-draft-v0.4-hi.md — 37,114 characters; 6,359 whitespace-separated words.
 5. Distribution research: products/ebooks/india-ebook-distribution-options-2026-12-09.md
+6. Chapter 6–7 attribution audit: products/ebooks/supreme-diamond-core-attribution-audit-ch06-07-v0.1-hi.md
+7. Chapters 1–5 and 8–10 attribution audit: products/ebooks/supreme-diamond-core-attribution-audit-ch01-05-ch08-10-v0.1-hi.md
+8. Appendix G official bibliography check: products/ebooks/supreme-diamond-core-appendix-g-bibliography-verification-v0.1-hi.md
 
 ## रोक / अनुमति
 v0.4 अभी INTERNAL EDITORIAL DRAFT है। लेखक की स्वीकृति, अधिकार समीक्षा, final PDF/EPUB, platform verification, checkout/delivery testing और release approval से पहले बिक्री/प्रकाशन नहीं होगा। कोई भुगतान, KYC, कानूनी शर्त स्वीकृति, सार्वजनिक लिस्टिंग या ग्राहक संपर्क बिना स्पष्ट मालिकाना अनुमति नहीं किया जाएगा।
