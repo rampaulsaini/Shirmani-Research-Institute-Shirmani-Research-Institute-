@@ -36,7 +36,7 @@ SRI के publication index में 100 डिजिटल-बुक रि�
 | book-026.md | `3183a3c476f55625c72d7107f1cabe0c8a898440` | लेखक के method/claims, presentation और life-practice source |
 | book-031.md | `01d1c2104934412af21b5cf434177dd0b757bd43` | स्वतंत्र समझ, अनुभव/सार्वभौमिक दावे और प्रकृति/गरिमा शोध-नोट्स |
 | book-050.md | `13cb0320e34f5101c5fc1c123a3dbb5aff381003` | NVIDIA Omniverse app templates और technical documentation |
-| book-075.md | `c595a4d250005b8814cc334dff21e1c5e14ee251` | Shirmani Research Paper और Omniverse project pages |
+| book-075.md | `c595a4d250005b8814cc334dff9492fc4d9ba05e` | Shirmani Research Paper और Omniverse project pages |
 | book-099.md | `e6bfa9d5ac0aa463e7c2484e9771294378337cba` | 100,000-page master plan और लेखक के book/research volumes |
 | book-100.md | `c045f5e64005d4f67aad2abc1c28d640b46a971a` | NVIDIA Omniverse app-template documentation |
 
