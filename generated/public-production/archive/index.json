@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-09T04:36:13.921782+00:00",
-  "source_produced_at": "2026-12-09T04:36:13.424836+00:00",
-  "source_latest_produced_at": "2026-12-09T04:36:13.649021+00:00",
-  "source_cycle": 3459,
+  "generated_at": "2026-12-09T06:08:40.041074+00:00",
+  "source_produced_at": "2026-12-09T06:08:39.361817+00:00",
+  "source_latest_produced_at": "2026-12-09T06:08:39.766454+00:00",
+  "source_cycle": 3460,
   "shard_strategy": "one JSONL file per production cycle",
-  "cycle_shards": 2476,
+  "cycle_shards": 2477,
   "files": [
     "production-cycle-000672.jsonl",
     "production-cycle-000673.jsonl",
@@ -2481,12 +2481,13 @@
     "production-cycle-003456.jsonl",
     "production-cycle-003457.jsonl",
     "production-cycle-003458.jsonl",
-    "production-cycle-003459.jsonl"
+    "production-cycle-003459.jsonl",
+    "production-cycle-003460.jsonl"
   ],
   "ignored_malformed_archive_files": [
     "production-cycle-5970968.jsonl"
   ],
-  "latest_cycle": 3459,
+  "latest_cycle": 3460,
   "latest_cycle_records": 500,
   "integrity": {
     "records_are_produced_artifacts": true,
