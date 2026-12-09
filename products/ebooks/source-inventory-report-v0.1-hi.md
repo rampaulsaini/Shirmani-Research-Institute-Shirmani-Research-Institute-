@@ -98,3 +98,45 @@ Blob SHA: `ff1c9e59a309b5ae5712c3080f5fbbc0be76089c`
 अभी **overall ebook sale-readiness: NOT YET MEASURABLE**। कारण: स्रोत-इन्वेंटरी ने denominator और deliverable scope को स्पष्ट किया है, लेकिन अभी fixed weighted release-gate checklist, final manuscript scope, rights checks और distribution/payment evidence स्थापित नहीं हुए हैं। कोई अनुमानित प्रतिशत जारी नहीं किया जाएगा।
 
 **Automission सीमा:** यह रिपोर्ट एक वास्तविक scheduled/on-demand run के दौरान किए गए repository inspections पर आधारित है। यह 24/7 निरंतर कार्य या स्वचालित बिक्री का दावा नहीं करती।
+
+
+## 8. अनुवर्ती सत्यापन — 9 दिसम्बर 2026
+
+इस follow-up में PR branch पर उपलब्ध नवीनतम सामग्री और मूल-स्रोत repository के कुछ प्रतिनिधि दस्तावेज़ दोबारा पढ़े गए। यह पूर्ण 100-file पुनःजाँच नहीं है; नीचे केवल इसी run में सीधे fetch किए गए नमूने दर्ज हैं।
+
+### 8.1 generated corpus का प्रतिनिधि पुनःपरीक्षण
+
+निम्न फाइलें दोबारा fetch की गईं: `generated/book-001.md`, `book-002.md`, `book-050.md`, `book-100.md` और `generated/research-paper-draft-095.md`। पहले चार नमूनों में प्रत्येक में लगभग 1,000 numbered source excerpts हैं। उदाहरणतः:
+- `book-001.md`: 26,756 whitespace-separated words; प्रमुख स्रोत `rampaulsaini/my-omniverse-store` के showroom/catalog दस्तावेज़।
+- `book-002.md`: 25,037 words; प्रमुख स्रोत Yatharth Music AI deployment/configuration और संबंधित project repositories।
+- `book-050.md` तथा `book-100.md`: NVIDIA Omniverse Kit app-template technical documentation के बड़े अंश।
+- `research-paper-draft-095.md`: लगभग 98 words का छोटा स्वतः-निर्मित draft; यह स्वतंत्र research paper नहीं है।
+
+यह नमूना-जाँच मूल निष्कर्ष को पुष्ट करती है: generated book files स्रोत-corpus हैं, तैयार लेखक-अनुमोदित पुस्तकें नहीं। तृतीय-पक्ष technical documentation को लेखक की मौलिक रचना की तरह प्रस्तुत नहीं किया जा सकता।
+
+### 8.2 मूल लेखक-स्रोतों का प्रत्यक्ष निरीक्षण
+
+अलग repository `rampaulsaini/Nishpaksh-Samaj-Omniverse-Truth` से इस run में निम्न मूल/कैनोनिकल दस्तावेज़ fetch किए गए:
+- `YATHARTH-SIDDHANT-YATHARTH-YUG.md` — blob SHA `7611556ebcbc5741e1b6d25de83a706546bc6a1b`; 6,368 characters। यह निष्पक्ष समझ, शमीकरण, यथार्थ सिद्धांत, हृदय/मस्तक दृष्टिकोण, प्रकृति और परीक्षण पर लेखक-नाम से संबद्ध दार्शनिक रूपरेखा है।
+- `book/README.md` — blob SHA `2ba3bc8c2229df30302e0939ff5312c9fe5a7785`; यह 100,000-पृष्ठ master architecture और खंड 01–04 को वर्तमान प्रकाशित ग्रंथ सूची में दिखाता है; master plan स्वयं पूर्ण 100-volume manuscript नहीं है।
+- `book/VOLUME-01-FOUNDATIONS.md` — blob SHA `b9f5d85cc499de764dd54c88d55a8fe2db3f1bbf`; 7,904 characters / लगभग 1,469 words; अध्याय, अभ्यास, आपत्ति और निष्कर्ष वाला हिंदी आधार-ग्रंथ draft।
+- `docs/YATHARTH-YUG-COMPLETE-HINDI.md` — blob SHA `95ee4f31b293f1f5fe953ba87f5e41e079653876`; 10,261 characters; विस्तृत हिंदी framework।
+- `docs/METHOD-AND-CLAIMS.md` — blob SHA `5d54fb200bdfec2a9bca85f625218e9fb30b9bdc`; दावा, प्रमाण, वैकल्पिक व्याख्या और संशोधन की पद्धति।
+- `docs/GLOSSARY-HINDI.md` — blob SHA `90d40dda8a30703e81e1b4bda8196fd401b4928a`; लेखक-परिभाषित शब्दों की शब्दावली।
+- `research/03-HEART-HEAD-MODEL.md` — blob SHA `5fabfcad96aa74902221e5c0b30cf66362192dfd`; हृदय/मस्तक को स्पष्ट रूप से दार्शनिक रूपक बताने वाला संक्षिप्त conceptual note।
+
+इन स्रोतों से एक वास्तविक लेखक-स्रोत आधार मौजूद होना पुष्ट होता है; पर स्रोतों की मौजूदगी अंतिम पुस्तक की पूर्णता, लेखक-अनुमोदन या वैज्ञानिक सत्यापन का प्रमाण नहीं है।
+
+### 8.3 नवीनतम संपादकीय draft का संस्करण-अंतर
+
+PR branch पर `supreme-diamond-core-editorial-draft-v0.5-hi.md` का blob SHA `bdde66997df0529925017d404d3309b5bd54f08a` है; इसमें लगभग 41,260 characters / 7,001 words हैं। फ़ाइल-नाम v0.5 है, लेकिन शीर्षक-पंक्ति में इसे “विस्तारित संपादकीय पांडुलिपि — संस्करण 0.3” कहा गया है; इसके भीतर v0.4 विस्तार और परिशिष्ट भी मौजूद हैं। इसे **version-label inconsistency** के रूप में दर्ज किया जाए। बिना लेखक-समीक्षा के मूल सामग्री या दार्शनिक आशय न बदला जाए; केवल आगामी संपादकीय संस्करण में changelog/filename/header को एकरूप करना होगा।
+
+### 8.4 मापन-रिपोर्ट का सामंजस्य
+
+इस रिपोर्ट के पुराने §7 में “NOT YET MEASURABLE” लिखा है। PR branch पर बाद में उपलब्ध `sale-readiness-scorecard-v1.0-hi.md` एक स्थिर 100-अंक denominator निर्धारित करता है और वर्तमान score **33/100** दर्ज करता है। इसलिए scorecard v1.0 को वर्तमान मापन के लिए प्राथमिक माना जाए; इस रिपोर्ट का पुराना वाक्य ऐतिहासिक स्थिति है और अब superseded है। 33/100 का अर्थ बिक्री की संभावना या आय नहीं है। Scorecard में अधिकार, अंतिम PDF/EPUB, बिक्री/डिलीवरी, अंतिम release approval सहित बड़े gates अभी शून्य हैं।
+
+### 8.5 इस run का निर्णय
+
+- कोई final manuscript, PDF, EPUB, public listing, checkout test, order, payment या sale इस run में नहीं बनाया/सत्यापित किया गया।
+- PR #3912 खुला और draft है; कोई merge या deployment नहीं किया गया।
+- अगला सर्वोच्च-मूल्य कार्य: v0.5 draft के सभी 10 अध्यायों को canonical author-source files से paragraph-level map करना, editorial additions और external facts अलग चिह्नित करना, तथा version label ठीक करने का प्रस्ताव तैयार करना। अंतिम लेखक-अनुमोदन अभी भी आवश्यक है।
