@@ -57,6 +57,12 @@ def main() -> int:
         showroom_source, showroom = load("showroom-public-interface.html")
         income_source, _ = load("income-action-center.html")
         outreach_source, outreach = load("global-client-outreach-workbench.html")
+        nested_service_source, _ = load("services/writing-research-enquiry.html")
+        public_v3_source, _ = load("public-interface-v3.html")
+        showroom_sales_source, _ = load("showroom-public-interface.html")
+        income_first_source, _ = load("income-first.html")
+        sample_pack_source, _ = load("showroom/first-revenue-sample-pack.html")
+        quote_calculator_source, _ = load("showroom/revenue-quote-calculator.html")
         pipeline_source, _ = load("income-client-pipeline.html")
         showroom_pipeline_source, _ = load("showroom/income-first-client-pipeline.html")
     except (AssertionError, OSError, UnicodeError) as exc:
@@ -104,14 +110,47 @@ def main() -> int:
     if not any(phrase in offer_source.casefold() for phrase in ("no message is sent automatically", "does not send email/whatsapp", "do not automatically send")):
         errors.append("Canonical offer must disclose that contact drafts are not automatically sent")
 
-    # Outreach must use the same prices as the canonical first-client offer.
-    # Editing is ₹999, website/blog copy is ₹2,999, and source-based research is ₹1,999.
-    if "Source-linked Research Summary — proposed ₹1,999 pilot" not in outreach_source:
-        errors.append("Outreach research-summary price must match the canonical ₹1,999 offer")
-    if "Website / Blog Content — proposed ₹2,999 pilot" not in outreach_source:
-        errors.append("Outreach website/blog price must match the canonical ₹2,999 offer")
+    # Outreach must offer only the single active SRI-SVC-001 pilot.
     if "Hindi/English Writing & Editing — proposed ₹999 pilot" not in outreach_source:
-        errors.append("Outreach editing price must match the canonical ₹999 offer")
+        errors.append("Outreach must expose the active SRI-SVC-001 ₹999 pilot")
+    if '<option disabled>Source-linked Research Summary — archived / not offered</option>' not in outreach_source:
+        errors.append("Outreach research-summary option must be disabled and archived")
+    if '<option disabled>Website / Blog Content — archived / not offered</option>' not in outreach_source:
+        errors.append("Outreach website/blog option must be disabled and archived")
+    # Generated outreach messages must not advertise disabled legacy services.
+    if "offers Hindi/English writing and editing, source-linked research summaries, and website/blog content" in outreach_source:
+        errors.append("Outreach email draft still advertises archived research and website services")
+    if "offers Hindi/English writing and research summaries" in outreach_source:
+        errors.append("Outreach WhatsApp draft still advertises archived research services")
+    if "one small Hindi/English writing and editing pilot (one language, up to 500 words)" not in outreach_source:
+        errors.append("Outreach email and WhatsApp drafts must describe only the scoped single pilot")
+    for source_name, source in (
+        ("nested service enquiry", nested_service_source),
+        ("public interface", public_v3_source),
+        ("public showroom", showroom_sales_source),
+    ):
+        if "Not currently offered" not in source and "Archived" not in source:
+            errors.append(f"{source_name} must visibly mark legacy offers as archived")
+    if '<option disabled>Research Summary — archived</option>' not in nested_service_source:
+        errors.append("Nested service enquiry must disable research summary")
+    if '<option disabled>Website/Blog Content — archived</option>' not in nested_service_source:
+        errors.append("Nested service enquiry must disable website/blog content")
+    if '₹2,999</strong>' in public_v3_source or '₹1,999</strong>' in public_v3_source:
+        errors.append("Public interface still exposes an active legacy price")
+    if '₹2,999</div>' in showroom_sales_source or '₹1,999</div>' in showroom_sales_source:
+        errors.append("Public showroom still exposes an active legacy price")
+    for source_name, source in (
+        ("income-first page", income_first_source),
+        ("first revenue sample pack", sample_pack_source),
+    ):
+        if "Archived — not offered" not in source:
+            errors.append(f"{source_name} must visibly archive the retired packages")
+    if '<option disabled>शोध-सार — archived / not offered</option>' not in income_first_source:
+        errors.append("Income-first enquiry must disable the research option")
+    if '<option disabled>वेबसाइट / ब्लॉग ड्राफ्ट — archived / not offered</option>' not in income_first_source:
+        errors.append("Income-first enquiry must disable the website-content option")
+    if 'value="999" selected' not in quote_calculator_source or 'value="499"' in quote_calculator_source or 'value="1499"' in quote_calculator_source or 'value="2999"' in quote_calculator_source:
+        errors.append("Quote calculator must expose only the ₹999 SRI-SVC-001 pilot")
 
     # The income tracker must support a portable backup without presenting local entries as verified payments.
     for marker in ('id="export"', 'CSV प्रमाण-बैकअप डाउनलोड करें', 'exported_at_utc',
@@ -156,21 +195,32 @@ def main() -> int:
     ):
         if marker.casefold() not in showroom_pipeline_source.casefold():
             errors.append(f"Current showroom income pipeline is missing duplicate/payment/truth-boundary control: {marker}")
-    # Payment guidance must remain consent-first and must not prefill an amount.
+    # Payment guidance is enquiry-only: no payment destination is exposed before a written agreement.
     offer_lower = offer_source.casefold()
     if "payment — only after written agreement" not in offer_lower:
         errors.append("Canonical offer must label payment as occurring only after written agreement")
     if "पहले लिखित सहमति" not in offer_source:
         errors.append("Canonical offer must explain written consent before payment")
-    upi_links = [link for link in offer_urls if urlsplit(link).scheme == "upi"]
-    if not upi_links:
-        errors.append("Canonical offer must expose the documented UPI payment-intent link")
-    elif any("am" in parse_qs(urlsplit(link).query) for link in upi_links):
-        errors.append("UPI payment intent must not prefill an amount before written agreement")
-    if "paypal" not in offer_lower or "transaction reference" not in offer_lower:
-        errors.append("Canonical offer must include PayPal guidance and transaction-reference follow-up")
+    if "no payment request" not in offer_lower or "written agreement" not in offer_lower:
+        errors.append("Canonical offer must state that no payment request is issued before written agreement")
     if "does not" not in offer_lower or "process payments" not in offer_lower:
         errors.append("Canonical offer must disclose that the static page does not process payments")
+    payment_destinations = [
+        link for link in offer_urls
+        if urlsplit(link).scheme.casefold() == "upi"
+        or any(host in link.casefold() for host in ("paypal.me/", "rzp.io/", "razorpay"))
+    ]
+    if payment_destinations:
+        errors.append("Enquiry-only canonical offer must not expose direct UPI, PayPal or Razorpay payment destinations")
+
+    # The legacy public showroom must obey the same no-public-payment-destination gate.
+    clean_showroom_source = (ROOT / "supreme-clean-showroom.html").read_text(encoding="utf-8")
+    clean_showroom_lower = clean_showroom_source.casefold()
+    for marker in ("9622254967@ptyes", "sainirampaul60@gmail.com", "upi://", "paypal.me/", "rzp.io/", "razorpay"):
+        if marker.casefold() in clean_showroom_lower:
+            errors.append(f"Public showroom must not expose payment destination or recipient: {marker}")
+    if "दोनों पक्षों की लिखित सहमति के बाद ही सुरक्षित भुगतान निर्देश निजी रूप से साझा किए जाएँगे" not in clean_showroom_source:
+        errors.append("Public showroom must explain that payment instructions are shared privately only after written agreement")
 
     enquiry_text = " ".join(enquiry.text)
     for phrase in ("WhatsApp", "लिखित", "भुगतान"):
