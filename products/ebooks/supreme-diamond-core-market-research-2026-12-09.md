@@ -62,3 +62,14 @@ Once the author-approved sample and sale-ready product exist, test demand with a
 
 ---
 All market figures above are snapshots of public catalogue displays as found on 9 Dec 2026. Listings, prices, reviews and platform terms can change. No sales are inferred from catalogue presence or ratings.
+
+
+## 9 December 2026 — distribution terms refresh
+
+A same-day check of Stck's current official help pages adds these material points:
+
+- The free plan takes 25% of digital sales after external deductions; Stck Pro takes 10%. Stck's India payout threshold is ₹2,500, paid through a monthly payout link to bank/UPI. Digital ebooks are streamed in the browser/reader app and cannot be downloaded. Authors retain rights and grant a non-exclusive licence. [Publish an ebook](https://stck.me/help/publish-an-ebook/) · [Earnings and payouts](https://stck.me/help/earnings/)
+- Stck currently advertises six months of Pro for eligible paid ebooks published 1 December 2026–27 February 2027, subject to its stated claim process. This is a conditional promotion, not guaranteed revenue. [India ebook information](https://stck.me/sell-ebooks-in-india/)
+- Stck says Amazon.in's Kindle Store remains open until 26 February 2027; from 27 February, Indian readers can buy Kindle ebooks only on Amazon.com under the payment conditions described by Stck. This is a platform-distribution change and should be rechecked against Amazon's own official notice before any publishing decision. [Stck India information](https://stck.me/sell-ebooks-in-india/)
+
+**Operational conclusion:** Do not create a paid listing yet. First finish and approve the manuscript, then compare Stck's no-upfront-cost free plan with other supported channels. A ₹2,500 payout threshold means small initial sales may not produce immediate cash payout. Stck is a distribution/checkout platform, not an audience-acquisition guarantee.
