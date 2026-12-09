@@ -24,8 +24,8 @@
 | 3. हृदय/मस्तक दृष्टिकोण | `supreme-diamond-core-chapters-03-04-copyedit-proposal-v0.1-hi.md` | `book/VOLUME-01-FOUNDATIONS.md` Ch 04–06, L131–158; canonical §4, L59–72 | लंबित | हृदय/मस्तक शब्दों को दार्शनिक रूपक मानें, शरीर-विज्ञान/मनोविज्ञान का प्रमाणित मॉडल नहीं | — |
 | 4. स्वतंत्र समझ, गुरु और बाहरी ज्ञान | वही 3–4 प्रस्ताव | `book/VOLUME-01-FOUNDATIONS.md` Ch 09, L188–195; Ch 14, L228–235; Ch 15, L236–243; canonical §8, L118–131 | लंबित | व्यक्तिगत अनुभव और सामान्य आरोप अलग रखें; निजी पहचान/मंशा/अप्रमाणित आरोप न जोड़ें | — |
 | 5. अनुभव, संतुष्टि और प्रेम | `supreme-diamond-core-chapters-05-06-copyedit-proposal-v0.1-hi.md` | `book/VOLUME-01-FOUNDATIONS.md` Ch 08, L174–187; Ch 11, L204–211; canonical §6, L88–98 और §10, L146–156 | लंबित | व्यक्तिगत अनुभव को सार्वभौमिक मापनीय नियम न बनाएं | — |
-| 6. सरलता, प्रतिष्ठा और आजीविका | वही 5–6 प्रस्ताव | संबंधित वैचारिक आधार: `YATHARTH-SIDDHANT-YATHARTH-YUG.md` §5, L73–87; सामाजिक/आर्थिक विस्तार के लिए Volume 04 में उपलब्ध मूल स्रोत की पुनः-पंक्ति जाँच आवश्यक | लंबित | सरलता/प्रतिष्ठा/न्यायपूर्ण आजीविका पर प्रस्ताव में कुछ व्याख्या संपादकीय विस्तार है; लेखक से पुष्टि आवश्यक | — |
-| 7. सभी जीवों के प्रति उत्तरदायित्व | `supreme-diamond-core-chapters-07-08-copyedit-proposal-v0.1-hi.md` | लेखक-स्रोत आधार: canonical §9, L132–145 और §10, L146–156; विस्तृत सभी-जीव/सामाजिक व्याख्या का paragraph-level स्रोत मिलान अभी आवश्यक | लंबित | नैतिक प्रस्ताव और प्रजाति/जीव-विज्ञान संबंधी तथ्य अलग रखें; अप्रमाणित वैज्ञानिक कथन न जोड़ें | — |
+| 6. सरलता, प्रतिष्ठा और आजीविका | वही 5–6 प्रस्ताव | `book/VOLUME-04-SOCIETY-AND-FREEDOM.md` §5–7, L18–26 (आर्थिक स्वतंत्रता, रोज़ी-रोटी, शोषण); `book/VOLUME-06-LIFE-AND-PRACTICE.md` §आजीविका, L36–38; canonical §5, L73–87 | लंबित | आजीविका/शोषण का स्रोत मौजूद; “सरलता” और “प्रतिष्ठा” पर प्रस्ताव का सटीक वाक्य-स्तरीय स्रोत-मिलान अभी अलग से आवश्यक | — |
+| 7. सभी जीवों के प्रति उत्तरदायित्व | `supreme-diamond-core-chapters-07-08-copyedit-proposal-v0.1-hi.md` | `book/VOLUME-05-NATURE-AND-EARTH.md` अध्याय-मानचित्र, L8–29 (विशेषतः जीवित/निर्जीव, संसाधन, पारिस्थितिक संबंध); `book/VOLUME-04-SOCIETY-AND-FREEDOM.md` §9, L30–32; canonical §9–10, L132–156 | लंबित | मूल स्रोत विषय-मानचित्र/दार्शनिक आधार देता है; विस्तृत सभी-जीव/सामाजिक व्याख्या का paragraph-level मिलान अभी आवश्यक | — |
 | 8. पृथ्वी और प्रकृति | वही 7–8 प्रस्ताव | `book/VOLUME-01-FOUNDATIONS.md` Ch 10, L196–203; canonical §9, L132–145 | लंबित | संरक्षण-परिणाम के लिए आधाररेखा, मापन, डेटा-स्रोत और स्वतंत्र समीक्षा चाहिए | — |
 | 9. यथार्थ युग/सामाजिक दिशा | `supreme-diamond-core-chapters-09-10-copyedit-proposal-v0.1-hi.md` | `book/VOLUME-01-FOUNDATIONS.md` Ch 20, L276–292; canonical §7, L99–117 | लंबित | “यथार्थ युग” लेखक का प्रस्तावित दार्शनिक-सामाजिक विचार है, स्थापित ऐतिहासिक कालखंड नहीं | — |
 | 10. निरीक्षण-पद्धति/समापन | वही 9–10 प्रस्ताव | canonical §11, L157–168; `docs/METHOD-AND-CLAIMS.md` L5–53 | लंबित | आठ-चरण अभ्यास संपादकीय operationalization है; इसे लेखक का शब्दशः सूत्र या प्रमाणित वैज्ञानिक विधि न कहें | — |
@@ -34,7 +34,10 @@
 
 1. Canonical source: `YATHARTH-SIDDHANT-YATHARTH-YUG.md` — blob SHA `7611556ebcbc5741e1b6d25de83a706546bc6a1b`.
 2. Foundation volume: `book/VOLUME-01-FOUNDATIONS.md` — blob SHA `b9f5d85cc499de764dd54c88d55a8fe2db3f1bbf`.
-3. Claims methodology: `docs/METHOD-AND-CLAIMS.md` — blob SHA `5d54fb200bdfec2a9bca85f625218e9fb30b9bdc`.
+3. Claims methodology: `docs/METHOD-AND-CLAIMS.md` — blob SHA `5d54fb200bdfec2a9bca85f625218e9fb30b9bdc`.  
+4. Society/freedom volume: `book/VOLUME-04-SOCIETY-AND-FREEDOM.md` — blob SHA `1a6f6e97ee0755a78a951f1f7dcbdc38cbf49f99`.  
+5. Nature/earth volume: `book/VOLUME-05-NATURE-AND-EARTH.md` — blob SHA `907b41eb85e99ccba91c9c14707824e35dcee33d`.  
+6. Life/practice volume: `book/VOLUME-06-LIFE-AND-PRACTICE.md` — blob SHA `cf44870b8ceb7edb37269fc810051ede4a3a92e3`.
 
 ये locator मूल लेखक-स्रोत में संबंधित विषय का स्थान बताते हैं; वे यह प्रमाणित नहीं करते कि प्रस्तावित संपादकीय पाठ मूल का शब्दशः रूप है। जहाँ “पुनः-पंक्ति जाँच आवश्यक” लिखा है, वहाँ उस दावे को अभी पूर्ण स्रोत-मैप न माना जाए।
 
