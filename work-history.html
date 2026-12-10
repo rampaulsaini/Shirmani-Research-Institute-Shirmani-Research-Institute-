@@ -435,4 +435,19 @@
 <p class="small muted">स्थिति: INTERNAL QA · VERSION METADATA DEFECT OPEN · AUTHOR APPROVAL PENDING · NOT FOR SALE.</p>
 </section>
 
+
+<section class="panel" id="cycle-2026-12-10-publication-index-scope">
+<h2>10 दिसम्बर 2026 — ईबुक publication-index scope reconciliation</h2>
+<p>इस चक्र में उसी PR branch पर <code>generated/publication-index.json</code> और recursive Git tree को पुनः पढ़कर कुल index scope और 100 digital-book entries को अलग-अलग गिना गया।</p>
+<ul>
+<li>Index blob SHA: <code>c846ffac44589d50e2b9d061b2e0e038f321d6be</code>; generated_at: <code>2026-09-19T20:30:50.160464+00:00</code>; status: <code>INDEXED_NOT_PUBLISHED</code>.</li>
+<li>कुल index items: 1,201 — 100 digital-book drafts, 100 research-paper drafts, 1 verse corpus और 1,000 archival certificates। इसलिए “100” केवल digital-book subset है, पूरा index नहीं।</li>
+<li><code>generated/book-001.md</code> से <code>generated/book-100.md</code> तक 100/100 index records और 100/100 tree files मिले; 100/100 <code>draft_only=true</code>; missing paths 0; duplicate book paths 0। यह file presence है, 100 पूर्ण पुस्तकें नहीं।</li>
+<li>प्रत्येक book file का path, Git blob SHA और byte size वाला manifest: <a href="products/ebooks/publication-index-scope-audit-2026-12-10.md">Publication index scope audit — 10 Dec 2026</a>।</li>
+<li>मुख्य Supreme Diamond Core manuscript अलग 10-chapter editorial draft है। v0.5 फ़ाइल के front matter में v0.3 label अब भी है; author approval ledger की अंतिम जाँची स्थिति 0/10 स्वीकृत थी। कोई chapter approval इस run में नहीं जोड़ा गया।</li>
+<li>100 corpus files का पूरा content/word-count पुनः audit, third-party rights review, और सभी manuscript appendices की final review अभी शेष हैं। इस चक्र में मूल manuscript नहीं बदली गई; कोई PDF/EPUB, listing, payment, sale, merge या deployment नहीं हुआ।</li>
+</ul>
+<p class="small muted">स्थिति: INDEX/TREE RECONCILIATION VERIFIED · BOOK CONTENT COMPLETENESS NOT ESTABLISHED · AUTHOR APPROVAL PENDING · NOT FOR SALE.</p>
+</section>
+
 </body></html>
