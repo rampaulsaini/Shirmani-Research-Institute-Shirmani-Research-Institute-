@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="SRI का सार्वजनिक कार्य-इतिहास, प्रमाण, विफलताएँ और अधूरे काम।"><title>SRI कार्य-इतिहास एवं जवाबदेही रजिस्टर</title>
+<style>:root{color-scheme:dark;--bg:#08111c;--panel:#122235;--line:#34516a;--gold:#f1d38a;--mint:#91e5d4;--text:#f5f7fa;--muted:#c0ccd8}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 system-ui,"Noto Sans Devanagari",sans-serif}.wrap{max-width:1050px;margin:auto;padding:20px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}h1,h2{color:var(--gold)}h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.2}h2{font-size:1.35rem}a{color:var(--mint)}.muted{color:var(--muted)}.tag{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:2px 10px;font-size:.83rem;margin:2px}.done{color:#9be6b0}.partial{color:#f4d28a}.fail{color:#ff9e9e}.planned{color:#b8c9ff}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.card{border:1px solid var(--line);border-radius:12px;padding:14px;background:#0b1928}.small{font-size:.9rem}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid var(--line)}th{color:var(--gold)}footer{border-top:1px solid var(--line);margin-top:25px;padding:18px 0;color:var(--muted)}</style></head>
+<body><main class="wrap"><p><a href="index.html">← SRI मुख्य प्लेटफॉर्म</a> · <a href="supreme-clean-showroom.html">Public Showroom</a></p><p class="tag">PUBLIC ACCOUNTABILITY REGISTER</p>
+<h1>SRI कार्य-इतिहास एवं जवाबदेही रजिस्टर</h1><p class="muted">यह पहला पारदर्शिता snapshot है, पाँच वर्षों की पूर्ण conversation-by-conversation audit नहीं। इसका उद्देश्य सफल, अधूरे, असफल, रुके और केवल प्रस्तावित काम को अलग-अलग दिखाना है।</p>
+<section class="panel"><h2>पढ़ने का नियम</h2><p>किसी फाइल, dashboard, workflow या generated counter का मौजूद होना अपने-आप ग्राहक, बिक्री, भुगतान, delivery, वैज्ञानिक सत्यापन या live integration का प्रमाण नहीं है। जहाँ प्राथमिक प्रमाण उपलब्ध नहीं है, वहाँ स्थिति “अप्रमाणित” लिखी जाएगी। तारीख केवल उपलब्ध रिकॉर्ड के आधार पर दी जाएगी।</p><span class="tag done">Artifact / test मौजूद</span><span class="tag partial">आंशिक</span><span class="tag fail">असफल प्रयास</span><span class="tag planned">योजना / दावा</span></section>
+<section class="panel"><h2>वर्तमान ईमानदार सारांश</h2><div class="grid"><div class="card"><h3>Platform artifacts</h3><p>Public website, GitHub repository, HTML tools, documentation, dashboards और workflows मौजूद हैं।</p><span class="tag done">फाइल/कोड मौजूद</span></div><div class="card"><h3>Revenue</h3><p>उपलब्ध रिकॉर्ड में सत्यापित paid order, payment receipt या ग्राहक द्वारा स्वीकार delivery नहीं मिली।</p><span class="tag fail">बिक्री अप्रमाणित</span></div><div class="card"><h3>Independent verification</h3><p>कुछ रिकॉर्ड में verification प्रतिशत हैं; उन्हें पूरे संस्थान या सभी दावों का सत्यापन नहीं माना जा सकता।</p><span class="tag partial">सीमित रिकॉर्ड</span></div><div class="card"><h3>Automation</h3><p>कई workflows और local/browser prototypes हैं। हर workflow live service या autonomous operation नहीं है।</p><span class="tag partial">सीमाएँ लागू</span></div></div></section>
+<section class="panel"><h2>परियोजना-वार वास्तविक स्थिति</h2><div class="tablewrap"><table><thead><tr><th>परियोजना</th><th>वास्तव में उपलब्ध काम / प्रयास</th><th>अभी प्रमाणित नहीं</th><th>स्थिति</th></tr></thead><tbody>
+<tr><td><b>SRI वेबसाइट व प्लेटफॉर्म</b></td><td>GitHub Pages साइट, repository structure, public showroom, product/service pages, HTML browser tools, documentation और dashboards मौजूद।</td><td>संपूर्ण संचालन, सभी integrations, हर listed product की readiness और लगातार background operation।</td><td class="partial">आंशिक; artifacts मौजूद</td></tr>
+<tr><td><b>SRI उत्पाद व उत्पादन</b></td><td>Product catalogue, local-only builders, passports, QC checklists और production workflows बनाए गए।</td><td>हर catalogue identity का वास्तविक standalone product होना; independent QC; वास्तविक customer delivery।</td><td class="partial">मिश्रित; product-wise जाँच जरूरी</td></tr>
+<tr><td><b>डिजिटल महाग्रंथ / ईबुक</b></td><td>Repository के publication index में 100 Markdown digital-book drafts (book-001 से book-100) सूचीबद्ध हैं; index timestamp 19 सितम्बर 2026 है। सभी entries draft_only=true हैं। book-001 स्वयं सामग्री को automated source-collection research draft कहता है और independent testing अपेक्षित बताता है।</td><td>100 drafts का editorial/source/copyright review; final manuscript approval; designed PDF/EPUB; published sales listing; tested checkout/download; paid order।</td><td class="partial">100 draft files मौजूद; प्रकाशित/बिक्री योग्य ईबुक प्रमाणित नहीं</td></tr>
+<tr><td><b>आय प्लेटफॉर्म</b></td><td>Payhip, Topmate, Gumroad और Instamojo का मूल्यांकन हुआ।</td><td>सक्रिय seller account, प्रकाशित listing, gateway verification या बिक्री।</td><td class="planned">शोध/योजना; सक्रिय बिक्री नहीं</td></tr>
+<tr><td><b>Yatharth Music AI</b></td><td>ACE-Step 1.5, free Colab GPU, Gradio/Hugging Face और notebook आधारित प्रयास दर्ज हैं।</td><td>स्थायी hosting, भरोसेमंद public generation service, tested user journey और revenue।</td><td class="partial">प्रयोग; स्थायी सेवा अप्रमाणित</td></tr>
+<tr><td><b>FreeLLMAPI</b></td><td>Termux, Node/Vite local app, proxy और SQLite पर परीक्षण।</td><td>सफल provider connection और stable AI routing। Gemini key invalid और OpenRouter पर active key/activity नहीं थी।</td><td class="fail">प्रयास असफल / अधूरा</td></tr>
+<tr><td><b>Yatharth Mudra</b></td><td>YTH token का design/testnet-first विवरण और public status record।</td><td>Mainnet deployment, real transactions, public sale या market value।</td><td class="planned">डिजाइन/टेस्टनेट योजना; mainnet नहीं</td></tr>
+<tr><td><b>रोजगार / AI rating</b></td><td>RWS TrainAI Search Engine Evaluator Hindi profile/application प्रयास और resume upload समस्या दर्ज।</td><td>स्वीकृति, paid task या आय।</td><td class="partial">आवेदन प्रयास; परिणाम अप्रमाणित</td></tr>
+</tbody></table></div></section>
+<section class="panel"><h2>समग्र प्रगति और शेष कार्य — 9 दिसम्बर 2026 का प्रारम्भिक अनुमान</h2><p><b>कुल रोडमैप अनुमान: 25% पूरा · 75% शेष।</b> यह audited completion नहीं है। यह 12 कार्य-क्षेत्रों का समान-वजन वाला planning estimate है: हर क्षेत्र को 0–100 पर source artifacts, परीक्षण, deployment और वास्तविक उपयोग के प्रमाण के आधार पर मोटे तौर पर आँका गया है। जहाँ live/runtime प्रमाण उपलब्ध नहीं, वहाँ अंक कम रखे गए हैं।</p><p><b>पहली आय के लिए readiness: लगभग 15% · शेष 85%।</b> सेवा-पृष्ठ और ₹999 प्रस्ताव मौजूद हैं, लेकिन एक linked income desk और canonical offer के बीच मूल्य/सीमा का टकराव मिला है; live enquiry/payment end-to-end सफलता और वास्तविक ग्राहक-भुगतान अभी प्रमाणित नहीं हैं।</p><table><thead><tr><th>कार्य-क्षेत्र</th><th>पूरा</th><th>शेष</th><th>मुख्य स्थिति / निर्भरता</th></tr></thead><tbody>
+<tr><td>Repository और website foundation</td><td>65%</td><td>35%</td><td>मुख्य pages, repository layers और documentation मौजूद; production behavior का पूरा audit बाकी।</td></tr>
+<tr><td>Public showroom और catalogue</td><td>55%</td><td>45%</td><td>Showroom/catalogue मौजूद; product-specific demos, QA और वास्तविक dispatch प्रमाण बाकी।</td></tr>
+<tr><td>Paid service readiness</td><td>30%</td><td>70%</td><td>₹999 pilot मौजूद; linked income desk में पुराने ₹499/₹999/₹1,499 rates हैं। एक canonical offer और live checks जरूरी।</td></tr>
+<tr><td>Enquiry → quote → payment → delivery → acceptance</td><td>10%</td><td>90%</td><td>Flow के कुछ code/forms मौजूद; end-to-end live test, real order, verified payment और acceptance प्रमाणित नहीं।</td></tr>
+<tr><td>Automation और CI operations</td><td>35%</td><td>65%</td><td>Workflows/automation specifications मौजूद; सभी scheduled jobs, tests, monitoring और execution evidence का audit बाकी।</td></tr>
+<tr><td>Backend, database, backup/restore</td><td>20%</td><td>80%</td><td>Services/configuration के पुराने संकेत; वर्तमान database/backup/restore health की पुष्टि बाकी।</td></tr>
+<tr><td>Evidence, quality और independent verification</td><td>25%</td><td>75%</td><td>Verification records/queues मौजूद; independent review और source-to-claim validation अधूरी। 33.88% record metric को पूरे platform की verification नहीं माना गया।</td></tr>
+<tr><td>Books / publication</td><td>20%</td><td>80%</td><td>100 Markdown drafts indexed; सभी draft-only और publication index INDEXED_NOT_PUBLISHED। Editorial, source, copyright, PDF/EPUB और sales checks बाकी।</td></tr>
+<tr><td>Yatharth Music AI</td><td>15%</td><td>85%</td><td>Notebook/Colab/Gradio प्रयास; reliable persistent public service और paid delivery सिद्ध नहीं।</td></tr>
+<tr><td>Yatharth Mudra</td><td>10%</td><td>90%</td><td>Design/testnet-first; mainnet, audit, public sale और transaction नहीं।</td></tr>
+<tr><td>AI rater / RWS income path</td><td>10%</td><td>90%</td><td>Profile/application प्रयास; acceptance, paid task और payout प्रमाणित नहीं।</td></tr>
+<tr><td>Global institutional reach / localization</td><td>5%</td><td>95%</td><td>Long-term scope; verified demand, country coverage, procurement readiness और localization अभी शुरुआती स्तर पर।</td></tr>
+</tbody></table><p class="small muted">समान-वजन औसत = लगभग 25%। ये प्रतिशत टीम-प्रबंधन के अनुमान हैं, वास्तविक उत्पादों की संख्या, कार्य-घंटे, बिक्री या वैज्ञानिक सत्यापन का माप नहीं। हर बदलाव के साथ आधार/प्रमाण और confidence अपडेट किया जाएगा।</p><h3>पहली आय के लिए अभी सबसे जरूरी सुधार</h3><ol><li>एक ही canonical service menu तय और owner-approved करना।</li><li>Public page, linked income desk, enquiry form और payment instructions को उसी scope/price से मिलाना।</li><li>Live enquiry route का smoke test और ग्राहक को मिलने वाला acknowledgement सत्यापित करना।</li><li>एक साफ sample deliverable + QC checklist तैयार रखना।</li><li>केवल verified buyer evidence वाले छोटे prospect batch के लिए drafts तैयार करना; भेजना owner approval के बाद ही।</li></ol><p class="small">स्रोत: <a href="https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/blob/main/writing-research-services.html">Writing & Research service page</a> · <a href="https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/blob/main/client-outreach-income-desk.html">Client Outreach Income Desk</a> · <a href="https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/blob/main/revenue/README.md">Revenue canonical README</a> · <a href="https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/blob/main/first-paid-pilot-offer.html">First paid pilot offer</a>.</p></section>
+<section class="panel"><h2>अक्टूबर 2026 के शुरुआती repository milestones</h2><p>Commit search में उपलब्ध 100 records में से नीचे कुछ प्रतिनिधि milestones चुने गए हैं। यह commit-history की पूरी सूची नहीं है और feature merge होना उसकी वास्तविक user-level सफलता का प्रमाण नहीं है।</p><ul>
+<li><b>21 सितम्बर 2026:</b> <a href="https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/commit/ae5ef0a9d205cb91e0b9339b64e87156d68c9276">Heart-View Supreme Reasoning Layer</a> स्थापित करने का commit।</li>
+<li><b>30 सितम्बर 2026:</b> <a href="https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/commit/e2341052cef6817722e7b88cce725323ad750062">Yatharth public platform completion layer</a> विस्तार का commit।</li>
+<li><b>1 अक्टूबर 2026:</b> <a href="https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/commit/1eb718a3b55c2b5d7034b50c640af5283d1c60b9">Supreme AI-ML-NLP Automission total graph</a> का commit।</li>
+<li><b>3–7 अक्टूबर 2026:</b> <a href="https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/commit/f4c11fe5bd30b084c79b71ffa6eade5ed839e007">verification dashboard</a>, <a href="https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/commit/9ebb56daae046f0c5ebbe228ca5324b1260513ae">production-first MVP</a> और <a href="https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/commit/a57f2551d187d7c5c652099b1d66a83de6e2ce63">profile/logo visual</a> PR merges।</li>
+<li><b>9 अक्टूबर 2026:</b> कई income-first कार्य main branch में merge हुए—<a href="https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/commit/8e8c152cc358d4e36762c182466118dd88cef48e">first-income launch</a>, <a href="https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/commit/0ac8f2ca619a0dd5aa0b9ae15e73276462ee07cf">income-first sprint</a>, <a href="https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/commit/72920f306c0f8b6911c275eb8470463ea04ac1c5">first revenue service page</a>, <a href="https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/commit/b1ab3d0e2c89c4fec69b2fb3df51c75c9bffe899">writing/research enquiry page</a> और <a href="https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/commit/60a2a801ed96a075cf65ff6e82923011a3c0ebfc">income action center</a>।</li>
+<li><b>9–11 अक्टूबर 2026:</b> <a href="https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/commit/9ad7d4ece1dd606c7eb5334b30e6a6e2cc458f90">production-chain console</a>, <a href="https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/commit/3eb6a1c13c545de56da2580593a26d822a922ab2">production QR/demo pipeline</a>, <a href="https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/commit/01a2d5607c66ec72afc15a89f9c5f224ecb947e1">product media quality gate</a> और <a href="https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/commit/0cf1630fc9e29a31f0e81a6c8cefc2afaf5258eb">public-surface smoke gate</a> के commits/merges।</li>
+<li><b>12 अक्टूबर 2026:</b> <a href="https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/commit/26c64c730859c842319a9acba0de6366c647d5cb">product media studio</a> और <a href="https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/commit/2890f3bbdaa68e476ba81dd1ea802873e4dbacf1">product visual release gate</a> के commits/merges।</li>
+</ul><p class="small muted">अक्टूबर की इन प्रविष्टियों के लिए PR/commit source records उपलब्ध हैं; actual product completeness, production usage, customer acceptance और revenue को अलग evidence से ही सत्यापित करना होगा।</p></section>
+<section class="panel"><h2>GitHub commit इतिहास से पुष्ट कार्य (नवम्बर–दिसम्बर 2026)</h2><p>नीचे दी गई तारीखें repository के commit records की UTC तारीखें हैं। Commit का अर्थ repository में बदलाव दर्ज होना है; इसे अपने-आप live deployment, सफल runtime, ग्राहक, भुगतान या delivery न माना जाए।</p><ul>
+<li><b>25 नवम्बर 2026:</b> <a href="https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/commit/52c1f0d1ab57b089ebdc647fbfd5bd444be2d23a">Android-installable SRI PWA</a> का code commit।</li>
+<li><b>25 नवम्बर 2026:</b> <a href="https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/commit/451a83a45a777169403d29a71b8e1af5b211bcf4">अतिरिक्त paid pilot packages</a> showroom में दिखाने का commit; बाद के revenue reset ने public offer को सीमित किया।</li>
+<li><b>26 नवम्बर 2026:</b> <a href="https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/commit/47f1b4d5342fd90a793d29a71b8e1af5b211bcf4">SRI-SVC-001 के लिए ₹999 Razorpay link</a> जोड़ने का commit। यह payment route के code/configuration का प्रमाण है, payment receipt या प्राप्त आय का नहीं।</li>
+<li><b>27–28 नवम्बर 2026:</b> <a href="https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/commit/4e97028133be239fd72c9c3853231c5fdfeb4234">production workflow</a> और <a href="https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/commit/8736320c93d8a599060e0c3841a4c7cabc80cfe9">₹999 pilot terms alignment</a> commits।</li>
+<li><b>28 नवम्बर 2026:</b> <a href="https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/commit/dc0912794666d21e83e30365f2a7d67392243f16">public enquiry email validation</a> में सुधार और tests का commit।</li>
+<li><b>29 नवम्बर 2026:</b> <a href="https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/commit/8b356ec2cf2b2aeac2c4fb3ce26dab42dca08764">पुराने API के mobile-field compatibility</a> सुधार और regression test का commit।</li>
+<li><b>1 दिसम्बर 2026:</b> <a href="https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/commit/86ea5b0b41fbb9ac16af59a4f6ac2bbe8c681dad">revenue-first operating reset</a> दस्तावेज़ का commit।</li>
+<li><b>2 दिसम्बर 2026:</b> <a href="https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/commit/ace2e9d80e2d08bcc794536a13041fcedd98aa57">generic funding/donation surfaces हटाने</a>, <a href="https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/commit/2b74ab5204ee343896e00e7a414d19c7ae53eae1">अमान्य placeholder research PDF offer रोकने</a>, <a href="https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/commit/69014a426d450c710b80d826b578bfe36d55be2a">बार-बार चलने वाली factory schedules रोकने</a>, <a href="https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/commit/7e2a7a1d116cd53754ce79ba557453d79de00e14">income heartbeat को read-only बनाने</a> और <a href="https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/commit/6280ba50bb045fe6043ef2f3b8c2f134b3723736">public catalogue को एक SRI-SVC-001 pilot enquiry तक सीमित करने</a> के commits।</li>
+<li><b>5 दिसम्बर 2026:</b> <a href="https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/commit/d643c01cb495d3a3507a5bdb66ff5c30df3b5074">professional CV और business references</a> जोड़ने का commit।</li>
+<li><b>7 दिसम्बर 2026:</b> <a href="https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/commit/92d8ddd576cbf69eb424813ab51717e91502c085">चार-चरणीय showroom production</a> का commit। Commit message में production bot co-author है; इसे human द्वारा हर चरण की स्वतंत्र जाँच का प्रमाण नहीं माना गया है।</li>
+</ul><p class="small muted">Repository का operating contract कहता है कि workflow run product/sale/independent verification नहीं है; release के लिए implementation, reproducible demo, tests, QC evidence और वास्तविक dispatch record अलग-अलग चाहिए। <a href="https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/blob/main/docs/PRODUCTION-FIRST-OPERATING-CONTRACT.md">Production-first operating contract खोलें</a>.</p></section>
+<section class="panel"><h2>तारीख सहित उपलब्ध ऐतिहासिक snapshot</h2><ul><li><b>21 अक्टूबर 2026:</b> पहले साझा SRI generated status के अनुसार catalog assets 5,000/5,000; dispatch released 0; sales/payments 0/100,200; independently verified records 33.88%; review packets 33,950/100,200। ये system-recorded counters हैं, बिक्री या सार्वभौमिक स्वतंत्र सत्यापन का प्रमाण नहीं।</li><li><b>1–8 नवम्बर 2026:</b> repository readiness दस्तावेज़ में continuation ledger, product QC gate और four-stage production status का संदर्भ। QC scope produced subset तक सीमित बताया गया है।</li><li><b>12 नवम्बर 2026:</b> आय-चक्र रिपोर्ट में चार संभावित बिक्री मंचों का मूल्यांकन; किसी seller account या listing के सक्रिय होने का दावा नहीं।</li><li><b>9 दिसम्बर 2026:</b> इस रजिस्टर का प्रारंभिक snapshot। पुराने कार्यों की पूर्ण raw बातचीत उपलब्ध नहीं, इसलिए सूची आंशिक है।</li></ul></section>
+<section class="panel"><h2>मूल repository प्रमाण — सीधे खोलें</h2><ul>
+<li><a href="https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/blob/main/generated/publication-index.json">Digital-book publication index</a> — 100 book drafts; index status INDEXED_NOT_PUBLISHED।</li><li><a href="https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/blob/main/generated/book-001.md">Digital Mahagranth 001 sample</a> — source-collected research draft; independent testing expected।</li>
+<li><a href="https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/blob/main/index.html">मुख्य SRI index</a> — public showroom पर redirect करता है।</li>
+<li><a href="https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/blob/main/supreme-clean-showroom.html">मुख्य public showroom source</a> — paid pilot, catalogue और income-status disclosure।</li>
+<li><a href="https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/blob/main/products/index.html">Product Factory catalogue source</a> — 1,008 instances का दावा करने वाला catalogue; page स्वयं स्पष्ट करता है कि runnable product, sale, delivery और independent verification अलग अवस्थाएँ हैं।</li>
+<li><a href="https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/blob/main/docs/YATHARTH-MUSIC-INTEGRATION.md">Yatharth Music AI integration contract</a> — temporary Colab/tunnel बनाम 24/7 production की सीमाएँ और production requirements।</li>
+<li><a href="https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/blob/main/federation/yatharth-mudra-public-status.json">Yatharth Mudra public status JSON</a> — DESIGN_TESTNET_FIRST; contract deployed=false; public_sale=false।</li>
+<li><a href="https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/blob/main/docs/yatharth-mudra/yatharth-mudra-verification.json">Yatharth Mudra verification rules</a> — voluntary review framework; स्वतः approval नहीं।</li>
+<li><a href="https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/blob/main/showroom-supreme-public-view.html">Supreme public view source</a> — telemetry labels और “अनुमान को सफलता नहीं” नीति।</li>
+</ul><p class="small muted">ये source-code/document links हैं; ये अपने-आप live deployment, runtime test या customer outcome का प्रमाण नहीं हैं।</p></section>
+<section class="panel"><h2>9 दिसम्बर 2026 — Automission और प्रथम-आय समीक्षा</h2>
+<p><b>Cycle classification:</b> इस बातचीत में किया गया तत्काल evidence review; इसे unattended/background 24×7 run नहीं कहा जा रहा। नीचे केवल इस review में जाँचे गए records हैं।</p>
+<h3>Automission schedule और वास्तविक सीमा</h3>
+<ul>
+<li><b>SRI First-Income + Master Automission:</b> सक्रिय daily schedule, लगभग 19:00 IST। पिछला दर्ज scheduled run 1 दिसम्बर का था; इस समीक्षा में इसका prompt अपडेट किया गया ताकि हर वास्तविक future run का dated record इसी draft PR/branch में जोड़ने की कोशिश करे। Automation ID को सार्वजनिक रूप से दिखाने की आवश्यकता नहीं।</li>
+<li><b>Hindi Income Opportunity Watch:</b> सक्रिय daily schedule, लगभग 08:00 IST। पिछली दर्ज रिपोर्ट 8 दिसम्बर 2026 की है। इसमें Upwork, RWS, OneForma, TELUS और अन्य अवसरों की सार्वजनिक जाँच शामिल है।</li>
+<li><b>सीमा:</b> दैनिक scheduled cycles हैं, हर मिनट या 24 घंटे निरंतर चलने वाली मानव-रहित सेवा नहीं। Future cycle तभी SRI पर दर्ज होगा जब वह वास्तव में चले और GitHub write सफल हो; अन्यथा BLOCKED लिखा जाएगा।</li>
+</ul>
+<h3>इस review में सत्यापित आय-अवसर</h3>
+<ul>
+<li><b>Apna / Arctic Engine — Hindi AI Voice Data Collection:</b> India remote, ₹500 प्रति घंटा, अधिकतम ₹1,000 के दो घंटे के recording project का आधिकारिक listing मिला। 2 मिनट audition, शांत वातावरण, stable internet और microphone/headset चाहिए; selection और final paid work अभी सुनिश्चित नहीं। <a href="https://careers.apna.co/_/j/82DF434D26">आधिकारिक job listing</a> · <a href="https://careers.apna.co/_/j/1202FA72AC/apply">आवेदन पेज</a>.</li>
+<li><b>Upwork Hindi jobs:</b> Hindi jobs directory उपलब्ध है; surfaced individual listings में कई jobs fluent English, expert-level या specialist experience माँगती हैं। इसलिए बिना fit जाँचे paid Connects खरीदना या bid करना उचित नहीं। <a href="https://www.upwork.com/freelance-jobs/hindi/">आधिकारिक Hindi jobs page</a>.</li>
+<li><b>TELUS Personalized Internet Assessor — Hindi (IN):</b> India remote listing उपलब्ध है; ₹/USD दर अनुमानित $3.50/hour बताई गई है, पर professional Hindi & English, पाँच वर्ष India residency, broadband, smartphone और personal computer चाहिए। Basic English और वर्तमान device readiness के कारण इसे अभी APPLY ONLY IF eligibility पूरी हो; कोई चयन/आय प्रमाणित नहीं। <a href="https://jobs.telusdigital.com/jobs/18219989-personalized-internet-assessor-hindi-in">आधिकारिक listing</a>.</li>
+<li><b>OneForma / RWS:</b> इस review में भारत के लिए वर्तमान Hindi-eligible, स्पष्ट भुगतान वाला उपयुक्त direct listing सत्यापित नहीं हुआ। इसका अर्थ यह नहीं कि उन platforms पर कोई काम मौजूद नहीं; अगली daily scan में फिर जाँचा जाएगा।</li>
+</ul>
+<p><b>आवेदन स्थिति:</b> इस review ने कोई आवेदन submit नहीं किया, कोई test नहीं दिया, किसी recruiter/client से संपर्क नहीं किया और कोई खर्च नहीं किया। Public vacancy मिलना, application, selection, approved task और payout अलग-अलग चरण हैं।</p>
+<h3>पूरे SRI roadmap का अस्थायी progress estimate</h3>
+<p>नीचे के प्रतिशत 13 workstreams को बराबर भार देकर, उपलब्ध repository artifacts और user-shared status snapshots के आधार पर अनुमानित maturity हैं; यह audited task-count या live production test नहीं है। Overall estimate लगभग <b>30% पूरा / 70% शेष</b> है; confidence low-to-medium।</p>
+<table><thead><tr><th>Workstream</th><th>अनुमानित पूरा</th><th>शेष</th><th>मुख्य कारण / blocker</th></tr></thead><tbody>
+<tr><td>Core platform, repository, dashboards</td><td>65%</td><td>35%</td><td>काफी code/docs मौजूद; full live operation और acceptance अलग जाँचना है।</td></tr>
+<tr><td>Public showroom और transparency</td><td>55%</td><td>45%</td><td>Showroom मौजूद; work-history register अभी draft PR में है, live publication नहीं।</td></tr>
+<tr><td>Income offer और service readiness</td><td>40%</td><td>60%</td><td>SVC-001 के ₹999/500-word terms source में मिलते हैं; live enquiry, payment और fulfilment end-to-end प्रमाणित नहीं।</td></tr>
+<tr><td>Enquiry → payment → delivery → acceptance</td><td>25%</td><td>75%</td><td>Forms/flow code मौजूद; paid order, verified receipt और accepted delivery का प्रमाण नहीं।</td></tr>
+<tr><td>Product factory और catalogue</td><td>40%</td><td>60%</td><td>Catalogue records मौजूद; released dispatch और स्वतंत्र product QC बाकी।</td></tr>
+<tr><td>Evidence, QC और research verification</td><td>34%</td><td>66%</td><td>21 Oct snapshot में independently verified records 33.88%; शेष records की स्वतंत्र जाँच बाकी।</td></tr>
+<tr><td>Automission और cycle visibility</td><td>35%</td><td>65%</td><td>दो daily automations सक्रिय; हर cycle का public SRI ledger write अभी future run से सत्यापित होना है।</td></tr>
+<tr><td>API, database, security, backup/restore</td><td>20%</td><td>80%</td><td>Current DB status, backup और restore drill इस review में प्रमाणित नहीं।</td></tr>
+<tr><td>Ebook / digital books</td><td>20%</td><td>80%</td><td>100 Markdown drafts; publication index INDEXED_NOT_PUBLISHED और सभी draft_only।</td></tr>
+<tr><td>Yatharth Music AI</td><td>20%</td><td>80%</td><td>Notebook/Colab/Space attempts; stable public production service और revenue प्रमाणित नहीं।</td></tr>
+<tr><td>Yatharth Mudra</td><td>10%</td><td>90%</td><td>Design/testnet-first; mainnet deployment, audit और public sale नहीं।</td></tr>
+<tr><td>AI rater / freelance income profiles</td><td>20%</td><td>80%</td><td>Profile/application attempts; accepted paid task या payout प्रमाणित नहीं।</td></tr>
+<tr><td>Global expansion / localization</td><td>5%</td><td>95%</td><td>दीर्घकालीन लक्ष्य; validated country-level demand, product readiness और delivery capacity अभी नहीं।</td></tr>
+</tbody></table>
+<h3>पहली आय का वर्तमान funnel</h3>
+<ul><li>Public opportunities researched: इस review में 3 direct opportunities/pages assessed (Apna, Upwork, TELUS); qualified employer/client leads for SRI service: UNKNOWN.</li><li>Applications submitted by this review: 0.</li><li>Client messages sent / proposals submitted: 0.</li><li>Accepted orders / verified payments / paid deliveries: इस review में कोई नया प्रमाण उपलब्ध नहीं; revenue NOT VERIFIED.</li></ul>
+<h3>अगला सबसे उपयोगी कदम</h3>
+<p>पहले Apna के official Hindi voice project की eligibility और recording setup जाँचकर, यदि सभी शर्तें सच में पूरी हों तो उपयोगकर्ता स्वयं आवेदन करे। SRI सेवा के लिए अलग से एक sample deliverable और एक verified live enquiry/payment smoke test आवश्यक है। कोई paid Upwork bidding/Connects नहीं।</p>
+<p class="small muted">इस estimate को हर वास्तविक cycle में evidence बदलने पर संशोधित किया जाएगा; पुराने प्रतिशत मिटाए नहीं जाएँगे।</p></section>
+<section class="panel"><h2>किसने क्या किया — attribution policy</h2><ul><li><b>उपयोगकर्ता:</b> दिए गए निर्देश, सामग्री, approvals और स्वयं किए गए device/account actions — केवल उपलब्ध रिकॉर्ड के आधार पर।</li><li><b>ChatGPT सहायता:</b> बातचीत में तैयार drafts, plans, code suggestions, explanations और troubleshooting guidance। ChatGPT background में अपने-आप काम करता रहा—ऐसा दावा नहीं है।</li><li><b>GitHub / Render / बाहरी सेवाएँ:</b> केवल उनके logs, commits, deployments या receipts से पुष्टि होने पर attribution।</li><li><b>Automation:</b> workflow run/output artifact का रिकॉर्ड अलग; सफल customer outcome का प्रमाण अलग।</li></ul><p class="small muted">हर पुरानी गतिविधि का actor-level audit अभी नहीं हुआ है। अनुमान लगाकर किसी व्यक्ति या सेवा को श्रेय नहीं दिया जाएगा।</p></section>
+<section class="panel"><h2>आगे से हर काम का अनिवार्य रिकॉर्ड</h2><ol><li>कार्य ID, उद्देश्य, शुरू/समाप्त तारीख।</li><li>किसने किया: उपयोगकर्ता / ChatGPT सहायता / बाहरी सेवा / automation।</li><li>किए गए वास्तविक कदम और परिणाम।</li><li>प्रमाण लिंक: commit, file, workflow run, deployment, test, invoice या payment receipt।</li><li>स्थिति: प्रमाणित पूरा / आंशिक / असफल / योजना / अप्रमाणित।</li><li>अगला कदम, जिम्मेदार पक्ष और शेष बाधा।</li></ol><p>पुरानी प्रविष्टि में सुधार होने पर उसे मिटाया नहीं जाएगा; correction note और तारीख जोड़ी जाएगी। Passwords, private credentials और संवेदनशील व्यक्तिगत जानकारी सार्वजनिक नहीं होगी।</p></section>
+<section class="panel" id="cycle-2026-12-09-ebook">
+<h2>9 दिसम्बर 2026 · Automission cycle — Supreme Diamond Core ebook source audit</h2>
+<p><b>निष्पादन:</b> मौजूदा SRI Master Automission को तत्काल चलाने का अनुरोध किया गया और उसका inline कार्य-चक्र इसी execution में चलाया गया। यह दैनिक schedule के अतिरिक्त एक तत्काल run है; 24/7 संचालन का दावा नहीं।</p>
+<ul>
+<li><b>मौजूदा review PR:</b> <a href="https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/pull/3912">PR #3912 — public work-history register</a>; उसी review branch पर यह रिकॉर्ड जोड़ा गया। PR खुला और unmerged है; main पर commit, merge या deploy नहीं किया गया।</li>
+<li><b>पुस्तक खोज परिणाम:</b> branch के recursive repository tree में कोई PDF, EPUB, DOC/DOCX या स्पष्ट ebook/manuscript फ़ाइल नहीं मिली। अलग पूर्ण manuscript का अस्तित्व अभी <b>UNKNOWN</b> है; उपलब्ध repository में अभी सत्यापित नहीं।</li>
+<li><b>उपलब्ध मूल स्रोत:</b> <a href="https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/blob/public/sri-work-history-register/yatharth-siddhant.html">yatharth-siddhant.html</a> में आठ सार्वजनिक सिद्धांत हैं; पृष्ठ इन्हें प्रस्तावित जीवन-दृष्टि कहता है। <a href="https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/blob/public/sri-work-history-register/governance/yatharth-principles.json">governance/yatharth-principles.json</a> में सभी आठ का status <code>proposed_not_verified</code> है। इन्हें लागू/वैज्ञानिक रूप से सिद्ध परिणाम नहीं कहा जाएगा।</li>
+<li><b>ड्राफ्ट रोक:</b> <a href="https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/blob/public/sri-work-history-register/generated/publication-index.json">publication-index.json</a> का status <code>INDEXED_NOT_PUBLISHED</code> है; book-001 से book-100 तक draft_only हैं। <a href="https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/blob/public/sri-work-history-register/generated/book-001.md">book-001.md</a> स्वयं को स्वचालित स्रोत-संग्रहण से बना शोध-प्रारूप बताता है और स्वतंत्र परीक्षण अपेक्षित कहता है। इन्हें बिक्री योग्य ebook नहीं माना गया।</li>
+<li><b>बिक्री/ग्राहक स्थिति:</b> इस चक्र में कोई ebook प्रकाशित, सूचीबद्ध, ग्राहक से संपर्क, order या payment नहीं हुआ। Ebook revenue: <b>NOT VERIFIED</b>. Qualified ebook buyers contacted: 0.</li>
+<li><b>अगला कार्य:</b> repository के first-party source archive (विशेषकर research/yatharth-shirmani-canonical-source-2026-09-29.md और research/yatharth-drishtikon-author-archive-2026-09-29.md) को पूर्णता, स्रोत-स्वामित्व और अध्याय-योग्यता के लिए जाँचना; उसके बाद ही manuscript draft की रूपरेखा।</li>
+</ul>
+<p class="small muted">स्थिति: source inventory आंशिक रूप से सत्यापित; पूर्ण ebook manuscript और publication readiness अभी प्रमाणित नहीं।</p>
+</section>
+<section class="panel" id="cycle-2026-12-09-ebook-draft">
+<h2>9 दिसम्बर 2026 · Automission cycle 2 — Supreme Diamond Core पांडुलिपि v0.1</h2>
+<p><b>वास्तविक deliverable:</b> उपलब्ध first-party author archive और सार्वजनिक Yatharth सिद्धांत-पत्र के आधार पर हिंदी की संरचित संपादकीय पांडुलिपि बनाई गई।</p>
+<ul>
+<li><a href="https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/blob/public/sri-work-history-register/products/ebooks/supreme-diamond-core-editorial-draft-v0.1-hi.md">Supreme Diamond Core — Hindi editorial draft v0.1</a> (8,826 characters; internal draft).</li>
+<li>इसमें भूमिका, 7 विषय-अध्याय, समापन, पाठक-सूचना और स्रोत/सीमा नोट शामिल हैं। लेखक के दार्शनिक/अनुभवात्मक दावों को वैज्ञानिक तथ्य नहीं बनाया गया। “मस्तक/हृदय दृष्टिकोण” को वैचारिक रूपक के रूप में स्पष्ट किया गया।</li>
+<li>पांडुलिपि का दर्जा <b>INTERNAL EDITORIAL DRAFT — NOT FOR SALE</b> है। लेखक की अंतिम समीक्षा, मूल भाषा से पंक्ति-दर-पंक्ति मिलान, तथ्य/स्रोत-समीक्षा, कॉपी-एडिटिंग, प्रूफरीडिंग, कॉपीराइट/अधिकार जाँच, PDF/EPUB QA, कवर, मूल्य और प्रकाशन शर्तें बाकी हैं।</li>
+<li>बाहरी ऐतिहासिक/वैज्ञानिक तुलना और bibliographic references अभी शामिल नहीं किए गए; उन्हें प्रमाण सहित अलग चरण में जोड़ना होगा।</li>
+<li>इस चक्र में ग्राहक संपर्क, लिस्टिंग, order, payment या revenue नहीं हुआ। <b>Revenue: NOT VERIFIED.</b></li>
+</ul>
+<p class="small muted">यह नया manuscript artifact उसी मौजूदा review branch/PR में है; main branch पर merge या public release नहीं हुआ।</p>
+</section>
+<section class="panel" id="cycle-2026-12-09-ebook-market">
+<h2>9 दिसम्बर 2026 · Automission cycle 3 — खरीदार और वितरण बाजार-जाँच</h2>
+<p>हिंदी self-help/reflective reading category में सार्वजनिक catalogue संकेत जाँचे। Ebook Baskets पर कई डिजिटल शीर्षक ₹9–₹29 में दिखे; Flipkart पर स्थापित Hindi self-help paperback titles के displayed prices/ratings मिले। ये category signals हैं, इस नई पुस्तक की बिक्री का पूर्वानुमान नहीं।</p>
+<ul>
+<li><a href="https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/blob/public/sri-work-history-register/products/ebooks/supreme-diamond-core-market-research-2026-12-09.md">पूरा buyer/distribution research note</a>.</li>
+<li>प्रारंभिक audience hypotheses: आत्म-अवलोकन/हिंदी दर्शन पाठक; गैर-सांप्रदायिक प्रश्न-आधारित सामग्री के पाठक; हिंदी reading groups/libraries/educators; प्रकृति/समुदाय-जिम्मेदारी में रुचि रखने वाले समूह। कोई named qualified buyer सत्यापित नहीं।</li>
+<li>Stck की वर्तमान help सामग्री: free plan पर 25% platform fee (बाहरी deductions के बाद) और ₹2,500 payout threshold; Google Play EPUB/PDF स्वीकार करता है और भारत में ebook-only seller territory है। Seller terms/KYC/payment profile owner को स्वयं पूरा करना होगा।</li>
+<li><b>व्यावसायिक निर्णय:</b> v0.1 पांडुलिपि अभी बिक्री के लिए तैयार नहीं; अभी भुगतान लेना/लिस्ट करना रोकें। पहले लेखक-अनुमोदन, source traceability, copy-edit, rights, EPUB/PDF QA और sample तैयार हों।</li>
+<li><b>फनल:</b> named qualified prospects 0 · verified enquiries 0 · outreach 0 · orders 0 · payments 0 · revenue NOT VERIFIED.</li>
+</ul>
+<p class="small muted">बाजार-जाँच के स्रोत और सीमाएँ research note में दिए गए हैं। सार्वजनिक catalogue presence को buyer intent या sales evidence नहीं माना गया।</p>
+</section>
+<footer>SHIRMANI RESEARCH INSTITUTE · सार्वजनिक जवाबदेही · यह उपलब्ध repository और साझा रिकॉर्ड का प्रारंभिक सार है; पूर्ण स्वतंत्र audit नहीं।</footer></main>
+<section class="panel">
+<h2>9 दिसम्बर 2026 — Supreme Diamond Core स्रोत-मिलान समीक्षा</h2>
+<p>Supreme Diamond Core संपादकीय पांडुलिपि v0.1 को canonical author source और Yatharth author archive के उपलब्ध पूर्ण-पाठ से मिलाकर स्रोत-मिलान/अंतराल रिकॉर्ड बनाया गया। समीक्षा ने शामिल, आंशिक, छोड़े गए और जानबूझकर रोके गए विषय अलग किए; निजी संकट-संबंधी सामग्री को सार्वजनिक पुस्तक से बाहर रखा; metaphysical, biological और quantum-संबंधी दावों को स्वतंत्र प्रमाण के बिना तथ्य न बनाने का नियम दर्ज किया।</p>
+<ul>
+<li><a href="https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/blob/public/sri-work-history-register/products/ebooks/supreme-diamond-core-source-traceability-v0.1.md">Source traceability and editorial gaps v0.1</a> — internal editorial review; lists coverage, omissions, editorial additions, safeguards and next priorities.</li>
+<li><a href="https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/blob/public/sri-work-history-register/products/ebooks/supreme-diamond-core-editorial-draft-v0.1-hi.md">Editorial manuscript v0.1</a> — initial draft, not author-approved or sale-ready.</li>
+</ul>
+<p><b>स्थिति:</b> source mapping recorded; complete archive-wide review not claimed. Author approval, full extension/addendum review, copy-editing, rights checks, PDF/EPUB QA and publication approval remain open. Buyers 0; outreach 0; orders 0; payments 0; verified revenue ₹0.</p>
+</section>
+
+
+<section class="panel">
+<h2>9 दिसम्बर 2026 — Supreme Diamond Core विस्तारित रूपरेखा v0.2</h2>
+<p>Source traceability review के आधार पर पाँच भागों में विस्तारित अध्याय-रूपरेखा बनाई गई। इसमें मूल archive के छूटे विषयों को शामिल करने की योजना है, जबकि निजी गुरु-अनुभव के प्रकाशन को लेखक की स्पष्ट स्वीकृति, और metaphysical/biological/quantum दावों को प्रमाण-सीमा के अधीन रखा गया है।</p>
+<ul><li><a href="https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/blob/public/sri-work-history-register/products/ebooks/supreme-diamond-core-editorial-outline-v0.2-hi.md">Expanded editorial outline v0.2</a></li><li><a href="https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/blob/public/sri-work-history-register/products/ebooks/supreme-diamond-core-source-traceability-v0.1.md">Source traceability review v0.1</a></li></ul>
+<p><b>स्थिति:</b> outline only; source extensions/addenda full review, author approval and manuscript drafting remain. Buyers 0; outreach 0; orders 0; payments 0; verified revenue ₹0.</p>
+</section>
+
+
+<section class="panel">
+<h2>9 दिसम्बर 2026 — Supreme Diamond Core अध्यायवार स्रोत-आधार v0.2</h2>
+<p>29 सितम्बर 2026 के canonical source, author archive और source addendum सहित पाँच मूल/शासन स्रोतों का पूर्ण-पाठ मिलान करके 24 प्रस्तावित अध्यायों और SH-001 से SH-012 research backlog का source map बनाया गया। लेखक-परिभाषा, निजी अनुभव, परिकल्पना, सार्वजनिक प्रस्ताव और संपादकीय विस्तार अलग दर्ज किए गए।</p>
+<ul>
+<li><a href="https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/blob/public/sri-work-history-register/products/ebooks/supreme-diamond-core-chapter-source-map-v0.2-hi.md">अध्यायवार स्रोत-आधार एवं दावा-स्थिति v0.2</a></li>
+<li>सभी आठ सार्वजनिक सिद्धांत JSON में <code>proposed_not_verified</code> हैं; इन्हें लागू/सिद्ध नहीं कहा गया।</li>
+<li>गुरु-शिष्य निजी अनुभव का विस्तृत प्रकाशन लेखक की स्पष्ट स्वीकृति तक रोका गया। निजी संकट-संबंधी सामग्री पुस्तक से बाहर रहेगी।</li>
+<li>अध्याय 16 “यथार्थ अक्ष” के लिए operational definition अभी अपर्याप्त; आगे लेखक-स्रोत/स्पष्टीकरण चाहिए।</li>
+<li>यह समीक्षा पाँच निर्दिष्ट स्रोतों तक सीमित है; अन्य extensions/addenda की repository-wide पूर्ण-पाठ समीक्षा बाकी है।</li>
+</ul>
+<p><b>स्थिति:</b> source map तैयार; लेखक-अनुमोदन, अतिरिक्त स्रोत समीक्षा, अध्याय नमूना, भाषा-संपादन, अधिकार-जाँच और PDF/EPUB QA बाकी। Buyers 0; outreach 0; orders 0; payments 0; verified revenue ₹0.</p>
+</section>
+
+<section class="panel">
+<h2>9 दिसम्बर 2026 — Supreme Diamond Core अध्याय 1 नमूना v0.1</h2>
+<p>अध्यायवार स्रोत-मानचित्र के बाद “स्वयं को देखना: अनुभव, विचार और स्मृति” का स्रोत-आधारित हिंदी नमूना बनाया गया। लेखक-स्रोत, संपादकीय उदाहरण और अभ्यास अलग-अलग चिह्नित हैं; इसे चिकित्सा/मनोवैज्ञानिक उपचार या वैज्ञानिक रूप से प्रमाणित पद्धति नहीं कहा गया।</p>
+<ul><li><a href="https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/blob/public/sri-work-history-register/products/ebooks/supreme-diamond-core-chapter-01-sample-v0.1-hi.md">अध्याय 1 नमूना — लेखक-समीक्षा प्रति</a></li><li>स्थिति: INTERNAL SAMPLE · NOT AUTHOR-APPROVED · NOT FOR SALE.</li><li>लेखक की समीक्षा/स्वीकृति, अन्य source addenda की सूची-जाँच और शेष अध्यायों का निर्माण बाकी है।</li></ul>
+<p><b>व्यावसायिक स्थिति अपरिवर्तित:</b> buyers 0; outreach 0; orders 0; payments 0; verified revenue ₹0.</p>
+</section>
+
+<!-- SUPREME-DIAMOND-CORE-SOURCE-TRACEABILITY -->
+<section class="panel"><h2>Supreme Diamond Core — स्रोत-मिलान समीक्षा (9 दिसम्बर 2026)</h2>
+<p>वर्तमान हिंदी संपादकीय मसौदे v0.1 का उपलब्ध लेखक-अभिलेखों, canonical source, source extensions/addenda, सार्वजनिक सिद्धांत JSON और यथार्थ सिद्धांत पृष्ठ से तुलनात्मक मिलान किया गया। विषय-वार coverage, आंशिक/छूटे विषय, संपादकीय रूप से जोड़ी गई सामग्री, दावों/गोपनीयता की सीमाएँ और अगले संस्करण की प्राथमिकताएँ अलग दर्ज हैं।</p>
+<p><a href="https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/blob/public/sri-work-history-register/products/ebooks/supreme-diamond-core-source-traceability-v0.1.md">स्रोत-मिलान एवं संपादकीय अंतराल रिपोर्ट</a></p>
+<p><b>निष्कर्ष:</b> v0.1 अधूरी प्रारंभिक पांडुलिपि है; बिक्री के लिए तैयार नहीं और लेखक द्वारा अनुमोदित नहीं। व्यक्तिगत गुरु-अनुभव, सरलता/शिक्षा, अन्य जीवों के साथ संबंध, “दूसरा” और स्वयं, तथा “यथार्थ अक्ष/यथार्थ युग” जैसे विषयों पर लेखक-समीक्षा आवश्यक है। कोई ग्राहक, बिक्री, भुगतान या आय प्रमाणित नहीं।</p>
+<p><b>अगला कार्य:</b> इसी matrix के आधार पर v0.2 की सामग्री-सूची और अध्याय-रूपरेखा बनाना; फिर लेखक की समीक्षा के लिए change log देना।</p>
+</section>
+
+
+<!-- SUPREME-DIAMOND-CORE-V02-OUTLINE -->
+<section class="panel"><h2>Supreme Diamond Core — v0.2 विस्तारित रूपरेखा (9 दिसम्बर 2026)</h2>
+<p>स्रोत-मिलान समीक्षा के आधार पर अध्याय-संरचना प्रस्तावित की गई: सरलता/सहजता और प्रतिष्ठा; स्वयं, दूसरा और सभी जीव; शिक्षा/ग्रंथ और बाहरी ज्ञान; प्रकृति-संरक्षण; “यथार्थ युग”; लेखक-परिभाषित शब्दावली और दावा-स्थिति संकेतक। निजी गुरु-अनुभव को लेखक की स्पष्ट स्वीकृति तक सार्वजनिक पाठ में सीमित रखा गया है।</p>
+<p><a href="https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/blob/public/sri-work-history-register/products/ebooks/supreme-diamond-core-editorial-outline-v0.2-review.md">v0.2 लेखक-समीक्षा रूपरेखा</a></p>
+<p><b>स्थिति:</b> केवल आंतरिक रूपरेखा; पूर्ण पांडुलिपि नहीं, लेखक-अनुमोदित नहीं, बिक्री के लिए नहीं।</p>
+</section>
+
+
+<!-- SUPREME-DIAMOND-CORE-V02-MANUSCRIPT -->
+<section class="panel"><h2>Supreme Diamond Core — विस्तारित हिंदी पांडुलिपि v0.2 (9 दिसम्बर 2026)</h2>
+<p>स्रोत-मिलान matrix और संपादकीय रूपरेखा के आधार पर 10 अध्यायों का विस्तारित आंतरिक मसौदा बनाया गया। इसमें सरलता/सहजता, शिक्षा और बाहरी ज्ञान, स्वयं और दूसरे जीव, प्रकृति-संरक्षण, यथार्थ युग, प्रारंभिक शब्दावली और प्रस्तावित निरीक्षण-पद्धति जोड़ी गई। लेखक के कथन, निजी अनुभव और संपादकीय विस्तार अलग रखे गए हैं; अप्रमाणित वैज्ञानिक/ऐतिहासिक दावों को तथ्य नहीं बनाया गया।</p>
+<p><a href="https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/blob/public/sri-work-history-register/products/ebooks/supreme-diamond-core-editorial-draft-v0.2-hi.md">विस्तारित पांडुलिपि v0.2 खोलें</a></p>
+<p><b>स्थिति:</b> आंतरिक संपादकीय मसौदा; लेखक-अनुमोदन, स्वतंत्र संदर्भ-जाँच, अधिकार-जाँच, proofreading और PDF/EPUB QA बाकी। बिक्री/प्रकाशन के लिए तैयार नहीं।</p>
+</section>
+
+
+<!-- SUPREME-DIAMOND-CORE-CLAIM-REGISTER-V02 -->
+<section class="panel"><h2>9 दिसम्बर 2026 — Supreme Diamond Core दावा-स्थिति एवं प्रमाण रजिस्टर v0.2</h2>
+<p>हिंदी पांडुलिपि v0.2 के अध्यायों और उपलब्ध लेखक-स्रोतों का दावा-स्तर QA किया गया। लेखक के कथन, निजी अनुभव, संपादकीय व्याख्या, मूल्य-प्रस्ताव और स्वतंत्र प्रमाण माँगने वाले अनुभवजन्य दावों को अलग श्रेणियों में रखा गया। चेतना/आत्मा, quantum-संबंधी भाषा, स्थायी संतुष्टि, मनोवैज्ञानिक प्रभाव, ऐतिहासिक तुलना और समूहों पर सामान्य आरोप जैसे विषयों के लिए स्पष्ट प्रमाण-सीमाएँ दर्ज की गईं।</p>
+<p><a href="https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/blob/public/sri-work-history-register/products/ebooks/supreme-diamond-core-claim-register-v0.2.md">दावा-स्थिति एवं प्रमाण रजिस्टर v0.2 खोलें</a></p>
+<p><b>परिणाम:</b> संपादकीय जोखिम और लेखक-समीक्षा के प्रश्न स्पष्ट हुए। यह स्वतंत्र वैज्ञानिक सत्यापन या कानूनी अधिकार-जाँच नहीं है। पांडुलिपि अब भी INTERNAL DRAFT · NOT AUTHOR-APPROVED · NOT FOR SALE है।</p>
+<p><b>व्यावसायिक स्थिति:</b> qualified buyers 0 verified; outreach 0; enquiries 0 verified; accepted orders 0; payments 0 verified; ebook revenue NOT VERIFIED.</p>
+<p><b>अगला कदम:</b> लेखक v0.2 पांडुलिपि और claim register की समीक्षा करें; फिर एक समेकित संशोधित प्रति तथा प्रकाशन QA सूची तैयार हो। कोई सार्वजनिक merge, release, बिक्री या बाहरी संपर्क नहीं किया गया।</p>
+</section>
+
+
+<section class="panel" id="cycle-2026-12-09-income-watch">
+<h2>9 दिसम्बर 2026 — Automission चक्र · तत्काल आय-अवसर पुनःजाँच</h2>
+<p>मौजूदा Master Automission और Hindi Income Watch दोनों के लिए run-now अनुरोध किए गए; दोनों ने इसी turn में निष्पादित किए जाने वाले निर्देश लौटाए। इस turn में संबंधित आधिकारिक स्रोत-जाँच पूरी की गई। यह scheduler की completed-run history में दर्ज दैनिक run नहीं है; किसी आवेदन, ऑडिशन, पंजीकरण, बाहरी संपर्क या भुगतान कार्रवाई को उपयोगकर्ता की ओर से नहीं किया गया।</p>
+<ul>
+<li><a href="https://careers.apna.co/_/j/82DF434D26">Apna / Arctic Engine — Hindi AI Voice Data Collection</a>: आधिकारिक listing उपलब्ध मिली; 2-मिनट audition, चयन होने पर ₹500/घंटा और अधिकतम ₹1,000/2 घंटे; fluent Hindi, spontaneous conversation, quiet environment, stable internet और microphone/headset की शर्तें। चयन/काम/भुगतान की गारंटी नहीं।</li>
+<li><a href="https://careers.apna.co/_/j/1202FA72AC/apply">Apna आधिकारिक आवेदन फॉर्म</a>: पात्रता प्रश्न उपलब्ध; फॉर्म जमा नहीं किया गया।</li>
+<li><a href="https://asr.annoteapp.com/">Annote</a> और <a href="https://asr.annoteapp.com/faq">FAQ</a>: Hindi paired recording, ₹500 प्रति recorded hour प्रत्येक speaker के लिए; काम धीरे-धीरे मिलता है, हर दिन task की गारंटी नहीं, rejected recording unpaid।</li>
+<li><a href="https://asr.annoteapp.com/privacy">Annote Privacy Policy</a> तथा <a href="https://asr.annoteapp.com/data-contributor-agreement">Contributor Agreement</a>: raw audio/metadata के commercial sharing और worldwide, perpetual, irrevocable, transferable, sublicensable licence की शर्तें मिलीं; पहले से साझा data वापस लेना संभव नहीं हो सकता। इस व्यापक अधिकार-हस्तांतरण के कारण Annote को फिलहाल प्राथमिक सिफारिश नहीं किया गया।</li>
+</ul>
+<p><b>निर्णय:</b> Apna अभी सबसे कम privacy-tradeoff वाला जाँचने योग्य अवसर है, लेकिन audition और selection उपयोगकर्ता को स्वयं करना होगा। Annote तभी विचारणीय जब उपयोगकर्ता और साथी दोनों इन व्यापक recording/data rights को पढ़कर स्पष्ट रूप से स्वीकार करें।</p>
+<p><b>आय funnel:</b> verified public listings 2 · applications submitted 0 · auditions submitted 0 · selection 0 verified · paid tasks 0 verified · payments 0 verified · SRI revenue NOT VERIFIED.</p>
+<p><b>अगला कदम:</b> Apna audition की वास्तविक तकनीकी तैयारी/मोबाइल recording suitability जाँचना; कोई भी उत्तर या दावा उपयोगकर्ता की वास्तविक क्षमता के बिना नहीं भरना।</p>
+<p class="small muted">यह प्रविष्टि केवल इसी वास्तविक जाँच-चक्र का रिकॉर्ड है; यह निरंतर 24×7 execution, चयन या आय का दावा नहीं है।</p>
+</section>
+
+
+<section class="panel" id="cycle-2026-12-09-ebook-source-inventory">
+<h2>9 दिसम्बर 2026 — Ebook Sale-Readiness Automission · स्रोत-इन्वेंटरी</h2>
+<p>मौजूदा Automission को इसी बातचीत में एक बार तत्काल चलाया गया; यह दैनिक scheduler की completed-run history नहीं है। SRI branch पर publication index और generated/book-001.md से generated/book-100.md तक सभी 100 फ़ाइलें fetch कर निरीक्षण किया गया। सभी 100 रिकॉर्ड index में draft_only=true और INDEXED_NOT_PUBLISHED हैं; प्रत्येक generated फ़ाइल 4,004 lines और लगभग 1,000–1,001 source markers वाली automated source-corpus सामग्री है। इनमें लेखक के अपने repositories के अंशों के साथ NVIDIA Omniverse third-party technical documentation और अन्य project/catalog सामग्री भी मिश्रित है। इन्हें 100 पूर्ण लेखक-अनुमोदित अध्याय नहीं माना जा सकता।</p>
+<p>अलग repository <code>rampaulsaini/Nishpaksh-Samaj-Omniverse-Truth</code> में वास्तविक हिंदी दार्शनिक/विचारात्मक सामग्री मिली: 7 volume files (01–07), 100-volume/100,000-page master plan और संबंधित research notes। Volume 05–07 मुख्यतः छोटे outline/draft स्तर पर हैं। SRI में Supreme Diamond Core का 10-अध्याय, 216-line, लगभग 16,302-character editorial draft मौजूद है; वह स्वयं INTERNAL EDITORIAL DRAFT और NOT AUTHOR-APPROVED कहता है।</p>
+<ul>
+<li>Evidence report: <a href="products/ebooks/source-inventory-report-v0.1-hi.md">products/ebooks/source-inventory-report-v0.1-hi.md</a></li>
+<li>PR #3912 में नया report commit: <code>16c0d081bb773b37368165fbb7d489643b0e52ee</code></li>
+<li>100 generated records: present 100/100; sale-ready chapters verified: 0/100 (record count is not chapter completeness).</li>
+<li>Overall ebook sale-readiness: NOT YET MEASURABLE; no weighted gate denominator yet.</li>
+<li>No PDF/EPUB production, rights clearance, author approval, public release, sale, external contact, payment or PR merge claimed.</li>
+</ul>
+<p><b>अगला कार्य:</b> लेखक के source repository की पूर्ण book/docs tree inventory; फिर Supreme Diamond Core के प्रत्येक अध्याय को exact author source और editorial additions से map करना।</p>
+<p class="small muted">यह entry केवल इस तत्काल inspection cycle का record है; 24×7 execution या automatic sale का दावा नहीं।</p>
+</section>
+
+
+<section class="panel" id="cycle-2026-12-09-ebook-chapter-source-map">
+<h2>9 दिसम्बर 2026 — Supreme Diamond Core · अध्याय-स्रोत मानचित्र</h2>
+<p>स्रोत-इन्वेंटरी के बाद मौजूदा 10-अध्याय editorial draft के लिए लेखक-स्रोत मानचित्र बनाया गया। प्रत्येक अध्याय को उपलब्ध volume files, Hindi framework, glossary और research notes से candidate source mapping दी गई; इसे paragraph-level attribution audit या author approval नहीं माना गया।</p>
+<ul>
+<li>Chapter source map: <a href="products/ebooks/supreme-diamond-core-chapter-source-map-v0.1-hi.md">products/ebooks/supreme-diamond-core-chapter-source-map-v0.1-hi.md</a></li>
+<li>प्राथमिक source families: VOLUME-01 से VOLUME-07, YATHARTH-YUG-COMPLETE-HINDI, METHOD-AND-CLAIMS, GLOSSARY-HINDI, तथा research notes 01/03/04/06/08/15/17.</li>
+<li>विशेष सावधानी: हृदय/मस्तक लेखक-परिभाषित रूपक; व्यक्तिगत अनुभव सार्वभौमिक मनोवैज्ञानिक नियम नहीं; प्रकृति संबंधी factual claims के लिए स्वतंत्र environmental sources अभी आवश्यक; संपादकीय अभ्यासों को लेखक के मूल शब्द न बताएं।</li>
+<li>अगला कार्य: chapter-by-chapter paragraph attribution/overlap audit, फिर concise first-edition manuscript.</li>
+</ul>
+<p class="small muted">यह entry इसी on-demand inspection cycle का रिकॉर्ड है। Daily scheduled Automission की last recorded run अभी 1 दिसम्बर 2026 है; अगली निर्धारित जाँच 9 दिसम्बर 2026, 19:00 IST है।</p>
+</section>
+
+
+<section class="panel" id="cycle-2026-12-09-supreme-diamond-core-v03">
+<h2>9 दिसम्बर 2026 — Supreme Diamond Core · संपादकीय प्रति v0.3</h2>
+<p>मौजूदा 10-अध्याय हिंदी draft को नया संस्करण v0.3 बनाया गया। v0.2 को overwrite नहीं किया। v0.3 में परिशिष्ट D जोड़ा गया है, जिसमें प्रत्येक अध्याय के लिए मूल लेखक repository के source files, conceptual limits और शेष citation/rights/author-review controls सूचीबद्ध हैं।</p>
+<ul>
+<li>Draft v0.3: <a href="products/ebooks/supreme-diamond-core-editorial-draft-v0.3-hi.md">products/ebooks/supreme-diamond-core-editorial-draft-v0.3-hi.md</a></li>
+<li>वर्तमान माप: 20,578 characters; लगभग 3,292 whitespace-separated words; यह अभी compact editorial draft है, पूर्ण विकसित पुस्तक नहीं।</li>
+<li>v0.3 में chapter-source notes जोड़े गए; formal numbered citations, complete bibliography metadata, paragraph-level similarity audit और बाहरी factual-source research अभी बाकी हैं।</li>
+<li>कोई final PDF/EPUB, author approval, public listing, payment setup या sale नहीं किया गया।</li>
+<li>PR #3912 Draft/Open है; merge/deployment नहीं हुआ।</li>
+</ul>
+<p><b>अगला संपादकीय चरण:</b> 10 अध्यायों को वास्तविक पाठकीय पुस्तक के आकार में विकसित करना, मूल लेखक-वाक्यों और संपादकीय विस्तार को स्पष्ट रखना, और दावों के लिए counter-evidence/limitations जोड़ना।</p>
+<p class="small muted">यह संस्करण संपादकीय कार्य-प्रति है, लेखक की अंतिम स्वीकृति या प्रकाशन-अनुमति नहीं।</p>
+</section>
+
+
+<section class="panel" id="cycle-2026-12-09-ebook-platform-research">
+<h2>9 दिसम्बर 2026 — भारत में zero-upfront ebook distribution research</h2>
+<p>सार्वजनिक platform documentation की प्रारंभिक जाँच की। Pothi FAQ में self-prepared files के लिए no-upfront-cost विकल्प और optional paid services बताई गई हैं। Amazon KDP के official notice में 26 फरवरी 2027 के बाद Amazon.in Kindle eBook purchases बंद होने और Amazon.com पर खरीद जारी रहने की जानकारी है।</p>
+<ul>
+<li>Research note: <a href="products/ebooks/india-ebook-distribution-options-2026-12-09.md">products/ebooks/india-ebook-distribution-options-2026-12-09.md</a></li>
+<li>अभी कोई platform account signup, KYC, terms acceptance, upload या public listing नहीं की गई।</li>
+<li>अंतिम चयन से पहले Hindi rendering, eligibility, payout, tax, rights, price/royalty और Indian customer payment path जाँचना है।</li>
+</ul>
+<p class="small muted">Public documentation research is not proof of account eligibility or guaranteed sales.</p>
+</section>
+
+
+<section class="panel" id="cycle-2026-12-09-supreme-diamond-core-v04">
+<h2>9 दिसम्बर 2026 — Supreme Diamond Core · विस्तारित संपादकीय प्रति v0.4</h2>
+<p>मौजूदा v0.3 को सुरक्षित रखते हुए नया v0.4 बनाया गया। इसमें दस अध्यायों के लिए दैनिक जीवन के उदाहरण, दावा-जाँच कार्य-पत्रिका, निर्णय-समीक्षा, स्वतंत्र विवेक, अनुभव की सीमा, प्रकृति निरीक्षण, सार्वजनिक जवाबदेही और शमीकरण अभ्यास का विस्तार जोड़ा गया। 14-दिवसीय पाठक-अभ्यास पत्रिका और शब्द/दावा-सीमा परिशिष्ट भी जोड़े गए।</p>
+<ul>
+<li>Draft v0.4: <a href="products/ebooks/supreme-diamond-core-editorial-draft-v0.4-hi.md">products/ebooks/supreme-diamond-core-editorial-draft-v0.4-hi.md</a></li>
+<li>सत्यापित माप: 37,114 characters; 6,359 whitespace-separated words। ये शब्द-गणना है, अंतिम पृष्ठ संख्या या बिक्री-तैयारी का प्रतिशत नहीं।</li>
+<li>मूल लेखक सामग्री और संपादकीय विस्तार को अलग बताया गया है; v0.4 में नए बाहरी वैज्ञानिक/पर्यावरणीय आँकड़े नहीं जोड़े गए।</li>
+<li>लेखक की अंतिम समीक्षा/स्वीकृति, पूर्ण bibliography, दावे-दर-दावे बाहरी स्रोत, कॉपीराइट/अधिकार जाँच, भाषा-संपादन, cover, PDF/EPUB rendering QA और platform/payout जाँच शेष हैं।</li>
+<li>PR #3912 Draft/Open है; merge, public deployment, platform upload, payment setup या sale नहीं हुआ।</li>
+</ul>
+<p class="small muted">v0.4 आंतरिक संपादकीय मसौदा है; इसे बिक्री या सार्वजनिक वितरण की अनुमति न माना जाए।</p>
+</section>
+
+
+<section class="panel" id="cycle-2026-12-09-ebook-scorecard-v1">
+<h2>9 दिसम्बर 2026 — Ebook sale-readiness scorecard v1.0</h2>
+<p>पहली source inventory और manuscript review के बाद स्थिर 100-point weighted checklist बनाई गई। इसका denominator और weights v1.0 में स्थिर हैं; आगे बदलाव versioned होंगे।</p>
+<ul>
+<li>Scorecard: <a href="products/ebooks/sale-readiness-scorecard-v1.0-hi.md">products/ebooks/sale-readiness-scorecard-v1.0-hi.md</a></li>
+<li>वर्तमान प्रमाण-आधारित स्कोर: 33/100; शेष भारित कार्य: 67/100। यह समय, आय या पुस्तक के लिखे जाने का प्रतिशत नहीं है।</li>
+<li>लेखक की अंतिम स्वीकृति, अधिकार समीक्षा, बाहरी bibliography/पूर्ण editorial QA, PDF/EPUB, distributor verification, checkout/delivery test और release gate अभी बाकी हैं।</li>
+</ul>
+<p class="small muted">v1.0 weights को बिना documented version change के नहीं बदला जाएगा। Unknown को complete नहीं गिना गया।</p>
+</section>
+
+
+<section class="panel" id="cycle-2026-12-09-supreme-diamond-core-v05">
+<h2>9 दिसम्बर 2026 — Supreme Diamond Core · स्रोत-संदर्भित प्रति v0.5</h2>
+<p>v0.4 को सुरक्षित रखते हुए परिशिष्ट G जोड़ा गया। इसमें IPCC AR6 Synthesis Report, IPBES Global Assessment (2019) और IPBES Transformative Change Assessment (2024) के आधिकारिक स्रोत दिए गए हैं। वैज्ञानिक आकलनों और लेखक के दार्शनिक प्रस्तावों को स्पष्ट रूप से अलग रखा गया है।</p>
+<ul>
+<li>Draft v0.5: <a href="products/ebooks/supreme-diamond-core-editorial-draft-v0.5-hi.md">products/ebooks/supreme-diamond-core-editorial-draft-v0.5-hi.md</a></li>
+<li>माप: 41,260 characters; 7,001 whitespace-separated words। यह आंतरिक संपादकीय मसौदा है।</li>
+<li>इससे पूरे ग्रंथ का बाहरी स्रोत audit पूरा नहीं माना गया; स्थानीय/भारत-विशिष्ट पर्यावरणीय दावों और अन्य अध्यायों की तथ्य-जाँच शेष है।</li>
+<li>Sale-readiness scorecard v1.0 का भार/denominator अपरिवर्तित; नए स्रोत जुड़ने से अभी कोई अतिरिक्त gate पूर्ण घोषित नहीं किया गया।</li>
+</ul>
+<p class="small muted">अभी author approval, rights clearance, final editorial QA, PDF/EPUB, distributor verification और release approval बाकी हैं।</p>
+</section>
+
+
+<section class="panel" id="cycle-2026-12-09-supreme-diamond-core-audit-v01">
+<h2>9 दिसम्बर 2026 — Supreme Diamond Core · अध्याय-दर-अध्याय संपादकीय ऑडिट v0.1</h2>
+<p>v0.5 पांडुलिपि को सात मूल book volumes, संबंधित research notes, glossary और Yatharth-Yug विचार-दस्तावेज़ के साथ तुलना कर अध्याय-स्तर का स्रोत/संपादकीय ऑडिट बनाया। यह paragraph-level claim verification या लेखक की स्वीकृति नहीं है।</p>
+<ul>
+<li>ऑडिट: <a href="products/ebooks/supreme-diamond-core-editorial-audit-v0.1-hi.md">products/ebooks/supreme-diamond-core-editorial-audit-v0.1-hi.md</a></li>
+<li>मुख्य निष्कर्ष: VOLUME-01 से VOLUME-04 में भी कई अनुभाग संक्षिप्त हैं; VOLUME-05 से VOLUME-07 मुख्यतः विषय-मानचित्र हैं। v0.5 के अध्याय 6–7 में संपादकीय विस्तार की लेखक-पुष्टि विशेष रूप से चाहिए।</li>
+<li>दोहराव के प्रमुख क्षेत्र: निरीक्षण, अनुभव/व्याख्या, हृदय-मस्तक रूपक, स्वतंत्र समझ और शमीकरण सूत्र। संस्करण-लेबल v0.5 फाइल के भीतर v0.3/v0.4 से असंगत है।</li>
+<li>अगले कार्य: लेखक-भाषा की पुष्टि, दोहराव घटाना, claim-level bibliography, rights review, author approval और अंतिम भाषा-संपादन।</li>
+<li>Scorecard v1.0 अपरिवर्तित: 33/100; इस audit को नया sale gate complete नहीं गिना गया।</li>
+</ul>
+<p class="small muted">यह ऑडिट संपादकीय दिशा-निर्देश है; PDF/EPUB, सार्वजनिक रिलीज़, भुगतान या बिक्री नहीं हुई।</p>
+</section>
+
+
+
+
+<section class="panel" id="cycle-2026-12-09-ebook-source-checkpoint-1947">
+<h2>9 दिसम्बर 2026 — Supreme Diamond Core · स्रोत और निर्णय-पैकेज checkpoint</h2>
+<p>इस चक्र में PR #3912 की वर्तमान branch पर मौजूदा स्रोत-इन्वेंटरी, अनुच्छेद-स्तरीय source map और author decision package को पुनःखोला; साथ में मूल लेखक repository की वर्तमान tree और Library में उपलब्ध ebook-संबंधित सामग्री खोजी। यह नया पूर्ण 100-file content audit नहीं है; पहले दर्ज inventory को सत्यापित संदर्भ मानकर उसके gaps पर ध्यान दिया गया।</p>
+<ul>
+<li>PR branch: <code>public/sri-work-history-register</code>; accountability file का पढ़ा गया पूर्व blob SHA: <code>3bcf1b96db7c7727ac2312c2afbb39170dba2b67</code>.</li>
+<li>मूल लेखक repository HEAD: <code>0320b059a0825b0a55b1c059c25f8e384378b5ff</code>. वर्तमान tree में canonical Yatharth text, Hindi/English Yatharth-Yug documents, सात book volumes, master plan और research notes उपलब्ध हैं। Volume 01 अपेक्षाकृत विस्तृत draft; Volumes 02–04 संक्षिप्त; Volumes 05–07 outline/short-draft स्तर के रूप में पूर्व inventory में वर्गीकृत हैं।</li>
+<li>मौजूदा paragraph source map <code>supreme-diamond-core-paragraph-source-map-v0.1-hi.md</code> का आधार v0.5 है; यह semantic mapping है, शब्दशः attribution या वैज्ञानिक सत्यापन नहीं। मिश्रित AUTHOR SOURCE / EDITORIAL ADDITION अनुच्छेदों को अंतिम copyedit में वाक्य-स्तर पर अलग करना अभी आवश्यक है।</li>
+<li>Author decision package और approval ledger पहले से मौजूद हैं। इस चक्र में कोई author approval, rights declaration, cover/title/price approval या release consent प्राप्त नहीं हुआ।</li>
+<li>Library semantic search में मुख्यतः promotional poster/identity images मिले; कोई स्पष्ट नया पूर्ण मूल manuscript नहीं मिला। Poster text को स्वतः पुस्तक-पाठ या verified credentials नहीं माना गया।</li>
+<li>100 generated records के लिए मौजूदा report का निष्कर्ष 100/100 files present, लेकिन GENERATED SOURCE-CORPUS DRAFTS — NOT BOOK-READY है; index के 100 records पूर्ण अध्याय नहीं हैं। इस चक्र में इन 100 files को फिर से एक-एक करके नहीं पढ़ा गया।</li>
+<li>अगला सर्वोच्च-मूल्य कार्य: v0.5 के प्रत्येक paragraph में mixed attribution को sentence-level पर अलग करना और author-originated वाक्यों के लिए exact source locators दर्ज करना; जहाँ मूल स्रोत outline है, वहाँ editorial expansion को अलग रखना।</li>
+<li>कोई manuscript, source file, scorecard या approval record इस चक्र में बदला नहीं गया; कोई PDF/EPUB, listing, upload, payment, external contact, merge या deployment नहीं हुआ। Overall sale-readiness पहले से दर्ज weighted scorecard v1.0 के अनुसार 33/100 ही है; इस पुनःजाँच से कोई gate पूरा नहीं हुआ।</li>
+</ul>
+<p class="small muted">यह सीमित scheduled-cycle checkpoint है; इसे पूर्ण पुनःऑडिट, लेखक-अनुमोदन या बिक्री का दावा न माना जाए।</p>
+</section>
+
+
+<section class="panel" id="cycle-2026-12-09-chapter-06-07-attribution">
+<h2>9 दिसम्बर 2026 — Supreme Diamond Core · अध्याय 6–7 अनुच्छेद/वाक्य-स्तरीय attribution audit v0.1</h2>
+<p>v0.5 के अध्याय 6 और 7 के सभी मुख्य अनुच्छेदों का लेखक-स्रोत बनाम संपादकीय विस्तार मिलान किया गया। लेखक के मूल सूत्रों, संपादकीय व्याख्या और अधिकार/सहमति संबंधी सुरक्षा-स्पष्टीकरणों को अलग दर्ज किया गया।</p>
+<ul>
+<li>पूरा audit: <a href="products/ebooks/supreme-diamond-core-attribution-audit-ch06-07-v0.1-hi.md">अध्याय 6–7 attribution audit v0.1</a></li>
+<li>अध्याय 6: सरलता/सहजता और प्रतिष्ठा पर मूल विचार लेखक-अभिलेख से समर्थित; आजीविका/न्यायपूर्ण विनिमय और व्यावहारिक कसौटियों का हिस्सा संपादकीय synthesis है। P1-S3, P3 और P4 पर लेखक की पुष्टि आवश्यक।</li>
+<li>अध्याय 7: “एक से अनेकता”, अन्य जीवों के प्रति अपनत्व और “सर्वश्रेष्ठ प्रजाति” पर प्रश्न लेखक-स्रोत में मौजूद हैं। सहमति, निजता, सुरक्षा, सीमाएँ और दूसरे के मन/मंशा पर सावधानी संपादकीय safeguard हैं; लेखक की पुष्टि आवश्यक।</li>
+<li>VOLUME-05 और VOLUME-06 मुख्यतः विषय-मानचित्र हैं; उनसे विस्तृत वाक्यों को लेखक के शब्दशः कथन की तरह उद्धृत नहीं किया जा सकता। जीवों/आवास पर अनुभवजन्य दावों के लिए बाहरी वैज्ञानिक स्रोत चाहिए।</li>
+<li>यह audit वर्तमान v0.5 के अध्याय 6–7 के मुख्य अनुच्छेदों तक सीमित है; परिशिष्ट, कवर, लेखक परिचय और शेष अध्यायों का पूरा sentence-level audit अभी बाकी है।</li>
+<li>कोई मूल पांडुलिपि overwrite नहीं की गई; PDF/EPUB, public listing, भुगतान, बिक्री या लेखक-अनुमोदन नहीं हुआ। Scorecard v1.0 अपरिवर्तित: 33/100।</li>
+</ul>
+<p class="small muted">स्थिति: INTERNAL EDITORIAL QA · AUTHOR CONFIRMATION REQUIRED · NOT FOR SALE.</p>
+</section>
+
+
+<section class="panel" id="cycle-2026-12-09-ch01-05-ch08-10-attribution">
+<h2>9 दिसम्बर 2026 — Supreme Diamond Core · अध्याय 1–5 और 8–10 attribution audit v0.1</h2>
+<p>v0.5 के शेष आठ अध्यायों के मुख्य prose/list blocks का लेखक-स्रोत बनाम संपादकीय विस्तार मिलान किया गया। इसे अध्याय 6–7 के पूर्व audit के साथ पढ़ा जाए।</p>
+<ul>
+<li>पूरा audit: <a href="products/ebooks/supreme-diamond-core-attribution-audit-ch01-05-ch08-10-v0.1-hi.md">अध्याय 1–5 और 8–10 attribution audit v0.1</a></li>
+<li>अध्याय 2 में manuscript की चार claim categories और METHOD-AND-CLAIMS की मूल चार categories अलग हैं; manuscript categories को संपादकीय पाठक-वर्गीकरण label करना होगा।</li>
+<li>अध्याय 1 का पाँच-चरण अभ्यास मूल स्रोत के सात prompts का संक्षिप्त संपादकीय रूप है; अध्याय 3–4 के checklists तथा अध्याय 8–10 के measurement/governance workflows भी संपादकीय additions हैं।</li>
+<li>अध्याय 5 के निजी अनुभव को सीमित रखा गया; तीसरे पक्ष की पहचान/मंशा/संवाद का विस्तार बिना स्पष्ट अनुमति नहीं।</li>
+<li>अध्याय 8 के स्थानीय पर्यावरणीय दावों के लिए स्थानीय/राष्ट्रीय प्राथमिक स्रोत चाहिए। अध्याय 9 के आठ SRI principles संस्थागत प्रस्ताव हैं, लेखक के मूल सूत्र नहीं। अध्याय 10 की आठ-चरणीय पद्धति संपादकीय पाठक-अभ्यास है, validated method नहीं।</li>
+<li>Coverage: वर्तमान v0.5 के अध्याय 1–5 और 8–10 के मुख्य blocks; अध्याय 6–7 का अलग audit पहले दर्ज। परिशिष्टों का पूर्ण sentence-level audit, bibliography verification, rights review, final author approval, PDF/EPUB QA बाकी।</li>
+<li>कोई मूल manuscript overwrite नहीं हुई; कोई PDF/EPUB, public listing, payment, sale, merge या deployment नहीं हुआ। Sale-readiness scorecard v1.0 अपरिवर्तित: 33/100।</li>
+</ul>
+<p class="small muted">स्थिति: INTERNAL EDITORIAL QA · AUTHOR CONFIRMATION REQUIRED · NOT FOR SALE.</p>
+</section>
+
+
+<section class="panel" id="cycle-2026-12-09-appendix-g-bibliography">
+<h2>9 दिसम्बर 2026 — Supreme Diamond Core · परिशिष्ट G bibliography verification v0.1</h2>
+<p>पांडुलिपि में सूचीबद्ध तीन आधिकारिक IPCC/IPBES स्रोतों के landing pages और संबंधित मुख्य metadata/factual descriptions जाँचे गए।</p>
+<ul>
+<li>रिपोर्ट: <a href="products/ebooks/supreme-diamond-core-appendix-g-bibliography-verification-v0.1-hi.md">परिशिष्ट G bibliography verification v0.1</a></li>
+<li>IPCC AR6 Synthesis Report: 2011–2020 वैश्विक तापमान, मानव गतिविधियों के कारण warming और व्यापक प्रभावों का शब्दांकन official SPM से मेल खाता है।</li>
+<li>IPBES Global Assessment (2019): official page SPM approval (May 2019) और assessment scope की पुष्टि करता है।</li>
+<li>IPBES Transformative Change Assessment (2024): 10–16 December 2024 Plenary acceptance/approval, 101 experts, 42 countries और 7,000+ references का विवरण official page से मेल खाता है।</li>
+<li>यह 3/3 सूचीबद्ध landing pages की जाँच है; पूर्ण bibliography, हर external claim, local India/J&amp;K evidence, quotations/images reuse rights और final PDF/EPUB link testing अभी बाकी हैं।</li>
+<li>कोई नया पर्यावरणीय आँकड़ा नहीं जोड़ा गया; मूल पांडुलिपि overwrite नहीं हुई; कोई PDF/EPUB, public listing, payment, sale, merge या deployment नहीं हुआ।</li>
+</ul>
+<p class="small muted">स्थिति: OFFICIAL SOURCE CHECK COMPLETE FOR THREE LISTED REFERENCES · INTERNAL EDITORIAL QA · NOT FOR SALE.</p>
+</section>
+
+
+<section class="panel" id="cycle-2026-12-09-ch01-05-ch08-10-attribution">
+<h2>9 दिसम्बर 2026 — Supreme Diamond Core · अध्याय 1–5 और 8–10 attribution audit v0.1</h2>
+<p>v0.5 के शेष मुख्य अध्यायों का canonical author archive, मूल book volumes और METHOD-AND-CLAIMS के विरुद्ध paragraph/sentence-group attribution audit किया गया। अध्याय 6–7 के companion audit सहित अब सभी दस मुख्य अध्यायों का provenance coverage दर्ज है।</p>
+<ul>
+<li>Audit: <a href="products/ebooks/supreme-diamond-core-attribution-audit-ch01-05-08-10-v0.1-hi.md">अध्याय 1–5 और 8–10 attribution audit v0.1</a></li>
+<li>अध्याय 1–2: आत्म-निरीक्षण तथा मानना/समझना का मूल विचार स्रोत-समर्थित; अभ्यास और चार-भागीय claim taxonomy संपादकीय ढाँचा है।</li>
+<li>अध्याय 3–4: मस्तक/हृदय रूपक और प्राधिकार-आलोचना लेखक-स्रोत से समर्थित; सुरक्षित अर्थ-निर्धारण, checklist और संस्थागत सुरक्षा-मानदंड संपादकीय हैं।</li>
+<li>अध्याय 5: संतुष्टि/प्रेम लेखक के अनुभव व विचार हैं; मानसिक स्वास्थ्य/सुरक्षा भाषा और third-party privacy limits संपादकीय safeguards हैं।</li>
+<li>अध्याय 8: संरक्षण लेखक का घोषित उद्देश्य; पर्यावरणीय baseline, measurement और accountability framework संपादकीय operationalization है।</li>
+<li>अध्याय 9: “यथार्थ युग” लेखक का concept; SRI के आठ सार्वजनिक सिद्धांत और customer/revenue evidence flow संस्थागत प्रस्ताव हैं, लेखक के मूल आठ-सूत्र नहीं।</li>
+<li>अध्याय 10: शमीकरण सिद्धांत का नाम/विचार लेखक का; आठ-चरणीय प्रक्रिया संपादकीय operationalization है और अभी स्वतंत्र रूप से validated method नहीं।</li>
+<li>सभी दस अध्यायों का मुख्य-पाठ provenance coverage 10/10 दर्ज है; यह लेखक की स्वीकृति, वैज्ञानिक सत्यापन या copyright clearance नहीं। परिशिष्ट A–G, कवर, metadata, पूर्ण bibliography, image/quotation rights और final proof अलग से शेष हैं।</li>
+<li>कोई पांडुलिपि overwrite, PDF/EPUB export, सार्वजनिक listing, भुगतान, बिक्री, merge या deployment नहीं हुआ। Sale-readiness scorecard v1.0 अपरिवर्तित: 33/100।</li>
+</ul>
+<p class="small muted">स्थिति: INTERNAL EDITORIAL QA · AUTHOR APPROVAL PENDING · NOT FOR SALE.</p>
+</section>
+
+
+<section class="panel" id="cycle-2026-12-09-appendix-a-g-audit">
+<h2>9 दिसम्बर 2026 — Supreme Diamond Core · परिशिष्ट A–G consistency audit v0.1</h2>
+<p>पांडुलिपि v0.5 के glossary, claim-status labels, remaining-work list, source map, editorial exercises, 14-day journal, claim-boundary table और external science appendix की संरचना/आंतरिक संगति जाँची गई।</p>
+<ul>
+<li>Audit: <a href="products/ebooks/supreme-diamond-core-appendices-a-g-consistency-audit-v0.1-hi.md">परिशिष्ट A–G consistency audit v0.1</a></li>
+<li>P0 issue: Appendix D में stale “v0.3 editorial copy” status है, जबकि target manuscript v0.5 है; विस्तारित exercises में v0.4 status text भी मौजूद है। इसे प्रकाशन से पहले version history सुरक्षित रखते हुए सुधारना होगा।</li>
+<li>Appendix A और F glossary coverage पूरी तरह समान नहीं; canonical glossary और short claim-limit index में एकरूपता आवश्यक है।</li>
+<li>Appendix D के कुछ branch-main links तथा Volume 02/07/research paths की current availability इस चक्र में पूरी तरह पुनःसत्यापित नहीं हुई; उन्हें verified locator न माना जाए जब तक fetch/sha दर्ज न हो।</li>
+<li>Appendix G में IPCC/IPBES global sources हैं, पर प्रत्येक empirical sentence के लिए exact page/section locator और भारत/J&K स्थानीय दावों के लिए अलग primary data आवश्यक है।</li>
+<li>कोई manuscript overwrite, PDF/EPUB export, public listing, payment, sale, merge या deployment नहीं हुआ। Scorecard v1.0 अपरिवर्तित: 33/100।</li>
+</ul>
+<p class="small muted">स्थिति: INTERNAL QA · VERSION METADATA DEFECT OPEN · AUTHOR APPROVAL PENDING · NOT FOR SALE.</p>
+</section>
+
+
+<section class="panel" id="cycle-2026-12-10-publication-index-scope">
+<h2>10 दिसम्बर 2026 — ईबुक publication-index scope reconciliation</h2>
+<p>इस चक्र में उसी PR branch पर <code>generated/publication-index.json</code> और recursive Git tree को पुनः पढ़कर कुल index scope और 100 digital-book entries को अलग-अलग गिना गया।</p>
+<ul>
+<li>Index blob SHA: <code>c846ffac44589d50e2b9d061b2e0e038f321d6be</code>; generated_at: <code>2026-09-19T20:30:50.160464+00:00</code>; status: <code>INDEXED_NOT_PUBLISHED</code>.</li>
+<li>कुल index items: 1,201 — 100 digital-book drafts, 100 research-paper drafts, 1 verse corpus और 1,000 archival certificates। इसलिए “100” केवल digital-book subset है, पूरा index नहीं।</li>
+<li><code>generated/book-001.md</code> से <code>generated/book-100.md</code> तक 100/100 index records और 100/100 tree files मिले; 100/100 <code>draft_only=true</code>; missing paths 0; duplicate book paths 0। यह file presence है, 100 पूर्ण पुस्तकें नहीं।</li>
+<li>प्रत्येक book file का path, Git blob SHA और byte size वाला manifest: <a href="products/ebooks/publication-index-scope-audit-2026-12-10.md">Publication index scope audit — 10 Dec 2026</a>।</li>
+<li>मुख्य Supreme Diamond Core manuscript अलग 10-chapter editorial draft है। v0.5 फ़ाइल के front matter में v0.3 label अब भी है; author approval ledger की अंतिम जाँची स्थिति 0/10 स्वीकृत थी। कोई chapter approval इस run में नहीं जोड़ा गया।</li>
+<li>100 corpus files का पूरा content/word-count पुनः audit, third-party rights review, और सभी manuscript appendices की final review अभी शेष हैं। इस चक्र में मूल manuscript नहीं बदली गई; कोई PDF/EPUB, listing, payment, sale, merge या deployment नहीं हुआ।</li>
+</ul>
+<p class="small muted">स्थिति: INDEX/TREE RECONCILIATION VERIFIED · BOOK CONTENT COMPLETENESS NOT ESTABLISHED · AUTHOR APPROVAL PENDING · NOT FOR SALE.</p>
+</section>
+
+
+<section class="panel" id="cycle-2026-12-11-version-metadata-reconciliation">
+<h2>11 दिसम्बर 2026 — Supreme Diamond Core version metadata reconciliation</h2>
+<ul>
+<li>लक्षित manuscript <code>products/ebooks/supreme-diamond-core-editorial-draft-v0.5-hi.md</code> को वर्तमान review branch से read किया; blob SHA <code>bdde66997df0529925017d404d3309b5bd54f08a</code>।</li>
+<li>शीर्षक line 3 में संस्करण 0.3 और line 243 में “v0.3 संपादकीय कार्य-प्रति” मौजूद है, जबकि filename/work-history/audit target v0.5 है। Lines 248 तथा 473–480 में v0.4 reader-exercise expansion की अलग ऐतिहासिक स्थिति भी मौजूद है।</li>
+<li>Appendix A–G audit SHA <code>56327ebdf3823970b49d8db94a76a78ab6a47370</code> से cross-check किया। v0.3/v0.4 labels को बिना provenance evidence मिटाना उचित नहीं; इसलिए अलग non-destructive correction proposal बनाया: <a href="products/ebooks/supreme-diamond-core-version-metadata-reconciliation-v0.1-hi.md">version metadata reconciliation v0.1</a>.</li>
+<li>नया artifact commit <code>34297de892310b813f775e52c9cb9c0f1659d630</code>; manuscript अपरिवर्तित। लेखक/संपादक की अनुमति के बिना कोई manuscript correction नहीं।</li>
+<li>QA: current manuscript और audit read; version-label occurrences/line numbers दर्ज। नया proposal read-back तथा full repository/PR state recheck इस checkpoint के बाद अलग से सत्यापित किया जाना शेष है। कोई PDF/EPUB, public listing, sale, payment, merge या deployment नहीं। Scorecard v1.0 अपरिवर्तित।</li>
+</ul>
+<p class="small muted">स्थिति: METADATA DEFECT CONFIRMED · SAFE PROPOSAL COMMITTED · OWNER/EDITOR APPROVAL REQUIRED · NOT FOR SALE.</p>
+</section>
+
+</body></html>
