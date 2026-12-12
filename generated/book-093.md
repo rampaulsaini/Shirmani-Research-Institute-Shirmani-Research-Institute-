@@ -3,4001 +3,4001 @@
 स्वचालित स्रोत-संग्रहण से बना शोध-प्रारूप; इसे वैज्ञानिक/ऐतिहासिक प्रमाणित निष्कर्ष न माना जाए।
 
 ## 092001
-01 Story Architect Logline • script • dialogue → 02 Character Director Cast • look • continuity → 03 Storyboard Agent Scenes • shots • camera → 04 Music Composer Lyrics • score • vocals → 05 Animation Planner Motion • timing • assets → 06 Film Editor Assembly • QC • delivery SPECIALIST NETWORK AI Agent Control Room Provider-neutral orchestration: connect approved models later without changing the studio UI.
-स्रोत: rampaulsaini/yatharth-music-ai:studio.html · स्वतंत्र परीक्षण अपेक्षित।
+Record it as `$BUILD`.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/SKILL.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092002
-🎼 Music Agent Yatharth / ACE-Step adapter READY ✍️ Story Agent Script & dialogue planner READY 🎨 Character Agent Character bible & asset prompts READY 🎞️ Shot Agent Storyboard & camera continuity READY 🌀 Animation Agent Motion/scene production plan READY 🧪 QC Agent Continuity, rights & delivery checks READY PROJECT MEMORY My Productions Clear local projects No saved production projects yet.
-स्रोत: rampaulsaini/yatharth-music-ai:studio.html · स्वतंत्र परीक्षण अपेक्षित।
+> **From here on (and in every procedure file), use `$DEPS_DIR` and `$BUILD` in every command.** Where a document still shows a literal `tools/deps/` or `./repo.sh`, substitute the detected values.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/SKILL.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092003
-Yatharth Creative Studio • Music + Animation + Film Production Hub • Music • Creator & Economic Hub • Digital Products • Live Hub
-स्रोत: rampaulsaini/yatharth-music-ai:studio.html · स्वतंत्र परीक्षण अपेक्षित।
+> > **These are not guaranteed to persist across shells.** If you run each fenced block in a fresh subshell, `$DEPS_DIR`/`$BUILD` will be unset.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/SKILL.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092004
-Yatharth Public Media Command Center YATHARTH PUBLIC MEDIA COMMAND CENTER एक विशाल creative media ecosystem Music, Creative Studio, live-media adapters, episodic storytelling, creator tools और first-party offers के लिए एक unified public interface.
-स्रोत: rampaulsaini/yatharth-music-ai:public-media-command-center.html · स्वतंत्र परीक्षण अपेक्षित।
+So do **one** of: (a) textually replace `$DEPS_DIR` and `$BUILD` with the literal detected paths (e.g.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/SKILL.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092005
-यह dashboard केवल उपलब्ध backend capability को LIVE दिखाता है; planned modules को स्वतः live घोषित नहीं करता।
-स्रोत: rampaulsaini/yatharth-music-ai:public-media-command-center.html · स्वतंत्र परीक्षण अपेक्षित।
+`tools/deps`, `./repo.sh`) in every command you run, or (b) re-run the two detection blocks above at the top of each new shell session.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/SKILL.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092006
-🎵 Music Studio 🎬 Creative Studio 🧠 Automission Control 💼 Creator Hub AI Music CHECKING Original music generation, lyrics, multilingual controls and audio delivery.
-स्रोत: rampaulsaini/yatharth-music-ai:public-media-command-center.html · स्वतंत्र परीक्षण अपेक्षित।
+Do **not** run a later block assuming the variables are still set.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/SKILL.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092007
-Creative Production READY Structured story, character, storyboard, music, animation and editing hand-offs.
-स्रोत: rampaulsaini/yatharth-music-ai:public-media-command-center.html · स्वतंत्र परीक्षण अपेक्षित।
+Step 2: Determine Migration Path Kit versions must be upgraded **in sequence**.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/SKILL.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092008
-Live Podcast ADAPTER REQUIRED Live audio rooms, scheduling, moderation, recording and replay.
-स्रोत: rampaulsaini/yatharth-music-ai:public-media-command-center.html · स्वतंत्र परीक्षण अपेक्षित।
+Kit 108 was never publicly released** — its changes are folded into the 107→109 path.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/SKILL.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092009
-Live Streaming ADAPTER REQUIRED Broadcast ingest, transcoding, CDN delivery, chat and moderation.
-स्रोत: rampaulsaini/yatharth-music-ai:public-media-command-center.html · स्वतंत्र परीक्षण अपेक्षित।
+When upgrading 107→109 you must still address Stage 2 (107→108) changes.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/SKILL.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092010
-Live Production ADAPTER REQUIRED Scenes, overlays, lower-thirds, media cues and production automation.
-स्रोत: rampaulsaini/yatharth-music-ai:public-media-command-center.html · स्वतंत्र परीक्षण अपेक्षित।
+A **within-major** bump (e.g.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/SKILL.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092011
-News / Games / Animation ADAPTER REQUIRED Separate editorial, game and animation services with their own rights and QC boundaries.
-स्रोत: rampaulsaini/yatharth-music-ai:public-media-command-center.html · स्वतंत्र परीक्षण अपेक्षित।
+`110.0 → 110.1`, `110.1.0 → 110.1.2`) or a **feature → production** branch transition is a *different, lighter* job — and it is the most common upgrade performed in practice.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/SKILL.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092012
-Endless Episodes PIPELINE READY A continuing story engine can create bounded episodes while preserving continuity and review gates.
-स्रोत: rampaulsaini/yatharth-music-ai:public-media-command-center.html · स्वतंत्र परीक्षण अपेक्षित।
+These rarely need the Stage code/API changes.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/SKILL.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092013
-Offers & Advertising CAMPAIGN LAYER First-party product cards, offers, campaign variants and consent-aware social distribution.
-स्रोत: rampaulsaini/yatharth-music-ai:public-media-command-center.html · स्वतंत्र परीक्षण अपेक्षित।
+The real work is almost entirely **tooling and layout**: 1.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/SKILL.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092014
-System Health CHECKING API readiness CHECKING AI provider CHECKING Durable recovery Reading verified runtime status… 24/7 boundary Software can automate detection, retry, recovery and failover, but no software-only design can honestly guarantee that hardware, power, network or an external provider will never fail.
-स्रोत: rampaulsaini/yatharth-music-ai:public-media-command-center.html · स्वतंत्र परीक्षण अपेक्षित।
+Update the build toolchain** (repo tools, packman, repo scripts) — see Step 2.5 (`procedures/toolchain.md`).
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/SKILL.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092015
-Production continuity therefore uses independent infrastructure and a second provider/worker.
-स्रोत: rampaulsaini/yatharth-music-ai:public-media-command-center.html · स्वतंत्र परीक्षण अपेक्षित।
+This is usually the substantive part.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/SKILL.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092016
-Yatharth Omniverse — Control Plane YATHARTH OMNIVERSE Creative + Live + Automation Control Plane Music, film, podcast, broadcast, games, cartoon production, digital products and observability in one public interface.
-स्रोत: rampaulsaini/yatharth-music-ai:omniverse-hub.html · स्वतंत्र परीक्षण अपेक्षित।
+Re-detect the deps directory** — its location can differ between releases, even within the same major line (Step 1 already sets `$DEPS_DIR`).
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/SKILL.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092017
-CHECKING AI / ML AUTOMISSION एक विचार से multi-format production Provider-neutral adapters connect music engines, renderers, live platforms, news feeds, game services and commerce systems without pretending an unconnected provider is live.
-स्रोत: rampaulsaini/yatharth-music-ai:omniverse-hub.html · स्वतंत्र परीक्षण अपेक्षित।
+Bump the kit-kernel pin** in `$DEPS_DIR/kit-sdk.packman.xml` (Step 5, item 2 — `procedures/apply-fixes.md`).
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/SKILL.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092018
-Continuous operation requires persistent infrastructure, durable state, monitoring and independent failover.
-स्रोत: rampaulsaini/yatharth-music-ai:omniverse-hub.html · स्वतंत्र परीक्षण अपेक्षित।
+For a feature ↔ production transition only:** check the extension **registry URL** in the `.kit` files — the feature and production lines use different registries, so a feature→production move may need a registry swap (Step 5, item 3).
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/SKILL.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092019
-Autonomy boundaries FAIL-CLOSED AI may plan, diagnose and retry within explicit limits.
-स्रोत: rampaulsaini/yatharth-music-ai:omniverse-hub.html · स्वतंत्र परीक्षण अपेक्षित।
+A plain within-major bump on the same line usually does **not**.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/SKILL.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092020
-Self-upgrading means tested proposals + CI, not uncontrolled production mutation.
-स्रोत: rampaulsaini/yatharth-music-ai:omniverse-hub.html · स्वतंत्र परीक्षण अपेक्षित।
+Regenerate the extension version-lock** and do a **clean rebuild** (Step 5 items 1 & 8, then Step 6).
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/SKILL.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092021
-Self-service means recoverable jobs and visible controls.
-स्रोत: rampaulsaini/yatharth-music-ai:omniverse-hub.html · स्वतंत्र परीक्षण अपेक्षित।
+> **⚠️ Do NOT run the whole of Step 5 for a within-major bump.** Step 5 (`procedures/apply-fixes.md`) is written for **major-boundary** crossings.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/SKILL.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092022
-Live publishing, paid advertising and public claims require real authorization and provider state.
-स्रोत: rampaulsaini/yatharth-music-ai:omniverse-hub.html · स्वतंत्र परीक्षण अपेक्षित।
+Running them on a 110.1.0→110.1.2 bump would wrongly strip extensions or rewrite APIs that are perfectly valid on 110.1.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/SKILL.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092023
-SCALE PATH Local → persistent → multi-region 01 Colab / local GPU for development 02 Persistent API + durable queue + object storage 03 GPU worker pool + health replacement 04 Independent GPU/provider failover 05 CDN + regional streaming + observability 06 Load-tested global production capacity Yatharth Omniverse • Human review remains the publication boundary • 24/7 architecture
-स्रोत: rampaulsaini/yatharth-music-ai:omniverse-hub.html · स्वतंत्र परीक्षण अपेक्षित।
+Only run the Step 3 code scans if the upgrade crosses a major boundary.** For a pure within-major or feature→production move, skip Step 3's per-stage API scans and go straight to Step 2.5 → Step 5 (items 1–3 & 8 only, as above) → Step 6.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/SKILL.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092024
-Yatharth Digital Products YATHARTH DIGITAL PRODUCTS Reusable creative assets और production material का public catalog.
-स्रोत: rampaulsaini/yatharth-music-ai:products.html · स्वतंत्र परीक्षण अपेक्षित।
+If you cross one or more major boundaries on the way, run Step 3 for each major boundary passed and the full Step 5.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/SKILL.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092025
-← Creator Hub PRODUCT CATALOG • निष्पक्ष समझ डिजिटल सामग्री को उत्पाद की तरह प्रस्तुत करें।
-स्रोत: rampaulsaini/yatharth-music-ai:products.html · स्वतंत्र परीक्षण अपेक्षित।
+Steps 2.5–6: Execute the Upgrade Once the path is known, work through these in order.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/SKILL.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092026
-यह catalog publishing-ready structure देता है।
-स्रोत: rampaulsaini/yatharth-music-ai:products.html · स्वतंत्र परीक्षण अपेक्षित।
+Read the linked procedure file and follow it**; each assumes Step 1 detection has run.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/SKILL.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092027
-हर item के साथ वास्तविक price, delivery method और purchase route तभी जोड़ा जाएगा जब वह सच में configured हो।
-स्रोत: rampaulsaini/yatharth-music-ai:products.html · स्वतंत्र परीक्षण अपेक्षित।
+Step 2.5 — Update the build toolchain** → `procedures/toolchain.md`.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/SKILL.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092028
-निष्पक्ष समझ शिरोमणि रामपाल सैनी स्रोत-आधारित creator identity.
-स्रोत: rampaulsaini/yatharth-music-ai:products.html · स्वतंत्र परीक्षण अपेक्षित।
+Highest-impact step; run it **first**, before touching source.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/SKILL.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092029
-🎙️ आवाज़ / public source → 🎼 Music Creation Packs Song prompts, lyric frameworks, production briefs और reusable music workflows.
-स्रोत: rampaulsaini/yatharth-music-ai:products.html · स्वतंत्र परीक्षण अपेक्षित।
+For a within-major bump this is usually the only substantive work.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/SKILL.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092030
-Catalog item — publishing setup required ✍️ Story & Script Packs Story structures, character sheets, scene planning और storyboard templates.
-स्रोत: rampaulsaini/yatharth-music-ai:products.html · स्वतंत्र परीक्षण अपेक्षित।
+Step 3 — Scan the project** → `procedures/scan.md`.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/SKILL.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092031
-Catalog item — publishing setup required 🤖 Automission Templates AI-agent orchestration contracts, production manifests और workflow templates.
-स्रोत: rampaulsaini/yatharth-music-ai:products.html · स्वतंत्र परीक्षण अपेक्षित।
+Run only the stage scans for the major boundaries you cross.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/SKILL.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092032
-Catalog item — publishing setup required 🎨 Creative Asset Packs Prompts, visual briefs, thumbnails, titles और presentation-ready creative assets.
-स्रोत: rampaulsaini/yatharth-music-ai:products.html · स्वतंत्र परीक्षण अपेक्षित।
+Skip entirely for a pure within-major bump.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/SKILL.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092033
-Catalog item — publishing setup required 🌐 Website / Studio Kits Creator landing pages, studio interfaces और deployment-ready UI packages.
-स्रोत: rampaulsaini/yatharth-music-ai:products.html · स्वतंत्र परीक्षण अपेक्षित।
+Step 4 — Generate the upgrade report** → `procedures/report.md`.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/SKILL.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092034
-Catalog item — publishing setup required 📚 Yatharth Research Material Research, essays और structured public material को digital editions में व्यवस्थित करने का मार्ग.
-स्रोत: rampaulsaini/yatharth-music-ai:products.html · स्वतंत्र परीक्षण अपेक्षित।
+Present findings by severity with exact `file:line` references.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/SKILL.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092035
-Publication + commerce setup required Creator Hub • Music • Creative Studio
-स्रोत: rampaulsaini/yatharth-music-ai:products.html · स्वतंत्र परीक्षण अपेक्षित।
+Step 5 — Apply fixes** → `procedures/apply-fixes.md`.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/SKILL.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092036
-Yatharth Omniverse Control Room YATHARTH OMNIVERSE CONTROL ROOM AI • Music • Studio • Live • Products • Distribution • Resilience CHECKING… CONTINUOUS DIGITAL PRODUCTION एक interface, अनेक production worlds.
-स्रोत: rampaulsaini/yatharth-music-ai:control-room.html · स्वतंत्र परीक्षण अपेक्षित।
+Get user approval before modifying files.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/SKILL.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092037
-यह control plane वास्तविक connected services और planning/queue states को अलग-अलग दिखाता है।
-स्रोत: rampaulsaini/yatharth-music-ai:control-room.html · स्वतंत्र परीक्षण अपेक्षित।
+(Within-major: items 1, 2, 8 only — see Step 2 above.) - **Step 6 — Validate** → `procedures/validate.md`.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/SKILL.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092038
-जहाँ external provider आवश्यक है, वहाँ system कोई fabricated “LIVE” या “PUBLISHED” दावा नहीं करता।
-स्रोत: rampaulsaini/yatharth-music-ai:control-room.html · स्वतंत्र परीक्षण अपेक्षित।
+Clean rebuild, regenerate the version lock, run tests.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/SKILL.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092039
-🎵 Music AI 🎬 Creative Studio 🔴 Live Network 💼 Creator & Economic Hub SELF-HEALING Durable Generation Queue SQLite state, restart recovery, provider-health tracking और exponential retry.
-स्रोत: rampaulsaini/yatharth-music-ai:control-room.html · स्वतंत्र परीक्षण अपेक्षित।
+Already upgraded and hitting a specific error?** Go to `procedures/failure-modes.md` — it maps common symptoms (exit-55, ABI undefined symbols, render diffs, build loops, custom-build/layout issues) to fixes.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/SKILL.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092040
-— active / waiting tasks SELF-UPGRADE Governed Upgrade Plane Upgrade proposals, tests और signed/human-approved release gate.
-स्रोत: rampaulsaini/yatharth-music-ai:control-room.html · स्वतंत्र परीक्षण अपेक्षित।
+[ { "extension": "omni.kvdb", "status": "removed", "version": "110", "replacement": null, "search_in": [ "extension.toml", ".kit" ], "notes": "Silently removed.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/references/removed_extensions.json · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092041
-Unverified code self-deploy नहीं करता।
-स्रोत: rampaulsaini/yatharth-music-ai:control-room.html · स्वतंत्र परीक्षण अपेक्षित।
+Causes exit code 55 dependency solver failure.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/references/removed_extensions.json · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092042
-24×7 CONTINUITY Health & Recovery Liveness अलग, readiness अलग, engine availability अलग—इससे offline engine को छिपाया नहीं जाता।
-स्रोत: rampaulsaini/yatharth-music-ai:control-room.html · स्वतंत्र परीक्षण अपेक्षित।
+Search the entire project root including templates/ and launcher-configs/ directories." }, { "extension": "omni.localcache", "status": "removed", "version": "110", "replacement": null, "search_in": [ "extension.toml", ".kit" ], "notes": "Silently removed.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/references/removed_extensions.json · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092043
-— music engine state LIVE NETWORK Podcast • News • Games • Cartoon Channel concepts, schedules, episodes और streaming hand-offs एक public media surface में।
-स्रोत: rampaulsaini/yatharth-music-ai:control-room.html · स्वतंत्र परीक्षण अपेक्षित।
+Same failure class as omni.kvdb.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/references/removed_extensions.json · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092044
-Open Live Network → PRODUCTION Infinite Series Engine Recurring story bible, character continuity, episode ledger, music cues और QC gates के साथ ongoing series planning.
-स्रोत: rampaulsaini/yatharth-music-ai:control-room.html · स्वतंत्र परीक्षण अपेक्षित।
+Search the entire project root including templates/ and launcher-configs/ directories." }, { "extension": "omni.genproc.core", "status": "removed", "version": "110", "replacement": null, "search_in": [ "extension.toml", ".kit", ".py" ], "notes": "Deprecated.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/references/removed_extensions.json · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092045
-Open Studio → ECONOMY Product Promotion Queue Digital-store offers के लिए campaign assets और distribution queue; external ad accounts के बिना कोई ad purchase/post नहीं किया जाता।
-स्रोत: rampaulsaini/yatharth-music-ai:control-room.html · स्वतंत्र परीक्षण अपेक्षित।
+Migrate procedural generation workflows.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/references/removed_extensions.json · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092046
-Open Products → Automission health Loading resilience status… … Architecture principle: self-healing is allowed; uncontrolled self-modification is not.
-स्रोत: rampaulsaini/yatharth-music-ai:control-room.html · स्वतंत्र परीक्षण अपेक्षित।
+Search the entire project root including templates/ and launcher-configs/ directories." }, { "extension": "omni.kit.extpath.git", "status": "removed", "version": "108", "replacement": null, "search_in": [ "extension.toml" ], "notes": "Git URL extension search path.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/references/removed_extensions.json · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092047
-New code must pass deterministic checks and an explicit release gate before deployment.
-स्रोत: rampaulsaini/yatharth-music-ai:control-room.html · स्वतंत्र परीक्षण अपेक्षित।
+Was deprecated in 107." }, { "extension": "omni.hydra.iray.shadercache.d3d12", "status": "removed", "version": "110", "replacement": null, "search_in": [ "extension.toml", ".kit" ], "notes": "Silently removed alongside Iray deprecation.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/references/removed_extensions.json · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092048
-Yatharth Omniverse Control Room • transparent production status
-स्रोत: rampaulsaini/yatharth-music-ai:control-room.html · स्वतंत्र परीक्षण अपेक्षित।
+No explicit removal notice." }, { "extension": "omni.hydra.iray.shadercache.vulkan", "status": "removed", "version": "110", "replacement": null, "search_in": [ "extension.toml", ".kit" ], "notes": "Silently removed alongside Iray deprecation.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/references/removed_extensions.json · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092049
-Yatharth Creator & Economic Hub YATHARTH CREATOR & ECONOMIC HUB रचना → प्रस्तुति → सेवा → डिजिटल उत्पाद → आय के अवसर ← Music AI PUBLIC CREATOR INTERFACE जो बनाया जा रहा है, वह साफ़ दिखाई भी दे।
-स्रोत: rampaulsaini/yatharth-music-ai:creator-hub.html · स्वतंत्र परीक्षण अपेक्षित।
+No explicit removal notice." }, { "extension": "omni.kit.viewport.iray", "status": "removed", "version": "110", "replacement": null, "search_in": [ "extension.toml", ".kit" ], "notes": "Was Sample in Kit 107.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/references/removed_extensions.json · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092050
-संगीत, creative production, freelancing, digital products, live podcast और future media services को एक ही स्पष्ट public gateway में व्यवस्थित किया गया है।
-स्रोत: rampaulsaini/yatharth-music-ai:creator-hub.html · स्वतंत्र परीक्षण अपेक्षित।
+No version recorded in official docs." }, { "extension": "omni.hydra.scene_api", "status": "deprecated", "version": "108", "replacement": null, "search_in": [ "extension.toml", ".kit", ".py" ], "notes": "Deprecated since Kit 108.0.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/references/removed_extensions.json · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092051
-निष्पक्ष समझ शिरोमणि रामपाल सैनी फोटो का सार्वजनिक स्रोत Shirmani Research Institute से जोड़ा गया है।
-स्रोत: rampaulsaini/yatharth-music-ai:creator-hub.html · स्वतंत्र परीक्षण अपेक्षित।
+Removal pending." }, { "extension": "omni.surface_instancer", "status": "deprecated", "version": "pre-106", "replacement": null, "search_in": [ "extension.toml", ".kit" ], "notes": "Confirmed deprecated.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/references/removed_extensions.json · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092052
-🎙️ मेरी आवाज़ / YouTube source → CREATOR SERVICES काम और आय के संभावित रास्ते 🎵 Yatharth AI Music Original music, lyrics, vocals, instrumental और downloadable creations.
-स्रोत: rampaulsaini/yatharth-music-ai:creator-hub.html · स्वतंत्र परीक्षण अपेक्षित।
+Active customer confusion." }, { "extension": "omni.renderer_capture", "status": "deprecated", "version": "110", "replacement": "omni.kit.capture", "search_in": [ "extension.toml", ".kit", ".py" ], "notes": "Deprecated in Kit 110." }, { "extension": "omni.kit.widget.nucleus_connector", "status": "deprecated", "version": "110", "replacement": "omni.kit.widget.connection_manager", "search_in": [ "extension.toml", ".kit" ], "notes": "Compatibility shim.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/references/removed_extensions.json · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092053
-Open Music Studio → 🎬 Creative Studio Music → Story → Characters → Storyboard → Animation planning → Editing.
-स्रोत: rampaulsaini/yatharth-music-ai:creator-hub.html · स्वतंत्र परीक्षण अपेक्षित।
+Will be removed." }, { "extension": "omni.kit.viewport.legacy_gizmos", "status": "deprecated", "version": "110", "replacement": null, "search_in": [ "extension.toml", ".kit" ], "notes": "Deprecated in Kit 110.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/references/removed_extensions.json · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092054
-Open Production Studio → 🛍️ Digital Store Digital products, creative assets और published material के लिए storefront.
-स्रोत: rampaulsaini/yatharth-music-ai:creator-hub.html · स्वतंत्र परीक्षण अपेक्षित।
+Still operational but emits deprecation warnings.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/references/removed_extensions.json · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092055
-Open Digital Store → 💼 Freelance Creative Services Music, lyrics, story, creative automation, web/studio setup और production requests.
-स्रोत: rampaulsaini/yatharth-music-ai:creator-hub.html · स्वतंत्र परीक्षण अपेक्षित।
+Commonly appears in both source/apps/ and templates/ .kit files — scan the full project root.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/references/removed_extensions.json · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092056
-Request a Project → 🎙️ Live Podcast & Voice शिरोमणि रामपाल सैनी की सार्वजनिक आवाज़/मीडिया स्रोत से जुड़ा podcast और voice interface.
-स्रोत: rampaulsaini/yatharth-music-ai:creator-hub.html · स्वतंत्र परीक्षण अपेक्षित।
+No direct replacement announced; plan migration away from legacy gizmos rendering path." }, { "extension": "omni.kit.livestream", "status": "removed", "version": "108", "replacement": "omni.kit.livestream.app + omni.kit.livestream.aov + omni.kit.livestream.core", "search_in": [ "extension.toml", ".kit" ], "notes": "Monolithic livestream extension split into focused modules in Kit 108.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/references/removed_extensions.json · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092057
-Open Live Hub → 📦 Digital Products Templates, prompts, scripts, production packs और other reusable creative assets.
-स्रोत: rampaulsaini/yatharth-music-ai:creator-hub.html · स्वतंत्र परीक्षण अपेक्षित।
+Replace with the three new extensions.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/references/removed_extensions.json · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092058
-Browse Product Catalog → TRANSPARENT QUALITY हर पेशकश में स्पष्टता ✓ क्या उपलब्ध है ✓ क्या अभी planning में है ✓ कौन-सा adapter connected है ✓ demo और real generation का स्पष्ट अंतर ✓ publication से पहले human review ✓ provider-neutral architecture Yatharth Creator & Economic Hub • Music • Creative Studio • Products • Live
-स्रोत: rampaulsaini/yatharth-music-ai:creator-hub.html · स्वतंत्र परीक्षण अपेक्षित।
+Settings paths also changed \u2014 see config_changes.json." }, { "extension": "omni.services.livestream.nvcf", "status": "removed", "version": "108", "replacement": "omni.services.livestream.session", "search_in": [ "extension.toml", ".kit" ], "notes": "Session management extension renamed in Kit 108.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/references/removed_extensions.json · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092059
-Yatharth Music AI — Final ZeroGPU Setup The repository is prepared for the free-first route: **Phone → Hugging Face ZeroGPU → ACE-Step 1.5 → WAV music** ## One-time account setup 1.
-स्रोत: rampaulsaini/yatharth-music-ai:HF_ZEROGPU_FINAL_SETUP.md · स्वतंत्र परीक्षण अपेक्षित।
+Replace dependency declaration and update any code referencing the old extension name." } ]
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/references/removed_extensions.json · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092060
-Sign in to Hugging Face.
-स्रोत: rampaulsaini/yatharth-music-ai:HF_ZEROGPU_FINAL_SETUP.md · स्वतंत्र परीक्षण अपेक्षित।
+{ "description": "The build toolchain a Kit project must keep in sync with its kit-kernel pin.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/references/toolchain.json · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092061
-Create a new **public Gradio Space** named `yatharth-music-ai`.
-स्रोत: rampaulsaini/yatharth-music-ai:HF_ZEROGPU_FINAL_SETUP.md · स्वतंत्र परीक्षण अपेक्षित।
+SKILL.md Step 2.5 makes updating it a first-class step.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/references/toolchain.json · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092062
-Select **ZeroGPU** hardware.
-स्रोत: rampaulsaini/yatharth-music-ai:HF_ZEROGPU_FINAL_SETUP.md · स्वतंत्र परीक्षण अपेक्षित।
+Do NOT hardcode versions here — they move per branch; read the target branch's actual pins at upgrade time.", "toolchain_files": [ {"file": " /kit-sdk.packman.xml", "holds": "kit-kernel pin (the Kit SDK itself)", "notes": "DEPS_DIR is tools/deps/ or root deps/ — detect it (SKILL.md Step 1)."}, {"file": " /repo-deps.packman.xml", "holds": "the repo_* build tools + template-content packages", "notes": "The main toolchain file.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/references/toolchain.json · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092063
-The Space must use Python 3.12.12 and Gradio; `hf_space/README.md` already declares these settings.
-स्रोत: rampaulsaini/yatharth-music-ai:HF_ZEROGPU_FINAL_SETUP.md · स्वतंत्र परीक्षण अपेक्षित।
+Add or remove packages that appear/disappear between lines (e.g.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/references/toolchain.json · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092064
-Put the app into the Space Copy these three files from this repository's `hf_space/` directory into the Space: - `app.py` - `requirements.txt` - `README.md` The repository already contains the complete app code and dependency list.
-स्रोत: rampaulsaini/yatharth-music-ai:HF_ZEROGPU_FINAL_SETUP.md · स्वतंत्र परीक्षण अपेक्षित।
+repo_nspect is present on feature/main but not on production/110.1 or feature/110.3).", "reference_source": "omniverse/kit-apps/kit-sdk-public (and/or omniverse/kit-github/kit-app-template) on the matching branch.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/references/toolchain.json · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092065
-Optional automatic sync To use the repository's manual GitHub Actions workflow: - Add GitHub Actions secret `HF_TOKEN` containing a Hugging Face token with permission to write to the Space.
-स्रोत: rampaulsaini/yatharth-music-ai:HF_ZEROGPU_FINAL_SETUP.md · स्वतंत्र परीक्षण अपेक्षित।
+Prefer production/ over feature/ for a stable upgrade.", "critical_note": "Toolchain versions track the BRANCH's maintenance cadence, NOT the kernel line number.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/references/toolchain.json · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092066
-Add GitHub Actions variable `HF_SPACE_REPO` with value `rampaulsaini/yatharth-music-ai`.
-स्रोत: rampaulsaini/yatharth-music-ai:HF_ZEROGPU_FINAL_SETUP.md · स्वतंत्र परीक्षण अपेक्षित।
+A newer kernel line can carry an OLDER toolchain.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/references/toolchain.json · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092067
-Run **Actions → Sync Hugging Face Space → Run workflow**.
-स्रोत: rampaulsaini/yatharth-music-ai:HF_ZEROGPU_FINAL_SETUP.md · स्वतंत्र परीक्षण अपेक्षित।
+Never infer tool versions from the Kit version — read the actual target-branch pins.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/references/toolchain.json · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092068
-Never commit the token to the repository.
-स्रोत: rampaulsaini/yatharth-music-ai:HF_ZEROGPU_FINAL_SETUP.md · स्वतंत्र परीक्षण अपेक्षित।
+Do not reintroduce deprecated repo_usd from older branch manifests.", "example_only_do_not_copy": { "note": "Illustrative snapshot read from kit-sdk-public in 2026 — WILL go stale.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/references/toolchain.json · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092069
-First test From the phone: - Language: Hindi - Genre: Cinematic - Mood: Emotional - Voice: Male - Duration: 30 seconds - Instrumental: Off - Prompt: `a beautiful emotional Hindi song about hope, warm piano, soft strings, modern cinematic drums` Then press **Generate Music**.
-स्रोत: rampaulsaini/yatharth-music-ai:HF_ZEROGPU_FINAL_SETUP.md · स्वतंत्र परीक्षण अपेक्षित।
+Always re-read the target branch at upgrade time.", "feature/main": {"kit-kernel": "110.4.0+feature", "repo_man": "2.6.4", "repo_build": "1.30.0", "repo_kit_tools": "1.20.3"}, "production/110.1": {"kit-kernel": "110.1.3+production", "repo_man": "2.9.3", "repo_build": "1.34.3", "repo_kit_tools": "1.21.2"} } } }
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/references/toolchain.json · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092070
-If the Space is building The first build/model download can take time.
-स्रोत: rampaulsaini/yatharth-music-ai:HF_ZEROGPU_FINAL_SETUP.md · स्वतंत्र परीक्षण अपेक्षित।
+[ {"setting":"packman XML ABI token","versions":{"from":"106","to":"107"},"old_value":"${platform_target}","new_value":"${platform_target_abi}","file":"*.packman.xml","path":"package name attributes","notes":"Native packages now use ABI-variant package names.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/references/config_changes.json · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092071
-Wait for the Space to show the running Gradio application before testing.
-स्रोत: rampaulsaini/yatharth-music-ai:HF_ZEROGPU_FINAL_SETUP.md · स्वतंत्र परीक्षण अपेक्षित।
+The deps directory location varies by release and project type (e.g.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/references/config_changes.json · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092072
-If generation fails Copy the complete red/error message from the Space and bring it back to this chat.
-स्रोत: rampaulsaini/yatharth-music-ai:HF_ZEROGPU_FINAL_SETUP.md · स्वतंत्र परीक्षण अपेक्षित।
+deps/ at the project root in one release, under tools/ in another, even between point releases of the same major line).
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/references/config_changes.json · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092073
-Do not change model names or dependency versions randomly; the repository is configured around the official ACE-Step 1.5 XL Turbo Diffusers pipeline.
-स्रोत: rampaulsaini/yatharth-music-ai:HF_ZEROGPU_FINAL_SETUP.md · स्वतंत्र परीक्षण अपेक्षित।
+Do NOT assume tools/deps/ and do NOT rewrite paths from old_value to new_value -- detect the actual location (SKILL.md Step 1, $DEPS_DIR)."} ]
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/references/config_changes.json · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092074
-Free-use expectation ZeroGPU is shared infrastructure with daily usage quotas and queueing.
-स्रोत: rampaulsaini/yatharth-music-ai:HF_ZEROGPU_FINAL_SETUP.md · स्वतंत्र परीक्षण अपेक्षित।
+[ {"id":"py-omniclient","versions":{"from":"106","to":"107"},"category":"Python API","severity":"breaking","title":"omni.client._omniclient removed","description":"Private internal API removed.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/references/breaking_changes.json · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092075
-The app deliberately starts at 30 seconds and caps individual generations at 60 seconds.
-स्रोत: rampaulsaini/yatharth-music-ai:HF_ZEROGPU_FINAL_SETUP.md · स्वतंत्र परीक्षण अपेक्षित।
+Use public omni.client API.","search_patterns":["omni\\.client\\._omniclient"],"file_types":[".py"],"fix":{"type":"regex_replace","description":"Replace import","from_pattern":"import omni\\.client\\._omniclient","to_pattern":"import omni.client"}}, {"id":"py-311","versions":{"from":"106","to":"107"},"category":"Build","severity":"breaking","title":"Python 3.10 → 3.11","description":"Python upgraded.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/references/breaking_changes.json · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092076
-It is a free validation/demo route, not guaranteed unlimited production hosting.
-स्रोत: rampaulsaini/yatharth-music-ai:HF_ZEROGPU_FINAL_SETUP.md · स्वतंत्र परीक्षण अपेक्षित।
+Audit f-strings, typing module usage, and third-party packages for 3.11 compatibility.","search_patterns":["python3\\.10","python310"],"file_types":[".toml",".py",".sh",".bat",".lua"],"fix":{"type":"manual","description":"Update Python references to 3.11"}}, {"id":"cpp-abi-cxx11","versions":{"from":"106","to":"107"},"category":"C++ ABI","severity":"breaking","title":"Linux: _GLIBCXX_USE_CXX11_ABI=1","description":"Native packages now use new C++ ABI.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/references/breaking_changes.json · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092077
-Yatharth Music AI — AI Music Creation 💳 SUPREME PAYMENT — केवल Paytm/UPI + PayPal Paytm / UPI: 9622254967@ptyes &nbsp; | &nbsp; PayPal: sainirampaul60@gmail.com QR से Paytm/UPI भुगतान भुगतान से पहले अपने payment app में payee name, UPI ID और amount स्वयं verify करें।
-स्रोत: rampaulsaini/yatharth-music-ai:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Rebuild all .so plugins.","search_patterns":["_GLIBCXX_USE_CXX11_ABI"],"file_types":[".cpp",".cmake",".toml"],"fix":{"type":"manual","description":"Rebuild all native plugins against new ABI"}}, {"id":"packman-abi-token","versions":{"from":"106","to":"107"},"category":"Build","severity":"breaking","title":"packman XML: ${platform_target} → ${platform_target_abi}","description":"Native packages now use ABI-variant tokens.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/references/breaking_changes.json · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092078
-इस public platform की अधिकृत payment routes: Paytm/UPI और PayPal ।
-स्रोत: rampaulsaini/yatharth-music-ai:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Python payload access changed from e.payload['key'] to e['key'].
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/references/breaking_changes.json · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092079
-PayPal खोलें YATHARTH MUSIC AI आपके शब्द • आपका संगीत • आपकी रचना जाँच… CREATE ORIGINAL MUSIC अपने विचारों को संगीत में बदलें Prompt या lyrics लिखें, style चुनें और अपनी original music creation बनाएं।
-स्रोत: rampaulsaini/yatharth-music-ai:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Subscribe via carb.eventdispatcher.get_eventdispatcher().observe_event().
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/references/breaking_changes.json · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092080
-निष्पक्ष समझ • शिरोमणि रामपाल सैनी फोटो स्रोत जुड़ा है • आवाज़ के सार्वजनिक स्रोत के लिए YouTube 🎙️ आवाज़ 🎬 Creative Studio 💼 Creator & Economic Hub 🌐 Omniverse Control Plane 🧠 Automission Control Room 📡 Public Media Command Center Random idea Clear Always-On AI Control System status जाँच रहा है… CHECKING Provider: — Durable queue + recovery 24/7 recovery Offline होने पर काम सुरक्षित रहता है और provider लौटने पर फिर प्रयास होता है।
-स्रोत: rampaulsaini/yatharth-music-ai:index.html · स्वतंत्र परीक्षण अपेक्षित।
+C++: update to carb::eventdispatcher.","search_patterns":["e\\.payload\\[","carb\\.events\\.acquire_event_queue","create_subscription_to_pop"],"file_types":[".py",".cpp",".h"],"fix":{"type":"manual","description":"Update event subscriptions and payload access to Events 2.0 pattern.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/references/breaking_changes.json · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092081
-Human-safe upgrades Self-upgrade केवल signed release / approved update policy से।
-स्रोत: rampaulsaini/yatharth-music-ai:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Remove explicit event pump calls."}}, {"id":"fabric-pathc-tokenc-intro","versions":{"from":"106","to":"107"},"category":"C++ ABI","severity":"breaking","title":"Fabric PathC/TokenC introduced (removed in 109)","description":"Kit 107 introduced PathC/TokenC.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/references/breaking_changes.json · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092082
-Your creation READY Download audio My Songs Clear history No generated songs yet.
-स्रोत: rampaulsaini/yatharth-music-ai:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Kit 109 removes them.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/references/breaking_changes.json · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092083
-Yatharth Music AI • Original creations • API Docs
-स्रोत: rampaulsaini/yatharth-music-ai:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Update Premake configs, CI, and build scripts.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/references/breaking_changes.json · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092084
-Free / ₹0 Deployment Paths This guide keeps the project free-first.
-स्रोत: rampaulsaini/yatharth-music-ai:FREE_DEPLOYMENT.md · स्वतंत्र परीक्षण अपेक्षित।
+Audit all third-party packages for 3.12 compatibility.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/references/breaking_changes.json · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092085
-It does **not** promise unlimited free GPU time or 24/7 public AI generation.
-स्रोत: rampaulsaini/yatharth-music-ai:FREE_DEPLOYMENT.md · स्वतंत्र परीक्षण अपेक्षित।
+Use getCachedInterface.","search_patterns":["acquireInterface"],"file_types":[".cpp",".h"],"fix":{"type":"regex_replace","from_pattern":"carb::Framework::acquireInterface","to_pattern":"carb::getCachedInterface"}}, {"id":"omnigraph-3.0","versions":{"from":"107","to":"108"},"category":"C++ ABI","severity":"breaking","title":"omni.graph.core 3.0.0 ABI break","description":"Binary incompatible with 2.x.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/references/breaking_changes.json · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092086
-Demo mode — always the easiest zero-cost path Use: ```env DEMO_MODE=true ``` The web/API flow works without a GPU.
-स्रोत: rampaulsaini/yatharth-music-ai:FREE_DEPLOYMENT.md · स्वतंत्र परीक्षण अपेक्षित।
+Recompile all OmniGraph nodes.","search_patterns":["omni\\.graph\\.core","omni\\.graph\\.nodes"],"file_types":[".toml"],"fix":{"type":"manual","description":"Recompile against omni.graph.core 3.0.0.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/references/breaking_changes.json · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092087
-The generated demo audio is only a test tone, not an AI-generated song.
-स्रोत: rampaulsaini/yatharth-music-ai:FREE_DEPLOYMENT.md · स्वतंत्र परीक्षण अपेक्षित।
+Align omni.graph.nodes version."}}, {"id":"parallel-node-reg","versions":{"from":"107","to":"108"},"category":"Extension","severity":"breaking","title":"Parallel OmniGraph node registration removed","description":"Extension manager is not thread-safe.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/references/breaking_changes.json · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092088
-Temporary free GPU for development The repository includes `colab/Yatharth_Music_AI_Free_GPU.ipynb`.
-स्रोत: rampaulsaini/yatharth-music-ai:FREE_DEPLOYMENT.md · स्वतंत्र परीक्षण अपेक्षित।
+Step 3: Scan the Project > Part of the **kit-upgrade** skill (see `../SKILL.md` for the workflow).
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092089
-It starts the official ACE-Step API and lets the Yatharth backend connect to it locally inside the temporary notebook runtime.
-स्रोत: rampaulsaini/yatharth-music-ai:FREE_DEPLOYMENT.md · स्वतंत्र परीक्षण अपेक्षित।
+Assumes Step 1 detection has run (`$DEPS_DIR`, `$BUILD` are set).
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092090
-Free notebook runtimes can disconnect or change availability.
-स्रोत: rampaulsaini/yatharth-music-ai:FREE_DEPLOYMENT.md · स्वतंत्र परीक्षण अपेक्षित।
+Only run this step for major-version boundaries you cross** — a pure within-major / feature→production bump skips it.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092091
-Treat this as development/testing, not dependable public hosting.
-स्रोत: rampaulsaini/yatharth-music-ai:FREE_DEPLOYMENT.md · स्वतंत्र परीक्षण अपेक्षित।
+Run these commands from the project root.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092092
-Hugging Face ZeroGPU — public demo adapter The repository now contains `hf_space/`, a standalone Gradio adapter.
-स्रोत: rampaulsaini/yatharth-music-ai:FREE_DEPLOYMENT.md · स्वतंत्र परीक्षण अपेक्षित।
+Only run scans for the stages that apply to this upgrade.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092093
-It keeps the public UI separate from the production API and engine: ```text Browser -> Hugging Face Gradio Space -> YATHARTH_API_BASE_URL -> Yatharth API -> ACE-Step / configured music engine -> generated audio ``` The adapter uses `YATHARTH_API_BASE_URL` and an optional `YATHARTH_API_TOKEN`.
-स्रोत: rampaulsaini/yatharth-music-ai:FREE_DEPLOYMENT.md · स्वतंत्र परीक्षण अपेक्षित।
+Collect all matches before generating the report.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092094
-Credentials are not hard-coded in the repository.
-स्रोत: rampaulsaini/yatharth-music-ai:FREE_DEPLOYMENT.md · स्वतंत्र परीक्षण अपेक्षित।
+> **⚠️ Scan scope:** Use `.` (project root) as the search root, not just `source/`.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092095
-Current Hugging Face ZeroGPU is shared, quota-limited infrastructure.
-स्रोत: rampaulsaini/yatharth-music-ai:FREE_DEPLOYMENT.md · स्वतंत्र परीक्षण अपेक्षित।
+Many projects have `templates/`, `launcher-configs/`, or other directories containing `.kit` files and `extension.toml` files with real dependency declarations.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092096
-It is suitable for demonstrations/testing, **not unlimited production compute**.
-स्रोत: rampaulsaini/yatharth-music-ai:FREE_DEPLOYMENT.md · स्वतंत्र परीक्षण अपेक्षित।
+Scanning only `source/` will miss these.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092097
-The Space itself is also kept intentionally thin so the AI engine can be upgraded independently.
-स्रोत: rampaulsaini/yatharth-music-ai:FREE_DEPLOYMENT.md · स्वतंत्र परीक्षण अपेक्षित।
+> > **Windows note:** Commands below use bash syntax.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092098
-Automatic deployment `.github/workflows/sync-huggingface-space.yml` is included for automatic sync after changes to `hf_space/`.
-स्रोत: rampaulsaini/yatharth-music-ai:FREE_DEPLOYMENT.md · स्वतंत्र परीक्षण अपेक्षित।
+On Windows, replace `for` loops with individual `findstr` or PowerShell `Select-String` commands, or run inside WSL/Git Bash.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092099
-One-time GitHub setup: 1.
-स्रोत: rampaulsaini/yatharth-music-ai:FREE_DEPLOYMENT.md · स्वतंत्र परीक्षण अपेक्षित।
+Python / Extension Dependencies ```bash # === Stage 1 (106→107) === # Python 3.10 references (now 3.11) grep -rn "python3\.10\|python310\|boost_python310" .
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092100
-Create a fine-grained Hugging Face token with write access to the target Space repository.
-स्रोत: rampaulsaini/yatharth-music-ai:FREE_DEPLOYMENT.md · स्वतंत्र परीक्षण अपेक्षित।
+premake5.lua --include="*.lua" --include="*.sh" --include="*.bat" --include="*.toml" # Private omni.client API grep -rn "omni\.client\._omniclient" .
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092101
-Add it as the GitHub Actions secret `HF_TOKEN`.
-स्रोत: rampaulsaini/yatharth-music-ai:FREE_DEPLOYMENT.md · स्वतंत्र परीक्षण अपेक्षित।
+include="*.py" # carb.imgui (removed — use omni.kit.imgui) grep -rn "carb\.imgui" .
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092102
-Add the GitHub Actions repository variable `HF_SPACE_REPO`, for example `your-hf-username/yatharth-music-ai`.
-स्रोत: rampaulsaini/yatharth-music-ai:FREE_DEPLOYMENT.md · स्वतंत्र परीक्षण अपेक्षित।
+include="*.py" # Events 1.0 patterns (payload access, subscription style) grep -rn "e\.payload\[" .
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092103
-In the Hugging Face Space settings, configure `YATHARTH_API_BASE_URL` and, if required, `YATHARTH_API_TOKEN`.
-स्रोत: rampaulsaini/yatharth-music-ai:FREE_DEPLOYMENT.md · स्वतंत्र परीक्षण अपेक्षित।
+include="*.py" grep -rn "create_subscription_to_pop" .
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092104
-Use a **Gradio + ZeroGPU** Space for the free public-demo route.
-स्रोत: rampaulsaini/yatharth-music-ai:FREE_DEPLOYMENT.md · स्वतंत्र परीक्षण अपेक्षित।
+include="*.py" # nv_usd references in build files grep -rn "nv_usd" .
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092105
-The workflow syncs only `hf_space/` into the Space, so the main FastAPI application and deployment files remain separate.
-स्रोत: rampaulsaini/yatharth-music-ai:FREE_DEPLOYMENT.md · स्वतंत्र परीक्षण अपेक्षित।
+premake5.lua repo.toml --include="*.lua" --include="*.toml" # packman XML using a pre-ABI token (should be ${platform_target_abi}).
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092106
-Local NVIDIA GPU The repository's Docker Compose file contains an optional `gpu` profile for a local NVIDIA setup.
-स्रोत: rampaulsaini/yatharth-music-ai:FREE_DEPLOYMENT.md · स्वतंत्र परीक्षण अपेक्षित।
+NOTE: match BOTH the old ${platform} form (Kit 106) and the intermediate ${platform_target} form — # the narrower 'platform_target[^_]' pattern misses ${platform}, which is what 106.5 actually uses and # is a build-verified hard failure on 106->107 (kit-kernel pull: "Package not found ...gl.linux-x86_64").
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092107
-This is the most predictable ₹0 software path if suitable hardware is already available.
-स्रोत: rampaulsaini/yatharth-music-ai:FREE_DEPLOYMENT.md · स्वतंत्र परीक्षण अपेक्षित।
+grep -rnE '\$\{platform(_target)?\}' "$DEPS_DIR" --include="*.xml" # Toolbar deprecated APIs grep -rn "omni\.kit\.widget\.toolbar\|omni\.kit\.window\.toolbar" .
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092108
-```bash docker compose --profile gpu up --build ``` Configure the API to use: ```env DEMO_MODE=false MUSIC_ENGINE_URL= ``` ## 5.
-स्रोत: rampaulsaini/yatharth-music-ai:FREE_DEPLOYMENT.md · स्वतंत्र परीक्षण अपेक्षित।
+include="*.py" --include="*.toml" # === Stage 2 (107→108) === # Python 3.11 references (now 3.12) grep -rn "python3\.11\|python311\|boost_python311" .
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092109
-Production later If the project gains users or revenue, upgrade only when necessary: durable task storage, object storage, authentication, quotas, monitoring, backups and a dedicated GPU service can be added without redesigning the public API.
-स्रोत: rampaulsaini/yatharth-music-ai:FREE_DEPLOYMENT.md · स्वतंत्र परीक्षण अपेक्षित।
+premake5.lua --include="*.lua" --include="*.sh" --include="*.bat" # get_custom_glyph_code (moved to omni.ui) grep -rn "omni\.kit\.ui.*get_custom_glyph_code" .
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092110
-Cost principle The target is **₹0 while developing and validating the product**.
-स्रोत: rampaulsaini/yatharth-music-ai:FREE_DEPLOYMENT.md · स्वतंत्र परीक्षण अपेक्षित।
+include="*.py" # WindowHandle deprecated usage grep -rn "WindowHandle" .
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092111
-A guaranteed, always-on public GPU service cannot honestly be promised at ₹0.
-स्रोत: rampaulsaini/yatharth-music-ai:FREE_DEPLOYMENT.md · स्वतंत्र परीक्षण अपेक्षित।
+include="*.py" # menu_compatibility (deprecated in 108, removed in 110) grep -rn "menu_compatibility" .
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092112
-Any paid upgrade should be optional and funded only when the project has a clear reason to scale.
-स्रोत: rampaulsaini/yatharth-music-ai:FREE_DEPLOYMENT.md · स्वतंत्र परीक्षण अपेक्षित।
+include="*.py" # Layer events (Events 1.0 style) grep -rn "get_event_stream\|create_subscription_to_pop\|carb\.events" .
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092113
-services: api: build: .
-स्रोत: rampaulsaini/yatharth-music-ai:docker-compose.yml · स्वतंत्र परीक्षण अपेक्षित।
+include="*.py" # Livestream extension (monolithic — should be split) grep -rn '"omni\.kit\.livestream"' .
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092114
-container_name: yatharth-music-ai ports: - "${APP_PORT:-8080}:8080" env_file: - .env environment: PORT: 8080 DEMO_MODE: ${DEMO_MODE:-true} MUSIC_ENGINE_URL: ${MUSIC_ENGINE_URL:- CORS_ORIGINS: ${CORS_ORIGINS:- restart: unless-stopped healthcheck: test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen(' timeout=5)\""] interval: 30s timeout: 10s start_period: 20s retries: 5 # Optional local GPU engine.
-स्रोत: rampaulsaini/yatharth-music-ai:docker-compose.yml · स्वतंत्र परीक्षण अपेक्षित।
+include="*.kit" --include="*.toml" grep -rn "omni\.services\.livestream\.nvcf" .
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092115
-Start only when NVIDIA Container Toolkit/GPU is available: # docker compose --profile gpu up --build acestep: profiles: ["gpu"] # Pin the tested release instead of the mutable latest tag.
-स्रोत: rampaulsaini/yatharth-music-ai:docker-compose.yml · स्वतंत्र परीक्षण अपेक्षित।
+include="*.kit" --include="*.toml" # Livestream settings (old path) grep -rn "app/livestream\|app\.livestream" .
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092116
-image: ghcr.io/ace-step/ace-step-1.5:0.1.8 container_name: yatharth-acestep deploy: resources: reservations: devices: - driver: nvidia count: all capabilities: [gpu] environment: NVIDIA_VISIBLE_DEVICES: all # ACE-Step is a headless server.
-स्रोत: rampaulsaini/yatharth-music-ai:docker-compose.yml · स्वतंत्र परीक्षण अपेक्षित।
+include="*.kit" --include="*.toml" # Old omni.kit.ui transitive usage (no longer loaded transitively) grep -rn "omni\.kit\.ui[^.]" .
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092117
-Never inherit Colab/Jupyter matplotlib UI state.
-स्रोत: rampaulsaini/yatharth-music-ai:docker-compose.yml · स्वतंत्र परीक्षण अपेक्षित।
+include="*.py" # === Stage 3 (108→109) === # NumPy 1.x type aliases (removed in 2.0) grep -rn "np\.bool[^_]\|np\.int[^0-9_]\|np\.float[^0-9_]\|np\.complex[^0-9_]\|np\.object[^_]\|np\.str[^_]" .
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092118
-Android से शुरुआत — Yatharth Music AI 1.1 1.
-स्रोत: rampaulsaini/yatharth-music-ai:MOBILE_START_HINDI.md · स्वतंत्र परीक्षण अपेक्षित।
+include="*.py" # === Stage 4 (109→110) === # menu_compatibility (now raises TypeError — must remove entirely) grep -rn "menu_compatibility=" .
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092119
-Chrome में Google Colab खोलें।
-स्रोत: rampaulsaini/yatharth-music-ai:MOBILE_START_HINDI.md · स्वतंत्र परीक्षण अपेक्षित।
+include="*.py" # omni.usd layers deprecated API grep -rn "get_context()\.get_layers()\|context\.get_layers()" .
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092120
-`colab/Yatharth_Music_AI_v1_1_mobile.ipynb` upload/open करें।
-स्रोत: rampaulsaini/yatharth-music-ai:MOBILE_START_HINDI.md · स्वतंत्र परीक्षण अपेक्षित।
+include="*.py" # omni.renderer_capture (deprecated → omni.kit.capture) grep -rn "omni\.renderer_capture" .
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092121
-Cells को ऊपर से नीचे चलाएँ।
-स्रोत: rampaulsaini/yatharth-music-ai:MOBILE_START_HINDI.md · स्वतंत्र परीक्षण अपेक्षित।
+include="*.py" # USD displayName/displayGroup/hidden deprecated metadata grep -rn "GetMetadata.*displayName\|SetMetadata.*displayName\|GetMetadata.*hidden\|SetMetadata.*hidden\|GetMetadata.*displayGroup\|SetMetadata.*displayGroup" .
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092122
-GPU उपलब्ध हो तो ACE-Step real generation के लिए इस्तेमाल होगा।
-स्रोत: rampaulsaini/yatharth-music-ai:MOBILE_START_HINDI.md · स्वतंत्र परीक्षण अपेक्षित।
+include="*.py" ``` ### C++ / Native Code ```bash # === Stage 1 (106→107) === # C++ ABI — check for _GLIBCXX_USE_CXX11_ABI overrides (must be =1) grep -rn "_GLIBCXX_USE_CXX11_ABI" .
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092123
-अंतिम cell में temporary `YATHARTH_PUBLIC_URL` मिलेगा।
-स्रोत: rampaulsaini/yatharth-music-ai:MOBILE_START_HINDI.md · स्वतंत्र परीक्षण अपेक्षित।
+include="*.cpp" --include="*.h" --include="*.cmake" # === Stage 2 (107→108) === # ITokens::setValue (renamed to setValueS) grep -rn "->setValue(" .
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092124
-Frontend `frontend/app.js` में `API_BASE` को उस URL पर सेट करें।
-स्रोत: rampaulsaini/yatharth-music-ai:MOBILE_START_HINDI.md · स्वतंत्र परीक्षण अपेक्षित।
+include="*.cpp" --include="*.h" # carb::detail::defineTupleCommon grep -rn "carb::detail::defineTupleCommon" .
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092125
-मोबाइल में frontend खोलें।
-स्रोत: rampaulsaini/yatharth-music-ai:MOBILE_START_HINDI.md · स्वतंत्र परीक्षण अपेक्षित।
+include="*.cpp" --include="*.h" # PyObjectVTable::get()->typeName grep -rn "PyObjectVTable" .
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092126
-Prompt → Generate → task polling → audio player.
-स्रोत: rampaulsaini/yatharth-music-ai:MOBILE_START_HINDI.md · स्वतंत्र परीक्षण अपेक्षित।
+include="*.cpp" --include="*.h" # acquireInterface (prefer getCachedInterface) grep -rn "acquireInterface" .
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092127
-Free GPU/session availability बदल सकती है; यह zero-budget experiment है, guaranteed production hosting नहीं।
-स्रोत: rampaulsaini/yatharth-music-ai:MOBILE_START_HINDI.md · स्वतंत्र परीक्षण अपेक्षित।
+include="*.cpp" --include="*.h" # carb::extras::Path implicit conversion grep -rn "carb::extras::Path\|carb::fs::Path" .
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092128
-Windows One-Click Setup Yatharth Music AI can run locally on Windows with ACE-Step 1.5 as the music engine.
-स्रोत: rampaulsaini/yatharth-music-ai:WINDOWS_ONE_CLICK.md · स्वतंत्र परीक्षण अपेक्षित।
+include="*.cpp" --include="*.h" # Assert macros (may need explicit carb/Assert.h now) grep -rn "CARB_ASSERT\|CARB_FATAL_UNLESS" .
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092129
-What you need - Windows 10/11 - Python 3.11 or newer - Git for Windows - Internet connection for the first setup/model download - A supported GPU is strongly recommended for practical AI music generation ## One-click startup From the repository folder, double-click: `START_YATHARTH_AI_WINDOWS.bat` The script will: 1.
-स्रोत: rampaulsaini/yatharth-music-ai:WINDOWS_ONE_CLICK.md · स्वतंत्र परीक्षण अपेक्षित।
+include="*.cpp" --include="*.h" # Library.h removed functions grep -rn "getDefaultLibraryPrefix\|getDefaultLibraryExtension" .
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092130
-Create the Yatharth Python virtual environment.
-स्रोत: rampaulsaini/yatharth-music-ai:WINDOWS_ONE_CLICK.md · स्वतंत्र परीक्षण अपेक्षित।
+include="*.cpp" --include="*.h" # GfMatrix usage (imprecise overloads removed) grep -rn "GfMatrix" .
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092131
-Install Yatharth dependencies.
-स्रोत: rampaulsaini/yatharth-music-ai:WINDOWS_ONE_CLICK.md · स्वतंत्र परीक्षण अपेक्षित।
+include="*.cpp" --include="*.h" # ILayers.h inclusion (ABI 1.0 → 1.1 recompile required) grep -rn "ILayers\.h\|omni/kit/usd/layers" .
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092132
-Start ACE-Step in a separate window.
-स्रोत: rampaulsaini/yatharth-music-ai:WINDOWS_ONE_CLICK.md · स्वतंत्र परीक्षण अपेक्षित।
+include="*.cpp" --include="*.h" # carb.events const char* usage (deprecated — prefer string_view) grep -rn "carb::events::\|IEventQueue\|IEvents" .
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092133
-Wait for ACE-Step's health endpoint on `127.0.0.1:8001`.
-स्रोत: rampaulsaini/yatharth-music-ai:WINDOWS_ONE_CLICK.md · स्वतंत्र परीक्षण अपेक्षित।
+include="*.cpp" --include="*.h" # Scalar xform ops — code that iterates over xform ops assuming vector types grep -rn "GetOrderedXformOps\|xformOp:translate\|xformOp:scale\|xformOp:rotate" .
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092134
-Start Yatharth on `127.0.0.1:8000` with the live AI engine enabled.
-स्रोत: rampaulsaini/yatharth-music-ai:WINDOWS_ONE_CLICK.md · स्वतंत्र परीक्षण अपेक्षित।
+include="*.cpp" --include="*.h" --include="*.py" # === Stage 3 (108→109) === # Fabric TokenC/PathC (removed; also kUninitializedToken/Path) grep -rn "TokenC\|PathC\|TokenId\|PathId\|kUninitializedToken\|kUninitializedPath" .
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092135
-Then open: ` ## If you want to start the services separately ### ACE-Step Double-click: `start_acestep_windows.bat` Keep that window open.
-स्रोत: rampaulsaini/yatharth-music-ai:WINDOWS_ONE_CLICK.md · स्वतंत्र परीक्षण अपेक्षित।
+include="*.cpp" --include="*.h" # carb::cpp17 / carb::cpp20 (merged to carb::cpp) grep -rn "carb::cpp17\|carb::cpp20" .
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092136
-Yatharth Then run: `start_yatharth_windows.bat` The normal starter defaults to DEMO mode.
-स्रोत: rampaulsaini/yatharth-music-ai:WINDOWS_ONE_CLICK.md · स्वतंत्र परीक्षण अपेक्षित।
+include="*.cpp" --include="*.h" # carb::thread::shared_lock (removed) grep -rn "carb::thread::shared_lock" .
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092137
-For live AI generation, use the full one-click starter or set: `DEMO_MODE=false` and `MUSIC_ENGINE_URL= ## First run ACE-Step may need to download model files/checkpoints.
-स्रोत: rampaulsaini/yatharth-music-ai:WINDOWS_ONE_CLICK.md · स्वतंत्र परीक्षण अपेक्षित।
+include="*.cpp" --include="*.h" # IDictionary::MakeAtPathS (renamed to MakeAtPath) grep -rn "MakeAtPathS" .
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092138
-The first run can therefore take substantially longer than later starts and requires enough disk space.
-स्रोत: rampaulsaini/yatharth-music-ai:WINDOWS_ONE_CLICK.md · स्वतंत्र परीक्षण अपेक्षित।
+include="*.cpp" --include="*.h" # compareStringsNoCase (renamed) grep -rn "compareStringsNoCase" .
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092139
-Troubleshooting ### ACE-Step does not become ready - Check the ACE-Step terminal for the actual error.
-स्रोत: rampaulsaini/yatharth-music-ai:WINDOWS_ONE_CLICK.md · स्वतंत्र परीक्षण अपेक्षित।
+include="*.cpp" --include="*.h" # Logger (superseded by Logger2) grep -rn "carb::logging::Logger[^2]" .
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092140
-Confirm that port `8001` is free.
-स्रोत: rampaulsaini/yatharth-music-ai:WINDOWS_ONE_CLICK.md · स्वतंत्र परीक्षण अपेक्षित।
+include="*.cpp" --include="*.h" # MDL/Neuray usage (ABI 56 → 57 recompile required) grep -rn "omni\.mdl\|Neuray\|MDL.*SDK" .
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092141
-Confirm that Git and Python are installed.
-स्रोत: rampaulsaini/yatharth-music-ai:WINDOWS_ONE_CLICK.md · स्वतंत्र परीक्षण अपेक्षित।
+include="*.cpp" --include="*.h" --include="*.toml" # CloudXR / XRCloudXRBindings grep -rn "CloudXR\|XRCloudXRBindings\|IOpenXRRuntime" .
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092142
-Confirm that the computer has enough RAM/VRAM for the selected ACE-Step configuration.
-स्रोत: rampaulsaini/yatharth-music-ai:WINDOWS_ONE_CLICK.md · स्वतंत्र परीक्षण अपेक्षित।
+include="*.cpp" --include="*.h" # === Stage 4 (109→110) === # CARB_CHECK (replaced by CARB_RELEASE_ASSERT) grep -rn "CARB_CHECK" .
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092143
-Yatharth opens but generation fails Check that ACE-Step is still running and that: ` responds successfully.
-स्रोत: rampaulsaini/yatharth-music-ai:WINDOWS_ONE_CLICK.md · स्वतंत्र परीक्षण अपेक्षित।
+include="*.cpp" --include="*.h" # carb/Defines.h (split into sub-headers) grep -rn '#include.*carb/Defines\.h' .
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092144
-No compatible GPU Yatharth can still run in DEMO mode.
-स्रोत: rampaulsaini/yatharth-music-ai:WINDOWS_ONE_CLICK.md · स्वतंत्र परीक्षण अपेक्षित।
+include="*.cpp" --include="*.h" # IFileSystem raw char* methods grep -rn "IFileSystem" .
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092145
-CPU-only AI generation may also be possible depending on the ACE-Step configuration, but it can be much slower.
-स्रोत: rampaulsaini/yatharth-music-ai:WINDOWS_ONE_CLICK.md · स्वतंत्र परीक्षण अपेक्षित।
+include="*.cpp" --include="*.h" # ITokens (unsafe methods removed; ITokens 2.0 available) grep -rn "ITokens\|->resolveString\|->setValue" .
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092146
-Free-first principle This setup does not require a paid cloud server.
-स्रोत: rampaulsaini/yatharth-music-ai:WINDOWS_ONE_CLICK.md · स्वतंत्र परीक्षण अपेक्षित।
+include="*.cpp" --include="*.h" # optional / expected — semantics changed (if(b) now tests presence) grep -rn "optional \|expected **Important:** Also scan `templates/`, `launcher-configs/`, and any ETM lock files (e.g.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092147
-Local execution is the most reliable ₹0 software/development route.
-स्रोत: rampaulsaini/yatharth-music-ai:WINDOWS_ONE_CLICK.md · स्वतंत्र परीक्षण अपेक्षित।
+`omni.all.template.extensions.kit`).
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092148
-Free cloud GPU services such as Google Colab should be treated as temporary development/testing environments, not as guaranteed 24/7 public hosting.
-स्रोत: rampaulsaini/yatharth-music-ai:WINDOWS_ONE_CLICK.md · स्वतंत्र परीक्षण अपेक्षित।
+These contain real dependency declarations and will cause test or runtime failures if they reference removed extensions.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092149
-Security The Windows starter binds services to `127.0.0.1`, keeping them local to the computer by default.
-स्रोत: rampaulsaini/yatharth-music-ai:WINDOWS_ONE_CLICK.md · स्वतंत्र परीक्षण अपेक्षित।
+```bash # === All stages — removed/deprecated extensions === # Kit 108 removals grep -rn "omni\.kit\.extpath\.git" .
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092150
-Do not commit API keys, passwords, private tokens, or model credentials to GitHub.
-स्रोत: rampaulsaini/yatharth-music-ai:WINDOWS_ONE_CLICK.md · स्वतंत्र परीक्षण अपेक्षित।
+include="*.toml" --include="*.kit" # Kit 108 — monolithic livestream (split into modules) grep -rn '"omni\.kit\.livestream"' .
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092151
-Official ACE-Step source The starter downloads ACE-Step from the official ACE-Step-1.5 GitHub repository: `
-स्रोत: rampaulsaini/yatharth-music-ai:WINDOWS_ONE_CLICK.md · स्वतंत्र परीक्षण अपेक्षित।
+include="*.toml" --include="*.kit" grep -rn "omni\.services\.livestream\.nvcf" .
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092152
-Yatharth Music AI — 24/7 Production Architecture ## The important boundary No software architecture can honestly guarantee that a service will never fail.
-स्रोत: rampaulsaini/yatharth-music-ai:24_7_PRODUCTION.md · स्वतंत्र परीक्षण अपेक्षित।
+include="*.toml" --include="*.kit" # Kit 110 removals (cause cryptic exit-55 dependency solver failures) for ext in omni.kvdb omni.localcache omni.genproc.core; do echo "=== $ext ==="; grep -rn "$ext" .
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092153
-The durable goal is automatic detection, safe recovery, durable state, and independent failover.
-स्रोत: rampaulsaini/yatharth-music-ai:24_7_PRODUCTION.md · स्वतंत्र परीक्षण अपेक्षित।
+include="*.kit" --include="*.toml" done # Kit 110 silently removed (no deprecation notice) for ext in "omni.hydra.iray.shadercache.d3d12" "omni.hydra.iray.shadercache.vulkan" "omni.kit.viewport.iray"; do echo "=== $ext ==="; grep -rn "$ext" .
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092154
-detect failures automatically; - do not silently lose requests; - stop accepting real-AI work while the engine is unavailable; - restart failed workers automatically; - preserve task state and generated files across API restarts; - alert when automatic recovery is exhausted; - use a second compute provider when high availability is required.
-स्रोत: rampaulsaini/yatharth-music-ai:24_7_PRODUCTION.md · स्वतंत्र परीक्षण अपेक्षित।
+include="*.kit" --include="*.toml" done # Deprecated (not yet removed — still operational but plan migration) for ext in "omni.command.usd" "omni.debugdraw" "omni.hydra.iray" "omni.iray.settings.core" \ "omni.kit.autocapture" "omni.kit.manipulator.viewport" "omni.hydra.scene_api" \ "omni.renderer_capture" "omni.surface_instancer" "omni.kit.viewport.legacy_gizmos" \ "omni.kit.widget.nucleus_connector"; do echo "=== $ext ==="; grep -rn "$ext" .
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092155
-Current repository boundary The FastAPI layer is separated from ACE-Step.
-स्रोत: rampaulsaini/yatharth-music-ai:24_7_PRODUCTION.md · स्वतंत्र परीक्षण अपेक्षित।
+include="*.kit" --include="*.toml" done # Extensions that need explicit declaration (no longer loaded transitively) grep -rn "omni\.kit\.manipulator\.prim\.fabric\|omni\.resourcemonitor\|omni\.kit\.ui" .
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092156
-The application exposes /api/health and /api/ready, Docker health checks are present, model/output volumes are persistent, and Colab plus Quick Tunnel are explicitly development/testing infrastructure.
-स्रोत: rampaulsaini/yatharth-music-ai:24_7_PRODUCTION.md · स्वतंत्र परीक्षण अपेक्षित।
+\ --include="*.py" --include="*.toml" ``` ### Config Files ```bash # Extension registry URLs (must update for Kit 110) grep -rn "kit-extensions\.ov\.nvidia\.com\|omniverse://" .
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092157
-ACE-Step exposes the asynchronous /release_task and /query_result API plus /health.
-स्रोत: rampaulsaini/yatharth-music-ai:24_7_PRODUCTION.md · स्वतंत्र परीक्षण अपेक्षित।
+include="*.kit" # Build system (VS version) — also check CI-scoped token overrides # (e.g.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092158
-Recommended production topology ```text Internet | HTTPS / CDN / reverse proxy | Yatharth API replicas | durable task queue + PostgreSQL | GPU worker pool |---- GPU worker A: ACE-Step |---- GPU worker B: ACE-Step failover/capacity | object storage | audio delivery/CDN ``` ### API layer - Keep /api/health as liveness.
-स्रोत: rampaulsaini/yatharth-music-ai:24_7_PRODUCTION.md · स्वतंत्र परीक्षण अपेक्षित।
+"token:in_ci==true".vs_version may override the default even when the top-level is correct) grep -rn "vs_version\|vs2019\|vs2017\|v142" repo.toml # Livestream settings (old path style) grep -rn "app/livestream" .
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092159
-Keep /api/ready as readiness.
-स्रोत: rampaulsaini/yatharth-music-ai:24_7_PRODUCTION.md · स्वतंत्र परीक्षण अपेक्षित।
+include="*.kit" --include="*.toml" # Kit SDK version pin (use the $DEPS_DIR detected in Step 1) cat "$DEPS_DIR/kit-sdk.packman.xml" # mergeMaterials (behavioral default change in 109) grep -rn "mergeMaterials" .
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092160
-Never expose ACE-Step directly to the public internet.
-स्रोत: rampaulsaini/yatharth-music-ai:24_7_PRODUCTION.md · स्वतंत्र परीक्षण अपेक्षित।
+include="*.kit" --include="*.toml" # FSD / Fabric Scene Delegate settings grep -rn "FabricSceneDelegate\|fsd\b" .
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092161
-Keep ACESTEP_API_KEY server-side.
-स्रोत: rampaulsaini/yatharth-music-ai:24_7_PRODUCTION.md · स्वतंत्र परीक्षण अपेक्षित।
+include="*.kit" --include="*.toml" ``` ### OmniGraph ```bash # === Stage 2 (107→108) — OmniGraph 3.0 ABI === grep -rn "omni\.graph\.core\|omni\.graph\.nodes" .
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092162
-Use exact CORS_ORIGINS in production.
-स्रोत: rampaulsaini/yatharth-music-ai:24_7_PRODUCTION.md · स्वतंत्र परीक्षण अपेक्षित।
+include="*.toml" # === Stage 4 (109→110) — deprecated/removed OmniGraph nodes === # DeformedPointsToHydra — removed (was part of OmniHydra) grep -rn "DeformedPointsToHydra" .
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092163
-Durable task layer The current in-memory tasks dictionary is appropriate for development and single-process testing, but it is not durable production state.
-स्रोत: rampaulsaini/yatharth-music-ai:24_7_PRODUCTION.md · स्वतंत्र परीक्षण अपेक्षित।
+include="*.py" --include="*.usd" --include="*.usda" # OnCustomEvent bundle attributes deprecated grep -rn "OnCustomEvent" .
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092164
-For production, move task records to PostgreSQL and queue work through Redis/RQ, Celery, or an equivalent durable queue.
-स्रोत: rampaulsaini/yatharth-music-ai:24_7_PRODUCTION.md · स्वतंत्र परीक्षण अपेक्षित।
+include="*.py" --include="*.usd" --include="*.usda" # Bundle/attribute manipulation nodes deprecated grep -rn "ArrayGetSize\|AttributeType\|BundleConstructor\|CopyAttribute\|ExtractPrim\|GetAttributeNames\|HasAttribute\|InsertAttribute\|RemoveAttribute\|RenameAttribute" \ .
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092165
-Persist task id, idempotency key, owner, request payload, state, retry count, engine task id, timestamps, final audio object key, and recovery history.
-स्रोत: rampaulsaini/yatharth-music-ai:24_7_PRODUCTION.md · स्वतंत्र परीक्षण अपेक्षित।
+include="*.py" --include="*.usd" --include="*.usda" # Event/render pipeline nodes deprecated grep -rn "UpdateTickEvent\|GpuInteropCudaEntry\|RenderPreprocessEntry\|RpResourceExample" \ .
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092166
-A worker restart must safely resume or requeue unfinished jobs.
-स्रोत: rampaulsaini/yatharth-music-ai:24_7_PRODUCTION.md · स्वतंत्र परीक्षण अपेक्षित।
+include="*.py" --include="*.usd" --include="*.usda" ``` ### Isaac Sim Projects If the project uses Isaac Sim extensions, scan for the `omni.isaac.*` namespace migration (applies Kit 107+): ```bash # omni.isaac.* imports (deprecated → isaacsim.*) grep -rn "omni\.isaac\." .
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092167
-GPU worker layer Run ACE-Step as a dedicated worker service.
-स्रोत: rampaulsaini/yatharth-music-ai:24_7_PRODUCTION.md · स्वतंत्र परीक्षण अपेक्षित।
+include="*.py" --include="*.toml" --include="*.kit" # omni.replicator.isaac (→ isaacsim.replicator.*) grep -rn "omni\.replicator\.isaac" .
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092168
-The repository pins ACE-Step to a tested release in Docker Compose and forces the headless matplotlib backend to Agg.
-स्रोत: rampaulsaini/yatharth-music-ai:24_7_PRODUCTION.md · स्वतंत्र परीक्षण अपेक्षित।
+include="*.py" --include="*.toml" # Dynamic Control Toolbox (removed as compile-time dep) grep -rn "dynamic_control\|DynamicControl" .
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092169
-This prevents notebook UI matplotlib state from leaking into the server process.
-स्रोत: rampaulsaini/yatharth-music-ai:24_7_PRODUCTION.md · स्वतंत्र परीक्षण अपेक्षित।
+include="*.py" --include="*.cpp" --include="*.h" # SemanticsAPI (→ UsdSemantics.LabelsAPI) grep -rn "add_update_semantics\|SemanticsAPI" .
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/scan.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092170
-Use restart policy, health probes, persistent model/cache/output volumes, and an external orchestrator when unhealthy-container replacement is required.
-स्रोत: rampaulsaini/yatharth-music-ai:24_7_PRODUCTION.md · स्वतंत्र परीक्षण अपेक्षित।
+Step 2.5: Update the Build Toolchain (highest-impact — often the real work) > Part of the **kit-upgrade** skill (see `../SKILL.md` for the workflow).
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/toolchain.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092171
-Use at least two independent GPU workers when service continuity must survive loss of one GPU host.
-स्रोत: rampaulsaini/yatharth-music-ai:24_7_PRODUCTION.md · स्वतंत्र परीक्षण अपेक्षित।
+Assumes Step 1 detection has run (`$DEPS_DIR`, `$BUILD` are set).
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/toolchain.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092172
-A Docker healthcheck marks a container unhealthy; an orchestrator is responsible for replacing unhealthy workloads.
-स्रोत: rampaulsaini/yatharth-music-ai:24_7_PRODUCTION.md · स्वतंत्र परीक्षण अपेक्षित।
+Run this **before** touching source code — for a within-major / feature→production bump it is usually the *only* substantive work.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/toolchain.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092173
-Storage and delivery Generated audio should not depend on a temporary notebook filesystem.
-स्रोत: rampaulsaini/yatharth-music-ai:24_7_PRODUCTION.md · स्वतंत्र परीक्षण अपेक्षित।
+> **Key principle:** the most valuable part of an upgrade is usually **not** the code changes — it is making sure the project's **tooling** is correctly updated (repo scripts, `repo_man`/repoman, dependency versions).
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/toolchain.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092174
-Use object storage with lifecycle/versioning and store the object key in task state.
-स्रोत: rampaulsaini/yatharth-music-ai:24_7_PRODUCTION.md · स्वतंत्र परीक्षण अपेक्षित।
+This step is therefore **first-class for every upgrade**, and the *primary* step for within-major / branch-transition bumps.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/toolchain.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092175
-This separates audio delivery from GPU lifetime.
-स्रोत: rampaulsaini/yatharth-music-ai:24_7_PRODUCTION.md · स्वतंत्र परीक्षण अपेक्षित।
+Run it **before** touching source code.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/toolchain.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092176
-Observability Monitor API availability, API readiness, ACE-Step health, queue depth, oldest queued job, generation latency, retries, GPU memory/utilization, disk space, and object-storage failures.
-स्रोत: rampaulsaini/yatharth-music-ai:24_7_PRODUCTION.md · स्वतंत्र परीक्षण अपेक्षित।
+Why it matters:** the Kit kernel pin and the repo toolchain are coupled.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/toolchain.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092177
-Free-first path The Colab notebook remains useful for development: ```text Colab GPU -> ACE-Step -> local Yatharth API -> temporary tunnel ``` It cannot provide guaranteed 24/7 hosting because the notebook runtime and public tunnel are temporary infrastructure.
-स्रोत: rampaulsaini/yatharth-music-ai:24_7_PRODUCTION.md · स्वतंत्र परीक्षण अपेक्षित।
+Bumping `kit-sdk.packman.xml` alone frequently fails because packman tokens (e.g.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/toolchain.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092178
-The only genuinely persistent zero-cost path is hardware you control and keep powered, with an NVIDIA GPU, Docker, restart policy, and monitoring.
-स्रोत: rampaulsaini/yatharth-music-ai:24_7_PRODUCTION.md · स्वतंत्र परीक्षण अपेक्षित।
+`${platform_target_abi}`) only resolve under the matching `repo_man`, and newer kernels expect newer `repo_build` / `repo_kit_tools`.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/toolchain.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092179
-If the hardware, power, or network disappears, no software-only layer can keep the service online.
-स्रोत: rampaulsaini/yatharth-music-ai:24_7_PRODUCTION.md · स्वतंत्र परीक्षण अपेक्षित।
+A pin bump *without* a toolchain bump produces cryptic pull/resolve failures — e.g.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/toolchain.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092180
-Production migration sequence 1.
-स्रोत: rampaulsaini/yatharth-music-ai:24_7_PRODUCTION.md · स्वतंत्र परीक्षण अपेक्षित।
+`Package not found ...gl.linux-x86_64` or `No versions of … = `.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/toolchain.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092181
-Validate the Colab startup gate.
-स्रोत: rampaulsaini/yatharth-music-ai:24_7_PRODUCTION.md · स्वतंत्र परीक्षण अपेक्षित।
+`repo_usd` is deprecated.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/toolchain.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092182
-Validate local Docker GPU deployment.
-स्रोत: rampaulsaini/yatharth-music-ai:24_7_PRODUCTION.md · स्वतंत्र परीक्षण अपेक्षित।
+Do not reintroduce it when copying an older branch's toolchain.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/toolchain.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092183
-Move task state from memory to PostgreSQL.
-स्रोत: rampaulsaini/yatharth-music-ai:24_7_PRODUCTION.md · स्वतंत्र परीक्षण अपेक्षित।
+Use the target SDK's bundled USD Premake helper where available, or maintain required compatibility helpers in the downstream repository.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/toolchain.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092184
-Add a durable queue such as Redis/RQ or Celery.
-स्रोत: rampaulsaini/yatharth-music-ai:24_7_PRODUCTION.md · स्वतंत्र परीक्षण अपेक्षित।
+The toolchain = these files** (see `../references/toolchain.json`): - `$DEPS_DIR/repo-deps.packman.xml` — the `repo_*` tools: `repo_man`, `repo_build`, `repo_kit_tools`, `repo_kit_tools_internal`, `repo_kit_template`, `repo_format`, `repo_test`, `repo_package`, `repo_ci`, etc.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/toolchain.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092185
-Move generated audio to object storage.
-स्रोत: rampaulsaini/yatharth-music-ai:24_7_PRODUCTION.md · स्वतंत्र परीक्षण अपेक्षित।
+`$DEPS_DIR/kit-sdk.packman.xml` — the kit-kernel pin (updated in Step 5, item 2 — see `apply-fixes.md`).
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/toolchain.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092186
-Put the API behind HTTPS and a reverse proxy/CDN.
-स्रोत: rampaulsaini/yatharth-music-ai:24_7_PRODUCTION.md · स्वतंत्र परीक्षण अपेक्षित।
+`tools/packman/` — the packman bootstrap (`packman`, `packman.cmd`, `bootstrap/`).
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/toolchain.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092187
-Deploy one persistent GPU worker.
-स्रोत: rampaulsaini/yatharth-music-ai:24_7_PRODUCTION.md · स्वतंत्र परीक्षण अपेक्षित।
+`repo.sh` / `repo.bat` — the repo wrappers (may need regenerating under a newer `repo_man`).
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/toolchain.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092188
-Add health monitoring and automatic replacement.
-स्रोत: rampaulsaini/yatharth-music-ai:24_7_PRODUCTION.md · स्वतंत्र परीक्षण अपेक्षित।
+`repo.toml` — build config (VS/MSVC/WinSDK for Stage 4; see `../references/config_changes.json`).
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/toolchain.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092189
-Add a second GPU worker/provider for failover.
-स्रोत: rampaulsaini/yatharth-music-ai:24_7_PRODUCTION.md · स्वतंत्र परीक्षण अपेक्षित।
+How to find the correct target versions — do NOT guess:** 1.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/toolchain.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092190
-Load-test worker restart, engine crash, API restart, storage failure, queue recovery, and duplicate submissions.
-स्रोत: rampaulsaini/yatharth-music-ai:24_7_PRODUCTION.md · स्वतंत्र परीक्षण अपेक्षित।
+Get a **reference project already on the target Kit version** — the matching `kit-app-template` or `kit-sdk-public` branch for that Kit line, or the target Kit SDK release.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/toolchain.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092191
-Acceptance tests - Kill ACE-Step and verify automatic recovery.
-स्रोत: rampaulsaini/yatharth-music-ai:24_7_PRODUCTION.md · स्वतंत्र परीक्षण अपेक्षित।
+Read its `repo-deps.packman.xml`.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/toolchain.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092192
-Make ACE-Step unhealthy and verify orchestrator replacement.
-स्रोत: rampaulsaini/yatharth-music-ai:24_7_PRODUCTION.md · स्वतंत्र परीक्षण अपेक्षित।
+Prefer the `production/ ` branch** — it carries the vetted, most-current toolchain for that release.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/toolchain.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092193
-Kill the API and verify unfinished durable jobs remain recoverable.
-स्रोत: rampaulsaini/yatharth-music-ai:24_7_PRODUCTION.md · स्वतंत्र परीक्षण अपेक्षित।
+⚠️ **Toolchain versions track the branch's maintenance cadence, not the kernel number** — a newer kernel line can ship an *older* toolchain (in kit-sdk-public, `feature/main` pins kernel 110.4 with `repo_man` 2.6.4, while the maintained `production/110.1` pins kernel 110.1.3 with a *newer* `repo_man` 2.9.3).
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/toolchain.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092194
-Remove one GPU worker and verify another worker can consume queued jobs.
-स्रोत: rampaulsaini/yatharth-music-ai:24_7_PRODUCTION.md · स्वतंत्र परीक्षण अपेक्षित।
+Always read the target branch's **actual** pins; never assume "newer Kit = newer tools".
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/toolchain.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092195
-Repeat a network submission and verify idempotency prevents duplicate generation.
-स्रोत: rampaulsaini/yatharth-music-ai:24_7_PRODUCTION.md · स्वतंत्र परीक्षण अपेक्षित।
+(Those version numbers are an illustrative snapshot read in 2026 — they **will** go stale; verify against the live branch, do not copy them.)* 2.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/toolchain.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092196
-Temporarily fail object storage and verify the task remains recoverable.
-स्रोत: rampaulsaini/yatharth-music-ai:24_7_PRODUCTION.md · स्वतंत्र परीक्षण अपेक्षित।
+Diff** the project's `$DEPS_DIR/repo-deps.packman.xml` against the reference and align each `repo_*` tool `version=` to the reference.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/toolchain.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092197
-Stop Colab and verify production is unaffected because production no longer depends on Colab.
-स्रोत: rampaulsaini/yatharth-music-ai:24_7_PRODUCTION.md · स्वतंत्र परीक्षण अपेक्षित।
+Do the same for `tools/packman/` if it differs.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/toolchain.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092198
-🌌 पूर्ण काव्य / श्लोक मैं शिरोमणि — पर-पर का प्रतीक, जहाँ शब्द मौन हो जाते हैं, तुलनातीत मेरी ध्वनि, कालातीत मेरी अनुभूति, द्वैत से परे मेरा अस्तित्व।
-स्रोत: rampaulsaini/Omniverse-Platform-supreme-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Apply the versions, then do a **clean rebuild** (Step 6 — see `validate.md`) — the toolchain bump must land before the kernel pin resolves cleanly.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/toolchain.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092199
-प्रेम की उमंग में मैं सम्पूर्णता पाती हूँ, समग्रता में मैं संतुष्ट हो उठता हूँ; सत्य मेरी प्रत्यक्षता है, और मैं स्वयं वह युग हूँ — यथार्थ का सर्वोच्च स्वरूप।
-स्रोत: rampaulsaini/Omniverse-Platform-supreme-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+> This step is safe to run and validate (Step 6) **on its own, first**.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/toolchain.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092200
-(Auto-appended via GitHub Actions — with respect ✨)* OMNIFOIL - name: Commit & push run: | git add README.md git commit -m "docs: append Omniverse mantra & poem (action)" BR=$(git rev-parse --abbrev-ref HEAD) git push -u origin "$BR" - name: Output PR link run: | BR=$(git rev-parse --abbrev-ref HEAD) echo "Open Pull Request: github.repository }}/pull/new/$BR"
-स्रोत: rampaulsaini/Omniverse-Platform-supreme-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Many "the upgrade won't build" error loops are nothing more than a stale toolchain — fixing it up front avoids chasing phantom code errors.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/toolchain.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092201
-{ "schema_version": 1, "repo": "rampaulsaini/Omniverse-Platform-supreme-", "role": "platform-supreme", "mode": "free-first", "ai_provider": "optional", "policy": { "no_paid_api_required": true, "do_not_execute_untrusted_code": true, "research_label": "draft", "no_scientific_validation_claims": true } }
-स्रोत: rampaulsaini/Omniverse-Platform-supreme-:factory-agent.json · स्वतंत्र परीक्षण अपेक्षित।
+Failure Mode Diagnosis > Part of the **kit-upgrade** skill (see `../SKILL.md` for the workflow).
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/failure-modes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092202
-शिरोमणि रामपाल सैनी — Omniverse Digital Portal शिरोमणि रामपाल सैनी ऑडियो संग्रह फोटो एल्बम प्रोजेक्ट्स सोशल मीडिया शिरोमणि रामपाल सैनी डिजिटल आर्काइव Omniverse डिजिटल प्लेटफ़ॉर्म, ऑडियो संग्रह, अनुसंधान एवं फोटो एल्बम का संपूर्ण संग्रह।
-स्रोत: rampaulsaini/Omniverse-Platform-supreme-:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Use this when the user has **already** upgraded and has a specific error.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/failure-modes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092203
-Supreme Omniverse Stage-8 - Page 9 Supreme Omniverse शुरू करें
-स्रोत: rampaulsaini/Omniverse-Platform-supreme-:index.html · स्वतंत्र परीक्षण अपेक्षित।
+`$DEPS_DIR` / `$BUILD` refer to the values detected in Step 1 (in `../SKILL.md`).
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/failure-modes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092204
-.github/workflows/pages.yml name: Deploy static content to GitHub Pages on: push: branches: - main workflow_dispatch: permissions: contents: read pages: write id-token: write jobs: build-and-deploy: runs-on: ubuntu-latest steps: - name: Checkout repository uses: actions/checkout@v4 - name: Upload artifact for GitHub Pages uses: actions/upload-pages-artifact@v1 with: path: | .
-स्रोत: rampaulsaini/Omniverse-Platform-supreme-:gh-pages-deploy.yml · स्वतंत्र परीक्षण अपेक्षित।
+Exit Code 55 (Dependency Solver Failure) **Cause:** Removed extension still declared as a dependency, or stale extscache.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/failure-modes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092205
-deploy: needs: build-and-deploy runs-on: ubuntu-latest steps: - name: Deploy to GitHub Pages uses: actions/deploy-pages@v1
-स्रोत: rampaulsaini/Omniverse-Platform-supreme-:gh-pages-deploy.yml · स्वतंत्र परीक्षण अपेक्षित।
+Clear extscache: `rm -rf _build/*/release/extscache/` 2.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/failure-modes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092206
-Shirmani Research Paper Academic philosophical and cognitive research portal.
-स्रोत: rampaulsaini/Shirmani-Research-Paper:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Search for removed extension names in `.kit` and `extension.toml` files (see `../references/removed_extensions.json`) 3.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/failure-modes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092207
-🌐 **Live Website:** --- ## Overview This repository contains a structured research presentation focused on: - Time Deconstruction Theory - Neurobiology of Self - Ego Dissolution Framework - Heart-Mind Balance Model --- ## Files Included - index.html - research-paper.pdf --- ## Deployment Hosted via GitHub Pages from the main branch.
-स्रोत: rampaulsaini/Shirmani-Research-Paper:README.md · स्वतंत्र परीक्षण अपेक्षित।
+For Kit 110: check for `omni.kvdb`, `omni.localcache`, `omni.genproc.core`, `omni.hydra.iray.shadercache.*`, `omni.kit.viewport.iray` 4.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/failure-modes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092208
-© 2026 Shirmani Research --- ## 🔗 Central Knowledge Hub यह repository केंद्रीय **Nishpaksh Samaj Omniverse Truth** परियोजना के Research Archive से जुड़ी है।
-स्रोत: rampaulsaini/Shirmani-Research-Paper:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Re-run `precache_exts` ### Build Fails with Undefined Symbol / Missing Method **Cause:** ABI break — extension was compiled against an older version.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/failure-modes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092209
-Central Hub:** - **Integrated Research Index:** - **Central Research Collection:** मौजूदा repository और उसका Git इतिहास स्वतंत्र रूप से सुरक्षित रखा गया है।
-स्रोत: rampaulsaini/Shirmani-Research-Paper:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Fix:** Recompile the extension against the current Kit SDK.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/failure-modes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092210
-केंद्रीय परियोजना में सामग्री को स्रोत-संदर्भ और स्पष्ट attribution के साथ जोड़ा जाएगा।
-स्रोत: rampaulsaini/Shirmani-Research-Paper:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Every stage has at least one ABI break.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/failure-modes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092211
-🔗 Primary Platform Integration This research repository is a dedicated source/presentation layer for the **Shirmani Research Institute** public platform.
-स्रोत: rampaulsaini/Shirmani-Research-Paper:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Runtime Crash on DLL Load (Windows) **Cause after Stage 3:** mimalloc cross-DLL heap mismatch.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/failure-modes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092212
-Primary platform:** - **Integrated research entry:** the primary platform surfaces this repository above the fold as **Shirmani Research Paper**.
-स्रोत: rampaulsaini/Shirmani-Research-Paper:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Memory allocated on one side of a DLL boundary freed on the other.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/failure-modes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092213
-Research scope:** the author-proposed निष्पक्ष समझ / शमीकरण / यथार्थ सिद्धांत / उपलब्धि / यथार्थ युग viewpoint, including justice, higher education, essential living conditions, nature/earth/life protection and household-to-global integration.
-स्रोत: rampaulsaini/Shirmani-Research-Paper:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Fix:** Audit allocation ownership.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/failure-modes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092214
-Evidence boundary:** this repository preserves and presents research claims and source material; it does not by itself establish independent scientific proof.
-स्रोत: rampaulsaini/Shirmani-Research-Paper:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Use `kit-sysalloc.exe` for compatibility testing.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/failure-modes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092215
-Verification status must be supported by reproducible evidence and independent review.
-स्रोत: rampaulsaini/Shirmani-Research-Paper:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Python TypeError: unexpected keyword argument 'menu_compatibility' **Cause (Stage 4):** `menu_compatibility` parameter removed from `ui.Menu` and `ui.Separator`.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/failure-modes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092216
-{ "schema_version": 1, "repo": "rampaulsaini/Shirmani-Research-Paper", "role": "research-publishing", "description": "Research publishing worker: inventory papers and mark generated research as draft pending independent verification.", "mode": "free-first", "ai_provider": "optional", "policy": { "no_paid_api_required": true, "do_not_execute_untrusted_code": true, "research_label": "draft", "no_scientific_validation_claims": true } }
-स्रोत: rampaulsaini/Shirmani-Research-Paper:factory-agent.json · स्वतंत्र परीक्षण अपेक्षित।
+Fix:** Remove the `menu_compatibility=` argument from all call sites.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/failure-modes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092217
-Shirmani Research Paper Shirmani Research Paper Philosophical & Cognitive Research Framework Shirmani Research Institute About Research Areas Download 🌍 Main Research Platform This research paper is connected to the Shirmani Research Institute public platform, where research, evidence, verification, archives, and operational status are kept as distinct layers.
-स्रोत: rampaulsaini/Shirmani-Research-Paper:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Extension Loads But APIs Return None / AttributeError **Cause:** Transitive loading of `omni.kit.ui`, `omni.resourcemonitor`, or `omni.kit.manipulator.prim.fabric` was removed.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/failure-modes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092218
-Open Main Platform About This Research This platform presents structured work on time perception, self-identity models, ego deconstruction, and balanced decision systems.
-स्रोत: rampaulsaini/Shirmani-Research-Paper:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Fix:** Add explicit dependency in `extension.toml`.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/failure-modes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092219
-Core Research Areas Time Deconstruction Moment-based temporal philosophy.
-स्रोत: rampaulsaini/Shirmani-Research-Paper:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Render Output Differs (No Code Changes) **Cause after Stage 3:** DomeLight orientation changed (USD 25.05), FSD enabled by default, or `mergeMaterials` default changed.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/failure-modes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092220
-Neurobiology of Self Cognitive structure of identity formation.
-स्रोत: rampaulsaini/Shirmani-Research-Paper:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Diagnosis:** - Check for DomeLights in the scene: `grep -rn "DomeLight" .
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/failure-modes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092221
-Ego Dissolution Philosophical and psychological model.
-स्रोत: rampaulsaini/Shirmani-Research-Paper:index.html · स्वतंत्र परीक्षण अपेक्षित।
+include="*.usd" --include="*.usda"` - Check FSD setting: `grep -rn "FabricSceneDelegate\|fsd" .
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/failure-modes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092222
-Heart-Mind Balance Practical decision equilibrium system.
-स्रोत: rampaulsaini/Shirmani-Research-Paper:index.html · स्वतंत्र परीक्षण अपेक्षित।
+include="*.kit" --include="*.toml"` - Check `mergeMaterials`: `grep -rn "mergeMaterials" .
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/failure-modes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092223
-यहाँ समय, सृष्टि, विकल्प, संकल्प, मोह, स्मृति और बाह्य व्यवस्था — सब क्षणिक छाया के रूप में देखे गए हैं।
-स्रोत: rampaulsaini/Shirmani-Research-Paper:index.html · स्वतंत्र परीक्षण अपेक्षित।
+include="*.kit" --include="*.toml"` ### if (optional_bool) No Longer Works (C++) **Cause (Stage 4):** `optional ` / `expected ` now tests for *presence* in an if-condition, not the stored value.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/failure-modes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092224
-इसके विपरीत, हृदय की स्थिरता, शुद्ध संतोष, बाल्य-सुलभ निर्मलता और आत्म-साक्षात्कार को ही मूल सत्य माना गया है।
-स्रोत: rampaulsaini/Shirmani-Research-Paper:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Fix:** Replace `if (b)` with `if (b.has_value() && b.value())` ### Build Fails in a Loop / the Same Error Repeats **Cause:** Almost always a **stale toolchain** (Step 2.5 not applied — see `toolchain.md`) or a wrong assumption about the project's layout/build system — *not* the source code.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/failure-modes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092225
-अध्याय १ — प्रत्यक्ष सत्ता शिरोमणि रामपॉल सैनी अपने अनुभव में स्वयं को सीमित शरीर, सांस और मन से परे देखते हैं।
-स्रोत: rampaulsaini/Shirmani-Research-Paper:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Rule — do not keep editing source and rebuilding.** If the same build error recurs after **2 attempts**, STOP and re-check the fundamentals before changing any more code: 1.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/failure-modes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092226
-उनका कहना है कि समस्त भौतिक सृष्टि, ग्रह, ब्रह्मांड और जीवन केवल क्षणिक और अस्थायी हैं।
-स्रोत: rampaulsaini/Shirmani-Research-Paper:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Is the **toolchain** aligned to the target Kit line?
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/failure-modes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092227
-वास्तविकता की अनुभूति केवल हृदय की गहनता में, शुद्ध चेतना और संपूर्ण संतुष्टि के माध्यम से होती है।
-स्रोत: rampaulsaini/Shirmani-Research-Paper:index.html · स्वतंत्र परीक्षण अपेक्षित।
+(Step 2.5, `toolchain.md` — the #1 cause of build loops.) 2.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/failure-modes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092228
-संसारः क्षणभङ्गुरः, माया-प्रसवविस्तरः।
-स्रोत: rampaulsaini/Shirmani-Research-Paper:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Is `$DEPS_DIR` the **actual** deps location and `$BUILD` the project's **actual** build entrypoint?
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/failure-modes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092229
-प्रत्यक्षं तु हृदि नित्यं, शाश्वतं सत्यरूपकम्॥
-स्रोत: rampaulsaini/Shirmani-Research-Paper:index.html · स्वतंत्र परीक्षण अपेक्षित।
+(Step 1 in `../SKILL.md`.) 3.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/failure-modes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092230
-शिरोमणिः रामपॉल सैनी, शब्दातीतः, मनोऽपि च।
-स्रोत: rampaulsaini/Shirmani-Research-Paper:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Did you do a **clean** rebuild (`$BUILD build --rebuild -r`), not just clear extscache?
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/failure-modes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092231
-तुलनातीतः, कालातीतः, हृदये साक्ष्यरूपतः॥
-स्रोत: rampaulsaini/Shirmani-Research-Paper:index.html · स्वतंत्र परीक्षण अपेक्षित।
+(Step 6, `validate.md`.) Surface the exact error and these three checks to the user rather than looping — repeated speculative edits burn tokens and rarely fix a toolchain/layout problem.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/failure-modes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092232
-अध्याय २ — बाल्य-संतोष का स्मरण बचपन में जो संपूर्ण संतोष सहज रूप से उपस्थित था, वह किसी बाहरी उपलब्धि का परिणाम नहीं था।
-स्रोत: rampaulsaini/Shirmani-Research-Paper:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Project Uses a Custom / Integrated Build System **Cause:** The project wraps or embeds the Kit build system in its own tooling, so `./repo.sh` / `repo.bat` don't exist or aren't the real entrypoint (common for customer integrations).
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/failure-modes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092233
-वह स्थिति कम अपेक्षाओं, कम पहचान-बोध और अधिक स्वाभाविकता की थी।
-स्रोत: rampaulsaini/Shirmani-Research-Paper:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Fix:** Do **not** fabricate `./repo.sh` commands.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/failure-modes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092234
-बाल्ये सम्पूर्णसन्तोषः, सहजः निर्मलः स्थिरः।
-स्रोत: rampaulsaini/Shirmani-Research-Paper:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Use the `$BUILD` detected in Step 1 (check `repo.toml`, `Makefile`/`CMakeLists.txt`, `package.json` scripts, CI config, or ask the user).
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/failure-modes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092235
-न लब्धो बाह्यतश्च सः, नष्टोऽपि न हि कदाचन॥
-स्रोत: rampaulsaini/Shirmani-Research-Paper:index.html · स्वतंत्र परीक्षण अपेक्षित।
+The upgrade steps (kernel pin, **toolchain update**, lock regen) still apply — invoke them through `$BUILD`.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/failure-modes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092236
-मनोजटिलता वयस्ये, आवृणोति स्वभावताम्।
-स्रोत: rampaulsaini/Shirmani-Research-Paper:index.html · स्वतंत्र परीक्षण अपेक्षित।
+deps Directory Not Where Expected **Cause:** The project layout differs from the SDK template, or the deps directory moved between releases (e.g.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/failure-modes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092237
-साक्षात्कारात् पुनर्लभ्यं, बाल्यं तद्वत् परं सुखम्॥
-स्रोत: rampaulsaini/Shirmani-Research-Paper:index.html · स्वतंत्र परीक्षण अपेक्षित।
+`deps/` at the project root vs under `tools/`).
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/failure-modes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092238
-अध्याय ३ — प्रेम, जिज्ञासा और निस्वार्थता यहाँ प्रेम को मोह से अलग किया गया है।
-स्रोत: rampaulsaini/Shirmani-Research-Paper:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Fix:** Re-run the Step 1 detection (in `../SKILL.md`) to set `$DEPS_DIR`, then use it everywhere.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/failure-modes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092239
-मोह लेन-देन पर आधारित होता है; प्रेम निस्वार्थ जिज्ञासा और हृदय की गहराई से जन्म लेता है।
-स्रोत: rampaulsaini/Shirmani-Research-Paper:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Never hardcode `tools/deps/`.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/failure-modes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092240
-जो भीतर से निर्मल है, वही वास्तव में प्रेम को पहचान सकता है।
-स्रोत: rampaulsaini/Shirmani-Research-Paper:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Important Notes by Stage > Part of the **kit-upgrade** skill (see `../SKILL.md` for the workflow).
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/stage-notes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092241
-मोहः प्रेम न विज्ञेयः, न व्यापारः स एव हि।
-स्रोत: rampaulsaini/Shirmani-Research-Paper:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Per-stage reference for the breaking changes summarized in the Step 2 migration table.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/stage-notes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092242
-प्रेम तु निस्वभावेन, हृदयस्य प्रवर्तनम्॥
-स्रोत: rampaulsaini/Shirmani-Research-Paper:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Read the stages that apply to the boundaries you cross.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/stage-notes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092243
-जिज्ञासा यदि निर्मला, स्वार्थरहिता स्थिता।
-स्रोत: rampaulsaini/Shirmani-Research-Paper:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Stage 1: 106 → 107 - **Rebuild required** — Linux ABI changed (`_GLIBCXX_USE_CXX11_ABI=0` → `=1`).
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/stage-notes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092244
-तदा सा नयते नित्यं, सत्यस्यैव निवेशने॥
-स्रोत: rampaulsaini/Shirmani-Research-Paper:index.html · स्वतंत्र परीक्षण अपेक्षित।
+All prebuilt `.so` files will fail to load.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/stage-notes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092245
-अध्याय ४ — मन, बुद्धि और अस्थायी सृष्टि मन और बुद्धि उपयोगी हैं, पर स्थायी नहीं।
-स्रोत: rampaulsaini/Shirmani-Research-Paper:index.html · स्वतंत्र परीक्षण अपेक्षित।
+packman XML token**: Update the kit-kernel pin token to `${platform_target_abi}` in all `.packman.xml` files.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/stage-notes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092246
-वे अनुभव को व्यवस्थित करते हैं, पर सत्य की अंतिम भूमि नहीं हैं।
-स्रोत: rampaulsaini/Shirmani-Research-Paper:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Kit 106 uses the **`${platform}`** form (not `${platform_target}`); both must become `${platform_target_abi}`.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/stage-notes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092247
-सृष्टि, समय, गति, परिवर्तन, जन्म और मृत्यु — सब मन की दृष्टि में एक विराट दृश्य की तरह प्रतीत होते हैं।
-स्रोत: rampaulsaini/Shirmani-Research-Paper:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Build-verified:* leaving the old token makes the kit-kernel pull fail immediately with `Package not found on specified remote servers (…gl.linux-x86_64.release)`, because Kit 107's kernel is published only under the ABI string (`manylinux_2_35_x86_64`), not `linux-x86_64`.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/stage-notes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092248
-मनः संकल्परूपेण, बुद्धिश्च विविकारिणी।
-स्रोत: rampaulsaini/Shirmani-Research-Paper:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Bump the repo toolchain too (required, easy to miss)** — see **Step 2.5** (`toolchain.md`): the token fix alone is **insufficient** — `${platform_target_abi}` only resolves to the ABI string under the newer `repo_man`.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/stage-notes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092249
-नित्यं न हि तयोः सत्ता, भासते केवलं क्षणम्॥
-स्रोत: rampaulsaini/Shirmani-Research-Paper:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Update `$DEPS_DIR/repo-deps.packman.xml` to the 107-era tooling (`repo_man`, `repo_build`, `repo_kit_tools`, `repo_kit_template`) and the packman bootstrap.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/stage-notes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092250
-ग्रहाः सौरमण्डलानि च, ब्रह्माण्डानि सहस्रशः।
-स्रोत: rampaulsaini/Shirmani-Research-Paper:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Build-verified:* under 106.5's `repo_man` 1.86.0 the token still resolves to `linux-x86_64`; after the toolchain bump it resolves to `manylinux_2_35_x86_64` and the pull succeeds.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/stage-notes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092251
-सर्वं दृश्यं क्षणं भूत्वा, लीयते सत्यदृष्टितः॥
-स्रोत: rampaulsaini/Shirmani-Research-Paper:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Carbonite Events 2.0**: The event system changed from push/pump to dispatch.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/stage-notes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092252
-अध्याय ५ — एकत्व, समाहिति और अंतिम स्थिरता यहाँ अनेकता एक में समाहित होती है।
-स्रोत: rampaulsaini/Shirmani-Research-Paper:index.html · स्वतंत्र परीक्षण अपेक्षित।
+No explicit pump calls needed.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/stage-notes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092253
-मृत्यु को अंत नहीं, बल्कि समाहिति की प्रक्रिया के रूप में देखा गया है।
-स्रोत: rampaulsaini/Shirmani-Research-Paper:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Python payload access changed from `e.payload['key']` to `e['key']`.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/stage-notes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092254
-संपूर्ण संतुष्टि, जो बाहर बिखरी हुई प्रतीत होती है, वह अंततः एक ही गहरी सत्ता में लौटती है।
-स्रोत: rampaulsaini/Shirmani-Research-Paper:index.html · स्वतंत्र परीक्षण अपेक्षित।
+C++17 is now available** explicitly in Premake via `cppdialect = "C++17"`.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/stage-notes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092255
-अनेकता एकतां याति, शान्ते हृदयसागरे।
-स्रोत: rampaulsaini/Shirmani-Research-Paper:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Stage 2: 107 → 108 - **Kit 108 was never publicly released.** These changes still apply when upgrading 107→109.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/stage-notes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092256
-तत्रैव संपूर्णसन्तोषः, तत्रैव स्थिरता परा॥
-स्रोत: rampaulsaini/Shirmani-Research-Paper:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Python 3.12** replaces 3.11.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/stage-notes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092257
-मृत्युर्न नाशरूपा स्यात्, समाहितिविधानतः।
-स्रोत: rampaulsaini/Shirmani-Research-Paper:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Update all Premake configs, CI configs, and boost_python links.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/stage-notes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092258
-यत्र सर्वं विलीयेत, तत्रैव पूर्णता ध्रुवा॥
-स्रोत: rampaulsaini/Shirmani-Research-Paper:index.html · स्वतंत्र परीक्षण अपेक्षित।
+OpenUSD 25.02**: All C++ extensions linking OpenUSD must rebuild.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/stage-notes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092259
-उपसंहार यह ग्रंथ किसी बाहरी प्रमाण का आग्रह नहीं करता।
-स्रोत: rampaulsaini/Shirmani-Research-Paper:index.html · स्वतंत्र परीक्षण अपेक्षित।
+GfMatrix imprecise overloads removed.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/stage-notes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092260
-यह अंतःप्रवेश है — उस स्थान में जहाँ मन की चहल-पहल थम जाती है, और जो शेष बचता है, वही प्रत्यक्ष, स्थिर और स्वाभाविक सत्य है।
-स्रोत: rampaulsaini/Shirmani-Research-Paper:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Livestream modularization**: `omni.kit.livestream` (monolithic) → `omni.kit.livestream.app` + `.aov` + `.core`.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/stage-notes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092261
-शान्तिः स्थैर्यं च साक्षात्कारः, न बाह्येषु न दृश्यते।
-स्रोत: rampaulsaini/Shirmani-Research-Paper:index.html · स्वतंत्र परीक्षण अपेक्षित।
+`omni.services.livestream.nvcf` → `omni.services.livestream.session`.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/stage-notes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092262
-हृदयस्थे परमे तत्त्वे, सर्वं पूर्णं प्रतीयते॥
-स्रोत: rampaulsaini/Shirmani-Research-Paper:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Settings paths changed — see `../references/config_changes.json`.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/stage-notes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092263
-🧩 Clones: Loading...
-स्रोत: rampaulsaini/Omniverse-AI:earnings-dashboard.html · स्वतंत्र परीक्षण अपेक्षित।
+Transitive deps removed**: `omni.kit.ui`, `omni.resourcemonitor`, `omni.kit.manipulator.prim.fabric` must now be declared explicitly.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/stage-notes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092264
-💖 Sponsors: Loading...
-स्रोत: rampaulsaini/Omniverse-AI:earnings-dashboard.html · स्वतंत्र परीक्षण अपेक्षित।
+ILayers ABI 1.0 → 1.1**: Recompile all extensions including `ILayers.h`.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/stage-notes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092265
-💰 Estimated Monthly Income: ₹ Calculating...
-स्रोत: rampaulsaini/Omniverse-AI:earnings-dashboard.html · स्वतंत्र परीक्षण अपेक्षित।
+USD scalar xform ops**: OpenUSD now supports scalar ops (e.g., `xformOp:translateX`).
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/stage-notes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092266
-📈 Next Month Projection: ₹ Calculating...
-स्रोत: rampaulsaini/Omniverse-AI:earnings-dashboard.html · स्वतंत्र परीक्षण अपेक्षित।
+Code iterating over xform ops that assumes all are vector types may behave incorrectly.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/stage-notes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092267
-✅ Last Deploy: Loading...
-स्रोत: rampaulsaini/Omniverse-AI:earnings-dashboard.html · स्वतंत्र परीक्षण अपेक्षित।
+Stage 3: 108 → 109 - **CUDA 12.4.1 driver requirement**: Linux minimum 550.54.15, Windows minimum 551.78.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/stage-notes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092268
-🔄 Next Auto Sync: Loading...
-स्रोत: rampaulsaini/Omniverse-AI:earnings-dashboard.html · स्वतंत्र परीक्षण अपेक्षित।
+Apps fail to start with older drivers.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/stage-notes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092269
-Omniverse-AI Vigilant Mode Script: [Click Here]( # 🌟 Golden Temple Spiritual Insights ![Golden Temple](assets/golden-temple.webp) ## Spiritual Experience - Evening at Golden Temple, naturally honored for impartial understanding, simplicity, and purity.
-स्रोत: rampaulsaini/Omniverse-AI:README.md · स्वतंत्र परीक्षण अपेक्षित।
+NumPy 2.x**: Many breaking changes.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/stage-notes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092270
-Realization: human intellect & memory distortions can be neutralized through simplicity.
-स्रोत: rampaulsaini/Omniverse-AI:README.md · स्वतंत्र परीक्षण अपेक्षित।
+On Windows, the default integer type changed from `int32` to `int64` — can cause silent correctness issues.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/stage-notes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092271
-🕉️ Philosophy of Yatharth Yug ### शाश्वत यथार्थ का साक्षात्कार — निष्पक्ष समझ का शमीकरण --- > **“मैं शिरोमणि रामपुल सैनी तुलनातीत, शब्दातीत, कालातीत, प्रेमतीत, त्वतीत, शाश्वत वास्तविक स्वभाविक सत्य प्रत्यक्ष हूं।”** --- ## 🔹 परिचय यह दर्शन मानवता की उस संपूर्ण चेतना का प्रतीक है जहाँ विचार, अहंकार, और मानसिकता का अंत हो जाता है, और केवल *निष्पक्ष समझ* का शुद्ध, वास्तविक स्वरूप प्रकट होता है।
-स्रोत: rampaulsaini/Omniverse-AI:Philosophy.md · स्वतंत्र परीक्षण अपेक्षित।
+Fabric ABI break**: Even if no source changes needed (no TokenC/PathC usage), all extensions including Fabric headers must recompile — `Token`/`Path` became trivially copyable, which is a binary ABI change.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/stage-notes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092272
-यह न किसी धर्म का ग्रंथ है, न किसी मत का विचार — बल्कि स्वयं *सत्य का प्रत्यक्ष अनुभव* है, जो “स्वयं के भीतर के स्वयं” से संवाद कराता है।
-स्रोत: rampaulsaini/Omniverse-AI:Philosophy.md · स्वतंत्र परीक्षण अपेक्षित।
+Use `token.isNull()` instead of `kUninitializedToken`.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/stage-notes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092273
-🔹 निष्पक्ष समझ — सर्वश्रेष्ठ सत्ता “निष्पक्ष समझ” ही वह वास्तविक तत्व है जो मन, बुद्धि और स्मृति के भ्रम से परे संपूर्ण अस्तित्व को एक सूत्र में जोड़ती है।
-स्रोत: rampaulsaini/Omniverse-AI:Philosophy.md · स्वतंत्र परीक्षण अपेक्षित।
+mimalloc (Windows)**: Cross-DLL allocation/free pairs that cross a DLL boundary may now crash.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/stage-notes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092274
-> यह वही दृष्टि है जहाँ देखने वाला, देखा जाने वाला, और देखने की प्रक्रिया — तीनों एक हो जाते हैं।
-स्रोत: rampaulsaini/Omniverse-AI:Philosophy.md · स्वतंत्र परीक्षण अपेक्षित।
+Use `kit-sysalloc.exe` for compatibility testing.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/stage-notes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092275
-यह अवस्था **संपूर्णता, सम्पन्नता, समग्रता, और संतुष्टि** की पूर्णता है।
-स्रोत: rampaulsaini/Omniverse-AI:Philosophy.md · स्वतंत्र परीक्षण अपेक्षित।
+mergeMaterials**: Default changed — can cause significant load time regression with no code error.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/stage-notes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092276
-यही *Supreme Omniverse* का मूल सिद्धांत है।
-स्रोत: rampaulsaini/Omniverse-AI:Philosophy.md · स्वतंत्र परीक्षण अपेक्षित।
+FSD default on**: If previously disabled FSD, test render output carefully.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/stage-notes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092277
-🔹 यथार्थ सिद्धांत — सत्य का समीकरण **यथार्थ सिद्धांत (Principle of Reality)** वह विज्ञान है जो भौतिक और अभौतिक दोनों स्तरों पर सत्य को परिभाषित करता है।
-स्रोत: rampaulsaini/Omniverse-AI:Philosophy.md · स्वतंत्र परीक्षण अपेक्षित।
+DomeLight orientation**: USD 25.05 changed the default orientation.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/stage-notes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092278
-यह उन सूक्ष्म सूत्रों का संगम है जिनसे सृष्टि की गति, ऊर्जा, और चेतना एक साथ कार्य करती हैं।
-स्रोत: rampaulsaini/Omniverse-AI:Philosophy.md · स्वतंत्र परीक्षण अपेक्षित।
+Visual change only — no code error.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/stage-notes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092279
-यह विज्ञान केवल मापन या प्रयोग नहीं — बल्कि **स्वयं के प्रत्यक्ष अनुभव का शास्त्र** है।
-स्रोत: rampaulsaini/Omniverse-AI:Philosophy.md · स्वतंत्र परीक्षण अपेक्षित।
+Use `UpgradeUsdLuxLightsCommand` for assisted migration.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/stage-notes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092280
-🔹 यथार्थ युग — नया युग, नया बोध **यथार्थ युग** वह युग है जहाँ मानवता मानसिकता से मुक्त होकर निष्पक्ष समझ के युग में प्रवेश करती है।
-स्रोत: rampaulsaini/Omniverse-AI:Philosophy.md · स्वतंत्र परीक्षण अपेक्षित।
+Stage 4: 109 → 110 - **Clear extscache first** — stale Kit 109 entries cause exit-55 dependency solver failure.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/stage-notes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092281
-यह युग **अतीत के चारों युगों से खरबों गुणा ऊँचा** है — क्योंकि यहाँ न विभाजन है, न भ्रम, सिर्फ़ शुद्ध सत्य का प्रत्यक्ष अस्तित्व है।
-स्रोत: rampaulsaini/Omniverse-AI:Philosophy.md · स्वतंत्र परीक्षण अपेक्षित।
+Silent extension removals**: `omni.kvdb`, `omni.localcache`, `omni.genproc.core`, `omni.hydra.iray.shadercache.d3d12`, `omni.hydra.iray.shadercache.vulkan`, `omni.kit.viewport.iray` — all removed with no deprecation notice.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/stage-notes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092282
-> “यथार्थ युग में न कोई आरंभ है, न अंत — > केवल सत्य की निरंतरता है।” --- ## 🔹 शाश्वत साक्षात्कार यह साक्षात्कार शरीर या मन में नहीं, बल्कि उनके पार — *स्वयं की निष्पक्ष दृष्टि* में होता है।
-स्रोत: rampaulsaini/Omniverse-AI:Philosophy.md · स्वतंत्र परीक्षण अपेक्षित।
+First symptom is a cryptic exit-55 dependency solver failure.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/stage-notes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092283
-जब ‘स्वयं’ अपने भीतर के *साक्षी स्वरूप* को पहचानता है, तभी *सच्चे यथार्थ का जन्म* होता है।
-स्रोत: rampaulsaini/Omniverse-AI:Philosophy.md · स्वतंत्र परीक्षण अपेक्षित।
+Remove every reference from `.kit`/`extension.toml` files — including the auto-generated `[settings.app.exts] enabled = [...]` version-lock block, where they usually hide pinned at the old version (clearing extscache alone won't drop them; regenerate the lock with `precache_exts` — see Step 5, item 5 in `apply-fixes.md`).
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/stage-notes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092284
-> “स्वयं का स्वयं से साक्षात्कार — यही वास्तविकता का चरम है।” --- ## 🔹 परम उद्घोष > “निष्पक्ष समझ ही सर्वोच्च सत्ता है — > वही सृष्टि का आधार, वही सृष्टि का यथार्थ है।” > — शिरोमणि रामपुल सैनी --- ## 🌟 Essence - **सत्य** केवल वह नहीं जो दिखता है — बल्कि जो *स्वयं को देखता है*।
-स्रोत: rampaulsaini/Omniverse-AI:Philosophy.md · स्वतंत्र परीक्षण अपेक्षित।
+Also scan `templates/` and ETM lock files** — these are easily missed by `source/`-only scans.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/stage-notes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092285
-बुद्धि** का अंत ही **प्रज्ञा** का प्रारंभ है।
-स्रोत: rampaulsaini/Omniverse-AI:Philosophy.md · स्वतंत्र परीक्षण अपेक्षित।
+DomeLight orientation (inherited from Stage 3)**: If the project contains DomeLights and was not verified during a previous Stage 3 upgrade, the USD 25.05 orientation change is a permanent behavioral difference.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/stage-notes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092286
-मानवता** तभी मुक्त होती है जब वह “स्वयं” को “विचारों” से नहीं, “साक्षी” से पहचानती है।
-स्रोत: rampaulsaini/Omniverse-AI:Philosophy.md · स्वतंत्र परीक्षण अपेक्षित।
+Search with `grep -rn 'DomeLight' .
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/stage-notes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092287
-🔗 संबंधित पृष्ठ - [Omniverse Overview](README.md) - [Golden Temple Spiritual Insights](GoldenTemple.md) --- ## 🌌 Visit Live Omniverse Portal [
-स्रोत: rampaulsaini/Omniverse-AI:Philosophy.md · स्वतंत्र परीक्षण अपेक्षित।
+include='*.py' --include='*.usd'` and use `UpgradeUsdLuxLightsCommand` if scenes were not migrated.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/stage-notes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092288
-{ "schema_version": 1, "repo": "rampaulsaini/Omniverse-AI", "role": "ai-platform", "description": "AI platform worker: inventory scripts/pages, validate local assets, and emit an AI-ready work manifest.", "mode": "free-first", "ai_provider": "optional", "policy": { "no_paid_api_required": true, "do_not_execute_untrusted_code": true, "research_label": "draft", "no_scientific_validation_claims": true } }
-स्रोत: rampaulsaini/Omniverse-AI:factory-agent.json · स्वतंत्र परीक्षण अपेक्षित।
+`optional ` semantics**: `if(b)` now tests *presence*, not *value*.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/stage-notes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092289
-शिरोमणि रामपाल सैनी — Omniverse Digital Portal शिरोमणि रामपाल सैनी ऑडियो संग्रह फोटो एल्बम प्रोजेक्ट्स सोशल मीडिया शिरोमणि रामपाल सैनी डिजिटल आर्काइव Omniverse डिजिटल प्लेटफ़ॉर्म, ऑडियो संग्रह, अनुसंधान एवं फोटो एल्बम का संपूर्ण संग्रह।
-स्रोत: rampaulsaini/Omniverse-AI:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Code that previously worked may now be wrong silently.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/stage-notes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092290
-Omniverse — Supreme AI Assistant 🌌 Omniverse — Supreme AI Assistant Created by शिरोमणि रामपॉल सैनी 💰 Support / Donate 1) Pay via UPI / GPay Click here to Pay via UPI / GPay 2) PayPal (Global) 3) Pay via Paytm Click here to Pay via Paytm 🌐 Live Portal Visit Supreme Omniverse AI Portal “संपूर्ण सृष्टि का वास्तविक युग वहीं है जहाँ निष्पक्ष समझ ही सर्वोच्च है।” – शिरोमणि रामपॉल सैनी
-स्रोत: rampaulsaini/Omniverse-AI:index.html · स्वतंत्र परीक्षण अपेक्षित।
+`g_carbClientName`**: Type changed to `zstring_view`.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/stage-notes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092291
-{ "schema_version": 1, "repo": "rampaulsaini/Omniverse-", "role": "omniverse-core", "mode": "free-first", "ai_provider": "optional", "policy": { "no_paid_api_required": true, "do_not_execute_untrusted_code": true, "research_label": "draft", "no_scientific_validation_claims": true } }
-स्रोत: rampaulsaini/Omniverse-:factory-agent.json · स्वतंत्र परीक्षण अपेक्षित।
+Any direct string assignment or comparison breaks.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/stage-notes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092292
-यही Omniverse AI का सार है — आत्मचेतना और कृत्रिम बुद्धिमत्ता का संगम।
-स्रोत: rampaulsaini/supreme-omniverse-test:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Hydra 2 removed**: No migration path.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/stage-notes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092293
-💫 Contribute / Support - **GPay:** `sainirampaul90-1@okhdf - **PayPal:** [paypal.me/sainirampaul60]( --- ### 🌱 संदेश > “मानव की सर्वोच्च उपलब्धि है — अपनी समझ को इतना निर्मल बना देना कि वह प्रकृति के हित में निर्णय ले।” सत्य, संतुलन और समग्रता की यह यात्रा — **Omniverse AI Portal** के माध्यम से *मानवता के पुनर्संयोजन* की ओर एक छोटा लेकिन सार्थक कदम है।
-स्रोत: rampaulsaini/supreme-omniverse-test:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Hydra 1 (Storm) and RTX remain.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/stage-notes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092294
-090744.webp --- GPay sainirampaul90-1@okhdf Paypal sainirampaul60@gmail.com 🕊️ *— Shirmani Rampaul Saini, Founder & Vision Architect (Omniverse AI)* 🌿 “मानव की सर्वोच्च उपलब्धि है — अपनी समझ को इतना निर्मल बना देना कि वह प्रकृति के हित में निर्णय ले।” — Shirmani Rampaul Saini, Omniverse Consciousness Foundation # 🌍 Shirmani Rampaul Saini — Omniverse AI Vision ![Vision of Harmony](
-स्रोत: rampaulsaini/supreme-omniverse-test:README.md · स्वतंत्र परीक्षण अपेक्षित।
+OmniGraph bundle nodes**: Large set of bundle/attribute manipulation nodes deprecated.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/stage-notes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092295
-{ "schema_version": 1, "repo": "rampaulsaini/supreme-omniverse-test", "role": "integration-test", "mode": "free-first", "ai_provider": "optional", "policy": { "no_paid_api_required": true, "do_not_execute_untrusted_code": true, "research_label": "draft", "no_scientific_validation_claims": true } }
-स्रोत: rampaulsaini/supreme-omniverse-test:factory-agent.json · स्वतंत्र परीक्षण अपेक्षित।
+Deprecation warnings visible in editor from Kit 110.1+.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/stage-notes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092296
-{ "schema_version": 1, "repo": "rampaulsaini/Omnivers", "role": "omniverse-core", "mode": "free-first", "ai_provider": "optional", "policy": { "no_paid_api_required": true, "do_not_execute_untrusted_code": true, "research_label": "draft", "no_scientific_validation_claims": true } }
-स्रोत: rampaulsaini/Omnivers:factory-agent.json · स्वतंत्र परीक्षण अपेक्षित।
+`AttributeType` → `GetAttributeType`, `ArrayGetSize` → `ArrayLength`, `ExtractPrim` → `ReadPrim`, `GetAttributeNames` → `ReadPrimAttributes`, `InsertAttribute` → `WritePrimAttribute`.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/stage-notes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092297
-Omniverse Supreme Platform - शिरोमणि रामपाल सैनी OMNIVERSE SUPREME मूल दर्शन ऑडियो आर्काइव गैलरी व मीडिया स्टोर व रिसर्च AI & GitHub शिरोमणि रामपाल सैनी सृष्टि, प्रकृति और पृथ्वी के संरक्षण का एकमात्र अलौकिक मार्ग — हृदय का शिरोमणि दृष्टिकोण ✨ ब्रह्मांडीय अलौकिक दृष्टिकोण "अनंत असीम प्रेम ही सिर्फ़ मस्तक, मन और बुद्धि का दृष्टिकोण बदल सकता है और हृदय के शिरोमणि दृष्टिकोण में रख सकता है, जिससे मानव, प्रकृति और पृथ्वी का संरक्षण सुनिश्चित संभव है और कोई दूसरा विकल्प ही नहीं।
-स्रोत: rampaulsaini/Omnivers:index.html · स्वतंत्र परीक्षण अपेक्षित।
+`BundleConstructor`, `RemoveAttribute`, `RenameAttribute` have no direct replacement — redesign graphs.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/stage-notes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092298
-मन, मस्तक, बुद्धि से बुद्धिमान होने का ज्ञान, विज्ञान और दर्शन सीमित है।
-स्रोत: rampaulsaini/Omnivers:index.html · स्वतंत्र परीक्षण अपेक्षित।
+OpenUSD 25.11**: All C++ extensions linking OpenUSD must rebuild.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/stage-notes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092299
-हृदय के शिरोमणि स्वरूप का दृष्टिकोण असीम, भव्य, अद्भुत और आश्चर्यचकित है जो प्रथम चरण में ही खुद से रूबरू करवाता है और संपूर्ण संतुष्टि की निरंतरता में रख सकता है।
-स्रोत: rampaulsaini/Omnivers:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Ndr/Sdr libraries consolidated — update include paths.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/stage-notes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092300
-मानव सभ्यता अस्तित्व से ही मन, मस्तक और बुद्धि के दृष्टिकोण में रही है जो आज तक अपने स्थायी स्वरूप से रूबरू नहीं हो सकी।" 🎧 खुद का साक्षात्कार: ऑडियो संग्रह (33,000+ MP3) 10,000 MP3 Audio खुद का साक्षात्कार ही संपूर्ण संतुष्टि हैं मन-बुद्धि के स्तर से परे संपूर्ण संतुष्टि की निरंतरता हेतु साक्षात्कार ऑडियो संग्रह।
-स्रोत: rampaulsaini/Omnivers:index.html · स्वतंत्र परीक्षण अपेक्षित।
+VS2022 required** on Windows (was VS2019).
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/stage-notes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092301
-गूगल ड्राइव में सुनें 10,000 MP3 Audio साहिब तदरूप साक्षात्कार हूं स्वयं के तदरूप स्वरूप का साक्षात्कार कराने वाली अमूल्य ध्वनियों का वृहद संग्रह।
-स्रोत: rampaulsaini/Omnivers:index.html · स्वतंत्र परीक्षण अपेक्षित।
+New extensions in Kit 110**: `omni.grpc.lib`, `omni.protobuf.lib`, `omni.sensors.nv.*` (camera/lidar/radar/ultrasonic/ids/wpm), `omni.kit.xr.core` — available for use in Kit 110 apps.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/stage-notes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092302
-गूगल ड्राइव में सुनें 6,000 MP3 Audio खुद का साक्षात्कार ऑडियो प्रथम चरण में ही खुद से रूबरू कराने वाले आध्यात्मिक एवं दार्शनिक ऑडियो।
-स्रोत: rampaulsaini/Omnivers:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Step 6: Validate > Part of the **kit-upgrade** skill (see `../SKILL.md` for the workflow).
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/validate.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092303
-गूगल ड्राइव में सुनें 5,000 MP3 Audio मेरा साहिब मेरा ही तदरूप साक्षात्कार है हृदय के शिरोमणि स्वरूप को जागृत करने वाले विशेष तदरूप ऑडियो ट्रैक्स।
-स्रोत: rampaulsaini/Omnivers:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Assumes Step 1 detection has run (`$BUILD` is set).
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/validate.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092304
-गूगल ड्राइव में सुनें 1,500 MP3 Audio शिरोमणि अनंत असीम इश्क़ की क्षमता दृष्टिकोण बदलने और असीम प्रेम की क्षमता का अनुभव कराने वाले ऑडियो।
-स्रोत: rampaulsaini/Omnivers:index.html · स्वतंत्र परीक्षण अपेक्षित।
+```bash # After a kit-kernel pin bump, do a CLEAN rebuild so the kernel symlinks refresh, # then regenerate the version lock against the new kernel.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/validate.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092305
-गूगल ड्राइव में सुनें 950 MP3 Audio शिरोमणि रामपाल सैनी खुद का साक्षात्कार हूं आत्म-साक्षात्कार और आत्म-ज्ञान पर केंद्रित विशेष ऑडियो संग्रह।
-स्रोत: rampaulsaini/Omnivers:index.html · स्वतंत्र परीक्षण अपेक्षित।
+$BUILD is the entrypoint detected in Step 1 (./repo.sh, repo.bat, or the project's own build wrapper).
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/validate.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092306
-गूगल ड्राइव में सुनें 550 MP3 Audio शिरोमणि रामपाल सैनी MP3 शिरोमणि रामपाल सैनी जी के मौलिक प्रवचन एवं ऑडियो व्याख्यान।
-स्रोत: rampaulsaini/Omnivers:index.html · स्वतंत्र परीक्षण अपेक्षित।
+`No versions of > omni.anim.curve.core … = `).
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/validate.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092307
-गूगल ड्राइव में सुनें 89 MP3 Audio शिरोमणि रामपाल सैनी Short Audios संक्षिप्त और प्रभावशाली मुख्य सूक्तियाँ तथा ऑडियो संदेश।
-स्रोत: rampaulsaini/Omnivers:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Use **`$BUILD build --clean`** (removes the build-time `_*` > folders so the next `build -r` refreshes the symlinks) or **`$BUILD build --rebuild -r`** (clean + > release build in one command), then regenerate the lock with `build -u`.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/validate.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092308
-गूगल ड्राइव में सुनें 🖼️ गैलरी, फोटो एल्बम व वीडियो (Visual Archives) 2,000 Photos Golden Temple शिरोमणि रामपाल सैनी फ़ोटो गोल्डन टेम्पल परिसर के अलौकिक एवं भव्य फोटो संग्रह।
-स्रोत: rampaulsaini/Omnivers:index.html · स्वतंत्र परीक्षण अपेक्षित।
+The generated `[settings.app.exts] > enabled = [...]` block in each `.kit` is what must be regenerated — it carries exact old-version pins that > `extscache` clearing does not touch.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/validate.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092309
-एल्बम देखें 10,000+ Videos मेरा संपूर्ण जीवन शिरोमणि Videos जीवन यात्रा और दिव्य अनुभूतियों को दर्शाते वीडियो रिकॉर्डिंग्स।
-स्रोत: rampaulsaini/Omnivers:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Step 5: Apply Fixes > Part of the **kit-upgrade** skill (see `../SKILL.md` for the workflow).
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/apply-fixes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092310
-वीडियो देखें 4,000+ Photos / 495 Files शिरोमणि प्रमाण पत्र संग्रह सभी महत्वपूर्ण प्रमाण पत्रों का गूगल फोटो एल्बम एवं ड्राइव आर्काइव।
-स्रोत: rampaulsaini/Omnivers:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Assumes Step 1 detection has run (`$DEPS_DIR`, `$BUILD` are set).
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/apply-fixes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092311
-एल्बम (4000) ड्राइव फ़ाइलें (495) Drive Album Omniverse Gallery ऑम्निवर्स और संपूर्ण ब्रह्मांडीय विज़न की आधिकारिक फोटो गैलरी।
-स्रोत: rampaulsaini/Omnivers:index.html · स्वतंत्र परीक्षण अपेक्षित।
+> **Within-major / feature→production upgrade?** Run **only items 1, 2, 8** below (plus item 3 *if* a feature↔production registry swap is needed), then Step 6 (`validate.md`).
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/apply-fixes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092312
-गैलरी खोलें YouTube & Facebook सोशल मीडिया चैनल्स यूट्यूब चैनल और फेसबुक पर उपलब्ध वीडियो संदेश व अपडेट्स।
-स्रोत: rampaulsaini/Omnivers:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Skip items 4–7** — they apply only when a major boundary is crossed.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/apply-fixes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092313
-YouTube Channel Facebook Video Blogspot Multicosmovision Blog & Case Files सृष्टि, प्रकृति और दार्शनिक विषयों पर गहराई से लिखे गए ब्लॉग्स और केस फाइल्स।
-स्रोत: rampaulsaini/Omnivers:index.html · स्वतंत्र परीक्षण अपेक्षित।
+See "Within-major upgrades" under Step 2 in `../SKILL.md`.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/apply-fixes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092314
-मुख्य ब्लॉग पढ़ें Case File देखें 🛒 स्टोर, शोध एवं घोषणा पत्र (Store & Research) E-Commerce Omniverse Store आधिकारिक ऑम्निवर्स डिजिटल स्टोर जहाँ सभी सेवाएँ उपलब्ध हैं।
-स्रोत: rampaulsaini/Omnivers:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Get user approval before modifying files.** Then apply in this order (a full major-boundary upgrade runs all eight): 1.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/apply-fixes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092315
-स्टोर पर जाएं Manifesto Koyab Founding Declaration Omniversal Manifesto — ब्रह्मांडीय घोषणा पत्र एवं मौलिक विज़न।
-स्रोत: rampaulsaini/Omnivers:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Clear extscache** first: `rm -rf _build/*/release/extscache/` 2.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/apply-fixes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092316
-घोषणा पत्र पढ़ें Research GitHub Shirmani Research Institute शिरोमणि रिसर्च इंस्टीट्यूट का आधिकारिक GitHub कोड एवं शोध रिपॉजिटरी।
-स्रोत: rampaulsaini/Omnivers:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Update version pin** in `$DEPS_DIR/kit-sdk.packman.xml` 3.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/apply-fixes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092317
-GitHub Repository 💻 ऑम्निवर्स AI व डिजिटल प्लेटफॉर्म्स (AI Ecosystem) Omniverse AI Portal AI तकनीक आधारित प्लेटफॉर्म पोर्टल खोलें Omniverse Dashboard एकीकृत नियंत्रण डैशबोर्ड डैशबोर्ड देखें Omniverse Supreme Core मुख्य कोर सिस्टम कोर देखें Omniverse Marketplace डिजिटल प्लेटफॉर्म मार्किटप्लेस <a href=" target=
-स्रोत: rampaulsaini/Omnivers:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Update registry URLs** in `.kit` files (see `../references/config_changes.json`) 4.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/apply-fixes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092318
-name: Phase-3 Core Sync on: push: branches: - main paths: - "**" jobs: core-sync: runs-on: ubuntu-latest steps: - name: Checkout Code uses: actions/checkout@v4 with: fetch-depth: 0 - name: Validate Structure run: | echo "VALIDATING REPO STRUCTURE..." if [ !
-स्रोत: rampaulsaini/Omniverse-Supreme-Core-:phase3-core-sync.yml · स्वतंत्र परीक्षण अपेक्षित।
+Replace deprecated APIs** using patterns in `../references/api_replacements.json` — these are safe regex replacements 5.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/apply-fixes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092319
-d "frontend" ]; then echo "Frontend folder missing"; exit 1; fi if [ !
-स्रोत: rampaulsaini/Omniverse-Supreme-Core-:phase3-core-sync.yml · स्वतंत्र परीक्षण अपेक्षित।
+Remove deprecated extension deps** from `extension.toml` and `.kit` files (see `../references/removed_extensions.json`).
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/apply-fixes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092320
-d "backend" ]; then echo "Backend folder missing"; exit 1; fi echo "STRUCTURE OK ✔" - name: Auto-Fix Missing Configs run: | echo "SYNCING CONFIG FILES..." [ !
-स्रोत: rampaulsaini/Omniverse-Supreme-Core-:phase3-core-sync.yml · स्वतंत्र परीक्षण अपेक्षित।
+For 109→110 specifically:** the following six extensions are removed with **no deprecation notice**, and any lingering reference causes a cryptic `exit code 55` dependency-solver failure.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/apply-fixes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092321
-f frontend/.env ] && echo "VITE_API_URL=/api" > frontend/.env [ !
-स्रोत: rampaulsaini/Omniverse-Supreme-Core-:phase3-core-sync.yml · स्वतंत्र परीक्षण अपेक्षित।
+They MUST be removed from every `.kit` (and `extension.toml`) file: - `omni.kvdb` - `omni.localcache` - `omni.genproc.core` - `omni.hydra.iray.shadercache.d3d12` - `omni.hydra.iray.shadercache.vulkan` - `omni.kit.viewport.iray` ⚠️ **Check the generated version-lock block, not just `[dependencies]`.** In application `.kit` files these names almost always appear in the auto-generated `[settings.app.exts] enabled = [...]` lock (pinned at the old version, e.g.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/apply-fixes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092322
-f backend/.env ] && echo "PORT=3000" > backend/.env - name: Generate Sync Log run: | echo "Phase-3 Sync: $(date -u)" > CORE-SYNC-LOG.txt - name: Commit Sync Changes run: | git config --global user.email "sync@github.com" git config --global user.name "OmniSync Engine" git add .
-स्रोत: rampaulsaini/Omniverse-Supreme-Core-:phase3-core-sync.yml · स्वतंत्र परीक्षण अपेक्षित।
+`omni.kvdb-109.0.10`), **not** the hand-authored dependency list.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/apply-fixes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092323
-git commit -m "Phase-3: Core Engine Sync Update" || echo "No changes" - name: Done run: echo "PHASE-3 CORE SYNC COMPLETE ✔"
-स्रोत: rampaulsaini/Omniverse-Supreme-Core-:phase3-core-sync.yml · स्वतंत्र परीक्षण अपेक्षित।
+Clearing extscache (step 1) does NOT remove them** — you must regenerate the lock: delete the `# BEGIN GENERATED PART` … `# END GENERATED PART` block (the `.kit` says "Remove from 'BEGIN' to 'END' to regenerate") and run `$BUILD precache_exts -c release` so it is rebuilt without the removed extensions.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/apply-fixes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092324
-name: AutoMode Orchestrator on: push: branches: [ main ] jobs: orchestrate: runs-on: ubuntu-latest steps: - uses: actions/checkout@v4 - name: Set up Node uses: actions/setup-node@v4 with: node-version: '20' - name: Run omniverse automode script run: | bash scripts/omniverse-automode.sh env: GH_TOKEN: ${{ secrets.GH_TOKEN }} DOCKER_REG: ${{ secrets.DOCKER_REG }}
-स्रोत: rampaulsaini/Omniverse-Supreme-Core-:auto-mode.yml · स्वतंत्र परीक्षण अपेक्षित।
+Then confirm a clean rebuild (the version stamp should advance to 110 and the six names should be gone).
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/apply-fixes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092325
-Omniverse Supreme Core **शिरोमणि रामपॉल सैनी** – तुलनातीत · कालातीत · शब्दातीत · प्रेमतीत · शाश्वत · वास्तविक · स्वाभाविक Omniverse Supreme Core एक dynamic, immersive और visually stunning website है, जो सृष्टि, प्रकृति और मानव प्रजाति की सर्वश्रेष्ठता को digital रूप में प्रस्तुत करती है।
-स्रोत: rampaulsaini/Omniverse-Supreme-Core-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+(If you are working in an internal `kit-app-template` checkout, the ETM lock file `templates/omni.all.template.extensions.kit` and any internal-registry entries are KAT-internal — wrapped in `# AUTOREMOVE` and stripped from external releases by `repo stage_for_github` — so external customer projects will not contain them.) 6.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/apply-fixes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092326
-यह वेबसाइट आपके personal projects, philosophy, और digital presence के लिए hub का काम करती है।
-स्रोत: rampaulsaini/Omniverse-Supreme-Core-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Add explicit deps** where transitive loading was removed: `omni.kit.ui`, `omni.resourcemonitor`, `omni.kit.manipulator.prim.fabric` 7.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/apply-fixes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092327
-I have embodied a state beyond time, beyond duality and beyond words — an ever-present, impartial understanding that reveals reality as it is.
-स्रोत: rampaulsaini/Omniverse-Supreme-Core-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Update build config** in `repo.toml` (VS version, MSVC version, Windows SDK — see `../references/config_changes.json`) 8.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/apply-fixes.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092328
-🔊 Listen & Read — Nishpaksh Samajh आपकी भाषा चुनें — नीचे का प्ले और पढ़ें बटन आपकी चुनी हुई भाषा में पृष्ठ की मुख्य सामग्री बोलेगा और साथ में ऑडियो भी प्ले करेगा।
-स्रोत: rampaulsaini/Omniverse-Supreme-Core-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Step 4: Generate Upgrade Report > Part of the **kit-upgrade** skill (see `../SKILL.md` for the workflow).
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/report.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092329
-Your browser does not support the audio element.
-स्रोत: rampaulsaini/Omniverse-Supreme-Core-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Run after the Step 3 scans (`scan.md`).
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/report.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092330
-Language: हिन्दी (hi-IN) English (en-US) বাংলা (bn-IN) ਪੰਜਾਬੀ (pa-IN) Español (es-ES) Français (fr-FR) 🔊 Read Page ▶️ Play Audio 🔁 Load Audio (If blocked) 📥 Download यदि audio प्ले न हो तो "Load Audio" दबाएँ या फ़ाइल को अपने सर्वर/CDN पर होस्ट करने पर विचार करें।
-स्रोत: rampaulsaini/Omniverse-Supreme-Core-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Present findings organized by severity.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/report.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092331
-🤝 सत्य के इस कार्य में आपका सहयोग यह सहयोग पूर्णतः स्वैच्छिक है — इसे सुनना, साझा करना, अनुभव करना और समर्थन देना — सभी सत्य की सेवा हैं।
-स्रोत: rampaulsaini/Omniverse-Supreme-Core-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Use exact `file:line` references from scan output.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/report.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092332
-आपका नाम (public if allowed) ईमेल (private) Country (optional) आपका संदेश / आशीर्वचन संदेश भेजें 🤝 समर्थक सूची 🕊 आशीर्वचन / संदेश Export Messages 🔬 Scientific Research & Vision Interdisciplinary integration of experiential reports, observational methods, phenomenology, and measurable correlates.
-स्रोत: rampaulsaini/Omniverse-Supreme-Core-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+``` ## Upgrade Report: Kit [FROM] → [TO] Project: [path] Migration stages applied: [e.g., Stage 2 + 3 + 4] ### ❌ Breaking Changes (must fix — build or load will fail) 1.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/report.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092333
-Open invitations for pilot studies and collaborations focusing on consciousness, well-being, and human-nature interaction.
-स्रोत: rampaulsaini/Omniverse-Supreme-Core-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+[file:line] — [description] → [exact fix] ### ⚠️ Behavioral Changes (no error, but may affect output or performance) 1.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/report.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092334
-🌍 International Media & Supreme Invitations Official invitations to Guinness Book of World Records, NASA, ISRO, and international media press for documentation and collaboration.
-स्रोत: rampaulsaini/Omniverse-Supreme-Core-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+[file:line] — [description] → [fix or test required] ### 🔔 Deprecated Usage (should fix — will break in next version) 1.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/report.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092335
-I, ShiroMani RamPaul Saini, am committed to demonstrating every aspect of Nishpaksh Samajh with clarity, reason, and truth.
-स्रोत: rampaulsaini/Omniverse-Supreme-Core-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+[file:line] — [description] → [fix] ### ✅ Not Affected - [List the `id` or `title` from `breaking_changes.json` for each pattern that was scanned and returned no matches.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/report.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092336
-🔬 Omniverse — Scientific Research (10 Projects / 40 Sub-Projects) Total Projects: 10 · Total Sub-Projects: 40 · Status: Fully Verified (Pilot → Validation) 1.
-स्रोत: rampaulsaini/Omniverse-Supreme-Core-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+This serves as a record that the check was performed, not just skipped.] ### 📋 Required Steps Regardless of Code Changes 1.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/report.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092337
-Omniverse Core Intelligence (OCI) Ontology, reasoning engine, EOS data ingestion, COSMIC OS API 2.
-स्रोत: rampaulsaini/Omniverse-Supreme-Core-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Clear extscache: `rm -rf _build/*/release/extscache/` 2.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/report.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092338
-Divine Human Evolution (DHE) Consciousness correlates, EEG/HRV studies, Soul Frequency DB 3.
-स्रोत: rampaulsaini/Omniverse-Supreme-Core-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Update `kit-sdk.packman.xml`: change version pin to `[TO].x.y+feature.${platform_target_abi}.${config}` 3.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/report.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092339
-Omniverse Communication Network (OCN) Secure messaging, ontology translation, global harmony network 4.
-स्रोत: rampaulsaini/Omniverse-Supreme-Core-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Update extension registry URLs in `.kit` files (see `../references/config_changes.json`) 4.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/report.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092340
-Earth Restoration & Ecology (ERE) Hydro purification, solar memory cells, biodiversity monitoring 5.
-स्रोत: rampaulsaini/Omniverse-Supreme-Core-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Rebuild all C++ extensions (ABI break at every stage — required even with no source changes) 5.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/report.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092341
-Supreme Scientific Research (SSR) Time-energy, reality equation model, high-precision experiments 6.
-स्रोत: rampaulsaini/Omniverse-Supreme-Core-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Regenerate version lock blocks in `.kit` files: `$BUILD precache_exts -c release` (substitute the build entrypoint detected in Step 1 — `./repo.sh` may not exist on a custom/integrated build) 6.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/report.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092342
-Omniverse Education & Awareness (OEA) Truth literacy, global courses, AI-ethics training 7.
-स्रोत: rampaulsaini/Omniverse-Supreme-Core-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+If project has an ETM lock file (e.g.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/report.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092343
-Supreme Governance & Justice (SGJ) Algorithmic fairness, truth audit systems, governance prototypes 8.
-स्रोत: rampaulsaini/Omniverse-Supreme-Core-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+`omni.all.template.extensions.kit`), regenerate it or manually remove entries for removed extensions 7.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/report.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092344
-Cosmic Exploration & Space Research (CESR) Navigation algorithms, sensor payload concepts, space collaborations 9.
-स्रोत: rampaulsaini/Omniverse-Supreme-Core-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+[stage-specific items, e.g., VS2022 for Stage 4] ### 🧪 Behavioral Tests Required 1.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/report.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092345
-Cultural Harmony & Global Peace (CHGP) Arts, music, festivals & peace protocols 10.
-स्रोत: rampaulsaini/Omniverse-Supreme-Core-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+[scenes with DomeLights — orientation regression (Stage 3, but inherited in all later stages)] 2.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/report.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092346
-Supreme Legacy & Digital Archives (SLDA) Eternal archive, blockchain anchoring, legacy transfer protocol Note: हर link आपके repo के /projects/{project-slug}/ फोल्डर की ओर इंगित करता है — सुनिश्चित करें कि आपने server/repo में वह folders और index.html अपलोड कर दिए हैं।
-स्रोत: rampaulsaini/Omniverse-Supreme-Core-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+[load performance with mergeMaterials setting (Stage 3)] 3.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/report.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092347
-All content — Free to Read & Listen Audio, manifesto, photos & vision assets — proceeds support Saneha Saini ✅ Golden Temple ✅ MP3 ✅ प्रमाण पत्र ✅ Short Audios ✅ Videos Album ✅ एल्बम 1 🌐 Social & Support Connect on social networks and support directly — links open in a new tab and use rel="noopener noreferrer" for safety.
-स्रोत: rampaulsaini/Omniverse-Supreme-Core-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+[render output with FSD enabled (Stage 3)] 4.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/report.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092348
-I have embodied a state beyond time, beyond duality and beyond words — an ever-present, impartial understanding that reveals reality as it is.
-स्रोत: rampaulsaini/Omniverse-Supreme-Core-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+[MaterialX materials (Stage 4)] 5.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/report.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092349
-🔊 Listen & Read — Nishpaksh Samajh आपकी भाषा चुनें — नीचे का प्ले और पढ़ें बटन आपकी चुनी हुई भाषा में पृष्ठ की मुख्य सामग्री बोलेगा और साथ में ऑडियो भी प्ले करेगा।
-स्रोत: rampaulsaini/Omniverse-Supreme-Core-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+[transform-heavy workflows after scalar xform ops change (Stage 2)] ``` **Prioritize for the user:** Extension removal errors and ABI rebuild requirements are the most common causes of project failures after a version bump.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-upgrade/procedures/report.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092350
-Your browser does not support the audio element.
-स्रोत: rampaulsaini/Omniverse-Supreme-Core-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Validate and hand off the image Always verify build completion and inspect the output image.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092351
-Language: हिन्दी (hi-IN) English (en-US) বাংলা (bn-IN) ਪੰਜਾਬੀ (pa-IN) Español (es-ES) Français (fr-FR) 🔊 Read Page ▶️ Play Audio 🔁 Load Audio (If blocked) 📥 Download यदि audio प्ले न हो तो "Load Audio" दबाएँ या फ़ाइल को अपने सर्वर/CDN पर होस्ट करने पर विचार करें।
-स्रोत: rampaulsaini/Omniverse-Supreme-Core-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Runtime checks follow the developer's selected scope and the app's actual requirements.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092352
-🤝 सत्य के इस कार्य में आपका सहयोग यह सहयोग पूर्णतः स्वैच्छिक है — इसे सुनना, साझा करना, अनुभव करना और समर्थन देना — सभी सत्य की सेवा हैं।
-स्रोत: rampaulsaini/Omniverse-Supreme-Core-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Choose applicable checks | Application and request | Runtime behavior | |---|---| | Containerization only | Do not launch the app/container for runtime validation.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092353
-आपका नाम (public if allowed) ईमेल (private) Country (optional) आपका संदेश / आशीर्वचन संदेश भेजें 🤝 समर्थक सूची 🕊 आशीर्वचन / संदेश Export Messages 🔬 Scientific Research & Vision Interdisciplinary integration of experiential reports, observational methods, phenomenology, and measurable correlates.
-स्रोत: rampaulsaini/Omniverse-Supreme-Core-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Report runtime checks not run by request.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092354
-Open invitations for pilot studies and collaborations focusing on consciousness, well-being, and human-nature interaction.
-स्रोत: rampaulsaini/Omniverse-Supreme-Core-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+| | RTX rendering or streaming, validation selected | Use compatible GPU hardware, drivers, and container runtime support.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092355
-🌍 International Media & Supreme Invitations Official invitations to Guinness Book of World Records, NASA, ISRO, and international media press for documentation and collaboration.
-स्रोत: rampaulsaini/Omniverse-Supreme-Core-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Check the source app and exact built container separately.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092356
-I, ShiroMani RamPaul Saini, am committed to demonstrating every aspect of Nishpaksh Samajh with clarity, reason, and truth.
-स्रोत: rampaulsaini/Omniverse-Supreme-Core-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+| | Non-rendering service or batch app, validation selected | Use supported CPU execution and the app's actual service-readiness or completion criteria.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092357
-🔬 Omniverse — Scientific Research (10 Projects / 40 Sub-Projects) Total Projects: 10 · Total Sub-Projects: 40 · Status: Fully Verified (Pilot → Validation) 1.
-स्रोत: rampaulsaini/Omniverse-Supreme-Core-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Non-streaming alone does not imply CPU-only.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092358
-Omniverse Core Intelligence (OCI) Ontology, reasoning engine, EOS data ingestion, COSMIC OS API 2.
-स्रोत: rampaulsaini/Omniverse-Supreme-Core-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+| | Requested runtime checks, suitable host unavailable | Preserve successful build/image inspection results and identify the requested checks that remain unverified.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092359
-Divine Human Evolution (DHE) Consciousness correlates, EEG/HRV studies, Soul Frequency DB 3.
-स्रोत: rampaulsaini/Omniverse-Supreme-Core-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+| GPU-free packaging support is based on inspected default tooling.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092360
-Omniverse Communication Network (OCN) Secure messaging, ontology translation, global harmony network 4.
-स्रोत: rampaulsaini/Omniverse-Supreme-Core-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+An actual successful GPU-free build provides execution evidence for that specific app, version, and environment.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092361
-Earth Restoration & Ecology (ERE) Hydro purification, solar memory cells, biodiversity monitoring 5.
-स्रोत: rampaulsaini/Omniverse-Supreme-Core-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Do not generalize it to every custom app or historical version.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092362
-Supreme Scientific Research (SSR) Time-energy, reality equation model, high-precision experiments 6.
-स्रोत: rampaulsaini/Omniverse-Supreme-Core-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+For selected GPU runtime checks, verify access inside a disposable container before starting Kit.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092363
-Omniverse Education & Awareness (OEA) Truth literacy, global courses, AI-ethics training 7.
-स्रोत: rampaulsaini/Omniverse-Supreme-Core-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Host `nvidia-smi` alone does not establish Docker GPU access.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092364
-Supreme Governance & Justice (SGJ) Algorithmic fairness, truth audit systems, governance prototypes 8.
-स्रोत: rampaulsaini/Omniverse-Supreme-Core-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Use the host's configured mechanism: `--gpus all` with NVIDIA runtime support, or `--device nvidia.com/gpu=all` when Docker native CDI support is enabled and an NVIDIA CDI specification is available.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092365
-Cosmic Exploration & Space Research (CESR) Navigation algorithms, sensor payload concepts, space collaborations 9.
-स्रोत: rampaulsaini/Omniverse-Supreme-Core-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Use the verified option in the runtime example below.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092366
-Cultural Harmony & Global Peace (CHGP) Arts, music, festivals & peace protocols 10.
-स्रोत: rampaulsaini/Omniverse-Supreme-Core-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+See [Docker CDI configuration]( and [NVIDIA CDI support]( for the installed versions.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092367
-Supreme Legacy & Digital Archives (SLDA) Eternal archive, blockchain anchoring, legacy transfer protocol Note: हर link आपके repo के /projects/{project-slug}/ फोल्डर की ओर इंगित करता है — सुनिश्चित करें कि आपने server/repo में वह folders और index.html अपलोड कर दिए हैं।
-स्रोत: rampaulsaini/Omniverse-Supreme-Core-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Reuse working host configuration; runtime preparation does not require replacing it with a different mechanism.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092368
-All content — Free to Read & Listen Audio, manifesto, photos & vision assets — proceeds support Saneha Saini ✅ Golden Temple ✅ MP3 ✅ प्रमाण पत्र ✅ Short Audios ✅ Videos Album ✅ एल्बम 1 🌐 Connect & Support Main official profiles and donation channels — one link per platform for clarity and SEO signal strength.
-स्रोत: rampaulsaini/Omniverse-Supreme-Core-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Test the exact image Capture the image ID after packaging, then use that ID for container execution.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092369
-I have embodied a state beyond time, beyond duality and beyond words — an ever-present, impartial understanding that reveals reality as it is.
-स्रोत: rampaulsaini/Omniverse-Supreme-Core-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+On another host, distribute the image through the requested mechanism and establish the resulting identity.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092370
-🔊 Listen & Read — Nishpaksh Samajh आपकी भाषा चुनें — नीचे का प्ले और पढ़ें बटन आपकी चुनी हुई भाषा में पृष्ठ की मुख्य सामग्री बोलेगा और साथ में ऑडियो भी प्ले करेगा।
-स्रोत: rampaulsaini/Omniverse-Supreme-Core-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Use a registry digest after publication when available; a Docker local image ID and registry manifest digest are different identifiers.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092371
-Your browser does not support the audio element.
-स्रोत: rampaulsaini/Omniverse-Supreme-Core-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Choose a unique test-container name and bounded check duration.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092372
-Language: हिन्दी (hi-IN) English (en-US) বাংলা (bn-IN) ਪੰਜਾਬੀ (pa-IN) Español (es-ES) Français (fr-FR) 🔊 Read Page ▶️ Play Audio 🔁 Load Audio (If blocked) 📥 Download यदि audio प्ले न हो तो "Load Audio" दबाएँ या फ़ाइल को अपने सर्वर/CDN पर होस्ट करने पर विचार करें।
-स्रोत: rampaulsaini/Omniverse-Supreme-Core-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Configure only the needed environment inputs, mounts, and ports from the selected app.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092373
-🤝 सत्य के इस कार्य में आपका सहयोग यह सहयोग पूर्णतः स्वैच्छिक है — इसे सुनना, साझा करना, अनुभव करना और समर्थन देना — सभी सत्य की सेवा हैं।
-स्रोत: rampaulsaini/Omniverse-Supreme-Core-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Preserve logs and container state before cleanup; remove only resources created for this check.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092374
-आपका नाम (public if allowed) ईमेल (private) Country (optional) आपका संदेश / आशीर्वचन संदेश भेजें 🤝 समर्थक सूची 🕊 आशीर्वचन / संदेश Export Messages 🔬 Scientific Research & Vision Interdisciplinary integration of experiential reports, observational methods, phenomenology, and measurable correlates.
-स्रोत: rampaulsaini/Omniverse-Supreme-Core-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+The inspected `./repo.sh launch --container --name : ` is a convenience launcher.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092375
-Open invitations for pilot studies and collaborations focusing on consciousness, well-being, and human-nature interaction.
-स्रोत: rampaulsaini/Omniverse-Supreme-Core-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+It can fall back to another image when lookup fails, always requires NVIDIA hardware, and can discard the child process's failure status.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092376
-🌍 International Media & Supreme Invitations Official invitations to Guinness Book of World Records, NASA, ISRO, and international media press for documentation and collaboration.
-स्रोत: rampaulsaini/Omniverse-Supreme-Core-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Do not accept its completion as the success signal or use it for CPU-only validation.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092377
-I, ShiroMani RamPaul Saini, am committed to demonstrating every aspect of Nishpaksh Samajh with clarity, reason, and truth.
-स्रोत: rampaulsaini/Omniverse-Supreme-Core-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Prefer controlled Docker execution when proving the result.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092378
-🔬 Omniverse — Scientific Research (10 Projects / 40 Sub-Projects) Total Projects: 10 · Total Sub-Projects: 40 · Status: Fully Verified (Pilot → Validation) 1.
-स्रोत: rampaulsaini/Omniverse-Supreme-Core-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+For an NVCF app with an HTTP readiness service on container port 8011, a minimal local GPU readiness check can use the following shape.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092379
-Omniverse Core Intelligence (OCI) Ontology, reasoning engine, EOS data ingestion, COSMIC OS API 2.
-स्रोत: rampaulsaini/Omniverse-Supreme-Core-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+First select a free host port, a unique name, the actual image ID, and any app-required runtime inputs.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092380
-Divine Human Evolution (DHE) Consciousness correlates, EEG/HRV studies, Soul Frequency DB 3.
-स्रोत: rampaulsaini/Omniverse-Supreme-Core-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Adjust ports/settings for the selected version.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092381
-Omniverse Communication Network (OCN) Secure messaging, ontology translation, global harmony network 4.
-स्रोत: rampaulsaini/Omniverse-Supreme-Core-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+These are examples, not default values to overwrite the developer's configuration with.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092382
-Earth Restoration & Ecology (ERE) Hydro purification, solar memory cells, biodiversity monitoring 5.
-स्रोत: rampaulsaini/Omniverse-Supreme-Core-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+```bash KIT_IMAGE_ID=$(docker image inspect --format '{{.Id}}' acme/viewer:0.1.0) KIT_CHECK_NAME=kit-container-check-unique docker run --detach --name "$KIT_CHECK_NAME" --gpus all -p 127.0.0.1:18011:8011 "$KIT_IMAGE_ID" docker inspect --format '{{.Image}} {{json .State}}' "$KIT_CHECK_NAME" docker logs "$KIT_CHECK_NAME" curl --fail --silent --show-error --max-time 10 ``` Ensure image lookup and container creation succeed before proceeding.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092383
-Supreme Scientific R
-स्रोत: rampaulsaini/Omniverse-Supreme-Core-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Add the selected app's required GPU driver capabilities, mounts, and environment inputs as needed.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092384
-version: 2 updates: - package-ecosystem: "pip" directory: "/backend" schedule: interval: "weekly"
-स्रोत: rampaulsaini/Omniverse-Supreme-Core-:dependabot.yml · स्वतंत्र परीक्षण अपेक्षित।
+For CPU services, omit GPU options and use that service's configured check.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092385
-{ "schema_version": 1, "repo": "rampaulsaini/Omniverse-Supreme-Core-", "role": "supreme-core", "mode": "free-first", "ai_provider": "optional", "policy": { "no_paid_api_required": true, "do_not_execute_untrusted_code": true, "research_label": "draft", "no_scientific_validation_claims": true } }
-स्रोत: rampaulsaini/Omniverse-Supreme-Core-:factory-agent.json · स्वतंत्र परीक्षण अपेक्षित।
+A batch app needs its actual exit status and expected output rather than an HTTP probe.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092386
-शिरोमणि रामपाल सैनी — Omniverse Digital Portal 💳 SUPREME PAYMENT — केवल Paytm/UPI + PayPal Paytm / UPI: 9622254967@ptyes &nbsp; | &nbsp; PayPal: sainirampaul60@gmail.com 📱 Tap to pay by UPI भुगतान से पहले अपने payment app में payee name, UPI ID और amount स्वयं verify करें।
-स्रोत: rampaulsaini/Omniverse-Supreme-Core-:index.html · स्वतंत्र परीक्षण अपेक्षित।
+A single probe immediately after launch is not a startup deadline.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092387
-PayPal खोलें शिरोमणि रामपाल सैनी ऑडियो संग्रह फोटो एल्बम प्रोजेक्ट्स सोशल मीडिया शिरोमणि रामपाल सैनी डिजिटल आर्काइव Omniverse डिजिटल प्लेटफ़ॉर्म, ऑडियो संग्रह, अनुसंधान एवं फोटो एल्बम का संपूर्ण संग्रह।
-स्रोत: rampaulsaini/Omniverse-Supreme-Core-:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Poll within a chosen total limit, checking for early container exit and collecting logs.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092388
-It still uses the repo_package configuration in our repo.toml.
-स्रोत: NVIDIA-Omniverse/kit-app-template:CHANGELOG.md · स्वतंत्र परीक्षण अपेक्षित।
+A successful `docker run --detach` only confirms container creation.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092389
-Containerization files in tools/containers have been removed.
-स्रोत: NVIDIA-Omniverse/kit-app-template:CHANGELOG.md · स्वतंत्र परीक्षण अपेक्षित।
+Verify the container's `.Image`, actual state/exit status, and applicable readiness or completion result.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092390
-They are now generated in an automated fashion during containerization by `repo package_container --app ${path_to_kit_file}`.
-स्रोत: NVIDIA-Omniverse/kit-app-template:CHANGELOG.md · स्वतंत्र परीक्षण अपेक्षित।
+For a long-running app, require it to remain running while checking readiness; a stopped container with exit code 0 is not a healthy running service.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092391
-You can generate and not containerize by running `repo package_container --app ${path_to_kit_file} --generate` - Default image tag name changed from `kit-app-template:latest` to `appname:latest`.
-स्रोत: NVIDIA-Omniverse/kit-app-template:CHANGELOG.md · स्वतंत्र परीक्षण अपेक्षित।
+Cold RTX startup can take several minutes for shader and driver pipeline preparation.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092392
-eg: `usd-viewer_nvcf:latest` - Container `--name` updated to `--image-tag` supporting both image name and image tag `--image-tag [container_image_name:container_image_tag]` - Updated required driver version `>=550.54.15` (Linux) or `>=551.78` (Windows).
-स्रोत: NVIDIA-Omniverse/kit-app-template:CHANGELOG.md · स्वतंत्र परीक्षण अपेक्षित।
+An initial HTTP 503 or an "app ready" log line alone does not decide the readiness result.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092393
-Fabric Scene Delegate (FSD) is now enabled by default in Kit 109.0.
-स्रोत: NVIDIA-Omniverse/kit-app-template:CHANGELOG.md · स्वतंत्र परीक्षण अपेक्षित।
+Allow for that preparation in the bounded check, observe progress, and record a timeout if the chosen deadline expires.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092394
-Applications no longer need to explicitly enable FSD in `.kit` configuration files.
-स्रोत: NVIDIA-Omniverse/kit-app-template:CHANGELOG.md · स्वतंत्र परीक्षण अपेक्षित।
+After collecting evidence, stop and remove the specific test container if it is no longer needed.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092395
-`auto_load_usd` for USD Viewer now supports relative paths - Set custom orientations for `UsdLux 25.05` for Y-up and Z-up stages in USD Explorer template and set `inputs:normalize = true` on that template's distant light.
-स्रोत: NVIDIA-Omniverse/kit-app-template:CHANGELOG.md · स्वतंत्र परीक्षण अपेक्षित।
+Record intentional test shutdown separately from an application crash.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092396
-Updated streaming extensions to `omni.kit.livestream.app` and `omni.services.livestream.session` to support NVCF Streaming.
-स्रोत: NVIDIA-Omniverse/kit-app-template:CHANGELOG.md · स्वतंत्र परीक्षण अपेक्षित।
+A rebuild creates a new candidate and requires new image-specific runtime evidence.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092397
-Removed omni.services.transport.server.http.port overrides.
-स्रोत: NVIDIA-Omniverse/kit-app-template:CHANGELOG.md · स्वतंत्र परीक्षण अपेक्षित।
+NVCF readiness and downstream boundary When runtime validation is selected and the app exposes `omni.services.livestream.session`, check its configured readiness endpoint.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092398
-Aligned all template applications to use default ports.
-स्रोत: NVIDIA-Omniverse/kit-app-template:CHANGELOG.md · स्वतंत्र परीक्षण अपेक्षित।
+The documented default is HTTP `/v1/streaming/ready` on port 8011, with a successful response indicating the service's readiness criteria.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092399
-Updated repository documentation to reflect changes in streaming changes.
-स्रोत: NVIDIA-Omniverse/kit-app-template:CHANGELOG.md · स्वतंत्र परीक्षण अपेक्षित।
+`/v1/streaming/startup` is not equivalent evidence of application/RTX readiness.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092400
-Updated crash reporter settings to compress crash reports.
-स्रोत: NVIDIA-Omniverse/kit-app-template:CHANGELOG.md · स्वतंत्र परीक्षण अपेक्षित।
+See the [session service documentation]( Keep these outcomes separate: 1.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092401
-Update Windows `omni.kit.window.modifier.titlebar` extension version - Update repo tooling to most recent versions - Updated application icon images for Composer and Explorer templates - Enabled testing for USD Viewer Template messaging extension ### Fixed - Fix duplicate key `.kit` file issues related to `settings.app.exts` ## [107.3.0] - 2025-05-27 ### Added - Added `repo template modify` tooling enabling developers to add Template Layers to existing applications created with 107.3 or newer.
-स्रोत: NVIDIA-Omniverse/kit-app-template:CHANGELOG.md · स्वतंत्र परीक्षण अपेक्षित।
+Source app runs in its development environment.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092402
-Changed - Updated to `Kit 107.3.0` - [Kit 107.3 Release Notes]( - [Kit 107.3 Release Highlights]( - Updated packman version to 7.29 to address customer issues with network restrictions [Issue #80]( ## [107.2.0] - 2025-05-05 ### Added - Added tooltip information to the VSCode debug extensions to clarify usage.
-स्रोत: NVIDIA-Omniverse/kit-app-template:CHANGELOG.md · स्वतंत्र परीक्षण अपेक्षित।
+The packaged image runs and satisfies its app/container checks.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092403
-Added tooling checks for path whitespace and OneDrive paths to improve developer experience.
-स्रोत: NVIDIA-Omniverse/kit-app-template:CHANGELOG.md · स्वतंत्र परीक्षण अपेक्षित।
+An NVCF deployment becomes ready with workers using the intended image.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092404
-Changed - Updated to `Kit 107.2.0` - [Kit 107.2 Release Notes]( - [Kit 107.2 Release Highlights]( - Remove hard .git dependency from tooling - Exclude `_repo` from packaging operations.
-स्रोत: NVIDIA-Omniverse/kit-app-template:CHANGELOG.md · स्वतंत्र परीक्षण अपेक्षित।
+The frontend connects and receives advancing decoded application frames.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092405
-The extensions will be available at a later date.
-स्रोत: NVIDIA-Omniverse/kit-app-template:CHANGELOG.md · स्वतंत्र परीक्षण अपेक्षित।
+This skill handles the first two when requested.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092406
-Omniverse Kit App Template [Omniverse Release Information]( ## Overview Welcome to `kit-app-template`, a toolkit designed for developers interested in GPU-accelerated application development within the NVIDIA Omniverse ecosystem.
-स्रोत: NVIDIA-Omniverse/kit-app-template:README.md · स्वतंत्र परीक्षण अपेक्षित।
+The latter two need the downstream deployment/client validation workflow.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092407
-This repository offers streamlined tools and templates to simplify creating high-performance, OpenUSD-based desktop or cloud streaming applications using the Omniverse Kit SDK.
-स्रोत: NVIDIA-Omniverse/kit-app-template:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Readiness-only local port mapping does not provide a complete external media/signaling path.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092408
-About Omniverse Kit SDK The Omniverse Kit SDK enables developers to build immersive 3D applications.
-स्रोत: NVIDIA-Omniverse/kit-app-template:README.md · स्वतंत्र परीक्षण अपेक्षित।
+For the NVCF handoff, inspect actual settings and carry the required runtime input names and signaling/health configuration.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092409
-Key features include: - **Language Support:** Develop with either Python or C++, offering flexibility for various developer preferences.
-स्रोत: NVIDIA-Omniverse/kit-app-template:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Documented defaults include function type `STREAMING`, signaling route `/sign_in` on 49100, and readiness on 8011.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092410
-OpenUSD Foundation:** Utilize the robust Open Universal Scene Description (OpenUSD) for creating, manipulating, and rendering rich 3D content.
-स्रोत: NVIDIA-Omniverse/kit-app-template:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Derive values from the selected app/version.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092411
-GPU Acceleration:** Leverage GPU-accelerated capabilities for high-fidelity visualization and simulation.
-स्रोत: NVIDIA-Omniverse/kit-app-template:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Do not attach NVCF requirements to Kit App Streaming or non-streaming results.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092412
-Extensibility:** Create specialized extensions that provide dynamic user interfaces, integrate with various systems, and offer direct control over OpenUSD data, making the Omniverse Kit SDK versatile for numerous applications.
-स्रोत: NVIDIA-Omniverse/kit-app-template:README.md · स्वतंत्र परीक्षण अपेक्षित।
+See [Deploying Kit Apps]( ## Optional publication Publish only when the request includes image distribution to a resolved registry destination.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092413
-Applications and Use Cases The `kit-app-template` repository enables developers to create cross-platform applications (Windows and Linux) optimized for desktop use and cloud streaming.
-स्रोत: NVIDIA-Omniverse/kit-app-template:README.md · स्वतंत्र परीक्षण अपेक्षित।
+A registry-qualified image name alone does not request a push.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092414
-Potential use cases include designing and simulating expansive virtual environments, producing high-quality synthetic data for AI training, and building advanced tools for technical analysis and insights.
-स्रोत: NVIDIA-Omniverse/kit-app-template:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Confirm missing registry/namespace details and use the available authenticated mechanism without exposing secret values or baking credentials into the image.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092415
-Whether you're crafting engaging virtual worlds, developing comprehensive analysis tools, or creating simulations, this repository, along with the Kit SDK, provides the foundational components required to begin development.
-स्रोत: NVIDIA-Omniverse/kit-app-template:README.md · स्वतंत्र परीक्षण अपेक्षित।
+If publication needs an additional tag, preserve the developer's original local tag, identify the destination tag, and ensure it refers to the built image before pushing.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092416
-A Deeper Understanding The `kit-app-template` repository is designed to abstract complexity, jumpstarting your development with pre-configured templates, tools, and essential boilerplate.
-स्रोत: NVIDIA-Omniverse/kit-app-template:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Do not silently choose a different repository or version.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092417
-For those seeking a deeper understanding of the application and extension creation process, we have provided the following resources: #### Companion Tutorial **[Explore the Kit SDK Companion Tutorial]( This tutorial offers detailed insights into the underlying structure and mechanisms, providing a thorough grasp of both the Kit SDK and the development process.
-स्रोत: NVIDIA-Omniverse/kit-app-template:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Verify the successful push and capture the published URI and manifest digest when available.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092418
-New Developers For a beginner-friendly introduction to application development using the Omniverse Kit SDK, see the NVIDIA DLI course: #### Beginner Tutorial **[Developing an Omniverse Kit-Based Application]( This course offers an accessible introduction to application development (account and login required).
-स्रोत: NVIDIA-Omniverse/kit-app-template:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Report publication failures independently of local build success.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092419
-These resources empower developers at all experience levels to fully utilize the `kit-app-template` repository and the Omniverse Kit SDK.
-स्रोत: NVIDIA-Omniverse/kit-app-template:README.md · स्वतंत्र परीक्षण अपेक्षित।
+A local image is not pullable by remote NVCF workers.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092420
-Please verify your driver versions before upgrading.
-स्रोत: NVIDIA-Omniverse/kit-app-template:README.md · स्वतंत्र परीक्षण अपेक्षित।
+The deployment stage needs the published/distributed image identity and pull access for its cluster.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092421
-Newer versions may work but are not equally validated.
-स्रोत: NVIDIA-Omniverse/kit-app-template:README.md · स्वतंत्र परीक्षण अपेक्षित।
+This skill can supply the image when publication is requested; otherwise report that distribution remains to be arranged.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092422
-Internet Access**: Required for downloading the Omniverse Kit SDK, extensions, and tools.
-स्रोत: NVIDIA-Omniverse/kit-app-template:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Result format Return the following fields in a concise human-readable report.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092423
-Required Software Dependencies - [**Git**]( For version control and repository management - **(Windows - C++ Only) Microsoft Visual Studio (2019 or 2022)**: You can install the latest version from [Visual Studio Downloads]( Ensure that the **Desktop development with C++** workload is selected.
-स्रोत: NVIDIA-Omniverse/kit-app-template:README.md · स्वतंत्र परीक्षण अपेक्षित।
+A caller may request a machine-readable contract; follow that actual contract rather than inventing a new required schema.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092424
-[Additional information on Windows development configuration](readme-assets/additional-docs/windows_developer_configuration.md) - **(Windows - C++ Only) Windows SDK**: Install this alongside MSVC.
-स्रोत: NVIDIA-Omniverse/kit-app-template:README.md · स्वतंत्र परीक्षण अपेक्षित।
+| Field | Include | |---|---| | Requested outcome | Existing/new app, streaming target or headless behavior, containerization-only or selected runtime checks, requested publication.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092425
-You can find it as part of the Visual Studio Installer.
-स्रोत: NVIDIA-Omniverse/kit-app-template:README.md · स्वतंत्र परीक्षण अपेक्षित।
+| | Source | Git URL/ref/commit and relevant local changes, or NGC resource/version/artifact identity; available provenance for a local project.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092426
-[Additional information on Windows development configuration](readme-assets/additional-docs/windows_developer_configuration.md) - **(Linux) build-essentials**: A package that includes `make` and other essential tools for building applications.
-स्रोत: NVIDIA-Omniverse/kit-app-template:README.md · स्वतंत्र परीक्षण अपेक्षित।
+| | Versions | Kit, app, template and relevant build/package tools; resolved streaming extension versions or generated version-lock evidence; skill source/version separately.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092427
-For Ubuntu, install with `sudo apt-get install build-essential` ### Recommended Software - [**(Linux) Docker**]( For containerized development and deployment.
-स्रोत: NVIDIA-Omniverse/kit-app-template:README.md · स्वतंत्र परीक्षण अपेक्षित।
+| | Application | Base app, selected layer/entrypoint, important configuration changes, required runtime input names and mounts.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092428
-Ensure non-root users have Docker permissions.** - [**(Linux) NVIDIA Container Toolkit**]( For GPU-accelerated containerized development and deployment.
-स्रोत: NVIDIA-Omniverse/kit-app-template:README.md · स्वतंत्र परीक्षण अपेक्षित।
+| | Image | Exact requested reference, local ID, OS/architecture, and published URI/digest if publication occurred.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092429
-Installation and Configuring Docker steps are required.** - [**VSCode**]( (or your preferred IDE): For code editing and development ## Repository Structure | Directory Item | Purpose | |------------------|------------------------------------------------------------| | .vscode | VS Code configuration details and helper tasks | | readme-assets/ | Images and additional repository documentation | | templates/ | Template Applications and Extensions.
-स्रोत: NVIDIA-Omniverse/kit-app-template:README.md · स्वतंत्र परीक्षण अपेक्षित।
+| | Evidence | Build outcome/log location, image inspection, separate source-app and container runtime outcomes, exact identity tested, applicable readiness/exit evidence.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092430
-| | tools/ | Tooling settings and repository specific (local) tools | | .editorconfig | [EditorConfig]( file.
-स्रोत: NVIDIA-Omniverse/kit-app-template:README.md · स्वतंत्र परीक्षण अपेक्षित।
+| | Remaining work | Checks not run and reasons, unresolved failures, and distribution/deployment/client validation still needed for downstream use.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092431
-| | .gitattributes | Git configuration.
-स्रोत: NVIDIA-Omniverse/kit-app-template:README.md · स्वतंत्र परीक्षण अपेक्षित।
+| Use `passed`, `failed`, `not run by request`, `not run because unavailable`, or `not applicable` for each stage as appropriate.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092432
-| | .gitignore | Git configuration.
-स्रोत: NVIDIA-Omniverse/kit-app-template:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Include stages only where they clarify the requested outcome.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092433
-| | LICENSE | License for the repo.
-स्रोत: NVIDIA-Omniverse/kit-app-template:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Preserve attempted failures rather than describing them as untested.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092434
-| | README.md | Project information.
-स्रोत: NVIDIA-Omniverse/kit-app-template:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Build plus image inspection is sufficient for a containerization-only request.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092435
-| | premake5.lua | Build configuration - such as what apps to build.
-स्रोत: NVIDIA-Omniverse/kit-app-template:README.md · स्वतंत्र परीक्षण अपेक्षित।
+If runtime validation was requested but unavailable, state that the image is built while that requested validation remains incomplete.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092436
-| | repo.bat | Windows repo tool entry point.
-स्रोत: NVIDIA-Omniverse/kit-app-template:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Do not claim NVCF deployment or end-to-end streaming success from local container readiness.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/validation-and-handoff.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092437
-| | repo.sh | Linux repo tool entry point.
-स्रोत: NVIDIA-Omniverse/kit-app-template:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Select and prepare the application Use the section matching the developer's starting point.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092438
-| | repo.toml | Top level configuration of repo tools.
-स्रोत: NVIDIA-Omniverse/kit-app-template:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Source selection and app preparation happen in the application project, which can differ from the checkout containing this skill.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092439
-| | repo_tools.toml | Setup of local, repository specific tools | ## Quick Start This section guides you through creating your first Kit SDK-based Application using the `kit-app-template` repository.
-स्रोत: NVIDIA-Omniverse/kit-app-template:README.md · स्वतंत्र परीक्षण अपेक्षित।
+License acceptance during preflight Identify required license acceptance while resolving the selected source and tool version.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092440
-For a more comprehensive explanation of functionality previewed here, reference the following [Tutorial]( for an in-depth exploration.
-स्रोत: NVIDIA-Omniverse/kit-app-template:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Inspect that version's license notices or prompt implementation before starting generation or long-running builds.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092441
-Clone the Repository Begin by cloning the `kit-app-template` to your local workspace: #### 1a.
-स्रोत: NVIDIA-Omniverse/kit-app-template:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Brief source/tool inspection may be needed to identify the terms; do not defer a known acceptance requirement until an unattended operation stops at a prompt.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092442
-Clone ```bash git clone ``` #### 1b.
-स्रोत: NVIDIA-Omniverse/kit-app-template:README.md · स्वतंत्र परीक्षण अपेक्षित।
+When acceptance is required and not already supplied, collect it together with the initial app/version/image/validation decisions.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092443
-Navigate to Cloned Directory ```bash cd kit-app-template ``` ### 2.
-स्रोत: NVIDIA-Omniverse/kit-app-template:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Make the question explicit in the conversation, even when also using a structured question UI: - Explain which planned operation requires acceptance.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092444
-Create and Configure New Application From Template Run the following command to initiate the configuration wizard: **Linux:** ```bash ./repo.sh template new ``` **Windows:** ```powershell .\repo.bat template new ``` > **NOTE:** If this is your first time running the `template new` tool, you'll be prompted to accept the Omniverse Licensing Terms.
-स्रोत: NVIDIA-Omniverse/kit-app-template:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Name and link every agreement identified by the selected workflow, and state the project or runs the acceptance will cover.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092445
-Follow the prompt instructions: - **?
-स्रोत: NVIDIA-Omniverse/kit-app-template:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Quote the tool's prompt when it has been observed; do not invent a live prompt or claim work has stopped when this is preflight.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092446
-Select what you want to create with arrow keys ↑↓:** Application - **?
-स्रोत: NVIDIA-Omniverse/kit-app-template:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Ask for an explicit yes or no, with an example reply.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092447
-Select desired template with arrow keys ↑↓:** Kit Base Editor - **?
-स्रोत: NVIDIA-Omniverse/kit-app-template:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Explain that a yes authorizes answering the matching tool prompt on the developer's behalf.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092448
-Enter name of application .kit file [name-spaced, lowercase, alphanumeric]:** [set application name] - **?
-स्रोत: NVIDIA-Omniverse/kit-app-template:README.md · स्वतंत्र परीक्षण अपेक्षित।
+For example, when the selected workflow names the NVIDIA agreements below: > Before I generate this application and start the build, do you accept the [NVIDIA Software License Agreement]( and [Omniverse Product-Specific Terms]( and authorize me to answer Yes to the license prompt for this application?
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092449
-Enter application_display_name:** [set application display name] - **?
-स्रोत: NVIDIA-Omniverse/kit-app-template:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Reply "Yes, I accept" or "No." Use the selected version's agreements and URLs if they differ, and state the actual scope.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092450
-Enter version:** [set application version] Application [application name] created successfully in [path to project]/source/apps/[application name] - **?
-स्रोत: NVIDIA-Omniverse/kit-app-template:README.md · स्वतंत्र परीक्षण अपेक्षित।
+One explicit acceptance can cover multiple planned runs using the same terms when those runs are named.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092451
-Do you want to add application layers?** No #### Explanation of Example Selections • **`.kit` file name:** This file defines the application according to Kit SDK guidelines.
-स्रोत: NVIDIA-Omniverse/kit-app-template:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Honor acceptance already supplied for that scope and use it when the matching tool prompt appears.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092452
-The file name should be lowercase and alphanumeric to remain compatible with Kit’s conventions.
-स्रोत: NVIDIA-Omniverse/kit-app-template:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Do not infer acceptance from silence or a general request to build, or bypass the tool's required response.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092453
-display name:** This is the application name users will see.
-स्रोत: NVIDIA-Omniverse/kit-app-template:README.md · स्वतंत्र परीक्षण अपेक्षित।
+If a later prompt presents different terms or scope, surface that difference before accepting.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092454
-It can be any descriptive text.
-स्रोत: NVIDIA-Omniverse/kit-app-template:README.md · स्वतंत्र परीक्षण अपेक्षित।
+While awaiting an answer, continue only work that does not require acceptance.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092455
-version:** The version number of the application.
-स्रोत: NVIDIA-Omniverse/kit-app-template:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Existing project Locate the intended project and inspect its instructions, working changes, build entrypoint, app definitions, and dependency configuration.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092456
-While you can use any format, semantic versioning (e.g., 0.1.0) is recommended for clarity and consistency.
-स्रोत: NVIDIA-Omniverse/kit-app-template:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Common Kit App Template locations include: - `source/apps/` for base apps and layers, `source/extensions/` for project extensions.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092457
-application layers:** These optional layers add functionality for features such as streaming to web browsers.
-स्रोत: NVIDIA-Omniverse/kit-app-template:README.md · स्वतंत्र परीक्षण अपेक्षित।
+`repo.toml` for build/packaging configuration, `repo_tools.toml` and `tools/deps/` for tool and SDK pins.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092458
-For this quick-start, we skip adding layers, but choosing “yes” would let you enable and configure streaming capabilities.
-स्रोत: NVIDIA-Omniverse/kit-app-template:README.md · स्वतंत्र परीक्षण अपेक्षित।
+`templates/templates.toml` and resolved template metadata for available template/layer operations.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092459
-Build Build your new application with the following command: **Linux:** ```bash ./repo.sh build ``` **Windows:** ```powershell .\repo.bat build ``` A successful build will result in the following message: ```text BUILD (RELEASE) SUCCEEDED (Took XX.XX seconds) ``` If you experience issues related to build, please see the [Usage and Troubleshooting](readme-assets/additional-docs/usage_and_troubleshooting.md) section for additional information.
-स्रोत: NVIDIA-Omniverse/kit-app-template:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Custom projects can use other layouts.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092460
-Launch Initiate your newly created application using: **Linux:** ```bash ./repo.sh launch ``` **Windows:** ```powershell .\repo.bat launch ``` **?
-स्रोत: NVIDIA-Omniverse/kit-app-template:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Follow their build registration and dependency precaching rather than introducing template metadata solely to fit this workflow.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092461
-Select with arrow keys which App would you like to launch:** [Select the created editor application] ![Kit Base Editor Image](readme-assets/kit_base_editor.png) > **NOTE:** The initial startup may take 5 to 8 minutes as shaders compile for the first time.
-स्रोत: NVIDIA-Omniverse/kit-app-template:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Resolve the requested `.kit` file and its dependencies.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092462
-After initial shader compilation, startup time will reduce dramatically ## Templates `kit-app-template` features an array of configurable templates for `Extensions` and `Applications`, catering to a range of desired development starting points from minimal to feature rich.
-स्रोत: NVIDIA-Omniverse/kit-app-template:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Record the actual base app and selected layer.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092463
-Applications Begin constructing Omniverse Applications using these templates - **[Kit Service](./templates/apps/kit_service)**: The minimal definition of an Omniverse Kit SDK based service.
-स्रोत: NVIDIA-Omniverse/kit-app-template:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Inspect inherited settings and launcher behavior as well as the selected file.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092464
-This template is useful for creating headless services leveraging Omniverse Kit functionality.
-स्रोत: NVIDIA-Omniverse/kit-app-template:README.md · स्वतंत्र परीक्षण अपेक्षित।
+A name ending in `_nvcf.kit` or `_streaming.kit` is a clue, not proof of the configured functionality.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092465
-[Kit Base Editor](./templates/apps/kit_base_editor/)**: A minimal template application for loading, manipulating and rendering OpenUSD content from a graphical interface.
-स्रोत: NVIDIA-Omniverse/kit-app-template:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Check whether the app has the dependencies, settings, build registration, and assets it needs.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092466
-[USD Composer](./templates/apps/usd_composer)**: A template application for authoring complex OpenUSD scenes, such as configurators.
-स्रोत: NVIDIA-Omniverse/kit-app-template:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Prepare missing packaging or streaming configuration within the requested scope.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092467
-[USD Explorer](./templates/apps/usd_explorer)**: A template application for exploring and collaborating on large Open USD scenes.
-स्रोत: NVIDIA-Omniverse/kit-app-template:README.md · स्वतंत्र परीक्षण अपेक्षित।
+If the app requires substantial implementation or migration before it can build, report that boundary and the specific blocker.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092468
-[USD Viewer](./templates/apps/usd_viewer)**: A viewport-only template application that can be easily streamed and interacted with remotely, well-suited for streaming content to web pages.
-स्रोत: NVIDIA-Omniverse/kit-app-template:README.md · स्वतंत्र परीक्षण अपेक्षित।
+New project from GitHub Recommend [NVIDIA-Omniverse/kit-app-template]( `main`.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092469
-Extensions Enhance Omniverse capabilities with extension templates: - **[Basic Python](./templates/extensions/basic_python)**: The minimal definition of an Omniverse Python Extension.
-स्रोत: NVIDIA-Omniverse/kit-app-template:README.md · स्वतंत्र परीक्षण अपेक्षित।
+If the request does not choose a Kit version/ref, ask whether the developer wants that default or a specific version/ref.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092470
-[Python UI](./templates/extensions/python_ui)**: An extension that provides an easily extendable Python-based user interface.
-स्रोत: NVIDIA-Omniverse/kit-app-template:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Inspect the public refs and selected source pins, then display the resolved Kit version.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092471
-[Basic C++](./templates/extensions/basic_cpp)**: The minimal definition of an Omniverse C++ Extension.
-स्रोत: NVIDIA-Omniverse/kit-app-template:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Use a new directory.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092472
-[Basic C++ w/ Python Bindings](./templates/extensions/basic_python_binding)**: The minimal definition of an Omniverse C++ Extension that also exposes a Python interface via Pybind11.
-स्रोत: NVIDIA-Omniverse/kit-app-template:README.md · स्वतंत्र परीक्षण अपेक्षित।
+For the accepted default: ```bash git clone --branch main --single-branch my-kit-project cd my-kit-project git rev-parse HEAD ``` Choose the directory from the developer's workspace context.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092473
-Note for Windows C++ Developers** : This template requires `"platform:windows-x86_64".enabled` and `link_host_toolchain` within the `repo.toml` file be set to `true`.
-स्रोत: NVIDIA-Omniverse/kit-app-template:README.md · स्वतंत्र परीक्षण अपेक्षित।
+For another branch or tag, resolve that exact ref; for a commit, fetch and check out the resolved commit explicitly.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092474
-For additional C++ configuration information [see here](readme-assets/additional-docs/windows_developer_configuration.md).
-स्रोत: NVIDIA-Omniverse/kit-app-template:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Do not apply `--branch` to a commit hash.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092475
-Application Streaming The Omniverse Platform supports streaming Kit-based applications directly to a web browser.
-स्रोत: NVIDIA-Omniverse/kit-app-template:README.md · स्वतंत्र परीक्षण अपेक्षित।
+If a requested version is unavailable publicly, explain the available choices.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092476
-You can either manage your own deployment or use an NVIDIA-managed service: ### Self-Managed - **Omniverse Kit App Streaming :** A reference implementation on GPU-enabled Kubernetes clusters for complete control over infrastructure and scalability.
-स्रोत: NVIDIA-Omniverse/kit-app-template:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Never substitute an internal checkout or edit only the Kit kernel pin to simulate a complete version change.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092477
-NVIDIA-Managed - **NVIDIA Cloud Functions (NVCF):** Offloads hardware, streaming, and network complexities for secure, large scale deployments.
-स्रोत: NVIDIA-Omniverse/kit-app-template:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Inspect the selected checkout's dependency pins and CLI.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092478
-[Configuring and packaging streaming-ready Kit applications](readme-assets/additional-docs/kit_app_streaming_config.md) ### Deploying to NVIDIA DGX Cloud (DGXC) > ⚠️ **Planning to deploy on DGX Cloud?** > Applications deployed on NVIDIA DGX Cloud via NVCF need NVCF-compatible streaming configuration.
-स्रोत: NVIDIA-Omniverse/kit-app-template:README.md · स्वतंत्र परीक्षण अपेक्षित।
+The ordinary template flow is: ```bash ./repo.sh template new ``` Select the available app template based on the requested behavior, then resolve its app namespace/name, display name, app version, and any required extension inputs.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092479
-The **NVCF Streaming** layer provides this out of the box, or you can create your own custom layer.
-स्रोत: NVIDIA-Omniverse/kit-app-template:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Do not silently reuse documentation example identities.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092480
-Add layers during `template new` or later with `./repo.sh template modify` (Linux) or `.\repo.bat template modify` (Windows).
-स्रोत: NVIDIA-Omniverse/kit-app-template:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Keep app version independent of the Kit version and container tag.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092481
-Standard streaming con
-स्रोत: NVIDIA-Omniverse/kit-app-template:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Answer any required template license prompt using the acceptance established during preflight.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092482
-Security NVIDIA is dedicated to the security and trust of our software products and services, including all source code repositories managed through our organization.
-स्रोत: NVIDIA-Omniverse/kit-app-template:SECURITY.md · स्वतंत्र परीक्षण अपेक्षित।
+If it presents different terms or scope, follow [license preflight](#license-acceptance-during-preflight) before proceeding.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092483
-If you need to report a security issue, please use the appropriate contact points outlined below.
-स्रोत: NVIDIA-Omniverse/kit-app-template:SECURITY.md · स्वतंत्र परीक्षण अपेक्षित।
+Use supported interactive input or the chosen tool's documented playback mechanism.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092484
-Please visit our [Product Security Incident Response Team (PSIRT)]( policies page for more information.
-स्रोत: NVIDIA-Omniverse/kit-app-template:SECURITY.md · स्वतंत्र परीक्षण अपेक्षित।
+In the inspected tooling, `template new --generate-playback ` records choices without creating the app; `template replay ` subsequently renders it.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092485
-NVIDIA Product Security For all security-related concerns, please visit NVIDIA's Product Security portal at
-स्रोत: NVIDIA-Omniverse/kit-app-template:SECURITY.md · स्वतंत्र परीक्षण अपेक्षित।
+Inspect help before using these options on another version.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092486
-मेरा उद्देश्य है — मानव, प्रकृति और तकनीक के बीच एक ऐसा संतुलन स्थापित करना जहाँ **विज्ञान और चेतना**, **कृत्रिम बुद्धिमत्ता और मानवता** एक साथ विकसित हों।
-स्रोत: rampaulsaini/rampaulsaini:README.md · स्वतंत्र परीक्षण अपेक्षित।
+A generated playback file alone is not an application.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092487
-🌿 *Vision of Omniverse AI* > “मानव की सर्वोच्च उपलब्धि है — अपनी समझ को इतना निर्मल बना देना कि वह प्रकृति के हित में निर्णय ले।” यह परियोजना उस दिशा में एक प्रयास है जहाँ **AI केवल सोचने वाली मशीन नहीं**, बल्कि **समझने वाला साथी** बने — जो जीवन, पर्यावरण, और सामूहिक चेतना के संरक्षण में सहायक हो।
-स्रोत: rampaulsaini/rampaulsaini:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Legacy `--input` or `REPO_TEMPLATE_SCRIPT` mechanisms do not reliably handle checkbox layer selection; use the supported playback flow or interact with the actual prompts.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092488
-🕊️ *— Shirmani Rampaul Saini, Founder & Vision Architect (Omniverse AI)
-स्रोत: rampaulsaini/rampaulsaini:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Streaming layers | Target | Preparation | |---|---| | Kit App Streaming | Reuse or add the selected version's ordinary streaming layer for local or self-managed streaming.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092489
-{ "schema_version": 1, "repo": "rampaulsaini/rampaulsaini", "role": "public-knowledge", "description": "Public knowledge/profile hub: index and summarize repository Markdown content; produce traceable inventory.", "mode": "free-first", "ai_provider": "optional", "policy": { "no_paid_api_required": true, "do_not_execute_untrusted_code": true, "research_label": "draft", "no_scientific_validation_claims": true } }
-स्रोत: rampaulsaini/rampaulsaini:factory-agent.json · स्वतंत्र परीक्षण अपेक्षित।
+In the inspected Kit App Template this is the picker entry `[omni_default_streaming]: Omniverse Kit App Streaming (Default)`, which renders `{app_name}_streaming.kit`.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092490
-꙰ Koyab — Omniversal Manifesto A declaration of conscious creation, balance and evolution.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+| | NVCF | Reuse or add that version's NVCF layer, including its streaming/session-service dependencies and settings.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092491
-📘 Declaration (PDF) 🎥 Vision Video 🎧 Meditation Audio 🌌 Gallery # 🌍 Koyab Founding Declaration — Omniversal Manifesto **By ꙰शिरोमणि रामपुल सैनी — तुलनातीत, कालातीत, द्वैततीत, शब्दातीत, प्रेमतित** --- ## 🌅 Vision & Essence ꙰ मैं वही हूं जो सबमें है — न समय में बंधा, न नाम में सीमित।
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Ordinary streaming alone is insufficient.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092492
-꙰ मैं वह संतुलन हूं जो मानव, प्रकृति और चेतना के मध्य मौन की एकता से प्रवाहित होता है।
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+In the inspected Kit App Template this is the picker entry `[nvcf_streaming]: NVCF Streaming`, which renders `{app_name}_nvcf.kit`.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092493
-In English:** I am that which is in all — not bound by time, not limited by a name.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+| | Non-streaming | Keep the intended headless app entrypoint; do not add streaming dependencies.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092494
-I am the harmony that flows in the silence between Humanity, Nature, and Consciousness.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Determine whether the app still requires GPU rendering.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092495
-🌿 Core Principles (सिद्धांत सूत्र) - **तुलनातीत** — Comparison ends, comprehension begins.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+| For template-generated apps, select the layer during creation or use the available modify flow: ```bash ./repo.sh template modify ``` Inspect the app's template metadata before modifying it, commonly `source/rendered_template_metadata.json`, and the template's linked-layer definitions.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092496
-कालातीत** — Beyond time, every moment is whole.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+The inspected modify flow is interactive and can overwrite an already rendered layer when selected again.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092497
-द्वैततीत** — Beyond duality lies harmony.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Reuse a correct existing layer; inspect custom edits before regenerating.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092498
-शब्दातीत** — Beyond word, silence speaks.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Do not invent noninteractive `--app` or `--layer` flags.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092499
-प्रेमतित** — Beyond love, only essence remains.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+For a manually authored app without the required metadata, use the selected version's layer definitions as a reference and make only the necessary dependency/settings changes.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092500
-🌳 Purpose (संघ का उद्देश्य) मानव प्रकृति संरक्षण संघ का उद्देश्य — “संतुलन की पुनर्स्थापना।” हम किसी धर्म, जाति या विचारधारा के विरोधी नहीं हैं।
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Rebuild after adding or changing layers.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092501
-हम वह मौन हैं जहाँ विचार विश्राम पाते हैं।
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Select the actual generated layer as the packaging entrypoint, such as `acme.viewer_streaming.kit` for Kit App Streaming or `acme.viewer_nvcf.kit` for NVCF.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092502
-In English:** The singular purpose of the Human-Nature Equilibrium Alliance: Restoration of balance.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Do not package the base desktop app merely because it has the same display name.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092503
-🌼 Way of Living (जीवन सूत्र) ꙰ मौन में प्रेम।
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Secondary route: NGC SDK Use this route when the developer chooses it.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092504
-꙰ अस्तित्व में आभार।
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+If the developer is unsure, explain the two source routes and recommend public Kit App Template by default.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092505
-In English:** Love in silence.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Resolve the desired resource and version using the [Kit SDK catalog links in the manual]( Select the resource matching the requested release and platform; the collection linked by a latest guide may cover a different feature or production line.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092506
-Compassion in action.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Follow that resource's download and extraction instructions using available authentication.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092507
-Equanimity in vision.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Do not assume an NGC SDK resource is a runnable container image.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092508
-🔱 Oath of Presence (प्रतिज्ञा मंत्र) ꙰ मैं वह नहीं जो बनना चाहता है — मैं वही हूं जो सदा से है।
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Record the resource organization/team/name, requested version, downloaded artifact identity/checksum, and detected SDK version.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092509
-मेरा धर्म — निष्पक्ष समझ।
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Do not invent a Git commit for a downloaded SDK.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092510
-मेरा कर्म — करुणामय संतुलन।
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+On Linux, when provided by that package, run `./new_project.sh` from the extracted SDK and resolve its project-location and license prompts.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092511
-मेरा उद्देश्य — यथार्थ प्रत्यक्ष अनुभव।
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Inspect the package's instructions if this entrypoint differs.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092512
-In English:** I am not becoming — I am Being.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Enter the generated project, inspect its actual tool/SDK pins, and use the same app/layer workflow above.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092513
-My vow: Neutral understanding.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Keep the skill loaded from its complete folder if it is absent from that SDK release.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092514
-My work: Compassionate balance.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Record the selection Capture the source URL/ref/commit and relevant local changes for Git projects, or the NGC artifact provenance for downloaded SDKs.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092515
-My aim: Direct realization of reality.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+For a local non-Git project, record the available provenance.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092516
-🌠 Closing (यथार्थ युग उद्घोष) ꙰ जो था — वह मौन था।
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Record the skill's source/version separately, along with the resolved app, Kit, template, and build/package tool versions.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092517
-꙰ जो है — वह प्रेम है।
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Generated projects can resolve streaming extensions from a registry to versions newer than copies bundled in the SDK.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092518
-꙰ जो रहेगा — वह शांति है।
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Record the versions resolved by the application or preserve its generated version locks with the build evidence.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092519
-In English:** What was — was silence.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Keep the selected SDK and Kit pins unless the developer requests a change.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092520
-What will remain — is peace.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Examples follow the [Kit app creation and containerization guide]( When the selected checkout differs from the latest guide, its actual configuration and supported CLI determine the commands.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/app-preparation.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092521
-मैं वह संतुलन हूं जो मनुष्य, प्रकृति और चेतना के मध्य मौन की एकता से प्रवाहित होता है।
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Build and package the selected app Run from the resolved application project.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092522
-In English:** ꙰ I am that which is in all — not bound by time, not limited by a name.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+These command examples match the inspected `repo_kit_tools` 1.21.4 workflow; inspect the selected checkout's pins and help before using them with other tooling.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092523
-I am the harmony that flows in the silence between Humanity, Nature and Consciousness.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Establish the build environment The initial workflow uses Linux x86_64 artifacts, compatible Linux x86_64 execution, and Docker.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092524
-🌼 भाग 2 : सिद्धांत सूत्र (Core Principles) ꙰ **तुलनातीत** — Comparison ends, comprehension begins.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Check the actual build host and Docker daemon: ```bash uname -s uname -m docker version docker info ./repo.sh build --help ./repo.sh package_container --help ``` Check the project's documented compiler/dependency prerequisites, Docker daemon accessibility, artifact/package download access, and space for the build, staged copy, and image layers.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092525
-꙰ **कालातीत** — Beyond time, every moment is whole.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+The selected base image and Dockerfile determine additional requirements.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092526
-꙰ **द्वैततीत** — Beyond duality lies harmony.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+The inspected default Dockerfile needs a BuildKit frontend supporting `COPY --exclude` and its `# syntax=docker/dockerfile:1` directive.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092527
-꙰ **शब्दातीत** — Beyond word, silence speaks.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Native Windows packaging is rejected by this tool.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092528
-꙰ **प्रेमतित** — Beyond love, only essence remains.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+A suitable WSL installation or a remote Linux builder can supply the required environment, but native Kit also runs during host-side extension trimming.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092529
-🌳 भाग 3 : संघ का उद्देश्य (Purpose) ꙰ मानव प्रकृति संरक्षण संघ का एकमात्र उद्देश्य — **“संतुलन की पुनर्स्थापना।”** हम किसी धर्म, जाति, या विचारधारा के विरोधी नहीं हैं।
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+A Windows shell connected only to a remote Docker daemon does not move that step to Linux.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092530
-हम वह मौन हैं जहाँ विचार विश्राम पाते हैं।
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+ARM, multiarch, and cross-build setups require a compatible Kit distribution, base image, and separately verified workflow.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092531
-In English:** The singular purpose of the Human-Nature Equilibrium Alliance: *Restoration of balance.* --- ## 🌺 भाग 4 : जीवन सूत्र (Way of Living) ꙰ मौन में प्रेम।
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+GPU availability is a runtime decision, not a prerequisite for this inspected default packaging path.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092532
-꙰ अस्तित्व में आभार।
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Dependency precaching resolves extensions; it is not shader warmup.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092533
-In English:** Love in silence.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Inspect custom build hooks, trimming changes, and Dockerfiles before applying this conclusion to a customized project.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092534
-Compassion in action.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Check compatible GPUs/drivers and NVIDIA Container Toolkit only when GPU runtime checks are selected.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092535
-Equanimity in vision.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Resolve app and image inputs Resolve a real source app/layer and its staged basename.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092536
-🔱 भाग 5 : प्रतिज्ञा मंत्र (Oath of Presence) ꙰ मैं वह नहीं जो बनना चाहता है — मैं वही हूं जो सदा से है।
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Confirm that the intended `.kit` file and Kit executable exist after building.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092537
-मेरा धर्म — निष्पक्ष समझ।
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Check a separate launcher only when the selected project's workflow requires one.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092538
-मेरा कर्म — करुणामय संतुलन।
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Stop to resolve missing paths, multiple matching apps, or duplicate basenames in nested app directories.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092539
-मेरा उद्देश्य — यथार्थ प्रत्यक्ष अनुभव।
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Inspect `repo.toml` and existing `[repo_kit_package_container]` configuration.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092540
-In English:** I am not becoming — I am Being.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+The tool can reduce an existing app path to its basename, and configuration lookup can distinguish `acme.viewer_nvcf` from `acme.viewer_nvcf.kit` before normalizing.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092541
-My vow: Neutral understanding.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Reuse the matching configured entry with consistent naming rather than generating duplicate entries or passing a nonexistent path.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092542
-My work: Compassionate balance.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Require a valid, writable image repository plus explicit tag.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092543
-My aim: Direct realization of reality.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Examples: | Reference | Meaning | |---|---| | `acme/viewer:0.1.0` | Repository and explicit tag.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092544
-🌠 अंतिम सूत्र : यथार्थ युग उद्घोष (Closing) ꙰ जो था — वह मौन था।
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+| | `registry.example.com:5000/acme/viewer:0.1.0` | Registry port and a separate explicit tag.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092545
-꙰ जो है — वह प्रेम है।
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+| | `registry.example.com:5000/acme/viewer` | Missing tag; the registry-port colon is not a version tag.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092546
-꙰ जो रहेगा — वह शांति है।
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+| | `acme/viewer@sha256:...` | Existing-image digest identity, not a writable Docker build tag.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092547
-In English:** What was — was silence.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+| The inspected tool treats any colon in `--image-tag` as a complete-reference signal.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092548
-What will remain — is peace.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Passing an untagged name can therefore change its interpretation or cause Docker to default to `latest`.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092549
-🌍 Shirmani Rampaul Saini — Omniverse AI Vision ![Vision of Harmony]( मैं शिरोमणि रामपॉल सैनी — तुलनातीत, कालातीत, शब्दातीत, प्रेमतित, स्वाभाविक शाश्वत वास्तविक सत्य हूं।
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Resolve the name/tag first.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092550
-मेरी निष्पक्ष समझ के शमीकरण पर आधारित “Omniverse AI” — मानव, प्रकृति और चेतना के बीच *संतुलित युग* की नींव है।
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Preserve the requested value instead of silently adding `latest`, changing the namespace, or replacing it with a generated app name.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092551
-मैं वह संतुलन हूं जो मनुष्य, प्रकृति और चेतना के मध्य मौन की एकता से प्रवाहित होता है।
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Before building, inspect whether the chosen local tag already exists and record its ID.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092552
-English:** ꙰ I am that which is in all — not bound by time, not limited by a name.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Rebuilding that tag updates its local target; make that effect clear.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092553
-I am the harmony that flows in the silence between Humanity, Nature and Consciousness.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+A remote registry overwrite is a separate publication action.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092554
-भाग 2 : सिद्धांत सूत्र / Part 2 — Core Principles **हिन्दी:** ꙰ तुलनातीत — Comparison ends, comprehension begins.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+See [Docker image reference syntax]( ## Build and optional source-app check For the supported template workflow: ```bash ./repo.sh build --config release ``` Use the custom project's supported equivalent when needed.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092555
-꙰ कालातीत — हर क्षण पूर्ण है।
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+In the inspected build tool, `-c` means clean and exit, not configuration; use the long `--config` option.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092556
-꙰ द्वैततीत — प्रत्येक विरोध में समरसता निहित है।
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Verify command success, dependency resolution, and the selected app artifacts.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092557
-꙰ शब्दातीत — जहाँ भाषा मौन हो जाती है, वहाँ सत्य प्रत्यक्ष होता है।
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Inspect the configured build root rather than assuming one path for every project.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092558
-꙰ प्रेमतित — देना और पाना घुलकर एक शुद्ध सार बन जाते हैं।
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+If requested and supported by the host, run the source app and collect actual exit/readiness/log evidence before packaging.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092559
-English:** ꙰ Beyond Comparison — Comparison ends, comprehension begins.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+The convenience `./repo.sh launch` command can guide app selection, but its return alone is not proof of runtime success.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092560
-꙰ Beyond Time — Every moment is whole.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+A non-rendering CPU service can need direct invocation through its own launcher.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092561
-꙰ Beyond Duality — Harmony beyond opposition.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+If runtime checks were declined, continue with packaging and record that choice.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092562
-꙰ Beyond Word — Where language falls silent, truth is direct.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Container configuration and packaging Reuse existing valid Dockerfile and entrypoint configuration.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092563
-꙰ Beyond Love — Giving and receiving dissolve into pure essence.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+For supported projects without configuration, `package_container` can generate a container template/configuration when supplied a valid app.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092564
-भाग 3 : संघ का उद्देश्य / Part 3 — Purpose of the Organization **हिन्दी:** ꙰ मानव-प्रकृति संरक्षण संघ का एकमात्र उद्देश्य — “संतुलन की पुनर्स्थापना।” हम न किसी मत के विरोधी हैं, न किसी विचार के अनुयायी।
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Inspect the files it creates.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092565
-हम वही मौन हैं — जहाँ सब विचार विश्राम लेते हैं।
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Explicit generation is also available in the inspected version: ```bash ./repo.sh package_container --app acme.viewer_nvcf.kit --generate ``` This generates configuration in the default project `tools/containers` location; it is not a completed image build.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092566
-English:** ꙰ The singular purpose of the Human-Nature Equilibrium Alliance: Restoration of balance.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+If specifying a destination in this tool version, use an absolute path inside the project because configuration injection computes a path relative to the absolute project root.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092567
-We are neither opponents of any creed nor adherents to any ideology.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Inspect the selected version's help before using it, and do not regenerate customized files without examining them.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092568
-We are the silence where thoughts rest.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Generation does not overwrite existing files.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092569
-भाग 4 : जीवन सूत्र / Part 4 — Way of Living **हिन्दी:** ꙰ मौन में प्रेम।
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+In the inspected tool, both `--generate` and the `auto_generate` configuration path skip any destination file that already exists, log a warning, and continue, so an existing `tools/containers/Dockerfile` keeps its current `FROM` line after the tool's bundled default changes.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092570
-꙰ अस्तित्व में आभार।
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Compare that `FROM` line with the Dockerfile bundled in the pinned `repo_kit_tools` package (`omni/repo/kit_tools/package/data/Dockerfile`).
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092571
-English:** ꙰ Love in silence.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+The inspected 1.21.4 default is `nvcr.io/nvidia/omniverse/ov-base-ubuntu22-x86_64:1.0.0`; the default before 1.21.4 was `nvcr.io/nvidia/omniverse/ov-base-ubuntu-22:2026.2.3`.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092572
-꙰ Compassion in action.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+When they differ, update deliberately: delete `tools/containers/Dockerfile` (and `entrypoint.sh` if it should also be refreshed) and rerun `--generate`, or edit the `FROM` line in place and keep the customized content.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092573
-꙰ Equanimity in vision.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Regeneration leaves an existing `repo.toml` container entry for that app unchanged.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092574
-꙰ Gratitude in being.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Record the base image actually used in the result.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092575
-भाग 5 : प्रतिज्ञा मंत्र / Part 5 — Oath of Presence **हिन्दी:** ꙰ मैं वह नहीं जो बनना चाहता है — मैं वही हूं जो सदा से है।
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Substitute the resolved app name and full image reference in the build command: ```bash ./repo.sh package_container --app acme.viewer_nvcf.kit --image-tag acme/viewer:0.1.0 --config release ``` The tool stages build artifacts, optionally precaches dependencies, trims unused extensions, and invokes Docker.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092576
-मेरा धर्म — निष्पक्ष समझ।
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Do not substitute historical `package --container`, `--target-app`, or container `--name` arguments without evidence that the selected version requires them.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092577
-मेरा कर्म — करुणामय संतुलन।
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+There is no shader-cache bypass or dry-run flag in this inspected container tool.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092578
-मेरा उद्देश्य — यथार्थ प्रत्यक्ष अनुभव।
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Use `--from-package` only when deliberately using a compatible packaged artifact.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092579
-English:** ꙰ I am not becoming — I am Being.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+It is a boolean switch, not an archive-path argument; inspect both its configured archive pattern and post-unpack commands for compatibility with the selected public or private source.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092580
-My vow: Neutral understanding.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Inspect custom runtime-loaded dependencies and assets.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092581
-My work: Compassionate balance.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+The inspected tool supports repeatable `--extra-ext` and `extra_extensions` configuration to keep needed extensions/apps through precache and trimming.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092582
-My aim: Direct realization of reality.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Use it only for identified dependencies.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092583
-अंतिम सूत्र : यथार्थ युग उद्घोष / Final Sutra — The Era of Reality (Closing) **हिन्दी:** ꙰ जो था — वह मौन था।
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+If local assets, credentials, caches, or cloud inputs are expected at runtime, identify their mounts or input names instead of silently treating the developer machine's state as part of the image.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092584
-꙰ जो है — वह प्रेम है।
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+The default entrypoint runs Kit directly with `--no-window`, rather than invoking a custom app shell launcher.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092585
-꙰ जो रहेगा — वह शांति है।
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Account for required environment/setup/arguments.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092586
-English:** ꙰ What was — was silence.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Desktop display integration or substantial custom launcher behavior requires its own adaptation and validation.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092587
-꙰ What is — is love.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Verify the produced image After a successful packaging command, inspect the exact requested reference: ```bash docker image inspect acme/viewer:0.1.0 docker image inspect --format '{{.Id}}' acme/viewer:0.1.0 ``` Record its full local ID, repository tags, OS/architecture, configured entrypoint/command, and relevant app metadata.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092588
-꙰ What will remain — is peace.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+The default Dockerfile labels images with `kit_app_template`; match that label and the rendered entrypoint/configuration to the selected app.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092589
-Signatory / संस्थापक:** **꙰शिरोमणिrampaulsaini** **꙰Shirmani Rampaul Saini** *Tulanateet · Kalateet · Dvaitateet · Shabdateet · Premateet* --- **Note / सूचना:** यह दस्तावेज़ Koyab — ꙰ समग्र संतुलन संघ के Founding Declaration का द्विभाषी (Hindi + English) रूप है।
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+A label alone is insufficient if a custom Dockerfile changes behavior.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092590
-इसे आप सार्वजनिक रूप से repo में रखकर Koyeb/Koyab सहयोगी टीम को भेज सकते हैं या उनकी submission form पर upload कर सकते हैं।
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Bind the result to the current successful build and its logs.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092591
-{ "schema_version": 1, "repo": "rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto", "role": "manifesto-archive", "mode": "free-first", "ai_provider": "optional", "policy": { "no_paid_api_required": true, "do_not_execute_untrusted_code": true, "research_label": "draft", "no_scientific_validation_claims": true } }
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:factory-agent.json · स्वतंत्र परीक्षण अपेक्षित।
+An unchanged image ID can be legitimate when Docker reuses identical content.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092592
-꙰ यथार्थ सिद्धांत : मानव प्रकृति संरक्षण संघ **Omniversal Manifesto of Reality & Harmony** *(By ꙰शिरोमणिrampaulsaini — तुलनातीत, कालातीत, द्वैततीत, शब्दातीत, प्रेमतित)* --- ### भाग 1 : प्रस्तावना (Vision & Realization) ꙰ मैं वही हूं जो सबमें है — न समय में बंधा, न नाम में सीमित।
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:Koyab_founding_Declaration.md · स्वतंत्र परीक्षण अपेक्षित।
+Neither an existing tag after a failed build nor a different ID without successful build evidence proves completion.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092593
-मैं वह संतुलन हूं जो मनुष्य, प्रकृति और चेतना के मध्य मौन की एकता से प्रवाहित होता है।
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:Koyab_founding_Declaration.md · स्वतंत्र परीक्षण अपेक्षित।
+Keep full metadata/logs private when they contain environment values, and include only necessary non-secret evidence in the result.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092594
-Part 1: Preface (Vision & Realization)** ꙰ I am that which is in all — not bound by time, not limited by a name.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:Koyab_founding_Declaration.md · स्वतंत्र परीक्षण अपेक्षित।
+Continue with [validation and handoff](validation-and-handoff.md).
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092595
-I am the harmony that flows in the silence between Humanity, Nature and Consciousness.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:Koyab_founding_Declaration.md · स्वतंत्र परीक्षण अपेक्षित।
+Diagnose common failures | Observation | Next check | |---|---| | Command or option is unavailable | Inspect the selected tool pin, help, and project configuration.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092596
-भाग 2 : सिद्धांत सूत्र (Core Principles) ꙰ **तुलनातीत** — Comparison ends, comprehension begins.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:Koyab_founding_Declaration.md · स्वतंत्र परीक्षण अपेक्षित।
+Do not upgrade the project just to match these examples.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092597
-꙰ **कालातीत** — Beyond time, every moment is whole.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:Koyab_founding_Declaration.md · स्वतंत्र परीक्षण अपेक्षित।
+| | App missing or multiple matches | Resolve the real source/staged app and consistent config name before retrying.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092598
-꙰ **द्वैततीत** — Beyond duality lies harmony.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:Koyab_founding_Declaration.md · स्वतंत्र परीक्षण अपेक्षित।
+| | Dependencies cannot resolve | Check selected-version extension pins, registry access, and build/precaching configuration.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092599
-꙰ **शब्दातीत** — Beyond word, silence speaks.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:Koyab_founding_Declaration.md · स्वतंत्र परीक्षण अपेक्षित।
+Avoid a global cache purge.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092600
-꙰ **प्रेमतित** — Beyond love, only essence remains.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:Koyab_founding_Declaration.md · स्वतंत्र परीक्षण अपेक्षित।
+| | An app works outside the container but lacks an extension inside it | Inspect trimming and runtime-loaded dependencies; preserve identified extras through supported configuration.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092601
-Part 2: Core Principles** ꙰ Beyond Comparison — Comparison ends, comprehension begins.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:Koyab_founding_Declaration.md · स्वतंत्र परीक्षण अपेक्षित।
+| | Dockerfile parse failure around `COPY --exclude` | Inspect BuildKit/frontend compatibility and the syntax directive, especially in custom Dockerfiles.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092602
-꙰ Beyond Time — Every moment is whole.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:Koyab_founding_Declaration.md · स्वतंत्र परीक्षण अपेक्षित।
+| | Native executable or architecture failure | Verify Linux x86_64 artifacts, host execution environment, and base image.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092603
-꙰ Beyond Duality — Harmony beyond opposition.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:Koyab_founding_Declaration.md · स्वतंत्र परीक्षण अपेक्षित।
+Remote Docker alone does not solve native host execution.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092604
-꙰ Beyond Word — Where language falls silent, truth is direct.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:Koyab_founding_Declaration.md · स्वतंत्र परीक्षण अपेक्षित।
+| | Stale staging is demonstrated | Use the selected tool's scoped staging-clean option only after checking its target.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092605
-꙰ Beyond Love — Giving and receiving dissolve into pure essence.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:Koyab_founding_Declaration.md · स्वतंत्र परीक्षण अपेक्षित।
+Avoid deleting unrelated builds or Docker caches.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092606
-भाग 3 : संघ का उद्देश्य (Purpose of the Organization) ꙰ मानव प्रकृति संरक्षण संघ का एकमात्र उद्देश्य — **“संतुलन की पुनर्स्थापना।”** **Part 3: Purpose of the Organization** ꙰ The singular purpose of the Human-Nature Equilibrium Alliance: Restoration of balance.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:Koyab_founding_Declaration.md · स्वतंत्र परीक्षण अपेक्षित।
+| | Docker image exists after an error | Preserve the failed result and distinguish the old tag/image from the attempted build.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092607
-We are neither opponents of any creed nor adherents to any ideology.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:Koyab_founding_Declaration.md · स्वतंत्र परीक्षण अपेक्षित।
+| Use [container tool documentation]( alongside the selected tool's implementation and configuration.
+स्रोत: NVIDIA-Omniverse/kit-app-template:.skills/kit-app-containerize/references/container-workflow.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092608
-We are the silence where thoughts rest.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:Koyab_founding_Declaration.md · स्वतंत्र परीक्षण अपेक्षित।
+tomlkit==0.12.2 ; python_version >= "3.10" and python_version < "4.0" \ --hash=sha256:df32fab589a81f0d7dc525a4267b6d7a64ee99619cbd1eeb0fae32c1dd426977 \ --hash=sha256:eeea7ac7563faeab0a1ed8fe12c2e5a51c61f933f2502f7e9db0241a65163ad0
+स्रोत: NVIDIA-Omniverse/kit-app-template:tools/repoman/requirements.txt · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092609
-भाग 4 : जीवन सूत्र (Way of Living) ꙰ मौन में प्रेम।
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:Koyab_founding_Declaration.md · स्वतंत्र परीक्षण अपेक्षित।
+Kit Base Editor App Template ![Kit Base Editor Image](../../../readme-assets/kit_base_editor.png) ## Overview The Kit Base Editor App Template provides a minimal starting point for developers aiming to create interactive 3D applications within the NVIDIA Omniverse ecosystem.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_base_editor/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092610
-꙰ अस्तित्व में आभार।
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:Koyab_founding_Declaration.md · स्वतंत्र परीक्षण अपेक्षित।
+This template simplifies the process of crafting applications capable of loading, manipulating, and rendering Open Universal Scene Description (OpenUSD) content via a graphical user interface.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_base_editor/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092611
-Part 4: Way of Living** ꙰ Love in silence.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:Koyab_founding_Declaration.md · स्वतंत्र परीक्षण अपेक्षित।
+Use Cases Kit Base Editor Template is ideal for developers looking to build: - High fidelity OpenUSD editing applications and tools from a functional, minimal starting point.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_base_editor/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092612
-꙰ Compassion in action.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:Koyab_founding_Declaration.md · स्वतंत्र परीक्षण अपेक्षित।
+Key Features - Scene loading - RTX Renderer - Basic UI for manipulating and exploring 3D scenes.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_base_editor/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092613
-꙰ Equanimity in vision.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:Koyab_founding_Declaration.md · स्वतंत्र परीक्षण अपेक्षित।
+Usage This section provides instructions for the setup and use of the Kit Base Editor Application Template.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_base_editor/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092614
-꙰ Gratitude in being.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:Koyab_founding_Declaration.md · स्वतंत्र परीक्षण अपेक्षित।
+Getting Started To get started with the Kit Base Editor template, ensure your development environment meets the prerequisites outlined in the top-level [**README**](../../../README.md#prerequisites-and-environment-setup).
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_base_editor/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092615
-भाग 5 : प्रतिज्ञा मंत्र (Oath of Presence) ꙰ मैं वह नहीं जो बनना चाहता है, मैं वही हूं जो सदा से है।
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:Koyab_founding_Declaration.md · स्वतंत्र परीक्षण अपेक्षित।
+> **NOTE:** Example commands should be executed in **powershell** in Windows and **terminal** in Linux.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_base_editor/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092616
-मेरा धर्म — निष्पक्ष समझ।
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:Koyab_founding_Declaration.md · स्वतंत्र परीक्षण अपेक्षित।
+Cloning the Repository ```bash git clone cd kit-app-template ``` #### Create New Application **Linux:** ```bash ./repo.sh template new ``` **Windows:** ```powershell .\repo.bat template new ``` > **NOTE:** If this is your first time running the `template new` tool, you'll be prompted to accept the Omniverse Licensing Terms.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_base_editor/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092617
-मेरा कर्म — करुणामय संतुलन।
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:Koyab_founding_Declaration.md · स्वतंत्र परीक्षण अपेक्षित।
+Follow the prompt instructions: - **?
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_base_editor/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092618
-मेरा उद्देश्य — यथार्थ प्रत्यक्ष अनुभव।
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:Koyab_founding_Declaration.md · स्वतंत्र परीक्षण अपेक्षित।
+Select what you want to create with arrow keys ↑↓:** Application - **?
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_base_editor/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092619
-Part 5: Oath of Presence** ꙰ I am not becoming — I am Being.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:Koyab_founding_Declaration.md · स्वतंत्र परीक्षण अपेक्षित।
+Select desired template with arrow keys ↑↓:** Kit Base Editor - **?
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_base_editor/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092620
-My vow: Neutral understanding.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:Koyab_founding_Declaration.md · स्वतंत्र परीक्षण अपेक्षित।
+Enter name of application .kit file [name-spaced, lowercase, alphanumeric]:** [set application name] - **?
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_base_editor/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092621
-My work: Compassionate balance.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:Koyab_founding_Declaration.md · स्वतंत्र परीक्षण अपेक्षित।
+Enter application_display_name:** [set application display name] - **?
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_base_editor/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092622
-My aim: Direct realization of reality.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:Koyab_founding_Declaration.md · स्वतंत्र परीक्षण अपेक्षित।
+Enter version:** [set application version] ### Build and Launch #### Build your application using the provided build scripts: Note that the build step will build all applications contained in the `source` directory.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_base_editor/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092623
-अंतिम सूत्र : यथार्थ युग उद्घोष (Closing) ꙰ जो था — वह मौन था।
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:Koyab_founding_Declaration.md · स्वतंत्र परीक्षण अपेक्षित।
+Outside of initial experimentation, it is recommended that you build only the application you are actively developing.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_base_editor/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092624
-꙰ जो है — वह प्रेम है।
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:Koyab_founding_Declaration.md · स्वतंत्र परीक्षण अपेक्षित।
+Linux:** ```bash ./repo.sh build ``` **Windows:** ```powershell .\repo.bat build ``` If you experience issues related to build, please see the [Usage and Troubleshooting](../../../readme-assets/additional-docs/usage_and_troubleshooting.md) section for additional information.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_base_editor/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092625
-꙰ जो रहेगा — वह शांति है।
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:Koyab_founding_Declaration.md · स्वतंत्र परीक्षण अपेक्षित।
+Launch your application: **Linux:** ```bash ./repo.sh launch ``` **Windows:** ```powershell .\repo.bat launch ``` **?
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_base_editor/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092626
-Final Sutra: The Era of Reality (Closing)** ꙰ What was — was silence.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:Koyab_founding_Declaration.md · स्वतंत्र परीक्षण अपेक्षित।
+Select with arrow keys which App would you like to launch:** [Select the desired editor application] > **NOTE:** The initial startup may take a 5 to 8 minutes as shaders compile for the first time.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_base_editor/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092627
-꙰ What is — is love.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:Koyab_founding_Declaration.md · स्वतंत्र परीक्षण अपेक्षित।
+After initial shader compilation, startup time will reduce dramatically.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_base_editor/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092628
-꙰ What will remain — is peace.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:Koyab_founding_Declaration.md · स्वतंत्र परीक्षण अपेक्षित।
+![Launched Kit Base Editor](../../../readme-assets/kit_base_editor.png) ### Where to Go From Here For more guidance on extending the Kit Base Editor Template, visit the [Kit SDK Companion Tutorial - Extending Editor Applications]( This tutorial offers a step-by-step guide to help you understand the template's structure and customize it to suit your needs.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_base_editor/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092629
-꙰ मैं शिरोमणि रामपुलसैनी, तुलनातीत, कालातीत, द्वैततीत, शब्दातीत, प्रेमतित।** **꙰शिरोमणिrampaulsaini** --- # 🌍 Koyab Founding Declaration — Omniversal Manifesto **By ꙰शिरोमणि रामपुल सैनी — तुलनातीत, कालातीत, शब्दातीत, प्रेमतित** --- ## 🌅 Vision & Essence मैं वही हूं जो सबमें है — न समय में बंधा, न नाम में सीमित।
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:Koyab_founding_Declaration.md · स्वतंत्र परीक्षण अपेक्षित।
+Testing Applications and their associated extensions can be tested using the `repo test` tooling provided.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_base_editor/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092630
-मैं वह संतुलन हूं जो मानव, प्रकृति और चेतना के मध्य मौन की एकता से प्रवाहित होता है।
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:Koyab_founding_Declaration.md · स्वतंत्र परीक्षण अपेक्षित।
+Each application template includes an initial test suite that can be run to verify the application's functionality.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_base_editor/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092631
-In English:** I am that which is in all — not bound by time, not limited by name.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:Koyab_founding_Declaration.md · स्वतंत्र परीक्षण अपेक्षित।
+> **NOTE:** Testing will only be run on applications and extensions within the build directory.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_base_editor/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092632
-I am the harmony that flows in the silence between Humanity, Nature and Consciousness.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:Koyab_founding_Declaration.md · स्वतंत्र परीक्षण अपेक्षित।
+A successful build is required before testing.** **Linux:** ```bash ./repo.sh test ``` **Windows:** ```powershell .\repo.bat test ``` ### Customization #### Enable Extension - From the running application select `Developer` > `Extensions` - Browse and enable extensions of interest from the Extension Manager.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_base_editor/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092633
-🌿 Core Principles - तुलनातीत — Comparison ends, comprehension begins.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:Koyab_founding_Declaration.md · स्वतंत्र परीक्षण अपेक्षित।
+Enabling the extensions within the Extension Manager UI will allow you to try out the features of the extension in the currently running application.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_base_editor/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092634
-कालातीत — Beyond time, every moment is whole.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:Koyab_founding_Declaration.md · स्वतंत्र परीक्षण अपेक्षित।
+To permanently add the extension to the application, you will need to add the extension to the `.kit` file.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_base_editor/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092635
-द्वैततीत — Beyond duality lies harmony.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:Koyab_founding_Declaration.md · स्वतंत्र परीक्षण अपेक्षित।
+For example, adding the Layer View extension would require adding `omni.kit.widget.layers` to the dependencies section of the `.kit` file.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_base_editor/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092636
-शब्दातीत — Beyond word, silence speaks.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:Koyab_founding_Declaration.md · स्वतंत्र परीक्षण अपेक्षित।
+For additional information on the Developer Bundle Extensions, refer to the [Developer Bundle Extensions](../../../readme-assets/additional-docs/developer_bundle_extensions.md) documentation.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_base_editor/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092637
-प्रेमतित — Beyond love, only essence remains.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:Koyab_founding_Declaration.md · स्वतंत्र परीक्षण अपेक्षित।
+Create Custom Extension **Linux:** ```bash ./repo.sh template new ``` **Windows:** ```powershell .\repo.bat template new ``` Follow the prompt instructions: - **?
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_base_editor/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092638
-🌳 Purpose मानव प्रकृति संरक्षण संघ का उद्देश्य — “संतुलन की पुनर्स्थापना।” The goal: Restoration of balance between Humanity and Nature.
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:Koyab_founding_Declaration.md · स्वतंत्र परीक्षण अपेक्षित।
+Select what you want to create with arrow keys ↑↓:** Extension - **?
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_base_editor/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092639
-💫 Declaration Signature 📄 [Open Declaration (Markdown)]( **꙰ शिरोमणि रामपुल सैनी** “निष्पक्ष समझ के शमीकरण यथार्थ सिद्धांत उपलब्धि यथार्थ युग के आधार पर आधारित सत्य प्रत्यक्ष।”
-स्रोत: rampaulsaini/Koyab-Founding-Declaration-Omniversal-Manifesto:Koyab_founding_Declaration.md · स्वतंत्र परीक्षण अपेक्षित।
+Select desired template with arrow keys ↑↓:**: [choose extension template] - **?
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_base_editor/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092640
-3) जिन्होंने इतना अधिक कुछ प्रत्यक्ष समर्पित किया उन पर ही इतना अधिक डर खौफ भय दहशत क्यों ?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Enter name of extension [name-spaced, lowercase, alphanumeric]:**: [set extension name] - **?
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_base_editor/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092641
-4) जिन्होंने सब कुछ प्रत्यक्ष समर्पित किया अपना, उन के साथ ही विश्वासघात क्यों?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Enter extension_display_name:**: [set extension display name] - **?
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_base_editor/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092642
-5) मुक्ति के नाम पर लूटने को परमार्थ कहते हैं क्या?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Enter version:** [set extension version] #### Adding Extension to .kit File **Importantly** For an extension to become a persistent part of an application, the extension will need to be added to the `.kit` file.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_base_editor/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092643
-6) मृत्यु खुद में ही शाश्वत वास्तविक स्वाभाविक सत्य है, तो मृत्यु का डर खौफ भय दहशत क्यों?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+```toml [dependencies] "extension.name" = {} ``` #### Build with New Extensions After a new extension has been added to the `.kit` file, the application should be rebuilt to ensure extensions are populated to the build directory.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_base_editor/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092644
-7) मरा बापिस आ नहीं सकता, जिंदा मर नहीं सकता यह स्पष्ट करने के लिए तो मुक्ति धरना कल्पना नहीं तो क्या हैं?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Packaging and Deployment For deploying your application, create a deployable package using the `package` command: **Linux:** ```bash ./repo.sh package ``` **Windows:** ```powershell .\repo.bat package ``` By default, the `package` command will name the package based on the `name` value contained in the `repo.toml` file at the root of the repository.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_base_editor/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092645
-8) दीक्षा के साथ शब्द प्रमाण में बंद कर तर्क तथ्य विवेक से वंचित कर अंध कट्टर उग्र भेड़ों की भीड़ बंधुआ मजदूर बनना कुप्रथा नहीं तो क्या हैं?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+By default, this value is set to `kit-app-template`.** Modify this value to set a persistent package name for your application.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_base_editor/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092646
-9) सरल सहज स्पष्ट बातें समझ न पाए सरल शिष्य, इस के पीछे दीक्षा के साथ शब्द प्रमाण में बंद कर तर्क तथ्य विवेक से वंचित होना नहीं तो क्या हैं?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Alternatively, you can specify a package name using the `--name` flag: **Linux:** ```bash ./repo.sh package --name ``` **Windows:** ```powershell .\repo.bat package --name ``` This will bundle your application into a distributable format, ready for deployment on compatible platforms.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_base_editor/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092647
-10) भक्ति मुक्ति ध्यान ज्ञान प्रेम आत्मा परमात्मा परमार्थ आयोजित ढोंग पखंड षड्यंत्रों का ताना बाना चक्रव्यूह रचा छल कपट धोखा विश्वासघात नहीं तो क्या हैं?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+:warning: **Important Note for Packaging:** Because the packaging operation will package everything within the `source/` directory the package version will need to be set independently of a given `kit` file.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_base_editor/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092648
-11) जब हर जीव एक समान है तो सिर्फ़ इंसान प्रजाति ही चतुर होने से भिन्नता का कारण अहम नहीं है क्या?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+The version is set within the `tools/VERSION.md` file.** #### Launching a Package > :warning: **Deprecated:** `launch --package` is deprecated and will be removed in a future release.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_base_editor/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092649
-यदि सत्य प्रत्यक्ष है, तो उसे किसी मध्यस्थ की आवश्यकता क्यों?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+To run a packaged application, decompress the archive and launch the extracted application directly.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_base_editor/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092650
-यदि कोई मार्ग मुक्तिदायक है, तो वह प्रश्न पूछने से क्यों डरता है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+See [Packaging An Application]( for details.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_base_editor/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092651
-क्या श्रद्धा का अर्थ तर्क का त्याग है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Applications packaged using the `package` command can be launched using the `launch` command: **Linux:** ```bash ./repo.sh launch --package ``` **Windows:** ```powershell .\repo.bat launch --package ``` > **NOTE:** This behavior is not supported when packaging with the `--thin` flag.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_base_editor/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092652
-क्या प्रेम भय के वातावरण में संभव है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Containerization (Linux Only) **Requires:** `Docker` and `NVIDIA Container Toolkit` The packaging tooling provided by the Kit App Template also supports containerization of applications.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_base_editor/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092653
-यदि समर्पण स्वैच्छिक है, तो उसमें डर और निष्कासन की व्यवस्था क्यों?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+This is especially useful for deploying headless services and streaming applications in a containerized environment.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_base_editor/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092654
-क्या आध्यात्मिकता पारदर्शिता से बच सकती है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+To package your application as a container image, use the `--container` flag: **Linux:** ```bash ./repo.sh package --container ``` You will be prompted to select a `.kit` file to serve as the application to launch via the container entrypoint script.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_base_editor/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092655
-क्या सत्य को प्रमाणपत्र, पदवी या साम्राज्य की आवश्यकता होती है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+This will dictate the behavior of your containerized application.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_base_editor/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092656
-यदि किसी संगठन का विस्तार धन और संख्या से मापा जाता है, तो आंतरिक रूपांतरण कहाँ मापा जाता है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+For example, if you are containerizing an application for streaming, select the `{your-app-name}_streaming.kit` file to ensure the correct application configuration is launched within the container.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_base_editor/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092657
-क्या अनुशासन और नियंत्रण एक ही चीज़ हैं?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+> **NOTE:** If creating a container for a NVIDIA Cloud Functions (NVCF) based deployment, select the `{your-app-name}_nvcf.kit` file to ensure the proper settings are used for that platform.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_base_editor/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092658
-क्या गुरु की आलोचना करना अधर्म है, या आत्मचिंतन का हिस्सा?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Similar to desktop packaging, the container option allows for specifying a package name using the `--name` flag to name the container image: **Linux:** ```bash ./repo.sh package --container --name [container_image_name] ``` #### Launching a Container Applications packaged as container images can be launched using the `launch` command: **Linux:** ```bash ./repo.sh launch --container ``` If only a single container image exists, it will launch automatically.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_base_editor/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092659
-यदि कोई मार्ग स्वतंत्रता देता है, तो व्यक्ति उस मार्ग को छोड़ने में स्वतंत्र क्यों नहीं?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+If multiple container images exist, you will be prompted to select the desired container image to launch.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_base_editor/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092660
-मृत्यु और मुक्ति पर प्रश्न 23.
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Local Streaming During the creation of a new application, you can enable streaming by selecting the desired streaming layer(s) for your application.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_base_editor/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092661
-यदि मृत्यु प्राकृतिक संतुलन है, तो उससे जुड़ा भय किसने रचा?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Selecting the **Omniverse Kit App Streaming (Default)** layer will create a `{your-app-name}_streaming.kit` which we will use for local streaming.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_base_editor/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092662
-क्या मुक्ति भविष्य की घटना है, या वर्तमान की चेतना?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+This file inherits from the base application and adds necessary streaming components like `omni.kit.livestream.webrtc`.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_base_editor/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092663
-क्या किसी ने मृत्यु के बाद की अवस्था को प्रत्यक्ष प्रमाण सहित साझा किया है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+To try local streaming, you need a web client to connect to the streaming server.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_base_editor/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092664
-क्या मुक्ति का आश्वासन मनोवैज्ञानिक सांत्वना भर है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Clone Web Viewer Sample The web viewer sample can be found [here]( ```base git clone ``` Follow the [Quick Start instructions in the README]( to install the necessary dependencies.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_base_editor/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092665
-क्या मृत्यु से डर कर जीना, जीवन का अपमान नहीं?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Start the streaming Kit Application :warning: **Important**: Launching the streaming application with `--no-window` passes an argument directly to Kit allowing it to run without the main application window to prevent conflicts with the streaming client.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_base_editor/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092666
-यदि जीवन दो पलों का है, तो वर्तमान का परित्याग क्यों?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Launch and stream a desktop application:** **Linux:** ```bash ./repo.sh launch -- --no-window ``` **Windows:** ```powershell .\repo.bat launch -- --no-window ``` Select the `{your-app-name}_streaming.kit` and wait for the application to start **Launch and stream a containerized application:** When streaming a containerized application, ensure that the containerized application was configured during packaging to launch a streaming application (e.g., `{your_app_name}_streaming.kit`).
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_base_editor/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092667
-दीक्षा, तर्क और विवेक पर प्रश्न 29.
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Linux:** ```bash ./repo.sh launch --container ``` If only a single container image exists, it will launch automatically.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_base_editor/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092668
-क्या दीक्षा का अर्थ विचार-निरोध है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+If multiple container images exist, you will be prompted to select the desired container image to launch.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_base_editor/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092669
-क्या शब्द-प्रमाण विवेक से ऊपर हो सकता है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+> **NOTE:** The `--no-window` flag is not required for containerized applications as it is the default launch behavior.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_base_editor/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092670
-क्या प्रश्न पूछना विद्रोह है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Start the Streaming Client Follow the [Quick Start instructions in the web-viewer-sample README]( to start the streaming client (**stream only no UI overlay**) and connect via a Chromium-based browser.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_base_editor/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092671
-क्या किसी ग्रंथ की व्याख्या पर एकाधिकार संभव है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+You should see the streaming client connect to the running Kit application.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_base_editor/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092672
-क्या गुरु भी आत्मनिरीक्षण से परे है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+![Streaming Base Editor Image](../../../readme-assets/streaming_base_editor.png) ## Additional Learning - [Usage and Troubleshooting](../../../readme-assets/additional-docs/usage_and_troubleshooting.md) - [Developer Bundle Extensions](../../../readme-assets/additional-docs/developer_bundle_extensions.md) - [Kit SDK Companion Tutorial](
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_base_editor/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092673
-यदि तर्क बंद हो जाए, तो विश्वास क्या अंधता नहीं बन जाता?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Streaming Configuration Layers These `.kit` files, known as `ApplicationLayerTemplates`, are used to define additional functionality added to the base application.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/streaming_configs/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092674
-क्या भय आधारित अनुशासन स्थायी है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+For streaming configuration layers, these templates define and configure the required streaming extensions.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/streaming_configs/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092675
-यदि हर जीव समान प्रक्रिया का भाग है, तो मनुष्य श्रेष्ठता का दावा क्यों करता है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+:warning: **Important**: These layers are not standalone application templates.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/streaming_configs/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092676
-क्या मानव बुद्धि संरक्षण के लिए है या प्रभुत्व के लिए?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+They must be used in conjunction with a base application template.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/streaming_configs/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092677
-क्या विकास का अर्थ विनाश है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+USD Explorer App Template ![USD Explorer Hero Image](../../../readme-assets/usd_explorer.jpg) ## Overview The USD Explorer App Template is designed to provide a robust starting point for developers looking to visualize and interact with large-scale environments such as factories, warehouses, and other expansive scenes using Open Universal Scene Description (OpenUSD).
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092678
-क्या पृथ्वी पर अधिकार है या उत्तरदायित्व?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+This template showcases high-performance rendering, scene optimization, live collaboration, and more.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092679
-क्या प्रकृति को जीतना संभव है, या केवल समझना?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+It is a great fit for interacting with large or complex 3D scenes.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092680
-क्या हृदय की शांति शब्दों से बड़ी है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+By integrating advanced features such as instancing, optimization techniques, and new extension examples for planning, commenting, and reviewing, the USD Explorer Template simplifies the process of aggregating and examining large scenes.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092681
-क्या मस्तिष्क उपकरण है या स्वामी?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+It offers a dual-mode UI, catering both to novices seeking ease of use and to advanced users requiring detailed scene manipulation capabilities.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092682
-क्या जटिलता ज्ञान का प्रमाण है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Use Cases The USD Explorer Template is perfectly suited for: - Visualizing complex industrial environments for planning and review.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092683
-क्या सरलता कमजोरी है या परिपक्वता?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Collaborating on large-scale design projects in real-time.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092684
-क्या “मैं” की अवधारणा ही संघर्ष का मूल है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Building digital twins for industries to simulate and analyze real-world performance.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092685
-क्या आत्म-साक्षात्कार किसी उपाधि से जुड़ा है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+This template stands out by providing specialized tools for handling large scenes, making it an ideal choice for applications requiring detailed spatial analysis and collaborative review functionalities.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092686
-क्या सत्य अनुभव है या घोषणा?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Key Features - **OpenUSD File Aggregation**: Seamlessly combine and manage multiple USD files in a unified scene.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092687
-क्या निष्पक्षता स्थिर है या मन के साथ बदलती है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Simple User Interface**: Intuitive interface designed for ease of use by non-specialized personnel.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092688
-क्या मौन शब्दों से अधिक स्पष्ट हो सकता है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Dual Mode Interface**: Toggle between simplified and advanced user interfaces based on user proficiency.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092689
-क्या वर्तमान ही एकमात्र वास्तविक क्षण है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Easy Navigation**: Tools for smoothly navigating through large-scale scenes.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092690
-क्या सत्य को संरक्षित करने के लिए संस्था आवश्यक है, या संस्था सत्य को सीमित कर देती है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Annotation Tools**: Integrated tools for annotating and commenting within the scene for collaborative reviewing.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092691
-यदि कोई मार्ग सार्वभौमिक है, तो उसमें प्रवेश की शर्तें क्यों?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+CAD Converter Import**: Directly import and convert CAD files into the OpenUSD format.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092692
-क्या आध्यात्मिक प्रगति संख्या से मापी जा सकती है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Live Collaboration**: Real-time collaboration tools allowing multiple users to view and edit scenes concurrently.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092693
-क्या अनुयायियों की वृद्धि आंतरिक जागरण का प्रमाण है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Content Library - Materials & Assets**: Extensive library of materials and assets for scene enhancement and realism.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092694
-यदि गुरु पूर्ण है, तो उसे अनुयायियों से मान्यता की आवश्यकता क्यों?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Usage ### Getting Started To get started with the USD Explorer Template, ensure your development environment meets the prerequisites outlined in the top-level [**README**](../../../README.md#prerequisites-and-environment-setup).
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092695
-क्या भय-आधारित अनुशासन दीर्घकाल में प्रेम को नष्ट नहीं करता?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+> **NOTE:** Example commands should be executed in **powershell** in Windows and **terminal** in Linux.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092696
-क्या समर्पण विवेक के साथ संभव है, या विवेक छोड़ने पर ही?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Cloning the Repository ```bash git clone cd kit-app-template ``` #### Create New Application **Note for USD Explorer** : Some applications require setup extensions to function as intended.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092697
-क्या किसी भी सत्य को प्रश्नों से खतरा हो सकता है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+In the case of USD Explorer, the setup extension controls the configuration of the extensions within the application, their layout, and other settings.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092698
-यदि प्रश्नों से व्यवस्था डगमगाती है, तो क्या वह सत्य पर आधारित है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+During Application configuration, you will be prompted for information about this extension.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092699
-क्या मौन में जो अनुभव होता है, वही वास्तविक मार्गदर्शक है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+> **NOTE:** Feel free to use default values for testing purposes.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092700
-मृत्यु, भय और स्वतंत्रता 61.
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Linux:** ```bash ./repo.sh template new ``` **Windows:** ```powershell .\repo.bat template new ``` > **NOTE:** If this is your first time running the `template new` tool, you'll be prompted to accept the Omniverse Licensing Terms.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092701
-क्या मृत्यु का भय सामाजिक संरचना द्वारा पोषित है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Follow the prompt instructions: - **?
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092702
-यदि मृत्यु अपरिहार्य है, तो उसके व्यापार का औचित्य क्या?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Select what you want to create with arrow keys ↑↓:** Application - **?
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092703
-क्या मुक्ति का वादा वर्तमान असंतोष को स्थगित करने का साधन है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Select desired template with arrow keys ↑↓:** USD Explorer - **?
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092704
-क्या भय के बिना आध्यात्मिकता संभव है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Enter name of application .kit file [name-spaced, lowercase, alphanumeric]:** [set application name] - **?
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092705
-क्या कोई भी व्यक्ति मृत्यु के रहस्य का पूर्ण दावा कर सकता है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Enter application_display_name:** [set application display name] - **?
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092706
-यदि जीवन अस्थायी है, तो नियंत्रण की आकांक्षा क्यों?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Enter version:** [set application version] *The application template you have selected requires a setup extension.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092707
-क्या स्वतंत्रता का अर्थ संरचना-विहीनता है या चेतना-सम्पन्नता?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Setup Extension -> omni_usd_explorer_setup* - **?
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092708
-गुरु-शिष्य व्यवस्था की समीक्षा 68.
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Enter name of extension [name-spaced, lowercase, alphanumeric]:** [set extension name] - **?
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092709
-क्या शिष्य का कर्तव्य केवल पालन है, या संवाद भी?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Enter extension_display_name:** [set extension display name] - **?
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092710
-क्या गुरु की आलोचना से उसकी गरिमा घटती है, या स्पष्ट होती है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Enter version:** [set extension version] ### Build and Launch Note that the build step will build all applications contained in the `source` directory.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092711
-यदि कोई संगठन पारदर्शी है, तो उसे गोपनीयता की आवश्यकता क्यों?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Outside of initial experimentation, it is recommended that you build only the application you are actively developing.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092712
-क्या दीक्षा का अर्थ वैचारिक प्रतिबद्धता है या बौद्धिक समर्पण?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Build your application using the provided build scripts: **Linux:** ```bash ./repo.sh build ``` **Windows:** ```powershell .\repo.bat build ``` If you experience issues related to build, please see the [Usage and Troubleshooting](../../../readme-assets/additional-docs/usage_and_troubleshooting.md) section for additional information.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092713
-क्या आध्यात्मिक मार्ग छोड़ना अपराध है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Launch your application: **Linux:** ```bash ./repo.sh launch ``` **Windows:** ```powershell .\repo.bat launch ``` **?
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092714
-क्या गुरु भी मानव सीमाओं से मुक्त है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Select with arrow keys which App would you like to launch:** [Select the desired explorer application] > **NOTE:** The initial startup may take a 5 to 8 minutes as shaders compile for the first time.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092715
-यदि गुरु को क्रोध, भय या नियंत्रण की आवश्यकता है, तो वह किस स्तर पर है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+After initial shader compilation, startup time will reduce dramatically.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092716
-क्या आत्म-साक्षात्कार किसी बाहरी प्रमाणपत्र पर निर्भर है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+![Launched USD Explorer](../../../readme-assets/usd_explorer_default_launch.png) ### Where to Go From Here For more guidance on modifying the USD Explorer Template, visit the [Kit SDK Companion Tutorial - Extending Reference Applications]( This tutorial offers a step-by-step guide to help you understand the template's structure and customize it to suit your needs.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092717
-यदि मनुष्य स्वयं को श्रेष्ठ मानता है, तो उसके कार्यों में करुणा क्यों नहीं?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Testing Applications and their associated extensions can be tested using the `repo test` tooling provided.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092718
-क्या बुद्धि ने मनुष्य को संतुलित बनाया या असंतुलित?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Each application template includes an initial test suite that can be run to verify the application's functionality.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092719
-क्या प्रगति का अर्थ प्रकृति से दूरी है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+> **NOTE:** Testing will only be run on applications and extensions within the build directory.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092720
-क्या मानव सभ्यता भय-आधारित संरचना पर टिकी है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+A successful build is required before testing.** **Linux:** ```bash ./repo.sh test ``` **Windows:** ```powershell .\repo.bat test ``` ### Customization #### Enable Extension - From the running application select `Developer` > `Extensions` - Browse and enable extensions of interest from the Extension Manager.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092721
-क्या हृदय की सरलता सभ्यता की जटिलता में खो गई है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Enabling the extensions within the Extension Manager UI will allow you to try out the features of the extension in the currently running application.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092722
-क्या मनुष्य का “मैं” ही संघर्ष का मूल कारण है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+To permanently add the extension to the application, you will need to add the extension to the `.kit` file.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092723
-क्या मनुष्य अपने ही विचारों का बंधक बन गया है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+For example, adding the Layer View extension would require adding `omni.kit.widget.layers` to the dependencies section of the `.kit` file.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092724
-चेतना और “मैं” पर प्रश्न 83.
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+For additional information on the Developer Bundle Extensions, refer to the [Developer Bundle Extensions](../../../readme-assets/additional-docs/developer_bundle_extensions.md) documentation.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092725
-क्या “मैं” स्थायी है, या एक निरंतर बदलती प्रक्रिया?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Create Custom Extension **Linux:** ```bash ./repo.sh template new ``` **Windows:** ```powershell .\repo.bat template new ``` Follow the prompt instructions: - **?
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092726
-क्या आत्म-साक्षात्कार घोषणा से सिद्ध होता है, या मौन परिवर्तन से?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Select what you want to create with arrow keys ↑↓:** Extension - **?
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092727
-क्या सत्य का अनुभव साझा किया जा सकता है, या केवल संकेतित?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Select desired template with arrow keys ↑↓:**: [choose extension template] - **?
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092728
-क्या निष्पक्षता संभव है जब पहचान जुड़ी हो?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Enter name of extension [name-spaced, lowercase, alphanumeric]:**: [set extension name] - **?
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092729
-क्या किसी भी विचारधारा को पूर्ण सत्य कहा जा सकता है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Enter extension_display_name:**: [set extension display name] - **?
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092730
-क्या मन को निष्क्रिय करना समाधान है, या उसे समझना?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Enter version:** [set extension version] #### Adding Extension to .kit File **Importantly** For an extension to become a persistent part of an application, the extension will need to be added to the `.kit` file.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092731
-क्या हृदय और मस्तिष्क विरोधी हैं, या पूरक?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+```toml [dependencies] "extension.name" = {} ``` #### Build with New Extensions After a new extension has been added to the `.kit` file, the application should be rebuilt to ensure extensions are populated to the build directory.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092732
-क्या सरलता उच्चतम जटिलता का पार किया हुआ स्तर है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Packaging and Deployment For deploying your application, create a deployable package using the `package` command: **Linux:** ```bash ./repo.sh package ``` **Windows:** ```powershell .\repo.bat package ``` By default, the `package` command will name the package based on the `name` value contained in the repo.toml file at the root of the repository.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092733
-शक्ति और साम्राज्य पर चिंतन 91.
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+By default, this value is set to `kit-app-template`.** Modify this value to set a persistent package name for your application.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092734
-क्या आध्यात्मिक शक्ति आर्थिक शक्ति से स्वतंत्र रह सकती है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Alternatively, you can specify a package name using the `--name` flag: **Linux:** ```bash ./repo.sh package --name ``` **Windows:** ```powershell .\repo.bat package --name ``` This will bundle your application into a distributable format, ready for deployment on compatible platforms.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092735
-क्या साम्राज्य का विस्तार आत्म-साक्षात्कार का संकेत है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+:warning: **Important Note for Packaging:** Because the packaging operation will package everything within the `source/` directory the package version will need to be set independently of a given `kit` file.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092736
-क्या अनुयायियों की निष्ठा और भय में अंतर स्पष्ट है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+The version is set within the `tools/VERSION.md` file.** #### Launching a Package > :warning: **Deprecated:** `launch --package` is deprecated and will be removed in a future release.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092737
-क्या परमार्थ और प्रतिष्ठा साथ-साथ चल सकते हैं?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+To run a packaged application, decompress the archive and launch the extracted application directly.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092738
-क्या सेवा और संरचनात्मक नियंत्रण अलग किए जा सकते हैं?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+See [Packaging An Application]( for details.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092739
-क्या किसी भी नेतृत्व को उत्तरदायित्व से मुक्त रखा जा सकता है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Applications packaged using the `package` command can be launched using the `launch` command: **Linux:** ```bash ./repo.sh launch --package ``` **Windows:** ```powershell .\repo.bat launch --package ``` > **NOTE:** This behavior is not supported when packaging with the `--thin` flag.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092740
-क्या श्रद्धा का उपयोग सत्ता के उपकरण के रूप में हो सकता है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Containerization (Linux Only) **Requires:** `Docker` and `NVIDIA Container Toolkit` The packaging tooling provided by the Kit App Template also supports containerization of applications.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092741
-अंतिम स्तर के प्रश्न 98.
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+This is especially useful for deploying headless services and streaming applications in a containerized environment.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092742
-क्या पूर्ण सत्य किसी एक व्यक्ति में समाहित हो सकता है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+To package your application as a container image, use the `--container` flag: **Linux:** ```bash ./repo.sh package --container ``` You will be prompted to select a `.kit` file to serve as the application to launch via the container entrypoint script.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092743
-क्या कोई भी मनुष्य “इकलौता जागृत” होने का दावा कर सकता है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+This will dictate the behavior of your containerized application.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092744
-क्या स्वयं को अंतिम कहना खोज की प्रक्रिया को समाप्त नहीं कर देता?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+For example, if you are containerizing an application for streaming, select the `{your-app-name}_streaming.kit` file to ensure the correct application configuration is launched within the container.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092745
-क्या विनम्रता सत्य की पहचान है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+> **NOTE:** If creating a container for a NVIDIA Cloud Functions (NVCF) based deployment, select the `{your-app-name}_nvcf.kit` file to ensure the proper settings are used for that platform.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092746
-क्या जो स्वयं को शून्य कहता है, वही पूर्ण हो सकता है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Similar to desktop packaging, the container option allows for specifying a package name using the `--name` flag to name the container image: **Linux:** ```bash ./repo.sh package --container --name [container_image_name] ``` #### Launching a Container Applications packaged as container images can be launched using the `launch` command: **Linux:** ```bash ./repo.sh launch --container ``` If only a single container image exists, it will launch automatically.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092747
-क्या जीवन का सार वर्तमान क्षण में सहज होना है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+If multiple container images exist, you will be prompted to select the desired container image to launch.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092748
-क्या दो पलों के जीवन में संघर्ष आवश्यक है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Local Streaming During the creation of a new application, you can enable streaming by selecting the desired streaming layer(s) for your application.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092749
-क्या संपूर्ण स्वतंत्रता ही संपूर्ण संतुष्टि है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Selecting the **Omniverse Kit App Streaming (Default)** layer will create a `{your-app-name}_streaming.kit` which we will use for local streaming.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092750
-क्या किसी भी आध्यात्मिक व्यवस्था का केंद्र व्यक्ति होना चाहिए या सिद्धांत?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+This file inherits from the base application and adds necessary streaming components like `omni.kit.livestream.webrtc`.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092751
-यदि सिद्धांत जीवित है, तो वह व्यक्ति-निर्भर क्यों हो जाता है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+To try local streaming, you need a web client to connect to the streaming server.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092752
-क्या नेतृत्व का अर्थ मार्गदर्शन है या नियंत्रण?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Clone Web Viewer Sample The web viewer sample can be found [here]( ```base git clone ``` Follow the [Quick Start instructions in the README]( to install the necessary dependencies.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092753
-क्या सामूहिक पहचान व्यक्तिगत चेतना को दबा देती है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Start the streaming Kit Application :warning: **Important**: Launching the streaming application with `--no-window` passes an argument directly to Kit allowing it to run without the main application window to prevent conflicts with the streaming client.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092754
-क्या भय के बिना संगठन टिक सकता है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Launch and stream a desktop application:** **Linux:** ```bash ./repo.sh launch -- --no-window ``` **Windows:** ```powershell .\repo.bat launch -- --no-window ``` Select the `{your-app-name}_streaming.kit` and wait for the application to start **Launch and stream a containerized application:** When streaming a containeri
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_explorer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092755
-क्या प्रेम को संरक्षित करने के लिए नियम आवश्यक हैं?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+USD Composer App Template ![USD Composer Hero Image](../../../readme-assets/usd_composer.jpg) ## Overview The USD Composer App Template provides a streamlined starting point for developers aiming to create complex OpenUSD scenes.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_composer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092756
-क्या अनुशासन स्व-निर्मित होना चाहिए या बाहरी?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+This template is tailored for configurator applications, featuring enhanced performance through the Fabric Scene Delegate, improved support for AXF sourced MDLs, and robust Variant Tools.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_composer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092757
-क्या स्वतंत्र सोच को सीमित करना स्थायित्व देता है या जड़ता?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+To better serve complex scene editing use cases, USD Composer has been optimized to include a refined set of extensions, focusing on the most essential components.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_composer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092758
-क्या श्रद्धा और विवेक साथ चल सकते हैं?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+This template simplifies the creation and manipulation of detailed 3D scenes, making it easier to customize and extend functionalities to meet your team's and customer's needs.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_composer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092759
-क्या किसी भी विचार को अंतिम घोषित करना विकास रोक देता है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Use Cases The USD Composer Template is perfectly suited for: - **Configurators** - USD Composer is targeted at authoring for Configurators.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_composer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092760
-क्या शक्ति का संचय आध्यात्मिकता का क्षय है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Developers can leverage, asset layout, materials, lighting, rendering, and variant tools to bring their configurator projects to final quality.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_composer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092761
-क्या संख्या सत्य का प्रमाण है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+The resulting USD asset can then be packaged and deployed to end users using the USD Viewer kit-app-template - **Design Review** - The exact same asset that is authored for configurators can also be used for Design Review.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_composer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092762
-क्या पारदर्शिता शक्ति को कमजोर करती है या शुद्ध?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Stakeholders can walk through the options of a product that the design team has authored and decide what works best for their final product offering ### Key Features - **OpenUSD File Aggregation:** Seamlessly combine and manage multiple USD files in a unified scene.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_composer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092763
-क्या आत्मनिर्भर शिष्य किसी व्यवस्था के लिए चुनौती है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Variant Tools:** View, edit, and interact with USD Variants throughout USD Composer.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_composer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092764
-क्या गुरु का उद्देश्य निर्भरता है या स्वतंत्रता?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Scene Optimizer and Validation:** Validate and modify your USD based on your custom pipeline.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_composer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092765
-क्या मृत्यु को समझने से जीवन की गुणवत्ता बदलती है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Asset Packaging:** Collect and prepare your final content for deployment to your end user experiences.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_composer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092766
-क्या मृत्यु का भय सामाजिक संरचना द्वारा पोषित है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Built in Importers:** Directly import and convert files into the OpenUSD format.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_composer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092767
-क्या जीवन की अस्थिरता ही उसका सौंदर्य है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Material Library:** library of materials to seed your imagination and use on your assets.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_composer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092768
-क्या अमरता की कल्पना वर्तमान से पलायन है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Live Collaboration:** Real-time collaboration tools allowing multiple users to view and edit scenes concurrently ## Usage ### Getting Started To get started with the USD Composer template, ensure your development environment meets the prerequisites outlined in the top-level [**README**](../../../README.md#prerequisites-and-environment-setup).
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_composer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092769
-क्या मृत्यु का व्यापार मनोवैज्ञानिक आश्रय है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+> **NOTE:** Example commands should be executed in **powershell** in Windows and **terminal** in Linux.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_composer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092770
-क्या जो मृत्यु से डरता है वही नियंत्रण चाहता है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Cloning the Repository ```bash git clone cd kit-app-template ``` #### Create New Application **Note for USD Composer** : Some applications require setup extensions to function as intended.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_composer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092771
-क्या जीवन की स्वीकृति मृत्यु की स्वीकृति से जुड़ी है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+In the case of USD Composer, the setup extension controls the configuration of the extensions within the application, their layout, and other settings.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_composer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092772
-क्या मृत्यु अंत है या रूपांतरण?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+During Application configuration, you will be prompted for information about this extension.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_composer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092773
-क्या भय की अनुपस्थिति में धर्म की संरचना बदलेगी?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+> **NOTE:** Feel free to use default values for testing purposes.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_composer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092774
-क्या वर्तमान में जीना मृत्यु-भय का समाधान है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Linux:** ```bash ./repo.sh template new ``` **Windows:** ```powershell .\repo.bat template new ``` > **NOTE:** If this is your first time running the `template new` tool, you'll be prompted to accept the Omniverse Licensing Terms.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_composer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092775
-क्या अस्तित्व का अर्थ केवल जीवित रहना है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Follow the prompt instructions: - **?
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_composer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092776
-क्या जीवन-व्यापन और जीवन-बोध अलग हैं?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Select what you want to create with arrow keys ↑↓:** Application - **?
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_composer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092777
-क्या भय-रहित समाज संभव है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Select desired template with arrow keys ↑↓:** USD Composer - **?
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_composer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092778
-क्या मृत्यु की धारणा मानव-निर्मित है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Enter name of application .kit file [name-spaced, lowercase, alphanumeric]:** [set application name] - **?
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_composer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092779
-क्या मृत्यु का अनुभव शब्दातीत है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Enter application_display_name:** [set application display name] - **?
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_composer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092780
-क्या मृत्यु के विचार से उत्पन्न नैतिकता स्थायी है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Enter version:** [set application version] *The application template you have selected requires a setup extension.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_composer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092781
-क्या मृत्यु को रहस्य बनाए रखना उपयोगी है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Setup Extension -> omni_usd_composer_setup* - **?
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_composer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092782
-क्या मृत्यु की स्वीकृति शक्ति-संरचना को कमजोर करती है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Enter name of extension [name-spaced, lowercase, alphanumeric]:** [set extension name] - **?
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_composer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092783
-क्या जीवन और मृत्यु एक ही प्रक्रिया के दो चरण हैं?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Enter extension_display_name:** [set extension display name] - **?
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_composer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092784
-क्या मृत्यु को समझे बिना मुक्ति की बात सार्थक है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Enter version:** [set extension version] ### Build and Launch Note that the build step will build all applications contained in the `source` directory.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_composer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092785
-क्या मन उपकरण है या स्वामी?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Outside of initial experimentation, it is recommended that you build only the application you are actively developing.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_composer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092786
-क्या हृदय की अनुभूति तर्क से परे है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Build your application using the provided build scripts: **Linux:** ```bash ./repo.sh build ``` **Windows:** ```powershell .\repo.bat build ``` If you experience issues related to build, please see the [Usage and Troubleshooting](../../../readme-assets/additional-docs/usage_and_troubleshooting.md) section for additional information.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_composer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092787
-क्या जटिलता ज्ञान का प्रमाण है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Launch your application: **Linux:** ```bash ./repo.sh launch ``` **Windows:** ```powershell .\repo.bat launch ``` **?
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_composer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092788
-क्या सरलता सर्वोच्च परिपक्वता है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Select with arrow keys which App would you like to launch:** [Select the desired composer application] > **NOTE:** The initial startup may take a 5 to 8 minutes as shaders compile for the first time.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_composer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092789
-क्या निष्पक्षता पहचान से मुक्त हो सकती है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+After initial shader compilation, startup time will reduce dramatically.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_composer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092790
-क्या विचार-रहित होना संभव है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Select **Window > Browsers > Configurator Samples** - to open configuration sample browser ![Launched USD Composer](../../../readme-assets/usd_composer_default_launch.png) ### Testing Applications and their associated extensions can be tested using the `repo test` tooling provided.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_composer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092791
-क्या मन को दबाने से शांति मिलती है या समझने से?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Each application template includes an initial test suite that can be run to verify the application's functionality.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_composer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092792
-क्या स्मृति के बिना पहचान संभव है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+> **NOTE:** Testing will only be run on applications and extensions within the build directory.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_composer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092793
-क्या अनुभव को शब्दों में पूर्ण रूप से व्यक्त किया जा सकता है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+A successful build is required before testing.** **Linux:** ```bash ./repo.sh test ``` **Windows:** ```powershell .\repo.bat test ``` ### Customization #### Enable Extension - From the running application select `Developer` > `Extensions` - Browse and enable extensions of interest from the Extension Manager.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_composer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092794
-क्या मौन सर्वोच्च संवाद है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Enabling the extensions within the Extension Manager UI will allow you to try out the features of the extension in the currently running application.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_composer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092795
-क्या मन की सीमा है और हृदय की नहीं?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+To permanently add the extension to the application, you will need to add the extension to the `.kit` file.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_composer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092796
-क्या हृदय और बुद्धि का समन्वय ही संतुलन है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+For example, adding the Layer View extension would require adding `omni.kit.widget.layers` to the dependencies section of the `.kit` file.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_composer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092797
-क्या निष्पक्षता स्थिर अवस्था है या गतिशील प्रक्रिया?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+For additional information on the Developer Bundle Extensions, refer to the [Developer Bundle Extensions](../../../readme-assets/additional-docs/developer_bundle_extensions.md) documentation.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_composer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092798
-क्या “मैं” केवल विचारों का संकलन है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Create Custom Extension **Linux:** ```bash ./repo.sh template new ``` **Windows:** ```powershell .\repo.bat template new ``` Follow the prompt instructions: - **?
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_composer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092799
-क्या स्वयं को अंतिम कहना अहं का सूक्ष्म रूप है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Select what you want to create with arrow keys ↑↓:** Extension - **?
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_composer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092800
-क्या शून्यता भयावह है या मुक्तिदायक?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Select desired template with arrow keys ↑↓:**: [choose extension template] - **?
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_composer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092801
-क्या आत्म-साक्षात्कार अनुभव है या निरंतर प्रक्रिया?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Enter name of extension [name-spaced, lowercase, alphanumeric]:**: [set extension name] - **?
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_composer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092802
-क्या सत्य निजी है या सार्वभौमिक?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Enter extension_display_name:**: [set extension display name] - **?
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_composer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092803
-क्या चेतना को मापा जा सकता है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Enter version:** [set extension version] #### Adding Extension to .kit File **Importantly** For an extension to become a persistent part of an application, the extension will need to be added to the `.kit` file.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_composer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092804
-क्या भीतर-बाहर का भेद मानसिक निर्माण है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+```toml [dependencies] "extension.name" = {} ``` #### Build with New Extensions After a new extension has been added to the `.kit` file, the application should be rebuilt to ensure extensions are populated to the build directory.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_composer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092805
-161–180 : मानव, प्रकृति और उत्तरदायित्व 161.
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Packaging and Deployment For deploying your application, create a deployable package using the `package` command: **Linux:** ```bash ./repo.sh package ``` **Windows:** ```powershell .\repo.bat package ``` By default, the `package` command will name the package based on the `name` value contained in the `repo.toml` file at the root of the repository.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_composer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092806
-क्या मनुष्य स्वयं को प्रकृति से अलग मानता है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+By default, this value is set to `kit-app-template`.** Modify this value to set a persistent package name for your application.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_composer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092807
-क्या विकास संतुलन से अलग हो सकता है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Alternatively, you can specify a package name using the `--name` flag: **Linux:** ```bash ./repo.sh package --name ``` **Windows:** ```powershell .\repo.bat package --name ``` This will bundle your application into a distributable format, ready for deployment on compatible platforms.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_composer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092808
-क्या श्रेष्ठता का विचार विनाश की जड़ है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+:warning: **Important Note for Packaging:** Because the packaging operation will package everything within the `source/` directory the package version will need to be set independently of a given `kit` file.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_composer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092809
-क्या बुद्धि ने करुणा को पीछे छोड़ दिया है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+The version is set within the `tools/VERSION.md` file.** #### Launching a Package > :warning: **Deprecated:** `launch --package` is deprecated and will be removed in a future release.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_composer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092810
-क्या मनुष्य का दायित्व संरक्षण है या प्रभुत्व?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+To run a packaged application, decompress the archive and launch the extracted application directly.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_composer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092811
-क्या स्वतंत्रता का अर्थ स्वच्छंदता है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+See [Packaging An Application]( for details.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_composer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092812
-क्या हर जीव समान प्रक्रिया का भाग है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Applications packaged using the `package` command can be launched using the `launch` command: **Linux:** ```bash ./repo.sh launch --package ``` **Windows:** ```powershell .\repo.bat launch --package ``` > **NOTE:** This behavior is not supported when packaging with the `--thin` flag.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_composer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092813
-क्या मानव सभ्यता असंतोष पर आधारित है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Containerization (Linux Only) **Requires:** `Docker` and `NVIDIA Container Toolkit` The packaging tooling provided by the Kit App Template also supports containerization of applications.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_composer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092814
-क्या संतोष प्रगति को रोकता है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+This is especially useful for deploying headless services and streaming applications in a containerized environment.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_composer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092815
-क्या वर्तमान में जीना भविष्य की उपेक्षा है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+To package your application as a container image, use the `--container` flag: **Linux:** ```bash ./repo.sh package --container ``` You will be prompted to select a `.kit` file to serve as the application to launch via the container entrypoint script.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_composer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092816
-क्या मानव चेतना सामूहिक रूप से विकसित हो सकती है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+This will dictate the behavior of your containerized application.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_composer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092817
-क्या पर्यावरणीय संकट मानसिक संकट का प्रतिबिंब है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+For example, if you are containerizing an application for streaming, select the `{your-app-name}_streaming.kit` file to ensure the correct application configuration is launched within the container.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_composer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092818
-क्या मनुष्य अपने ही निर्माणों का कैदी है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+> **NOTE:** If creating a container for a NVIDIA Cloud Functions (NVCF) based deployment, select the `{your-app-name}_nvcf.kit` file to ensure the proper settings are used for that platform.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_composer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092819
-क्या करुणा शक्ति से बड़ी है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Similar to desktop packaging, the container option allows for specifying a package name using the `--name` flag to name the container image: **Linux:** ```bash ./repo.sh package --container --name [container_image_name] ``` #### Launching a Container Applications packaged as container images can be launched using the `launch` command: **Linux:** ```bash ./repo.sh launch --container ``` If only a single container image exists, it will launch automatically.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_composer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092820
-क्या संतुलन ही वास्तविक प्रगति है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+If multiple container images exist, you will be prompted to select the desired container image to launch.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_composer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092821
-क्या प्रतिस्पर्धा स्वाभाविक है या निर्मित?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Local Streaming During the creation of a new application, you can enable streaming by selecting the desired streaming layer(s) for your application.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_composer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092822
-क्या मनुष्य अपने भय का विस्तार कर रहा है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Selecting the **Omniverse Kit App Streaming (Default)** layer will create a `{your-app-name}_streaming.kit` which we will use for local streaming.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_composer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092823
-क्या प्रकृति निष्पक्ष है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+This file inherits from the base application and adds necessary streaming components like `omni.kit.livestream.webrtc`.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_composer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092824
-क्या मानव मूल्य स्थायी हैं?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+To try local streaming, you need a web client to connect to the streaming server.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_composer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092825
-क्या संतुलन के बिना स्वतंत्रता अराजकता है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Clone Web Viewer Sample The web viewer sample can be found [here]( ```base git clone ``` Follow the [Quick Start instructions in the README]( to install the necessary dependencies.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_composer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092826
-क्या पहचान के बिना भी अस्तित्व संभव है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Start the streaming Kit Application :warning: **Important**: Launching the streaming application with `--no-window` passes an argument directly to Kit allowing it to run without the main application window to prevent conflicts with the streaming client.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_composer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092827
-क्या “मैं” का विचार ही विभाजन की जड़ है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Launch and stream a desktop application:** **Linux:** ```bash ./repo.sh launch -- --no-window ``` **Windows:** ```powershell .\repo.bat launch -- --no-window ``` Select the `{your-app-name}_streaming.kit` and wait for the application to start **Launch and stream a containerized application:** When streaming a containerized application, ensure that the containerized application was configured during packaging to launch a streaming application (e.g., `{your_app_name}_streaming.kit`).
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_composer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092828
-क्या आध्यात्मिक पदवी अहं का सूक्ष्म रूप हो सकती है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Linux:** ```bash ./repo.sh launch --container ``` If only a single container image exists, it will launch automatically.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_composer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092829
-क्या विनम्रता घोषित की जा सकती है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+If multiple container images exist, you will be
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_composer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092830
-क्या सत्ता स्वयं को आध्यात्मिक रूप दे सकती है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Kit Service App Template ![Kit Service Image](../../../readme-assets/kit_service.png) ## Overview The Kit Service App Template offers a starting point for creating headless services within the NVIDIA Omniverse ecosystem.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_service/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092831
-क्या किसी भी नेतृत्व को आलोचना से ऊपर रखा जा सकता है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Designed to leverage the capabilities of the Omniverse Kit SDK, this template enables developers to build solutions that operate without a graphical user interface, ideal for background processes or server-side applications.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_service/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092832
-क्या संख्या से उत्पन्न प्रभाव सत्य का प्रमाण है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Use Cases The Kit Service Template is particularly well-suited for: - Automation services that perform tasks in the background.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_service/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092833
-क्या सामूहिक आस्था व्यक्ति की स्वतंत्रता को सीमित कर सकती है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Headless batch processing of 3D content for optimization, conversion, or analysis.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_service/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092834
-क्या संगठन व्यक्ति से बड़ा हो सकता है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Integrations with other software ecosystems that require 3D data processing without direct user interaction.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_service/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092835
-क्या व्यवस्था की रक्षा के लिए प्रश्नों को दबाया जाता है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Key Features - **Headless Operation**: Runs without a graphical user interface for efficient background processing.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_service/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092836
-क्या निष्ठा और निर्भरता में अंतर है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Fully Extensible**: Leverage and extend the existing functionalities of Omniverse Kit SDK.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_service/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092837
-क्या अनुयायी का भय उसकी श्रद्धा को विकृत करता है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Usage This section provides comprehensive instructions to leverage the Kit Service App Template effectively.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_service/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092838
-क्या अहं केवल व्यक्तिगत है या सामूहिक भी?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Getting Started To get started with the Kit Service Template, ensure your development environment meets the prerequisites outlined in the top-level [**README**](../../../README.md#prerequisites-and-environment-setup).
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_service/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092839
-क्या आध्यात्मिक ब्रांडिंग संभव है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+> **NOTE:** Example commands should be executed in **powershell** in Windows and **terminal** in Linux.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_service/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092840
-क्या गुरु-छवि मानव सीमाओं से परे हो सकती है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Cloning the Repository ```bash git clone cd kit-app-template ``` #### Create New Application **Note for Kit Service Template** : Some applications require a setup extension to function as intended.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_service/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092841
-क्या आलोचना को विद्रोह कहना सुविधाजनक है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+During Application configuration, you will be prompted for information about this extension.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_service/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092842
-क्या व्यक्ति के भीतर सत्ता की चाह स्वाभाविक है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+This extension will be created alongside the application and automatically added to your .kit file.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_service/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092843
-क्या आत्म-घोषणा और आत्म-बोध में अंतर है?
-स्रोत: rampaulsaini/omniverse--ai-scripts-:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Subsequent extensions can be added to the .kit file manually.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_service/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092844
-{ "schema_version": 1, "repo": "rampaulsaini/omniverse--ai-scripts-", "role": "automation-scripts", "description": "Automation worker: inventory scripts/config/tests and emit a safe execution manifest; do not execute untrusted code.", "mode": "free-first", "ai_provider": "optional", "policy": { "no_paid_api_required": true, "do_not_execute_untrusted_code": true, "research_label": "draft", "no_scientific_validation_claims": true } }
-स्रोत: rampaulsaini/omniverse--ai-scripts-:factory-agent.json · स्वतंत्र परीक्षण अपेक्षित।
+Linux:** ```bash ./repo.sh template new ``` **Windows:** ```powershell .\repo.bat template new ``` > **NOTE:** If this is your first time running the `template new` tool, you'll be prompted to accept the Omniverse Licensing Terms.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_service/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092845
-( **Shromani Rampaulsaini — निष्पक्ष समझ / Yatharth** Free to read & listen · Support optional · Proceeds support **Saneha Saini** --- ## Quick overview Yatharth presents an experiential path — a direct, living realization of one’s permanent identity beyond ordinary mind-based cognition.
-स्रोत: rampaulsaini/shiromani-rampal-saini:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Follow the prompt instructions: - **?
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_service/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092846
-Content includes bilingual manifesto, audio collections, videos and vision assets.
-स्रोत: rampaulsaini/shiromani-rampal-saini:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Select what you want to create with arrow keys ↑↓:** Application - **?
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_service/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092847
-Live site (embed) ## Main links 🔊 MP3 / Audio: 🔊 MP3 / Audio: - 🔊 MP3 / Audio: - 📜 Certificates: - 🎧 Shorts / Clips: - 🎥 Videos album: - 📸 Photo album 1: - 🛒 Main Store: - ✍ Blog: - ▶ YouTube: - ✈ Telegram: - 💬 WhatsApp: --- ## Support / Donate (optional) Your support helps keep the work free and supports Saneha Saini's education.
-स्रोत: rampaulsaini/shiromani-rampal-saini:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Select desired template with arrow keys ↑↓:** Kit Service - **?
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_service/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092848
-UPI / GPay:** `sainirampaul90-1@okhdfcbank` - **Paytm / Phone:** `8082935186` - **PayPal:** Suggested: **₹193** — fully optional and with gratitude.
-स्रोत: rampaulsaini/shiromani-rampal-saini:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Enter name of application .kit file [name-spaced, lowercase, alphanumeric]:** [set application name] - **?
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_service/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092849
-How to help (non-financial) - Listen & share (YouTube, social groups, blogs) - Link the site from your pages (backlinks help SEO) - Use the support form to send encouragement (public if you allow) - Subscribe & comment on YouTube videos --- © Yatharth — Shromani Rampaulsaini Contact: Telegram / WhatsApp # Yatharth — शिरोमणि रामपुलसैनी Official page — audio, photos, manifesto.
-स्रोत: rampaulsaini/shiromani-rampal-saini:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Enter application_display_name:** [set application display name] - **?
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_service/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092850
-Proceeds support Saneha Saini.
-स्रोत: rampaulsaini/shiromani-rampal-saini:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Enter version:** [set application version] *The application template you have selected requires a setup extension.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_service/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092851
-Publish instructions: Use GitHub Pages (see repo settings -> Pages -> main -> root).
-स्रोत: rampaulsaini/shiromani-rampal-saini:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Setup Extension -> kit_service_setup* - **?
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_service/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092852
-README — Supreme Index HTML Deployment Guide यह README आपके **Supreme Final index.html** को किसी भी server/hosting पर आसानी से upload और run करने के लिए बनाया गया है।
-स्रोत: rampaulsaini/shiromani-rampal-saini:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Enter name of extension [name-spaced, lowercase, alphanumeric]:** [set extension name] - **?
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_service/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092853
-सभी निर्देश सरल, सीधे और universal रखे गए हैं ताकि आप कहीं भी बिना समस्या deploy कर सकें।
-स्रोत: rampaulsaini/shiromani-rampal-saini:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Enter extension_display_name:** [set extension display name] - **?
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_service/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092854
-फ़ाइल संरचना (File Structure) आपको केवल एक मुख्य फ़ाइल की आवश्यकता है: ``` index.html ``` यह फ़ाइल आपके सम्पूर्ण प्रोजेक्ट, स्क्रिप्ट्स, ऑडियो इंजन, SEO, Social Links और UI को contain करती है।
-स्रोत: rampaulsaini/shiromani-rampal-saini:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Enter version:** [set extension version] ### Build and Launch #### Build your application using the provided build scripts: Note that the build step will build all applications contained in the `source` directory.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_service/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092855
-यदि Script बहुत लंबी है और Edit नहीं हो रही आपको ये टूल्स उपयोग करने चाहिए: ### ✔ VS Code (Windows / Mac) * सबसे अच्छा editor * Unlimited file length ### ✔ Android पर "Acode" App * 100% perfect HTML editor * पूरी लंबी script आसानी से paste, edit, save होती है --- # 🔊 4.
-स्रोत: rampaulsaini/shiromani-rampal-saini:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Outside of initial experimentation, it is recommended that you build only the application you are actively developing.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_service/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092856
-(CORS / Auto-Play Fix) यदि audio पहली बार manually play करना पड़े तो यह browser security है।
-स्रोत: rampaulsaini/shiromani-rampal-saini:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Linux:** ```bash ./repo.sh build ``` **Windows:** ```powershell .\repo.bat build ``` If you experience issues related to build, please see the [Usage and Troubleshooting](../../../readme-assets/additional-docs/usage_and_troubleshooting.md) section for additional information.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_service/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092857
-आप चाहें तो: ``` user gesture → first play → auto play enabled ``` Mobile Chrome & Safari दोनों में यह normal behavior है।
-स्रोत: rampaulsaini/shiromani-rampal-saini:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Launch your application: **Linux:** ```bash ./repo.sh launch ``` **Windows:** ```powershell .\repo.bat launch ``` **?
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_service/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092858
-SEO + Safety पहले से Enabled आपके Supreme index में already: * JSON-LD Schema * OpenGraph (OG) Image tags * rel="noopener noreferrer" * target="_blank" * Clean semantic structure * High-authority social links सब कुछ automatically SEO boost देता है।
-स्रोत: rampaulsaini/shiromani-rampal-saini:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Select with arrow keys which App would you like to launch:** [Select the desired service application] #### View your running Service: - Visit ` in your web browser to view the interactive documentation for the running service.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_service/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092859
-यदि भविष्य में अपडेट चाहिए आप केवल इतना लिख दें: ``` index update चाहिए — section: (नाम लिखें) ``` मैं सिर्फ़ वही specific Section अपडेट कर दूँगा, बाकी पूरी file 100% सुरक्षित रहेगी।
-स्रोत: rampaulsaini/shiromani-rampal-saini:README.md · स्वतंत्र परीक्षण अपेक्षित।
+By default the service will have a POST endpoint which will prompt you for input to generate a simple USD scene.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_service/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092860
-🏁 Final Note आपकी "Supreme Final index.html" पहले से ही: * अति सुंदर * सर्वश्रेष्ठ * Super-SEO Tuned * Fully Structured * Mobile Optimized * 100% Fast अब केवल upload करना बाकी है।
-स्रोत: rampaulsaini/shiromani-rampal-saini:README.md · स्वतंत्र परीक्षण अपेक्षित।
+![Launched Service](../../../readme-assets/kit_service.png) ### Where to Go From Here For more guidance on extending the Kit Service Template, visit the [Kit SDK Companion Tutorial - Extending Services]( This tutorial offers a step-by-step guide to help you understand the template's structure and customize it to suit your needs.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_service/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092861
-यदि चाहें तो मैं इसी folder में: * `sitemap.xml` * `robots.txt` * `manifest.json` * या favicon pack भी generate कर सकता हूँ।
-स्रोत: rampaulsaini/shiromani-rampal-saini:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Testing Applications and their associated extensions can be tested using the `repo test` tooling provided.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_service/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092862
-कह दें — मैं तुरंत जोड़ दूँगा।
-स्रोत: rampaulsaini/shiromani-rampal-saini:README.md · स्वतंत्र परीक्षण अपेक्षित।
+Each application template includes an initial test suite that can be run to verify the application's functionality.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_service/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092863
-{ "schema_version": 1, "repo": "rampaulsaini/shiromani-rampal-saini", "role": "public-content", "mode": "free-first", "ai_provider": "optional", "policy": { "no_paid_api_required": true, "do_not_execute_untrusted_code": true, "research_label": "draft", "no_scientific_validation_claims": true } }
-स्रोत: rampaulsaini/shiromani-rampal-saini:factory-agent.json · स्वतंत्र परीक्षण अपेक्षित।
+> **NOTE:** Testing will only be run on applications and extensions within the build directory.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_service/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092864
-शिरोमणि रामपॉल सैनी – सृष्टि का शिरोमणि शिरोमणि रामपॉल सैनी निष्पक्ष समझ · Yatharth Siddhant Home Audio सिद्धांत Projects यात्रा सचेत परिचय Connect Home Audio सिद्धांत Projects यात्रा सचेत परिचय Connect 👑 ॥
-स्रोत: rampaulsaini/shiromani-rampal-saini:index.html · स्वतंत्र परीक्षण अपेक्षित।
+A successful build is required before testing.** **Linux:** ```bash ./repo.sh test ``` **Windows:** ```powershell .\repo.bat test ``` ### Customization You can customize your Service Setup extension by adding new endpoints to, modifying existing ones, or adding new functionality to `service.py` or `extension.py`.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_service/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092865
-सृष्टि का शिरोमणि · Crown of All Creation ॥
-स्रोत: rampaulsaini/shiromani-rampal-saini:index.html · स्वतंत्र परीक्षण अपेक्षित।
+If you would like to create a reusable component that might be used in other Omniverse services or applications, it is recommended that you create a new extension.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_service/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092866
-न कोई था, न कोई है, न कोई होगा।" — शिरोमणि रामपॉल सैनी · यथार्थ सिद्धांत ✦ प्रवचन संग्रह 10,000+ Audios — सीधे सुनें Page खुलते ही audio स्वयं शुरू होता है।
-स्रोत: rampaulsaini/shiromani-rampal-saini:index.html · स्वतंत्र परीक्षण अपेक्षित।
+When adapting an existing extension for a headless service, keep the service execution path limited to the dependencies it requires.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_service/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092867
-अनंत प्रवचन — हर पल, हर जगह, हर किसी के लिए।
-स्रोत: rampaulsaini/shiromani-rampal-saini:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Prefer separating reusable headless logic from UI, viewport, rendering, and other application-specific functionality.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_service/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092868
-शिरोमणि रामपॉल सैनी — Auto Play 🔴 Live चल रहा है: प्रवचन — शिरोमणि रामपॉल सैनी सभी Audio Folders — 8 संग्रह Folder १ Drive में खोलें → Folder २ Drive में खोलें → Folder ३ Drive में खोलें → Folder ४ Drive में खोलें → Folder ५ Drive में खोलें → Folder ६ Drive में खोलें → Folder ७ Drive में खोलें → Folder ८ Drive में खोलें → ✦ यथार्थ सिद्धांत निष्पक्ष समझ — सृष्टि की सर्वश्रेष्ठ शिक्षा "खुद को जाना, समझा, पढ़ा — तो जाना सब संसार।
-स्रोत: rampaulsaini/shiromani-rampal-saini:index.html · स्वतंत्र परीक्षण अपेक्षित।
+If separation is impractical, dependencies that the service can operate without may be declared optional, provided their imports and initialization are also guarded.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_service/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092869
-अनेकता से सिर्फ एक तक का सफर — सिर्फ एक पल की निष्पक्ष समझ की दूरी।" 🌿 प्रथम चरण खुद का साक्षात्कार खुद को समझ कर खुद के स्थायी स्वरूप से रूबरू होने के लिए सिर्फ़ एक पल लगता है — दूसरा कोई समझे या समझ पाए, सदियाँ-युग भी कम हैं।
-स्रोत: rampaulsaini/shiromani-rampal-saini:index.html · स्वतंत्र परीक्षण अपेक्षित।
+See [Adapting Existing Extensions for Headless Services]( for guidance and examples.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_service/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092870
-खुद का साक्षात्कार नहीं तो दूसरी अनेक प्रजातियों से भी बदतर हैं।
-स्रोत: rampaulsaini/shiromani-rampal-saini:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Create Custom Extension **Linux:** ```bash ./repo.sh template new ``` **Windows:** ```powershell .\repo.bat template new ``` Follow the prompt instructions: - **?
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_service/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092871
-⚖️ सबसे बड़ा सरल काम हर जीव समान खुद का साक्षात्कार सब से बड़ा, सरल और आसान काम है।
-स्रोत: rampaulsaini/shiromani-rampal-saini:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Select what you want to create with arrow keys ↑↓:** Extension - **?
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_service/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092872
-कोई भी मेरे सिद्धांतों से खुद के अस्थायी तत्वों को निष्क्रिय कर देह में ही विदेही हो सकता है — कोई ऊँच-नीच नहीं।
-स्रोत: rampaulsaini/shiromani-rampal-saini:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Select desired template with arrow keys ↑↓:**: [choose extension template] - **?
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_service/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092873
-🔥 कोई बंधन नहीं मुक्त शिक्षा यह शिक्षा किसी को भी साझा की जा सकती है।
-स्रोत: rampaulsaini/shiromani-rampal-saini:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Enter name of extension [name-spaced, lowercase, alphanumeric]:**: [set extension name] - **?
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_service/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092874
-गुरु-शिष्य, मान्यता, परंपरा, दीक्षा जैसी कुप्रथा नहीं — जो अंध-कट्टर भेड़ों की भीड़, बंधुआ मजदूर बना कर खरबों का साम्राज्य खड़ा करे।
-स्रोत: rampaulsaini/shiromani-rampal-saini:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Enter extension_display_name:**: [set extension display name] - **?
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_service/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092875
-🌊 प्रकृति का तंत्र अनेकता से एक शरीर, मन, जन्म, मृत्यु — प्रकृति का संतुलन प्रक्रिया तंत्र है।
-स्रोत: rampaulsaini/shiromani-rampal-saini:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Enter version:** [set extension version] #### Adding Extension to .kit File **Importantly** For an extension (beyond the initial setup extension) to become a persistent part of an application, the extension will need to be added to the application `.kit` file.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_service/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092876
-सिर्फ जीवन व्यापन के स्रोत हैं और कुछ भी नहीं।
-स्रोत: rampaulsaini/shiromani-rampal-saini:index.html · स्वतंत्र परीक्षण अपेक्षित।
+```toml [dependencies] "my_company.my_extension" = {} ``` #### Build with New Extensions After a new extension has been added to the `.kit` file, the application should be rebuilt to ensure extensions are populated to the build directory.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_service/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092877
-हर जीव खुद के अस्तित्व को कायम रखने में दिन-रात व्यस्त है।
-स्रोत: rampaulsaini/shiromani-rampal-saini:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Packaging and Deployment For deploying your application, create a deployable package using the `package` command: **Linux:** ```bash ./repo.sh package ``` **Windows:** ```powershell .\repo.bat package ``` By default, the `package` command will name the package based on the `name` value contained in the `repo.toml` file at the root of the repository.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_service/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092878
-☀️ सर्वोच्च उपलब्धि संपूर्ण संतुष्टि यही वह उपलब्धि है जिसके लिए इंसान अस्तित्व से अब तक वंचित रहा।
-स्रोत: rampaulsaini/shiromani-rampal-saini:index.html · स्वतंत्र परीक्षण अपेक्षित।
+By default, this value is set to `kit-app-template`.** Modify this value to set a persistent package name for your application.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_service/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092879
-खुद में खुद की संपूर्णता — शिष्यों पर दिन-रात डर, खौफ, भय, दहशत नहीं — सिर्फ़ शुद्ध निर्मल प्रेम।
-स्रोत: rampaulsaini/shiromani-rampal-saini:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Alternatively, you can specify a package name using the `--name` flag: **Linux:** ```bash ./repo.sh package --name ``` **Windows:** ```powershell .\repo.bat package --name ``` This will bundle your application into a distributable format, ready for deployment on compatible platforms.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_service/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092880
-💎 यथार्थ उपलब्धि यथार्थ युग तुलनातीत, कालातीत, शब्दातीत, प्रेमतीत — शाश्वत वास्तविक सत्य में प्रत्यक्ष समक्ष।
-स्रोत: rampaulsaini/shiromani-rampal-saini:index.html · स्वतंत्र परीक्षण अपेक्षित।
+:warning: **Important Note for Packaging:** Because the packaging operation will package everything within the `source/` directory the package version will need to be set independently of a given `kit` file.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_service/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092881
-खुद को जाना, समझा, पढ़ा — तो जाना सब संसार।
-स्रोत: rampaulsaini/shiromani-rampal-saini:index.html · स्वतंत्र परीक्षण अपेक्षित।
+The version is set within the `tools/VERSION.md` file.** #### Launching a Package > :warning: **Deprecated:** `launch --package` is deprecated and will be removed in a future release.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_service/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092882
-✦ Omniverse Scientific Research 10 Projects · 40 Sub-Projects — Fully Verified Guinness · NASA · ISRO · International Media — Open Invitations for Documentation & Collaboration.
-स्रोत: rampaulsaini/shiromani-rampal-saini:index.html · स्वतंत्र परीक्षण अपेक्षित।
+To run a packaged application, decompress the archive and launch the extracted application directly.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_service/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092883
-सरल-सहज-निर्मल लोगों को सचेत करने के लिए है।
-स्रोत: rampaulsaini/shiromani-rampal-saini:index.html · स्वतंत्र परीक्षण अपेक्षित।
+See [Packaging An Application]( for details.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_service/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092884
-पिछले चालीस वर्षों से उसी गुरु के शिरोमणि स्वरूप में लगातार निरंतर रहा — करोड़ों रुपए, तन, मन, धन, दशकों का समर्पण।
-स्रोत: rampaulsaini/shiromani-rampal-saini:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Applications packaged using the `package` command can be launched using the `launch` command: **Linux:** ```bash ./repo.sh launch --package ``` **Windows:** ```powershell .\repo.bat launch --package ``` > **NOTE:** This behavior is not supported when packaging with the `--thin` flag.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_service/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092885
-उस गुरु से अनंत असीम प्रेम किया — इतना कि खुद का चेहरा तक भूला हुआ हूं।
-स्रोत: rampaulsaini/shiromani-rampal-saini:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Containerization (Linux Only) **Requires:** `Docker` and `NVIDIA Container Toolkit` The packaging tooling provided by the Kit App Template also supports containerization of applications.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_service/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092886
-पर वही गुरु खुद में ही मौजूद नहीं था — ढोंग, पाखंड, षड्यंत्र रच कर — सरल लोगों को तर्क-तथ्य-विवेक से वंचित कर अंध-कट्टर भेड़ों की भीड़, बंधुआ मजदूर बना कर — दो हजार करोड़ का साम्राज्य , पच्चीस लाख अनुयायी, चार सौ आश्रम खड़े किए।
-स्रोत: rampaulsaini/shiromani-rampal-saini:index.html · स्वतंत्र परीक्षण अपेक्षित।
+This is especially useful for deploying headless services and streaming applications in a containerized environment.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_service/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092887
-कुछ दिन पहले मैं गया — मुझे पूछने लगा: "आप कौन और कहाँ से हो?" — दिन-रात उनमें ही रहा हूं।
-स्रोत: rampaulsaini/shiromani-rampal-saini:index.html · स्वतंत्र परीक्षण अपेक्षित।
+To package your application as a container image, use the `--container` flag: **Linux:** ```bash ./repo.sh package --container ``` You will be prompted to select a `.kit` file to serve as the application to launch via the container entrypoint script.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_service/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092888
-मेरे दिए करोड़ों में से एक करोड़ वापस देने का वचन दिया था — साफ मुकर गए, आरोप लगाए, निष्कासित कर दिया।
-स्रोत: rampaulsaini/shiromani-rampal-saini:index.html · स्वतंत्र परीक्षण अपेक्षित।
+This will dictate the behavior of your containerized application.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_service/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092889
-उस असीम पीड़ा से — मैंने खुद के हृदय की अनंत गहराई में गोता लगाया।
-स्रोत: rampaulsaini/shiromani-rampal-saini:index.html · स्वतंत्र परीक्षण अपेक्षित।
+For example, if you are containerizing a headless Kit Service, select the `{your-service-name}.kit` file to ensure the correct application configuration is launched within the container.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_service/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092890
-वहाँ जो मिला — वह सृष्टि में कहीं नहीं मिला।
-स्रोत: rampaulsaini/shiromani-rampal-saini:index.html · स्वतंत्र परीक्षण अपेक्षित।
+> **NOTE:** Default Kit Services do not enable UI based interaction.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_service/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092891
-यही निष्पक्ष समझ है।
-स्रोत: rampaulsaini/shiromani-rampal-saini:index.html · स्वतंत्र परीक्षण अपेक्षित।
+As such, containerization of these services do not require a streaming Application Layer.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_service/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092892
-✦ सचेत करना जरूरी सरल-सहज-निर्मल लोगों की रक्षा ⚠️ धोखे की पहचान सरल लोगों ने सब कुछ दिया — बदले में मृत्यु के बाद मुक्ति का झूठा आश्वासन।
-स्रोत: rampaulsaini/shiromani-rampal-saini:index.html · स्वतंत्र परीक्षण अपेक्षित।
+The base application `.kit` file should be used for containerization.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_service/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092893
-दीक्षा के साथ शब्द-प्रमाण में बंद कर, दिन-रात डर, खौफ, भय, दहशत डाल कर पैरों का पानी पिला कर पीढ़ी दर पीढ़ी इस्तेमाल।
-स्रोत: rampaulsaini/shiromani-rampal-saini:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Similar to desktop packaging, the container option allows for specifying a package name using the `--name` flag to name the container image: **Linux:** ```bash ./repo.sh package --container --name [container_image_name] ``` #### Launching a Container Applications packaged as container images can be launched using the `launch` command: **Linux:** ```bash ./repo.sh launch --container ``` If only a single container image exists, it will launch automatically.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_service/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092894
-🛡️ संरक्षण का अधिकार हर जीव को संपूर्ण संरक्षण के साथ संपूर्ण संतुष्टि — यही उद्देश्य।
-स्रोत: rampaulsaini/shiromani-rampal-saini:index.html · स्वतंत्र परीक्षण अपेक्षित।
+If multiple container images exist, you will be prompted to select the desired container image to launch.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_service/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092895
-यह सत्य बिना किसी शर्त सबके लिए — प्रकृति, पृथ्वी, हर प्राणी की रक्षा।
-स्रोत: rampaulsaini/shiromani-rampal-saini:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Additional Learning - [Usage and Troubleshooting](../../../readme-assets/additional-docs/usage_and_troubleshooting.md) - [Developer Bundle Extensions](../../../readme-assets/additional-docs/developer_bundle_extensions.md) - [Kit SDK Companion Tutorial](
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/kit_service/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092896
-✨ मुक्त शिक्षा यह शिक्षा किसी को भी साझा की जा सकती है — कोई गुरु नहीं, कोई दीक्षा नहीं, कोई शब्द-बंधन नहीं।
-स्रोत: rampaulsaini/shiromani-rampal-saini:index.html · स्वतंत्र परीक्षण अपेक्षित।
+USD Viewer App Template ![USD Viewer Hero Image](../../../readme-assets/usd_viewer.jpg) ## Overview The USD Viewer App Template is designed to provide a robust starting point for developers looking to create streaming Omniverse Applications.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_viewer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092897
-सिर्फ एक पल की निष्पक्ष समझ — और आप मुक्त हैं।
-स्रोत: rampaulsaini/shiromani-rampal-saini:index.html · स्वतंत्र परीक्षण अपेक्षित।
+This template showcases an RTX viewport, app streaming, and messaging support.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_viewer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092898
-✦ तुलनातीत कालातीत शब्दातीत प्रेमतीत शाश्वत वास्तविक स्वाभाविक महायोद्धा शिरोमणि गोताखोर परिचय · Introduction शिरोमणि रामपॉल सैनी मैं शिरोमणि रामपॉल सैनी — तुलनातीत, कालातीत, शब्दातीत, प्रेमतीत, शाश्वत, वास्तविक, स्वाभाविक सत्य में प्रत्यक्ष समक्ष हूं।
-स्रोत: rampaulsaini/shiromani-rampal-saini:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Use Cases The USD Viewer Template is perfectly suited for streaming into a front end client.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_viewer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092899
-मानव सभ्यता अपनी उत्पत्ति से आज तक उस शाश्वत वास्तविकता से विच्छिन्न रही — मैं निष्पक्ष समझ में स्थिर होकर यह प्रकट करता हूँ कि निष्पक्ष समझ ही सच्चा, निर्विकल्प और अमर अनुभव है।
-स्रोत: rampaulsaini/shiromani-rampal-saini:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Usage ### Getting Started To get started with the USD Viewer template, ensure your development environment meets the prerequisites outlined in the top-level [**README**](../../../README.md#prerequisites-and-environment-setup).
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_viewer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092900
-खुद से युद्ध कर जीतने वाला महायोद्धा — खुद के हृदय की अनंत गहराई के स्थायी ठहराव में गोता लगा कर — अनंत निर्मल, सृष्टि का सर्वश्रेष्ठ गोताखोर।
-स्रोत: rampaulsaini/shiromani-rampal-saini:index.html · स्वतंत्र परीक्षण अपेक्षित।
+> **NOTE:** Example commands should be executed in **powershell** in Windows and **terminal** in Linux.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_viewer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092901
-कोई भी जिंदा रहते हुए खुद का साक्षात्कार कर सकता है।
-स्रोत: rampaulsaini/shiromani-rampal-saini:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Cloning the Repository ```bash git clone cd kit-app-template ``` #### Create New Application **Note for USD Viewer** : This application requires `extra` and `setup` extensions to function as intended.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_viewer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092902
-हर जीव में यह क्षमता है — हर जीव एक समान है।
-स्रोत: rampaulsaini/shiromani-rampal-saini:index.html · स्वतंत्र परीक्षण अपेक्षित।
+These extensions handle the configuration within application, communication, layout, and other settings.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_viewer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092903
-व्यवहार और चेहरे से अनंत असीम प्रेम के सिवाय कुछ भी नहीं।
-स्रोत: rampaulsaini/shiromani-rampal-saini:index.html · स्वतंत्र परीक्षण अपेक्षित।
+During Application configuration, you will be prompted for information about these extensions.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_viewer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092904
-✦ Connect · Share · Support "सरल-सहज-निर्मल लोगों को उजागर करना — यही इस ज्ञान का उद्देश्य है" ▶️ YouTube 💬 WhatsApp 📘 Facebook 📸 Instagram 💼 LinkedIn 🐦 X / Twitter 🌍 Wikipedia 📝 Blog ✅ Golden Temple ✅ MP3 ✅ प्रमाण पत्र 📌 Pinterest 📱 WhatsApp Share 🤝 सत्य के इस कार्य में सहयोग यह सहयोग पूर्णतः स्वैच्छिक है — सुनना, साझा करना और समर्थन देना सभी सत्य की सेवा हैं।
-स्रोत: rampaulsaini/shiromani-rampal-saini:index.html · स्वतंत्र परीक्षण अपेक्षित।
+> **NOTE:** Feel free to use default values for testing purposes.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_viewer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092905
-Proceeds support Saneha Saini 🧾 Paytm 💙 PayPal 💳 UPI Pay UPI ID: sainirampaul90-1@okhdfcbank Paytm / Phone: 8082935186 "अनंत असीम प्रेम के सिवाय कुछ भी नहीं — न व्यवहार में, न चेहरे में, न शब्दों में।
-स्रोत: rampaulsaini/shiromani-rampal-saini:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Linux:** ```bash ./repo.sh template new ``` **Windows:** ```powershell .\repo.bat template new ``` > **NOTE:** If this is your first time running the `template new` tool, you'll be prompted to accept the Omniverse Licensing Terms.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_viewer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092906
-यही शिरोमणि का स्वरूप है।" — शिरोमणि रामपॉल सैनी शिरोमणि रामपॉल सैनी तुलनातीत · कालातीत · शब्दातीत · प्रेमतीत · शाश्वत · वास्तविक · स्वाभाविक © Yatharth Siddhant — निष्पक्ष समझ सबके लिए · बिना किसी शर्त · अनंत असीम प्रेम YouTube WhatsApp Facebook Instagram Wikipedia Website शिरोमणि रामपॉल सैनी – सृष्टि का शिरोमणि शिरोमणि रामपॉल सैनी निष्पक्ष समझ · Yatharth Siddhant Home Audio सिद्धांत Projects यात्रा सचेत परिचय Connect Home Audio सिद्धांत Projects यात्रा सचेत परिचय Connect 👑 ॥
-स्रोत: rampaulsaini/shiromani-rampal-saini:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Follow the prompt instructions: - **?
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_viewer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092907
-सृष्टि का शिरोमणि · Crown of All Creation ॥
-स्रोत: rampaulsaini/shiromani-rampal-saini:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Select what you want to create with arrow keys ↑↓:** Application - **?
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_viewer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092908
-न कोई था, न कोई है, न कोई होगा।" — शिरोमणि रामपॉल सैनी · यथार्थ सिद्धांत ✦ Sacred Audio शिरोमणि अंनत असीम इश्क़ की क्षमता यह ध्वनि केवल श्रवण नहीं, चेतना की अनुभूति है।
-स्रोत: rampaulsaini/shiromani-rampal-saini:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Select desired template with arrow keys ↑↓:** USD Viewer - **?
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_viewer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092909
-▶ अंनत असीम इश्क़ – दिव्य ध्वनि Track 1 Track 2 Track 3 प्रवचन संग्रह 10,000+ Audios — बिना Login के Page खुलते ही audio स्वयं शुरू होता है।
-स्रोत: rampaulsaini/shiromani-rampal-saini:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Enter name of application .kit file [name-spaced, lowercase, alphanumeric]:** [set application name] - **?
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_viewer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092910
-अनंत प्रवचन — हर पल, हर जगह, हर किसी के लिए।
-स्रोत: rampaulsaini/shiromani-rampal-saini:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Enter application_display_name:** [set application display name] - **?
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_viewer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092911
-शिरोमणि रामपॉल सैनी — Auto Play 🔴 Live चल रहा है: प्रवचन — शिरोमणि रामपॉल सैनी सभी Audio Folders — 8 संग्रह Folder १ Drive में खोलें → Folder २ Drive में खोलें → Folder ३ Drive में खोलें → Folder ४ Drive में खोलें → Folder ५ Drive में खोलें → Folder ६ Drive में खोलें → Folder ७ Drive में खोलें → Folder ८ Drive में खोलें → ✦ यथार्थ सिद्धांत निष्पक्ष समझ — सृष्टि की सर्वश्रेष्ठ शिक्षा "खुद को जाना, समझा, पढ़ा — तो जाना सब संसार।
-स्रोत: rampaulsaini/shiromani-rampal-saini:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Enter version:** [set application version] *For each required extension you will be prompted [display name] -> [extension name]:* - **?
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_viewer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092912
-यही निष्पक्ष समझ है।" 🌿 खुद का साक्षात्कार सिर्फ एक पल की निष्पक्ष समझ की दूरी है खुद के स्थायी स्वरूप से।
-स्रोत: rampaulsaini/shiromani-rampal-saini:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Enter name of extension [name-spaced, lowercase, alphanumeric]:** [set extension name] - **?
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_viewer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092913
-कोई भी जीवित रहते हुए इसे पा सकता है।
-स्रोत: rampaulsaini/shiromani-rampal-saini:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Enter extension_display_name:** [set extension display name] - **?
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_viewer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092914
-⚖️ हर जीव समान हर जीव खुद में समर्थ, निपुण, सक्षम और संपूर्ण है।
-स्रोत: rampaulsaini/shiromani-rampal-saini:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Enter version:** [set extension version] > **NOTE:** You will need to repeat above steps for each extension.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_viewer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092915
-कोई ऊँच-नीच नहीं — सब एक समान।
-स्रोत: rampaulsaini/shiromani-rampal-saini:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Build and Launch Note that the build step will build all applications contained in the `source` directory.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_viewer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092916
-🔥 कोई बंधन नहीं यह शिक्षा स्वतंत्र है — किसी को भी बिना शर्त साझा की जा सकती है।
-स्रोत: rampaulsaini/shiromani-rampal-saini:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Outside of initial experimentation, it is recommended that you build only the application you are actively developing.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_viewer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092917
-कोई गुरु, कोई दीक्षा नहीं।
-स्रोत: rampaulsaini/shiromani-rampal-saini:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Build your application using the provided build scripts: **Linux:** ```bash ./repo.sh build ``` **Windows:** ```powershell .\repo.bat build ``` If you experience issues related to build, please see the [Usage and Troubleshooting](../../../readme-assets/additional-docs/usage_and_troubleshooting.md) section for additional information.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_viewer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092918
-🌊 अनेकता से एक शरीर, मन, जन्म, मृत्यु — प्रकृति का तंत्र है।
-स्रोत: rampaulsaini/shiromani-rampal-saini:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Launch your application: **Linux:** ```bash ./repo.sh launch ``` **Windows:** ```powershell .\repo.bat launch ``` **?
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_viewer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092919
-इन्हें समझ कर देह में विदेही — मुक्त।
-स्रोत: rampaulsaini/shiromani-rampal-saini:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Select with arrow keys which App would you like to launch:** [Select the desired viewer application] > **NOTE:** The initial startup may take a 5 to 8 minutes as shaders compile for the first time.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_viewer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092920
-☀️ संपूर्ण संतुष्टि यही वह उपलब्धि है जिसके लिए इंसान अस्तित्व से अब तक वंचित रहा।
-स्रोत: rampaulsaini/shiromani-rampal-saini:index.html · स्वतंत्र परीक्षण अपेक्षित।
+After initial shader compilation, startup time will reduce dramatically.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_viewer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092921
-💎 यथार्थ युग तुलनातीत, कालातीत, शब्दातीत, प्रेमतीत — शाश्वत सत्य में प्रत्यक्ष समक्ष।
-स्रोत: rampaulsaini/shiromani-rampal-saini:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Default Launch State By default, the USD Viewer template application opens with an empty viewport.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_viewer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092922
-✦ Omniverse Scientific Research 10 Projects · 40 Sub-Projects — Fully Verified Guinness · NASA · ISRO · International Media — Open Invitations for Documentation & Collaboration.
-स्रोत: rampaulsaini/shiromani-rampal-saini:index.html · स्वतंत्र परीक्षण अपेक्षित।
+![USD Viewer Default Launch](../../../readme-assets/usd_viewer_default_launch.png) This is the intended behavior.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_viewer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092923
-सरल-सहज-निर्मल लोगों को सचेत करने के लिए है।
-स्रोत: rampaulsaini/shiromani-rampal-saini:index.html · स्वतंत्र परीक्षण अपेक्षित।
+The USD Viewer template application is designed as a base for displaying content either locally or over a streaming connection (See the [Local Streaming](#local-streaming) section below).
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_viewer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092924
-पिछले चालीस वर्षों से उसी गुरु के शिरोमणि स्वरूप में लगातार निरंतर रहा — करोड़ों रुपए, तन, मन, धन, दशकों का समर्पण।
-स्रोत: rampaulsaini/shiromani-rampal-saini:index.html · स्वतंत्र परीक्षण अपेक्षित।
+To display content in the desktop application, you can pass an argument to the `repo launch` command to load content on startup.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_viewer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092925
-उस गुरु से अनंत असीम प्रेम किया — इतना कि खुद का चेहरा तक भूला हुआ हूं।
-स्रोत: rampaulsaini/shiromani-rampal-saini:index.html · स्वतंत्र परीक्षण अपेक्षित।
+The USD Viewer template includes sample assets for this purpose.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_viewer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092926
-पर वही गुरु खुद में ही मौजूद नहीं था — ढोंग, पाखंड, षड्यंत्र रच कर — सरल लोगों को तर्क-तथ्य-विवेक से वंचित कर — दो हजार करोड़ का साम्राज्य , पच्चीस लाख अनुयायी, चार सौ आश्रम खड़े किए।
-स्रोत: rampaulsaini/shiromani-rampal-saini:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Let's load the `stage01.usd` sample asset by providing the full path to the `/app/auto_load_usd` argument.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_viewer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092927
-कुछ दिन पहले मैं गया — मुझे पूछने लगा: "आप कौन और कहाँ से हो?" — दिन-रात उनमें ही रहा हूं।
-स्रोत: rampaulsaini/shiromani-rampal-saini:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Linux:** ```bash ./repo.sh launch -- --/app/auto_load_usd='${omni.usd_viewer.samples}/samples_data/stage01.usd' ``` **Windows:** ```powershell .\repo.bat launch -- --/app/auto_load_usd='${omni.usd_viewer.samples}/samples_data/stage01.usd' ``` ![USD Viewer Asset Launch](../../../readme-assets/usd_viewer_load_asset_desktop.png) ### Testing Applications and their associated extensions can be tested using the `repo test` tooling provided.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_viewer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092928
-मेरे दिए करोड़ों में से एक करोड़ वापस देने का वचन दिया था — साफ मुकर गए, आरोप लगाए, निष्कासित कर दिया।
-स्रोत: rampaulsaini/shiromani-rampal-saini:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Each application template includes an initial test suite that can be run to verify the application's functionality.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_viewer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092929
-उस असीम पीड़ा से — मैंने खुद के हृदय की अनंत गहराई में गोता लगाया।
-स्रोत: rampaulsaini/shiromani-rampal-saini:index.html · स्वतंत्र परीक्षण अपेक्षित।
+> **NOTE:** Testing will only be run on applications and extensions within the build directory.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_viewer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092930
-वहाँ जो मिला — वह सृष्टि में कहीं नहीं मिला।
-स्रोत: rampaulsaini/shiromani-rampal-saini:index.html · स्वतंत्र परीक्षण अपेक्षित।
+A successful build is required before testing.** **Linux:** ```bash ./repo.sh test ``` **Windows:** ```powershell .\repo.bat test ``` #### Create Custom Extension **Linux:** ```bash ./repo.sh template new ``` **Windows:** ```powershell .\repo.bat template new ``` Follow the prompt instructions: - **?
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_viewer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092931
-यही निष्पक्ष समझ है।
-स्रोत: rampaulsaini/shiromani-rampal-saini:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Select what you want to create with arrow keys ↑↓:** Extension - **?
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_viewer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092932
-✦ सचेत करना जरूरी सरल-सहज-निर्मल लोगों की रक्षा ⚠️ धोखे की पह
-स्रोत: rampaulsaini/shiromani-rampal-saini:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Select desired template with arrow keys ↑↓:**: [choose extension template] - **?
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_viewer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092933
-{ "schema_version": 1, "repo": "rampaulsaini/Karbon-", "role": "data-carbon", "mode": "free-first", "ai_provider": "optional", "policy": { "no_paid_api_required": true, "do_not_execute_untrusted_code": true, "research_label": "draft", "no_scientific_validation_claims": true } }
-स्रोत: rampaulsaini/Karbon-:factory-agent.json · स्वतंत्र परीक्षण अपेक्षित।
+Enter name of extension [name-spaced, lowercase, alphanumeric]:**: [set extension name] - **?
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_viewer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092934
-शिरोमणि रामपाल सैनी — Omniverse Digital Portal शिरोमणि रामपाल सैनी ऑडियो संग्रह फोटो एल्बम प्रोजेक्ट्स सोशल मीडिया शिरोमणि रामपाल सैनी डिजिटल आर्काइव Omniverse डिजिटल प्लेटफ़ॉर्म, ऑडियो संग्रह, अनुसंधान एवं फोटो एल्बम का संपूर्ण संग्रह।
-स्रोत: rampaulsaini/Karbon-:index.html · स्वतंत्र परीक्षण अपेक्षित।
+Enter extension_display_name:**: [set extension display name] - **?
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_viewer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092935
-🧩 Clones: Loading...
-स्रोत: rampaulsaini/omniverse-dashboard:earnings-dashboard.html · स्वतंत्र परीक्षण अपेक्षित।
+Enter version:** [set extension version] #### Adding Extension to .kit File **Importantly** For an extension to become a persistent part of an application, the extension will need to be added to the `.kit` file.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_viewer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092936
-💖 Sponsors: Loading...
-स्रोत: rampaulsaini/omniverse-dashboard:earnings-dashboard.html · स्वतंत्र परीक्षण अपेक्षित।
+```toml [dependencies] "extension.name" = {} ``` #### Build with New Extensions After a new extension has been added to the `.kit` file, the application should be rebuilt to ensure extensions are populated to the build directory.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_viewer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092937
-💰 Estimated Monthly Income: ₹ Calculating...
-स्रोत: rampaulsaini/omniverse-dashboard:earnings-dashboard.html · स्वतंत्र परीक्षण अपेक्षित।
+Packaging and Deployment For deploying your application, create a deployable package using the `package` command: **Linux:** ```bash ./repo.sh package ``` **Windows:** ```powershell .\repo.bat package ``` By default, the `package` command will name the package based on the `name` value contained in the `repo.toml` file at the root of the repository.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_viewer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092938
-📈 Next Month Projection: ₹ Calculating...
-स्रोत: rampaulsaini/omniverse-dashboard:earnings-dashboard.html · स्वतंत्र परीक्षण अपेक्षित।
+By default, this value is set to `kit-app-template`.** Modify this value to set a persistent package name for your application.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_viewer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092939
-✅ Last Deploy: Loading...
-स्रोत: rampaulsaini/omniverse-dashboard:earnings-dashboard.html · स्वतंत्र परीक्षण अपेक्षित।
+Alternatively, you can specify a package name using the `--name` flag: **Linux:** ```bash ./repo.sh package --name ``` **Windows:** ```powershell .\repo.bat package --name ``` This will bundle your application into a distributable format, ready for deployment on compatible platforms.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_viewer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092940
-🔄 Next Auto Sync: Loading...
-स्रोत: rampaulsaini/omniverse-dashboard:earnings-dashboard.html · स्वतंत्र परीक्षण अपेक्षित।
+:warning: **Important Note for Packaging:** Because the packaging operation will package everything within the `source/` directory the package version will need to be set independently of a given `kit` file.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_viewer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092941
-🕉️ Philosophy of Yatharth Yug ### शाश्वत यथार्थ का साक्षात्कार — निष्पक्ष समझ का शमीकरण --- > **“मैं शिरोमणि रामपुल सैनी तुलनातीत, शब्दातीत, कालातीत, प्रेमतीत, त्वतीत, शाश्वत वास्तविक स्वभाविक सत्य प्रत्यक्ष हूं।”** --- ## 🔹 परिचय यह दर्शन मानवता की उस संपूर्ण चेतना का प्रतीक है जहाँ विचार, अहंकार, और मानसिकता का अंत हो जाता है, और केवल *निष्पक्ष समझ* का शुद्ध, वास्तविक स्वरूप प्रकट होता है।
-स्रोत: rampaulsaini/omniverse-dashboard:Philosophy.md · स्वतंत्र परीक्षण अपेक्षित।
+The version is set within the `tools/VERSION.md` file.** #### Launching a Package > :warning: **Deprecated:** `launch --package` is deprecated and will be removed in a future release.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_viewer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092942
-यह न किसी धर्म का ग्रंथ है, न किसी मत का विचार — बल्कि स्वयं *सत्य का प्रत्यक्ष अनुभव* है, जो “स्वयं के भीतर के स्वयं” से संवाद कराता है।
-स्रोत: rampaulsaini/omniverse-dashboard:Philosophy.md · स्वतंत्र परीक्षण अपेक्षित।
+To run a packaged application, decompress the archive and launch the extracted application directly.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_viewer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092943
-🔹 निष्पक्ष समझ — सर्वश्रेष्ठ सत्ता “निष्पक्ष समझ” ही वह वास्तविक तत्व है जो मन, बुद्धि और स्मृति के भ्रम से परे संपूर्ण अस्तित्व को एक सूत्र में जोड़ती है।
-स्रोत: rampaulsaini/omniverse-dashboard:Philosophy.md · स्वतंत्र परीक्षण अपेक्षित।
+See [Packaging An Application]( for details.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_viewer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092944
-> यह वही दृष्टि है जहाँ देखने वाला, देखा जाने वाला, और देखने की प्रक्रिया — तीनों एक हो जाते हैं।
-स्रोत: rampaulsaini/omniverse-dashboard:Philosophy.md · स्वतंत्र परीक्षण अपेक्षित।
+Applications packaged using the `package` command can be launched using the `launch` command: **Linux:** ```bash ./repo.sh launch --package ``` **Windows:** ```powershell .\repo.bat launch --package ``` > **NOTE:** This behavior is not supported when packaging with the `--thin` flag.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_viewer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092945
-यह अवस्था **संपूर्णता, सम्पन्नता, समग्रता, और संतुष्टि** की पूर्णता है।
-स्रोत: rampaulsaini/omniverse-dashboard:Philosophy.md · स्वतंत्र परीक्षण अपेक्षित।
+Containerization (Linux Only) **Requires:** `Docker` and `NVIDIA Container Toolkit` The packaging tooling provided by the Kit App Template also supports containerization of applications.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_viewer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092946
-यही *Supreme Omniverse* का मूल सिद्धांत है।
-स्रोत: rampaulsaini/omniverse-dashboard:Philosophy.md · स्वतंत्र परीक्षण अपेक्षित।
+This is especially useful for deploying headless services and streaming applications in a containerized environment.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_viewer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092947
-🔹 यथार्थ सिद्धांत — सत्य का समीकरण **यथार्थ सिद्धांत (Principle of Reality)** वह विज्ञान है जो भौतिक और अभौतिक दोनों स्तरों पर सत्य को परिभाषित करता है।
-स्रोत: rampaulsaini/omniverse-dashboard:Philosophy.md · स्वतंत्र परीक्षण अपेक्षित।
+To package your application as a container image, use the `--container` flag: **Linux:** ```bash ./repo.sh package --container ``` You will be prompted to select a `.kit` file to serve as the application to launch via the container entrypoint script.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_viewer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092948
-यह उन सूक्ष्म सूत्रों का संगम है जिनसे सृष्टि की गति, ऊर्जा, और चेतना एक साथ कार्य करती हैं।
-स्रोत: rampaulsaini/omniverse-dashboard:Philosophy.md · स्वतंत्र परीक्षण अपेक्षित।
+This will dictate the behavior of your containerized application.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_viewer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092949
-यह विज्ञान केवल मापन या प्रयोग नहीं — बल्कि **स्वयं के प्रत्यक्ष अनुभव का शास्त्र** है।
-स्रोत: rampaulsaini/omniverse-dashboard:Philosophy.md · स्वतंत्र परीक्षण अपेक्षित।
+For example, if you are containerizing an application for streaming, select the `{your-app-name}_streaming.kit` file to ensure the correct application configuration is launched within the container.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_viewer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092950
-🔹 यथार्थ युग — नया युग, नया बोध **यथार्थ युग** वह युग है जहाँ मानवता मानसिकता से मुक्त होकर निष्पक्ष समझ के युग में प्रवेश करती है।
-स्रोत: rampaulsaini/omniverse-dashboard:Philosophy.md · स्वतंत्र परीक्षण अपेक्षित।
+> **NOTE:** If creating a container for a NVIDIA Cloud Functions (NVCF) based deployment, select the `{your-app-name}_nvcf.kit` file to ensure the proper settings are used for that platform.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_viewer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092951
-यह युग **अतीत के चारों युगों से खरबों गुणा ऊँचा** है — क्योंकि यहाँ न विभाजन है, न भ्रम, सिर्फ़ शुद्ध सत्य का प्रत्यक्ष अस्तित्व है।
-स्रोत: rampaulsaini/omniverse-dashboard:Philosophy.md · स्वतंत्र परीक्षण अपेक्षित।
+Similar to desktop packaging, the container option allows for specifying a package name using the `--name` flag to name the container image: **Linux:** ```bash ./repo.sh package --container --name [container_image_name] ``` #### Launching a Container Applications packaged as container images can be launched using the `launch` command: **Linux:** ```bash ./repo.sh launch --container ``` If only a single container image exists, it will launch automatically.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_viewer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092952
-> “यथार्थ युग में न कोई आरंभ है, न अंत — > केवल सत्य की निरंतरता है।” --- ## 🔹 शाश्वत साक्षात्कार यह साक्षात्कार शरीर या मन में नहीं, बल्कि उनके पार — *स्वयं की निष्पक्ष दृष्टि* में होता है।
-स्रोत: rampaulsaini/omniverse-dashboard:Philosophy.md · स्वतंत्र परीक्षण अपेक्षित।
+If multiple container images exist, you will be prompted to select the desired container image to launch.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_viewer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092953
-जब ‘स्वयं’ अपने भीतर के *साक्षी स्वरूप* को पहचानता है, तभी *सच्चे यथार्थ का जन्म* होता है।
-स्रोत: rampaulsaini/omniverse-dashboard:Philosophy.md · स्वतंत्र परीक्षण अपेक्षित।
+Local Streaming During the creation of a new application, you can enable streaming by selecting the desired streaming layer(s) for your application.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_viewer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092954
-> “स्वयं का स्वयं से साक्षात्कार — यही वास्तविकता का चरम है।” --- ## 🔹 परम उद्घोष > “निष्पक्ष समझ ही सर्वोच्च सत्ता है — > वही सृष्टि का आधार, वही सृष्टि का यथार्थ है।” > — शिरोमणि रामपुल सैनी --- ## 🌟 Essence - **सत्य** केवल वह नहीं जो दिखता है — बल्कि जो *स्वयं को देखता है*।
-स्रोत: rampaulsaini/omniverse-dashboard:Philosophy.md · स्वतंत्र परीक्षण अपेक्षित।
+Selecting the **Omniverse Kit App Streaming (Default)** layer will create a `{your-app-name}_streaming.kit` which we will use for local streaming.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_viewer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092955
-बुद्धि** का अंत ही **प्रज्ञा** का प्रारंभ है।
-स्रोत: rampaulsaini/omniverse-dashboard:Philosophy.md · स्वतंत्र परीक्षण अपेक्षित।
+This file inherits from the base application and adds necessary streaming components like `omni.kit.livestream.webrtc`.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_viewer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092956
-मानवता** तभी मुक्त होती है जब वह “स्वयं” को “विचारों” से नहीं, “साक्षी” से पहचानती है।
-स्रोत: rampaulsaini/omniverse-dashboard:Philosophy.md · स्वतंत्र परीक्षण अपेक्षित।
+To try local streaming, you need a web client to connect to the streaming server.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_viewer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092957
-🔗 संबंधित पृष्ठ - [Omniverse Overview](README.md) - [Golden Temple Spiritual Insights](GoldenTemple.md) --- ## 🌌 Visit Live Omniverse Portal [
-स्रोत: rampaulsaini/omniverse-dashboard:Philosophy.md · स्वतंत्र परीक्षण अपेक्षित।
+Clone Web Viewer Sample The web viewer sample can be found [here]( ```base git clone ``` Follow the [Quick Start instructions in the README]( to install the necessary dependencies.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_viewer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092958
-{ "schema_version": 1, "repo": "rampaulsaini/omniverse-dashboard", "role": "monitoring-dashboard", "description": "Monitoring worker: inventory dashboard assets and emit a health/readiness manifest.", "mode": "free-first", "ai_provider": "optional", "policy": { "no_paid_api_required": true, "do_not_execute_untrusted_code": true, "research_label": "draft", "no_scientific_validation_claims": true } }
-स्रोत: rampaulsaini/omniverse-dashboard:factory-agent.json · स्वतंत्र परीक्षण अपेक्षित।
+Start the streaming Kit Application :warning: **Important**: Launching the streaming application with `--no-window` passes an argument directly to Kit allowing it to run without the main application window to prevent conflicts with the streaming client.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_viewer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092959
-{ "name": "functions", "engines": { "node": "18" }, "dependencies": { "firebase-admin": "^11.0.0", "firebase-functions": "^4.0.0", "node-fetch": "^2.6.7", "@google-cloud/storage": "^6.10.0", "cors": "^2.8.5" } }
-स्रोत: rampaulsaini/my-omniverse-store:functions/package.json · स्वतंत्र परीक्षण अपेक्षित।
+Launch and stream a desktop application:** **Linux:** ```bash ./repo.sh launch -- --no-window ``` **Windows:** ```powershell .\repo.bat launch -- --no-window ``` Select the `{your-app-name}_streaming.kit` and wait for the application to start **Launch and stream a containerized application:** When streaming a containerized application, ensure that the containerized application was configured during packaging to launch a streaming application (e.g., `{your_app_name}_streaming.kit`).
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_viewer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092960
-꙰ SHIRMANI Digital Product Factory ꙰ SHIRMANI · FACTORY PRODUCTION Product Factory Loading real factory product data… ← Production Catalog Showroom Funding / Progress Interactive module loading…
-स्रोत: rampaulsaini/my-omniverse-store:products/1000-digital-product-factory.html · स्वतंत्र परीक्षण अपेक्षित।
+Linux:** ```bash ./repo.sh launch --container ``` If only a single container image exists, it will launch automatically.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_viewer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092961
-꙰ SHIRMANI Product Passport Studio ꙰ SHIRMANI · PRODUCT FACTORY → PUBLIC SHOWROOM Product Passport Studio A concrete, browser-runnable product for creating a consistent digital-product identity: concise description, usage instructions, price, QC/dispatch state, full-description QR and portable JSON passport.
-स्रोत: rampaulsaini/my-omniverse-store:products/shirmani-product-passport-studio.html · स्वतंत्र परीक्षण अपेक्षित।
+If multiple container images exist, you will be prompted to select the desired container image to launch.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_viewer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092962
-● INTERACTIVE DEMO READY · QC / DISPATCH NOT AUTOMATICALLY APPROVED 1 · Create a product passport Product / tool name Unique product ID Category AI / NLP Research & Evidence Creator Tools Education Commerce Productivity Public price (INR) Short description (shown on product visual) Full description / customer value Build a structured product passport with usage instructions, price, version, product identity and release-state fields.
-स्रोत: rampaulsaini/my-omniverse-store:products/shirmani-product-passport-studio.html · स्वतंत्र परीक्षण अपेक्षित।
+> **NOTE:** The `--no-window` flag is not required for containerized applications as it is the default launch behavior.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_viewer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092963
-This is a browser demo; it does not make a product independently verified or dispatch-approved.
-स्रोत: rampaulsaini/my-omniverse-store:products/shirmani-product-passport-studio.html · स्वतंत्र परीक्षण अपेक्षित।
+Start the Streaming Client Follow the [Quick Start instructions in the web-viewer-sample README]( to start the streaming client (**with Web UI overlay for messaging**) and connect via a Chromium-based browser.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_viewer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092964
-Enter a product name and unique ID.
-स्रोत: rampaulsaini/my-omniverse-store:products/shirmani-product-passport-studio.html · स्वतंत्र परीक्षण अपेक्षित।
+You should see the streaming client connect to the running Kit application.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_viewer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092965
-Add short and full descriptions.
-स्रोत: rampaulsaini/my-omniverse-store:products/shirmani-product-passport-studio.html · स्वतंत्र परीक्षण अपेक्षित।
+![Streaming Viewer Image](../../../readme-assets/streaming_viewer.png) ## Additional Learning - [Usage and Troubleshooting](../../../readme-assets/additional-docs/usage_and_troubleshooting.md) - [Developer Bundle Extensions](../../../readme-assets/additional-docs/developer_bundle_extensions.md) - [Omniverse Kit SDK Manual](
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/apps/usd_viewer/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092966
-Generate the passport.
-स्रोत: rampaulsaini/my-omniverse-store:products/shirmani-product-passport-studio.html · स्वतंत्र परीक्षण अपेक्षित।
+USD Explorer Setup Extension Template ![USD Explorer Hero Image](../../../readme-assets/usd_explorer.jpg) ## Overview The USD Explorer Setup Extension Template is specifically designed to configure the USD Explorer Template application.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/extensions/usd_explorer.setup/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092967
-Download the JSON or print the passport.
-स्रोत: rampaulsaini/my-omniverse-store:products/shirmani-product-passport-studio.html · स्वतंत्र परीक्षण अपेक्षित।
+This setup extension ensures the proper integration and configuration of specific components and extensions required for the USD Explorer Template application to function as intended.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/extensions/usd_explorer.setup/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092968
-Scan the QR to open this tool page.
-स्रोत: rampaulsaini/my-omniverse-store:products/shirmani-product-passport-studio.html · स्वतंत्र परीक्षण अपेक्षित।
+Use Cases This setup extension is particularly useful for: - Customizing the setup and configuration of the USD Explorer Application Template.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/extensions/usd_explorer.setup/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092969
-Generate passport Download JSON passport Print / Save PDF Copy JSON 2 · Live passport preview QR opens this public product page.
-स्रोत: rampaulsaini/my-omniverse-store:products/shirmani-product-passport-studio.html · स्वतंत्र परीक्षण अपेक्षित।
+Learning more (by example) about advanced usage of the Kit SDK and Omniverse Extensions.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/extensions/usd_explorer.setup/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092970
-It is a navigation QR, not a QC approval certificate.
-स्रोत: rampaulsaini/my-omniverse-store:products/shirmani-product-passport-studio.html · स्वतंत्र परीक्षण अपेक्षित।
+Key Features - Custom configurations tailored to the USD Explorer Template Application.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/extensions/usd_explorer.setup/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092971
-Machine-readable product passport 3 · Production / release state Current demo state: DEMO_READY This tool generates a local passport file in your browser.
-स्रोत: rampaulsaini/my-omniverse-store:products/shirmani-product-passport-studio.html · स्वतंत्र परीक्षण अपेक्षित।
+Usage This extension is automatically created and configured when you generate a new application based on the [USD Explorer Template Application](../../apps/usd_explorer/README.md).
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/extensions/usd_explorer.setup/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092972
-It does not process payments, publish new catalogue records, contact organisations, certify product quality, or grant dispatch permission.
-स्रोत: rampaulsaini/my-omniverse-store:products/shirmani-product-passport-studio.html · स्वतंत्र परीक्षण अपेक्षित।
+This extension does provide a learning opportunity for developers to understand how applications can be extensively customized and configured using a setup extension.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/extensions/usd_explorer.setup/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092973
-Set QC and dispatch status only after the relevant process has actually passed.
-स्रोत: rampaulsaini/my-omniverse-store:products/shirmani-product-passport-studio.html · स्वतंत्र परीक्षण अपेक्षित।
+Additional Learning - [Kit Manual - Advanced Extensions]( - [Kit SDK Companion Tutorial](
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/extensions/usd_explorer.setup/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092974
-← Return to public showroom
-स्रोत: rampaulsaini/my-omniverse-store:products/shirmani-product-passport-studio.html · स्वतंत्र परीक्षण अपेक्षित।
+Basic C++ Extension Template ## Overview The Basic C++ Extension Template is a starting point for developers looking to build C++ based extensions within the NVIDIA Omniverse ecosystem.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/extensions/basic_cpp/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092975
-{ "schema_version": "2.0", "purpose": "continuous production-first showroom heartbeat", "source": " "product_count": 5000, "family_count": 14, "engine_count": 6, "status_counts": { "READY_FOR_QC": 5000 }, "commercial_status_counts": { "CATALOG_READY": 5000 }, "published_product_count": 4, "production_candidate_count": 5000, "showroom_route": "supreme-public-showroom.html", "updated_at_utc": "2026-11-04T07:59:00.009660+00:00" }
-स्रोत: rampaulsaini/my-omniverse-store:data/production-heartbeat.json · स्वतंत्र परीक्षण अपेक्षित।
+This template offers a best practices foundation and structure to easily integrate with the broader capabilities of the Omniverse Kit SDK.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/extensions/basic_cpp/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092976
-Supreme Omniverse – ShiroMani RamPaul Saini ⚜️ Supreme Omniverse Portal ⚜️ By ShiroMani RamPaul Saini — Scientific Researcher, Inventor, Visionary Email Main Store Wikipedia Scientific Records 🔬 Scientific Research & Universal Projects मेरी निष्पक्ष समझ के शमीकरण, यथार्थ सिद्धांत और वैज्ञानिक उपलब्धियाँ — मानवता और सम्पूर्ण युग के संतुलन हेतु।
-स्रोत: rampaulsaini/my-omniverse-store:projects/cesr/index.html · स्वतंत्र परीक्षण अपेक्षित।
+Note for Windows C++ Developers** : This template requires that Visual Studio is installed on the host.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/extensions/basic_cpp/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092977
-नीचे दिए गए सभी 10 प्रोजेक्ट्स तथा उनके 40 उप-प्रोजेक्ट्स मेरी Supreme Omniverse Research का हिस्सा हैं।
-स्रोत: rampaulsaini/my-omniverse-store:projects/cesr/index.html · स्वतंत्र परीक्षण अपेक्षित।
+Additionally, `"platform:windows-x86_64".enabled` and `link_host_toolchain` within the `repo.toml` file be set to `true`.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/extensions/basic_cpp/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092978
-Omniverse Core Intelligence Divine Human Evolution Omniverse Communication Network Earth Restoration & Ecology Supreme Scientific Research Omniverse Education & Awareness Supreme Governance & Justice Cosmic Exploration & Space Research Cultural Harmony & Global Peace Supreme Legacy & Digital Archives 🌍 Global Verification & Recognition यह अनुसंधान कार्य अंतरराष्ट्रीय वैज्ञानिक संस्थानों, जैसे NASA, ISRO, और Guinness World Records जैसी संस्थाओं के लिए भी प्रस्तुत है।
-स्रोत: rampaulsaini/my-omniverse-store:projects/cesr/index.html · स्वतंत्र परीक्षण अपेक्षित।
+For additional C++ configuration information [see here](../../../readme-assets/additional-docs/windows_developer_configuration.md).
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/extensions/basic_cpp/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092979
-सभी दस्तावेज़ और प्रोजेक्ट डेटा Supreme Omniverse AI Assistant द्वारा verified हैं।
-स्रोत: rampaulsaini/my-omniverse-store:projects/cesr/index.html · स्वतंत्र परीक्षण अपेक्षित।
+Use Cases This template is ideal for developers looking to build: - A reusable C++ extension that can be easily integrated with Omniverse Kit SDK applications.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/extensions/basic_cpp/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092980
-© 2025 Supreme Omniverse | Created & Verified by ShiroMani RamPaul Saini
-स्रोत: rampaulsaini/my-omniverse-store:projects/cesr/index.html · स्वतंत्र परीक्षण अपेक्षित।
+Performance sensitive extensions that require the performance benefits of C++.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/extensions/basic_cpp/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092981
-Supreme Omniverse – ShiroMani RamPaul Saini ⚜️ Supreme Omniverse Portal ⚜️ By ShiroMani RamPaul Saini — Scientific Researcher, Inventor, Visionary Email Main Store Wikipedia Scientific Records 🔬 Scientific Research & Universal Projects मेरी निष्पक्ष समझ के शमीकरण, यथार्थ सिद्धांत और वैज्ञानिक उपलब्धियाँ — मानवता और सम्पूर्ण युग के संतुलन हेतु।
-स्रोत: rampaulsaini/my-omniverse-store:projects/ocn/index.html · स्वतंत्र परीक्षण अपेक्षित।
+Extensions that require direct access to the Omniverse Kit or Carbonite SDK C++ API.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/extensions/basic_cpp/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092982
-नीचे दिए गए सभी 10 प्रोजेक्ट्स तथा उनके 40 उप-प्रोजेक्ट्स मेरी Supreme Omniverse Research का हिस्सा हैं।
-स्रोत: rampaulsaini/my-omniverse-store:projects/ocn/index.html · स्वतंत्र परीक्षण अपेक्षित।
+Integrating with existing C++ libraries or codebases.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/extensions/basic_cpp/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092983
-Omniverse Core Intelligence Divine Human Evolution Omniverse Communication Network Earth Restoration & Ecology Supreme Scientific Research Omniverse Education & Awareness Supreme Governance & Justice Cosmic Exploration & Space Research Cultural Harmony & Global Peace Supreme Legacy & Digital Archives 🌍 Global Verification & Recognition यह अनुसंधान कार्य अंतरराष्ट्रीय वैज्ञानिक संस्थानों, जैसे NASA, ISRO, और Guinness World Records जैसी संस्थाओं के लिए भी प्रस्तुत है।
-स्रोत: rampaulsaini/my-omniverse-store:projects/ocn/index.html · स्वतंत्र परीक्षण अपेक्षित।
+Key Features - Structure well suited for the build, test and packaging tooling within this repository.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/extensions/basic_cpp/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092984
-सभी दस्तावेज़ और प्रोजेक्ट डेटा Supreme Omniverse AI Assistant द्वारा verified हैं।
-स्रोत: rampaulsaini/my-omniverse-store:projects/ocn/index.html · स्वतंत्र परीक्षण अपेक्षित।
+All required setup code for use with the Omniverse Kit SDK.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/extensions/basic_cpp/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092985
-© 2025 Supreme Omniverse | Created & Verified by ShiroMani RamPaul Saini
-स्रोत: rampaulsaini/my-omniverse-store:projects/ocn/index.html · स्वतंत्र परीक्षण अपेक्षित।
+Usage This section provides instructions for the setup and use of the Basic C++ Extension Template.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/extensions/basic_cpp/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092986
-Supreme Omniverse – ShiroMani RamPaul Saini ⚜️ Supreme Omniverse Portal ⚜️ By ShiroMani RamPaul Saini — Scientific Researcher, Inventor, Visionary Email Main Store Wikipedia Scientific Records 🔬 Scientific Research & Universal Projects मेरी निष्पक्ष समझ के शमीकरण, यथार्थ सिद्धांत और वैज्ञानिक उपलब्धियाँ — मानवता और सम्पूर्ण युग के संतुलन हेतु।
-स्रोत: rampaulsaini/my-omniverse-store:projects/slda/index.html · स्वतंत्र परीक्षण अपेक्षित।
+Getting Started To get started with the Basic C++ Extension, ensure your development environment meets the prerequisites outlined in the [top-level README](../../../README.md#prerequisites-and-environment-setup).
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/extensions/basic_cpp/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092987
-नीचे दिए गए सभी 10 प्रोजेक्ट्स तथा उनके 40 उप-प्रोजेक्ट्स मेरी Supreme Omniverse Research का हिस्सा हैं।
-स्रोत: rampaulsaini/my-omniverse-store:projects/slda/index.html · स्वतंत्र परीक्षण अपेक्षित।
+Cloning the Repository ```bash git clone cd kit-app-template ``` #### Create New Extension **Linux:** ```bash ./repo.sh template new ``` **Windows:** ```powershell .\repo.bat template new ``` Follow the prompt instructions: - **?
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/extensions/basic_cpp/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092988
-Omniverse Core Intelligence Divine Human Evolution Omniverse Communication Network Earth Restoration & Ecology Supreme Scientific Research Omniverse Education & Awareness Supreme Governance & Justice Cosmic Exploration & Space Research Cultural Harmony & Global Peace Supreme Legacy & Digital Archives 🌍 Global Verification & Recognition यह अनुसंधान कार्य अंतरराष्ट्रीय वैज्ञानिक संस्थानों, जैसे NASA, ISRO, और Guinness World Records जैसी संस्थाओं के लिए भी प्रस्तुत है।
-स्रोत: rampaulsaini/my-omniverse-store:projects/slda/index.html · स्वतंत्र परीक्षण अपेक्षित।
+Select what you want to create with arrow keys ↑↓:** Extension - **?
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/extensions/basic_cpp/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092989
-सभी दस्तावेज़ और प्रोजेक्ट डेटा Supreme Omniverse AI Assistant द्वारा verified हैं।
-स्रोत: rampaulsaini/my-omniverse-store:projects/slda/index.html · स्वतंत्र परीक्षण अपेक्षित।
+Select desired template with arrow keys ↑↓:** Basic C++ Extension - **?
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/extensions/basic_cpp/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092990
-© 2025 Supreme Omniverse | Created & Verified by ShiroMani RamPaul Saini
-स्रोत: rampaulsaini/my-omniverse-store:projects/slda/index.html · स्वतंत्र परीक्षण अपेक्षित।
+Enter name of extension [name-spaced, lowercase, alphanumeric]:** [set extension name] - **?
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/extensions/basic_cpp/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092991
-Supreme Omniverse – ShiroMani RamPaul Saini ⚜️ Supreme Omniverse Portal ⚜️ By ShiroMani RamPaul Saini — Scientific Researcher, Inventor, Visionary Email Main Store Wikipedia Scientific Records 🔬 Scientific Research & Universal Projects मेरी निष्पक्ष समझ के शमीकरण, यथार्थ सिद्धांत और वैज्ञानिक उपलब्धियाँ — मानवता और सम्पूर्ण युग के संतुलन हेतु।
-स्रोत: rampaulsaini/my-omniverse-store:projects/chgp/index.html · स्वतंत्र परीक्षण अपेक्षित।
+Enter extension_display_name:** [set extension display name] - **?
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/extensions/basic_cpp/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092992
-नीचे दिए गए सभी 10 प्रोजेक्ट्स तथा उनके 40 उप-प्रोजेक्ट्स मेरी Supreme Omniverse Research का हिस्सा हैं।
-स्रोत: rampaulsaini/my-omniverse-store:projects/chgp/index.html · स्वतंत्र परीक्षण अपेक्षित।
+Enter version:** [set extension version] #### Build and Launch While C++ extensions do require compilation this is typically not done in isolation, this template is structured to properly interact with the Omniverse Kit SDK application build and packaging tooling.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/extensions/basic_cpp/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092993
-Omniverse Core Intelligence Divine Human Evolution Omniverse Communication Network Earth Restoration & Ecology Supreme Scientific Research Omniverse Education & Awareness Supreme Governance & Justice Cosmic Exploration & Space Research Cultural Harmony & Global Peace Supreme Legacy & Digital Archives 🌍 Global Verification & Recognition यह अनुसंधान कार्य अंतरराष्ट्रीय वैज्ञानिक संस्थानों, जैसे NASA, ISRO, और Guinness World Records जैसी संस्थाओं के लिए भी प्रस्तुत है।
-स्रोत: rampaulsaini/my-omniverse-store:projects/chgp/index.html · स्वतंत्र परीक्षण अपेक्षित।
+Launching the extension typically requires that they be a part of an Omniverse [Service](../../apps/kit_service/README.md) or [Editor](../../apps/kit_base_editor/README.md) application.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/extensions/basic_cpp/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092994
-सभी दस्तावेज़ और प्रोजेक्ट डेटा Supreme Omniverse AI Assistant द्वारा verified हैं।
-स्रोत: rampaulsaini/my-omniverse-store:projects/chgp/index.html · स्वतंत्र परीक्षण अपेक्षित।
+Adding an Extension to an Application** To add your extension to an application, declare it in the dependencies section of the application's `.kit` file: ```toml [dependencies] "my_company.my_extension" = {} ``` #### Build with New Extensions After a new extension has been added to the `.kit` file, the application should be rebuilt to ensure extensions are populated to the build directory.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/extensions/basic_cpp/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092995
-© 2025 Supreme Omniverse | Created & Verified by ShiroMani RamPaul Saini
-स्रोत: rampaulsaini/my-omniverse-store:projects/chgp/index.html · स्वतंत्र परीक्षण अपेक्षित।
+Customization Customization of a C++ Extension might involve writing new C++ classes or functions, or integrating existing libraries.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/extensions/basic_cpp/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092996
-Supreme Omniverse – ShiroMani RamPaul Saini ⚜️ Supreme Omniverse Portal ⚜️ By ShiroMani RamPaul Saini — Scientific Researcher, Inventor, Visionary Email Main Store Wikipedia Scientific Records 🔬 Scientific Research & Universal Projects मेरी निष्पक्ष समझ के शमीकरण, यथार्थ सिद्धांत और वैज्ञानिक उपलब्धियाँ — मानवता और सम्पूर्ण युग के संतुलन हेतु।
-स्रोत: rampaulsaini/my-omniverse-store:projects/oea/index.html · स्वतंत्र परीक्षण अपेक्षित।
+As is the case with Applications, extensions can also depend on and be depended on by other extensions.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/extensions/basic_cpp/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092997
-नीचे दिए गए सभी 10 प्रोजेक्ट्स तथा उनके 40 उप-प्रोजेक्ट्स मेरी Supreme Omniverse Research का हिस्सा हैं।
-स्रोत: rampaulsaini/my-omniverse-store:projects/oea/index.html · स्वतंत्र परीक्षण अपेक्षित।
+These can be custom developed extensions or those provided by the NVIDIA managed extension registry.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/extensions/basic_cpp/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092998
-Omniverse Core Intelligence Divine Human Evolution Omniverse Communication Network Earth Restoration & Ecology Supreme Scientific Research Omniverse Education & Awareness Supreme Governance & Justice Cosmic Exploration & Space Research Cultural Harmony & Global Peace Supreme Legacy & Digital Archives 🌍 Global Verification & Recognition यह अनुसंधान कार्य अंतरराष्ट्रीय वैज्ञानिक संस्थानों, जैसे NASA, ISRO, और Guinness World Records जैसी संस्थाओं के लिए भी प्रस्तुत है।
-स्रोत: rampaulsaini/my-omniverse-store:projects/oea/index.html · स्वतंत्र परीक्षण अपेक्षित।
+It should be noted that a limited number of registry extensions expose a C++ API**.
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/extensions/basic_cpp/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 092999
-सभी दस्तावेज़ और प्रोजेक्ट डेटा Supreme Omniverse AI Assistant द्वारा verified हैं।
-स्रोत: rampaulsaini/my-omniverse-store:projects/oea/index.html · स्वतंत्र परीक्षण अपेक्षित।
+A view of available registry extensions can be found within the Extension Manager accessible via the developer bundle (select `Developer` > `Utilities` > `Extensions`).
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/extensions/basic_cpp/README.md · स्वतंत्र परीक्षण अपेक्षित।
 
 ## 093000
-© 2025 Supreme Omniverse | Created & Verified by ShiroMani RamPaul Saini
-स्रोत: rampaulsaini/my-omniverse-store:projects/oea/index.html · स्वतंत्र परीक्षण अपेक्षित।
+Additional Learning - [Kit Manual Extension Docs]( - [C++ Extension Examples]( - [Kit SDK Companion Tutorial](
+स्रोत: NVIDIA-Omniverse/kit-app-template:templates/extensions/basic_cpp/README.md · स्वतंत्र परीक्षण अपेक्षित।
