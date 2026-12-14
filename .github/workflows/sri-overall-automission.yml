@@ -34,7 +34,7 @@ jobs:
       PYTHONPATH: .
       AUTOMISSION_RUN_ONCE: "true"
       AUTOMISSION_HEARTBEAT_SECONDS: "1"
-      AUTOMISSION_STATE_DIR: ${{ runner.temp }}/sri-automission-state
+      AUTOMISSION_STATE_DIR: ${{ github.workspace }}/.sri-automission-state
     steps:
       - name: Checkout event commit (PR merge ref or canonical main)
         uses: actions/checkout@v4
@@ -135,6 +135,13 @@ jobs:
               assert (state / name).exists(), f"{name} missing"
           print("Isolated Automission runtime smoke: PASS")
           PY
+
+      - name: Generate read-only runtime truth report
+        if: always()
+        run: |
+          PYTHONPATH=automission-runtime python automission-runtime/runtime_truth_gate.py \
+            --db "${AUTOMISSION_STATE_DIR}/automission.db" \
+            --output "${RUNNER_TEMP}/sri-automission-audit/runtime-truth-gate.json"
 
       - name: Generate evidence-aware supervisor plan
         if: always()
