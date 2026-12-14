@@ -29,6 +29,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+      - name: Validate control-plane Python syntax
+        run: python3 -m py_compile factory/automission_control_plane.py
       - name: Build read-only control-plane snapshot
         env:
           GITHUB_TOKEN: ${{ github.token }}
