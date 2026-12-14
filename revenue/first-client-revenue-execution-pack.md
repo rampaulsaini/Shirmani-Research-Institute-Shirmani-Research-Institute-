@@ -5,17 +5,15 @@
 
 ## 1. Sell only what can be delivered now
 
-The currently supportable offer is Hindi/English writing, editing, source-based research summaries, and website/blog content. Do not sell provider-backed avatar/live Q&A, custom AI systems, global-scale social media, or other unfinished capabilities as if they were production-ready.
+The single published pilot is SRI-SVC-001: one Hindi OR English writing/editing deliverable, up to 500 words, one consolidated revision, target 2 working days after complete brief and confirmed payment. All other work (including research summaries, article packs, translation and bilingual work) is custom-quote only until separately scoped and approved. Do not sell unfinished AI/avatar/live-media capabilities as production-ready.
 
-### Pilot offers (proposed test prices; confirm before quoting)
+### One published pilot (proposed; confirm before quoting)
 
-| Offer | Pilot scope | Proposed starting price | Target turnaround after written scope, source receipt and agreed payment terms |
+| Offer | Pilot scope | Proposed price reference | Target turnaround |
 |---|---|---:|---|
-| Writing polish | Up to 800 words; clarity, grammar, structure; one revision | ₹499 | 2 business days |
-| Research brief | Up to 5 client-approved/public sources; up to ~1,200 words; source list, findings, limits and open questions; one revision | ₹1,499 | 3 business days |
-| Website/blog draft | One draft up to 1,000 words; outline, headline and one revision | ₹999 | 3 business days |
+| SRI-SVC-001 Writing / Editing | One Hindi OR English deliverable; up to 500 words; one consolidated revision | ₹999 | 2 working days after complete brief and confirmed payment |
 
-These are proposed pilot prices from the existing outreach workbench, not proven market rates. The existing showroom/writing-research-service.html also displays an indicative ₹999 general pilot. Before quoting a customer, state the exact offer, deliverable, word count, source limit, deadline, revision count, exclusions, final price, payment method, and cancellation/refund terms in writing. If scope changes, issue a revised quote before doing extra work.
+This is a proposed pilot reference, not proven market pricing, a confirmed order or received income. Research briefs, article packs, translation, bilingual work and other services are custom-quote only until separately scoped and approved. Before quoting, confirm exact deliverable, word count, exclusions, deadline, revision count, final price, payment method and cancellation/refund terms in writing.
 
 ## 2. Best initial customer profiles
 
@@ -36,11 +34,11 @@ A short bilingual content / research support pilot for [Organisation]
 ### Email body
 Hello [Name/Team],
 
-I’m contacting you from SHIRMANI Research Institute. We offer scoped Hindi/English writing, editing, source-based research summaries, and website/blog content.
+I’m contacting you from SHIRMANI Research Institute. Our published pilot is SRI-SVC-001: one Hindi OR English writing/editing deliverable up to 500 words, with one consolidated revision. Other work is custom-quote only.
 
 I noticed [specific, verifiable observation about a public page, publication, or stated project]. If useful, we could propose one small pilot deliverable: [specific deliverable] for [intended audience/purpose].
 
-The pilot would have a written scope, agreed price and deadline, a source list where relevant, and one revision against the agreed brief. Our current indicative pilot options are ₹499 for polishing up to 800 words, ₹999 for one website/blog draft up to 1,000 words, or ₹1,499 for a source-based brief using up to five sources. Final scope and price would be confirmed before work starts.
+The pilot would have a written scope, agreed price and deadline, and one consolidated revision against the agreed brief. The proposed SRI-SVC-001 reference is ₹999 for up to 500 words in one language (Hindi OR English). Research summaries, article packs, translation and bilingual work are outside this pilot and require a separate written quote. Final terms are confirmed before work starts.
 
 Would a short written scope proposal be useful? If this is not relevant, please let me know and I will not follow up.
 
