@@ -43,14 +43,16 @@ jobs:
           assert isinstance(products, list) and products, "overlay products missing"
           assert overlay.get("product_count") == len(products), "catalogue row count mismatch"
           states = [str(row.get("production_state") or "").strip() for row in products]
-          produced = sum(state in {"PRODUCED", "PRODUCED_PENDING_QC"} for state in states)
+          produced = sum(state == "PRODUCED" for state in states)
+          pending_qc = sum(state == "PRODUCED_PENDING_QC" for state in states)
           unclassified = sum(not state for state in states)
           unknown = sorted({state for state in states if state and state not in {"PRODUCED", "PRODUCED_PENDING_QC"}})
           assert not unknown, f"unknown production states: {unknown}"
-          assert overlay.get("produced_count") == produced, "produced_count does not match explicit produced states"
+          assert overlay.get("produced_count") == produced, "produced_count does not match fully produced states"
+          assert overlay.get("pending_qc_count", 0) == pending_qc, "pending_qc_count mismatch"
           if "unclassified_count" in overlay:
               assert overlay["unclassified_count"] == unclassified, "unclassified_count mismatch"
-          print(f"PASS catalogue={len(products)} produced={produced} unclassified={unclassified}")
+          print(f"PASS catalogue={len(products)} produced={produced} pending_qc={pending_qc} unclassified={unclassified}")
           PY
       - name: Validate revised public-page source markers
         run: |
@@ -64,7 +66,7 @@ jobs:
                   "₹999",
               ),
               "first-paid-pilot-offer.html": (
-                  "Research & Writing — First Client Pilot",
+                  "Writing & Editing — First Client Pilot",
                   "₹999",
                   "one consolidated revision",
               ),
