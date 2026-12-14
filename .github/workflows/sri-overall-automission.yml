@@ -34,7 +34,7 @@ jobs:
       PYTHONPATH: .
       AUTOMISSION_RUN_ONCE: "true"
       AUTOMISSION_HEARTBEAT_SECONDS: "1"
-      AUTOMISSION_STATE_DIR: ${{ runner.temp }}/sri-automission-state
+      AUTOMISSION_STATE_DIR: ${{ github.workspace }}/.sri-automission-state
     steps:
       - name: Checkout event commit (PR merge ref or canonical main)
         uses: actions/checkout@v4
