@@ -3,6 +3,7 @@
   "principle": "Only the current pilot enquiry is listed. No automatic dispatch, payment or revenue claim.",
   "products": [
     {
+      "category": "Writing & Editing",
       "id": "SRI-SVC-001",
       "name": "Hindi/English Writing & Editing Pilot",
       "status": "REVIEW_REQUIRED_SERVICE_OFFER",
