@@ -136,6 +136,13 @@ jobs:
           print("Isolated Automission runtime smoke: PASS")
           PY
 
+      - name: Generate read-only runtime truth report
+        if: always()
+        run: |
+          PYTHONPATH=automission-runtime python automission-runtime/runtime_truth_gate.py \
+            --db "${AUTOMISSION_STATE_DIR}/automission.db" \
+            --output "${RUNNER_TEMP}/sri-automission-audit/runtime-truth-gate.json"
+
       - name: Generate evidence-aware supervisor plan
         if: always()
         run: |
