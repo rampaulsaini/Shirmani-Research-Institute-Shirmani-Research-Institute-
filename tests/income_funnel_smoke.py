@@ -156,19 +156,21 @@ def main() -> int:
     ):
         if marker.casefold() not in showroom_pipeline_source.casefold():
             errors.append(f"Current showroom income pipeline is missing duplicate/payment/truth-boundary control: {marker}")
-    # Payment guidance must remain consent-first and must not prefill an amount.
+    # Payment guidance is enquiry-only: no payment destination is exposed before a written agreement.
     offer_lower = offer_source.casefold()
     if "payment — only after written agreement" not in offer_lower:
         errors.append("Canonical offer must label payment as occurring only after written agreement")
     if "पहले लिखित सहमति" not in offer_source:
         errors.append("Canonical offer must explain written consent before payment")
-    upi_links = [link for link in offer_urls if urlsplit(link).scheme == "upi"]
-    if not upi_links:
-        errors.append("Canonical offer must expose the documented UPI payment-intent link")
-    elif any("am" in parse_qs(urlsplit(link).query) for link in upi_links):
-        errors.append("UPI payment intent must not prefill an amount before written agreement")
-    if "paypal" not in offer_lower or "transaction reference" not in offer_lower:
-        errors.append("Canonical offer must include PayPal guidance and transaction-reference follow-up")
+    payment_destinations = [
+        link for link in offer_urls
+        if urlsplit(link).scheme.casefold() == "upi"
+        or any(host in link.casefold() for host in ("paypal.me/", "rzp.io/", "razorpay"))
+    ]
+    if payment_destinations:
+        errors.append("Enquiry-only canonical offer must not expose direct UPI, PayPal or Razorpay payment destinations")
+    if "no payment request" not in offer_lower or "written agreement" not in offer_lower:
+        errors.append("Canonical offer must state that no payment request is issued before written agreement")
     if "does not" not in offer_lower or "process payments" not in offer_lower:
         errors.append("Canonical offer must disclose that the static page does not process payments")
 
