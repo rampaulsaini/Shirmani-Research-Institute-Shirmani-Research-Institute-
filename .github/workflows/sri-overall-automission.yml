@@ -64,7 +64,9 @@ jobs:
           AUTOMISSION_HEARTBEAT_SECONDS: "1"
           AUTOMISSION_STATE_DIR: ${{ runner.temp }}/sri-overall-automission-state
         run: |
-          python automission-runtime/worker.py
+          mkdir -p generated
+          set -o pipefail
+          python automission-runtime/worker.py | tee generated/automission-runtime-smoke.log
           python - <<'PY'
           import os, sqlite3
           db_path = os.path.join(os.environ["AUTOMISSION_STATE_DIR"], "automission.db")
@@ -91,6 +93,7 @@ jobs:
           path: |
             generated/overall-automission-status.json
             generated/supreme-orchestrator/status.json
+            generated/automission-runtime-smoke.log
           if-no-files-found: error
           retention-days: 30
 
