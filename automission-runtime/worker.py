@@ -174,6 +174,15 @@ def cycle():
 
     # Route only the current queue snapshot. Claims are atomic and idempotent,
     # so concurrent workers cannot execute the same opportunity twice.
+    review_items = store.review_required()
+    if review_items:
+        emit("human_review_queue", {
+            "status": "HUMAN_REVIEW_REQUIRED",
+            "count": len(review_items),
+            "items": [{"id": x["id"], "channel": x["channel"], "title": x["title"],
+                       "evidence_url": x["evidence_url"]} for x in review_items],
+            "automatic_execution": False,
+        })
     candidates = store.pending()
     routed = route_pending(store)
     results = []
