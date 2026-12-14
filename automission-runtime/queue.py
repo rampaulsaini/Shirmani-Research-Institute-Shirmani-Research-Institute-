@@ -67,7 +67,16 @@ class QueueStore:
         with self._connect() as db:
             rows = db.execute("""SELECT id,source,channel,title,description,url,evidence_url,status,score,payload
                                  FROM opportunities
-                                 WHERE status IN ('DISCOVERED','VERIFIED','QUEUED','REVIEW_REQUIRED')
+                                 WHERE status IN ('DISCOVERED','VERIFIED','QUEUED')
+                                 ORDER BY score DESC, updated_at ASC LIMIT ?""",(limit,)).fetchall()
+        return [dict(zip(["id","source","channel","title","description","url","evidence_url","status","score","payload"], r)) for r in rows]
+
+    def review_required(self, limit=100):
+        """Return unverified candidates for human review without claiming or executing them."""
+        with self._connect() as db:
+            rows = db.execute("""SELECT id,source,channel,title,description,url,evidence_url,status,score,payload
+                                 FROM opportunities
+                                 WHERE status IN ('REVIEW_REQUIRED','APPROVAL_REQUIRED')
                                  ORDER BY score DESC, updated_at ASC LIMIT ?""",(limit,)).fetchall()
         return [dict(zip(["id","source","channel","title","description","url","evidence_url","status","score","payload"], r)) for r in rows]
 
@@ -85,7 +94,7 @@ class QueueStore:
                 db.execute("BEGIN IMMEDIATE")
                 cur = db.execute(
                     """UPDATE opportunities SET status=?, updated_at=?
-                       WHERE id=? AND status IN ('DISCOVERED','VERIFIED','QUEUED','REVIEW_REQUIRED')""",
+                       WHERE id=? AND status IN ('DISCOVERED','VERIFIED','QUEUED')""",
                     (status, now, item["id"]),
                 )
                 if cur.rowcount != 1:
