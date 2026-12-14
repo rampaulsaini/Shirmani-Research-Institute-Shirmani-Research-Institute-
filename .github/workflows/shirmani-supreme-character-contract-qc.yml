@@ -1,5 +1,8 @@
 name: SHIRMANI Supreme Live Character Contract QC
 
+permissions:
+  contents: read
+
 on:
   push:
     paths:
