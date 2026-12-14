@@ -65,7 +65,10 @@ jobs:
         with:
           github-token: ${{ secrets.SHIRMANI_GITHUB_TOKEN }}
           script: |
-            const raw = process.env.REPOSITORY_MATRIX || '';
+            const fs = require('fs');
+            const configuredPath = '.github/automission-repositories.json';
+            const raw = (process.env.REPOSITORY_MATRIX || '').trim() ||
+              (fs.existsSync(configuredPath) ? fs.readFileSync(configuredPath, 'utf8') : '');
             if (!raw.trim()) {
               core.setFailed('SHIRMANI_REPOSITORIES is empty; refusing implicit fallback dispatch.');
               return;
