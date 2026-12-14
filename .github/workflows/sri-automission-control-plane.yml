@@ -1,0 +1,57 @@
+name: SRI Automission Central Control Plane
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - ".github/workflows/**"
+      - "factory/**"
+      - "agents/**"
+      - "ops/**"
+      - "scripts/**"
+      - "showroom-products.json"
+      - "showroom/**"
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/**"
+      - "factory/**"
+      - "agents/**"
+      - "ops/**"
+      - "scripts/**"
+      - "showroom-products.json"
+      - "showroom/**"
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: sri-automission-central-control-plane
+  cancel-in-progress: false
+
+jobs:
+  observe:
+    name: Inventory all automation lanes and recent run health
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Validate control-plane Python syntax
+        run: python3 -m py_compile factory/automission_control_plane.py
+      - name: Validate public showroom catalogue contract
+        run: python3 scripts/showroom-production-check.py
+      - name: Build read-only control-plane snapshot
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 factory/automission_control_plane.py
+      - name: Upload auditable control-plane snapshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: sri-automission-control-plane
+          path: generated/automission/control-plane.json
+          if-no-files-found: error
+          retention-days: 30
