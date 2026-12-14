@@ -11,6 +11,8 @@ on:
       - "agents/**"
       - "ops/**"
       - "scripts/**"
+      - "showroom-products.json"
+      - "showroom/**"
   push:
     branches: [main]
     paths:
@@ -19,6 +21,8 @@ on:
       - "agents/**"
       - "ops/**"
       - "scripts/**"
+      - "showroom-products.json"
+      - "showroom/**"
 
 permissions:
   actions: read
@@ -38,6 +42,8 @@ jobs:
         uses: actions/checkout@v4
       - name: Validate control-plane Python syntax
         run: python3 -m py_compile factory/automission_control_plane.py
+      - name: Validate public showroom catalogue contract
+        run: python3 scripts/showroom-production-check.py
       - name: Build read-only control-plane snapshot
         env:
           GITHUB_TOKEN: ${{ github.token }}
