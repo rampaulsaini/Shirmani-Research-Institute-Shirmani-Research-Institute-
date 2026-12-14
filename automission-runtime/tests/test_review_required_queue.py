@@ -1,4 +1,4 @@
-"""Regression test: newly discovered REVIEW_REQUIRED opportunities must be claimable."""
+"""Review-required candidates are visible to operators but never auto-claimed."""
 import sys
 import tempfile
 from pathlib import Path
@@ -22,13 +22,12 @@ def main():
             "score": 20,
         }
         opportunity_id = store.upsert_opportunity(item)
-        pending = store.pending()
-        assert len(pending) == 1, "REVIEW_REQUIRED opportunity was omitted from pending queue"
-        assert pending[0]["id"] == opportunity_id
-        assert pending[0]["status"] == "REVIEW_REQUIRED"
-        assert store.claim(pending[0]) is True, "review-required item should be atomically claimable"
-        assert store.claim(pending[0]) is False, "same item must not be claimed twice"
-        print("AUTOMISSION_REVIEW_REQUIRED_QUEUE_OK")
+        assert store.pending() == [], "unverified review item must not enter execution queue"
+        review = store.review_required()
+        assert len(review) == 1 and review[0]["id"] == opportunity_id
+        assert review[0]["status"] == "REVIEW_REQUIRED"
+        assert store.claim(review[0]) is False, "human-review item must not be auto-claimed"
+        print("AUTOMISSION_HUMAN_REVIEW_QUEUE_OK")
 
 
 if __name__ == "__main__":
