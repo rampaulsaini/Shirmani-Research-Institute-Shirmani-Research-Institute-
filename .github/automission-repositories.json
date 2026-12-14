@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0.0",
+  "purpose": "Explicit allowlist for SRI cross-repository automission dispatch. Only listed targets receive repository_dispatch events.",
+  "repositories": [
+    {
+      "repository": "rampaulsaini/yatharth-music-ai",
+      "event_type": "yatharth_studio_request",
+      "enabled": true,
+      "purpose": "Yatharth Creative Studio intake; receiver validates source identity and writes a RECEIVED-only receipt."
+    }
+  ]
+}

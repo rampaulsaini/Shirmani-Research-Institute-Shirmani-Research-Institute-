@@ -1,0 +1,120 @@
+name: SRI Overall Automission — Unified Control Cycle
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - "agents/**"
+      - "factory/**"
+      - "income/**"
+      - "automission-runtime/**"
+      - "showroom-products.json"
+      - "scripts/**"
+      - ".github/workflows/**"
+      - ".github/automission-repositories.json"
+  push:
+    branches: [main]
+    paths:
+      - "agents/**"
+      - "factory/**"
+      - "income/**"
+      - "automission-runtime/**"
+      - "showroom-products.json"
+      - "scripts/**"
+      - ".github/workflows/**"
+      - ".github/automission-repositories.json"
+  schedule:
+    - cron: "43 */6 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sri-overall-automission-control-cycle
+  cancel-in-progress: false
+
+jobs:
+  integrated-control-cycle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      PYTHONPATH: .
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install validation dependencies
+        run: python -m pip install --disable-pip-version-check "PyYAML>=6,<7" "pytest>=8,<9"
+
+      - name: Run Supreme AI-ML-NLP control plane
+        run: |
+          python -m py_compile agents/ultra_automission.py agents/automission_supervisor.py factory/supreme_system_orchestrator.py
+          python factory/supreme_system_orchestrator.py
+          python factory/supreme_nlp_benchmark.py
+
+      - name: Run income runtime tests
+        run: PYTHONPATH=automission-runtime python -m pytest -q automission-runtime/tests tests/test_master_fulfillment_priorities.py
+
+      - name: Run standalone income runtime smoke cycle
+        env:
+          AUTOMISSION_RUN_ONCE: "true"
+          AUTOMISSION_HEARTBEAT_SECONDS: "1"
+          AUTOMISSION_STATE_DIR: ${{ runner.temp }}/sri-overall-automission-state
+        run: |
+          mkdir -p generated
+          set -o pipefail
+          python automission-runtime/worker.py | tee generated/automission-runtime-smoke.log
+          python - <<'PY'
+          import os, sqlite3
+          db_path = os.path.join(os.environ["AUTOMISSION_STATE_DIR"], "automission.db")
+          with sqlite3.connect(db_path) as db:
+              row = db.execute("select status from heartbeats order by id desc limit 1").fetchone()
+          assert row == ("HEARTBEAT_OK",), row
+          assert os.path.exists(os.path.join(os.environ["AUTOMISSION_STATE_DIR"], "master-task-ledger.db"))
+          print("ONE-SHOT RUNTIME SMOKE: PASS (not persistent-host proof)")
+          PY
+
+      - name: Validate public showroom catalogue
+        run: python scripts/showroom-production-check.py
+
+      - name: Validate independent verification contract
+        run: python -m unittest discover -s tests -p "test_verification_queue_contract.py" -v
+
+      - name: Generate overall SRI status and runtime truth report
+        run: python scripts/sri-overall-automission-report.py
+
+      - name: Upload integrated cycle evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: sri-overall-automission-${{ github.run_id }}
+          path: |
+            generated/overall-automission-status.json
+            generated/supreme-orchestrator/status.json
+            generated/automission-runtime-smoke.log
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish cycle summary
+        if: always()
+        run: |
+          {
+            echo "## SRI Overall Automission"
+            echo "- Integrated scope: AI/ML/NLP, income, product/showroom, federation, verification, security and platform health."
+            echo "- Persistent 24/7 host runtime is reported separately from GitHub Actions."
+            echo "- Payment, contracts, irreversible actions and verified-income claims remain evidence/authorization gated."
+            if [ -f generated/overall-automission-status.json ]; then
+              python - <<'PY'
+          import json
+          d=json.load(open("generated/overall-automission-status.json", encoding="utf-8"))
+          print("- Overall status: " + d["overall_status"])
+          print("- Contract status: " + d["contract_status"])
+          print("- Persistent runtime: " + d["persistent_runtime_status"])
+          print("- Recorded verified income: " + str(d["runtime_truth"]["verified_income_recorded"]))
+          PY
+            else
+              echo "- Overall status: report not produced; inspect failed step."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
