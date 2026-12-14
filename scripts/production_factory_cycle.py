@@ -49,8 +49,12 @@ def main():
       "production_state":"PRODUCED_PENDING_QC","sale_state":"NOT_DISPATCHED","artifact_url":artifact,
       "production_batch":"AUTOMISSION-CYCLE","produced_at":now,"qc_code":"QC-PENDING","gate_no":"GATE-PENDING",
       "dispatch_no":"NO","price_inr":199,"offer_price_inr":149,"offer":"INTRODUCTORY OFFER"})
+    states=[str(p.get("production_state") or "").strip() for p in products]
+    explicit_produced=sum(state in ("PRODUCED","PRODUCED_PENDING_QC") for state in states)
+    unclassified=sum(not state for state in states)
     overlay.update({"generated_at":now,"product_count":max(int(overlay.get("product_count",5000)),len(products)),
-      "produced_count":len(products),"remaining_count":max(0,5000-len(products)),
+      "produced_count":explicit_produced,"unclassified_count":unclassified,
+      "remaining_count":max(0,5000-len(products)),
       "last_cycle_product_id":pid,"last_cycle_concrete_results":1,"verification_is_downstream":True})
     overlay_path.write_text(json.dumps(overlay,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     # Recover legacy JSONL files accidentally written with literal \\n separators.
