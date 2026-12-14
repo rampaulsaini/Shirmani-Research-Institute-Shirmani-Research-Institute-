@@ -55,7 +55,8 @@ jobs:
       - name: Dispatch explicitly configured repository matrix
         if: steps.federation.outputs.enabled == 'true'
         env:
-          REPOSITORY_MATRIX: ${{ vars.SHIRMANI_REPOSITORIES }}
+          # Pilot only the one repository whose receiver and receipt contract are verified on main.
+          REPOSITORY_MATRIX: ${{ vars.SHIRMANI_REPOSITORIES || '[{"repository":"rampaulsaini/omniverse-marketplace","event_type":"shirmani_automission_request"}]' }}
           MANUAL_BRIEF: ${{ inputs.brief }}
           MANUAL_FORMAT: ${{ inputs.format }}
           EVENT_BRIEF: ${{ github.event.client_payload.brief }}
@@ -89,7 +90,14 @@ jobs:
               return;
             }
 
-            const mode = process.env.AUTOMATION_MODE || 'CONTINUOUS';
+            const rawMode = process.env.AUTOMATION_MODE || 'CONTINUOUS';
+            // Repository variable was found to contain a valid first-line mode plus pasted notes.
+            // Accept only an exact first-line token; ignore trailing notes but emit a warning.
+            const modeLines = rawMode.split(/\r?\n/);
+            const mode = (modeLines[0] || '').trim();
+            if (modeLines.slice(1).some(line => line.trim())) {
+              core.warning('SHIRMANI_AUTOMATION_MODE contains trailing notes; only the first line is used. Please clean the repository variable.');
+            }
             if (!['CONTINUOUS', 'MANUAL'].includes(mode)) {
               core.setFailed('SHIRMANI_AUTOMATION_MODE must be exactly CONTINUOUS or MANUAL.');
               return;

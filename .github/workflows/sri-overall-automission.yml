@@ -1,0 +1,204 @@
+name: SRI Overall Automission — Master Control Plane
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+  schedule:
+    # GitHub-hosted supervisory audit; not a persistent 24/7 worker guarantee.
+    - cron: "*/15 * * * *"
+  workflow_run:
+    workflows:
+      - "Omniverse Research Factory"
+      - "Income Command Center — Master Automission"
+      - "SHIRMANI Production Persistence & Truth Gate"
+      - "SHIRMANI Multi-Layer Production Automission"
+      - "SHIRMANI Real Product Catalog Production"
+      - "SHIRMANI Continuous Concrete Product Production"
+      - "SHIRMANI Supreme Production Factory"
+    types: [completed]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sri-overall-automission-control-plane
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    name: Audit integrated SRI automation
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      PYTHONPATH: .
+      AUTOMISSION_RUN_ONCE: "true"
+      AUTOMISSION_HEARTBEAT_SECONDS: "1"
+      AUTOMISSION_STATE_DIR: ${{ github.workspace }}/.sri-automission-state
+    steps:
+      - name: Checkout event commit (PR merge ref or canonical main)
+        uses: actions/checkout@v4
+        with:
+          # Use the event SHA: pull_request resolves to GitHub's synthetic merge commit.
+          # Never check out the untrusted PR head SHA directly in this privileged workflow context.
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+
+      - name: Install test dependencies
+        run: python -m pip install --disable-pip-version-check "PyYAML>=6,<7" "pytest>=8,<9"
+
+      - name: Validate core Python syntax
+        run: |
+          python -m compileall -q agents automission-runtime factory scripts
+          echo "Core Python syntax: PASS"
+
+      - name: Validate fail-closed Automission supervisor
+        run: python scripts/validate_automission_supervisor.py
+
+      - name: Run runtime idempotency, recovery and fulfillment tests
+        run: |
+          PYTHONPATH=automission-runtime python -m pytest -q automission-runtime/tests tests/test_master_fulfillment_priorities.py
+
+      - name: Validate governance and income safety contracts
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          def read(path):
+              return json.loads(Path(path).read_text(encoding="utf-8"))
+
+          governance = read("schemas/agent-governance.json")
+          assert governance.get("fail_closed") is True
+          assert governance.get("fabrication_prohibited") is True
+          assert governance.get("provenance_required_for_claims") is True
+          auth = governance.get("authorization", {})
+          assert auth.get("irreversible_actions") == "owner_authorization_required"
+          assert auth.get("verification_promotion") == "independent_verification_required"
+
+          center = read("income/command-center.json")
+          assert center.get("mode") == "income-first"
+          assert center.get("gates", {}).get("human_approval_required_for_payment") is True
+
+          factory = read("income/digital-product-factory.json")
+          assert factory.get("safety", {}).get("publication_requires_authorization") is True
+          assert factory.get("safety", {}).get("verified_sales_require_evidence") is True
+
+          ledger = read("income/master-task-ledger.json")
+          assert ledger.get("learning_boundary", {}).get("fabricated_revenue_forbidden") is True
+
+          fulfillment = read("income/customer-fulfillment-ledger.json")
+          assert fulfillment.get("rules", {}).get("delivery_evidence_required") is True
+          assert fulfillment.get("rules", {}).get("delivery_does_not_equal_verified_outcome") is True
+
+          print("Governance, income, publication and fulfillment safeguards: PASS")
+          PY
+
+      - name: Validate production readiness contract
+        run: |
+          PYTHONPATH=automission-runtime python - <<'PY'
+          import json
+          from pathlib import Path
+          from production_readiness import check_repository
+
+          contract = json.loads(Path("income/production-readiness.json").read_text(encoding="utf-8"))
+          result = check_repository(Path("."))
+          safety = contract["safety"]
+          assert safety["fabrication_forbidden"] is True
+          assert safety["irreversible_actions_require_authorization"] is True
+          assert safety["external_adapter_enablement_requires_review"] is True
+          assert result["all_required_contracts"] is True
+          print("Production readiness contract: PASS")
+          PY
+
+      - name: Execute isolated one-cycle runtime smoke test
+        run: |
+          python automission-runtime/worker.py
+          python - <<'PY'
+          import os
+          import sqlite3
+          from pathlib import Path
+
+          state = Path(os.environ["AUTOMISSION_STATE_DIR"])
+          db_path = state / "automission.db"
+          assert db_path.exists(), "runtime database missing"
+          with sqlite3.connect(db_path) as db:
+              heartbeat = db.execute(
+                  "select status from heartbeats order by id desc limit 1"
+              ).fetchone()
+              event_table = db.execute(
+                  "select name from sqlite_master where type='table' and name='events'"
+              ).fetchone()
+          assert heartbeat == ("HEARTBEAT_OK",), heartbeat
+          assert event_table == ("events",), event_table
+          for name in ("master-task-ledger.db", "master-intelligence.db"):
+              assert (state / name).exists(), f"{name} missing"
+          print("Isolated Automission runtime smoke: PASS")
+          PY
+
+      - name: Generate read-only runtime truth report
+        if: always()
+        run: |
+          PYTHONPATH=automission-runtime python automission-runtime/runtime_truth_gate.py \
+            --db "${AUTOMISSION_STATE_DIR}/automission.db" \
+            --output "${RUNNER_TEMP}/sri-automission-audit/runtime-truth-gate.json"
+
+      - name: Generate evidence-aware supervisor plan
+        if: always()
+        run: |
+          python agents/automission_supervisor.py
+          mkdir -p "${RUNNER_TEMP}/sri-automission-audit"
+          if [ -f generated/supreme-nlp/automission-plan.json ]; then
+            cp generated/supreme-nlp/automission-plan.json "${RUNNER_TEMP}/sri-automission-audit/"
+          fi
+          python - <<'PY'
+          import json, os
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          report = {
+              "schema_version": "1.0",
+              "project": "Shirmani Research Institute",
+              "control_plane": "SRI Overall Automission",
+              "generated_at": datetime.now(timezone.utc).isoformat(),
+              "commit": os.environ.get("GITHUB_SHA"),
+              "workflow": os.environ.get("GITHUB_WORKFLOW"),
+              "run_id": os.environ.get("GITHUB_RUN_ID"),
+              "run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
+              "event": os.environ.get("GITHUB_EVENT_NAME"),
+              "claim_boundary": {
+                  "this_report_is": "scheduled integration audit",
+                  "does_not_prove": [
+                      "continuous 24/7 host uptime",
+                      "live production deployment",
+                      "independent verification",
+                      "customer sales or received income",
+                      "external adapter delivery",
+                  ],
+              },
+          }
+          Path(os.environ["RUNNER_TEMP"], "sri-automission-audit", "cycle-audit.json").write_text(
+              json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+          )
+          PY
+
+      - name: Publish cycle summary
+        if: always()
+        run: |
+          {
+            echo "# SRI Overall Automission — Cycle Audit"
+            echo "- Commit: ${GITHUB_SHA}"
+            echo "- Event: ${GITHUB_EVENT_NAME}"
+            echo "- Run: ${GITHUB_RUN_ID}"
+            echo "- This is a GitHub-hosted audit, not proof of 24/7 host uptime."
+            echo "- Sales, payments, delivery, deployment and independent verification require their own evidence."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Retain audit evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sri-overall-automission-audit-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/sri-automission-audit/
+          if-no-files-found: warn
+          retention-days: 30
