@@ -4,6 +4,7 @@
   "products": [
     {
       "id": "SRI-SVC-001",
+      "category": "Writing & Editing Service",
       "name": "Hindi/English Writing & Editing Pilot",
       "status": "REVIEW_REQUIRED_SERVICE_OFFER",
       "price_inr": null,
