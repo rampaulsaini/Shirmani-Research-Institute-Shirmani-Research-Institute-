@@ -71,6 +71,15 @@ class QueueStore:
                                  ORDER BY score DESC, updated_at ASC LIMIT ?""",(limit,)).fetchall()
         return [dict(zip(["id","source","channel","title","description","url","evidence_url","status","score","payload"], r)) for r in rows]
 
+    def review_required(self, limit=100):
+        """Return unverified candidates for human review without claiming or executing them."""
+        with self._connect() as db:
+            rows = db.execute("""SELECT id,source,channel,title,description,url,evidence_url,status,score,payload
+                                 FROM opportunities
+                                 WHERE status IN ('REVIEW_REQUIRED','APPROVAL_REQUIRED')
+                                 ORDER BY score DESC, updated_at ASC LIMIT ?""",(limit,)).fetchall()
+        return [dict(zip(["id","source","channel","title","description","url","evidence_url","status","score","payload"], r)) for r in rows]
+
     @staticmethod
     def idempotency_key(item):
         raw = f"{item['id']}|{item.get('action','review')}|{item.get('channel','')}"

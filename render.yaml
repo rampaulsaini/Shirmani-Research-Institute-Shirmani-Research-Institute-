@@ -1,0 +1,24 @@
+services:
+  - type: worker
+    name: sri-automission-worker
+    runtime: docker
+    region: singapore
+    plan: starter
+    dockerfilePath: ./automission-runtime/Dockerfile
+    dockerContext: .
+    autoDeployTrigger: checksPass
+    disk:
+      name: sri-automission-state
+      mountPath: /app/automission-runtime/state
+      sizeGB: 1
+    envVars:
+      - key: AUTOMISSION_STATE_DIR
+        value: /app/automission-runtime/state
+      - key: AUTOMISSION_HEARTBEAT_SECONDS
+        value: "300"
+      - key: AUTOMISSION_STALE_PROCESSING_SECONDS
+        value: "1800"
+      - key: AUTOMISSION_MAX_CONSECUTIVE_FAILURES
+        value: "3"
+      - key: AUTOMISSION_ADAPTER_ALLOWLIST
+        value: ""
