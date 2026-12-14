@@ -67,7 +67,7 @@ class QueueStore:
         with self._connect() as db:
             rows = db.execute("""SELECT id,source,channel,title,description,url,evidence_url,status,score,payload
                                  FROM opportunities
-                                 WHERE status IN ('DISCOVERED','VERIFIED','QUEUED')
+                                 WHERE status IN ('DISCOVERED','VERIFIED','QUEUED','REVIEW_REQUIRED')
                                  ORDER BY score DESC, updated_at ASC LIMIT ?""",(limit,)).fetchall()
         return [dict(zip(["id","source","channel","title","description","url","evidence_url","status","score","payload"], r)) for r in rows]
 
@@ -85,7 +85,7 @@ class QueueStore:
                 db.execute("BEGIN IMMEDIATE")
                 cur = db.execute(
                     """UPDATE opportunities SET status=?, updated_at=?
-                       WHERE id=? AND status IN ('DISCOVERED','VERIFIED','QUEUED')""",
+                       WHERE id=? AND status IN ('DISCOVERED','VERIFIED','QUEUED','REVIEW_REQUIRED')""",
                     (status, now, item["id"]),
                 )
                 if cur.rowcount != 1:
