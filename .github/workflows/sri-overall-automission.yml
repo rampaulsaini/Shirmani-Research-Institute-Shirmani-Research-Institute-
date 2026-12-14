@@ -36,10 +36,12 @@ jobs:
       AUTOMISSION_HEARTBEAT_SECONDS: "1"
       AUTOMISSION_STATE_DIR: ${{ runner.temp }}/sri-automission-state
     steps:
-      - name: Checkout canonical main
+      - name: Checkout event commit (PR merge ref or canonical main)
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
+          # Use the event SHA: pull_request resolves to GitHub's synthetic merge commit.
+          # Never check out the untrusted PR head SHA directly in this privileged workflow context.
+          ref: ${{ github.sha }}
           fetch-depth: 1
 
       - name: Install test dependencies
