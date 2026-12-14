@@ -60,7 +60,7 @@ jobs:
           MANUAL_FORMAT: ${{ inputs.format }}
           EVENT_BRIEF: ${{ github.event.client_payload.brief }}
           EVENT_FORMAT: ${{ github.event.client_payload.format }}
-          AUTOMATION_MODE: ${{ vars.SHIRMANI_AUTOMATION_MODE || 'CONTINUOUS' }}
+          AUTOMATION_MODE: CONTINUOUS
         uses: actions/github-script@v7
         with:
           github-token: ${{ secrets.SHIRMANI_GITHUB_TOKEN }}
