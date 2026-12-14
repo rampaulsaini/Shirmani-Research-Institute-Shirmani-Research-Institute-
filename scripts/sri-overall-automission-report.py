@@ -98,6 +98,19 @@ def main() -> int:
     runtime_observed = bool(active_workers) and heartbeat_fresh
     runtime_status = "PERSISTENT_WORKER_EVIDENCE_PRESENT" if runtime_observed else "NOT_VERIFIED_NO_FRESH_HOST_HEARTBEAT"
 
+    smoke_records = []
+    smoke_log = ROOT / "generated" / "automission-runtime-smoke.log"
+    if smoke_log.is_file():
+        for line in smoke_log.read_text(encoding="utf-8").splitlines():
+            try:
+                smoke_records.append(json.loads(line))
+            except json.JSONDecodeError:
+                continue
+    smoke_cycle = next((x for x in reversed(smoke_records) if x.get("kind") == "cycle"), {})
+    adapter_health = smoke_cycle.get("adapter_health", {})
+    adapter_ready = bool(adapter_health) and all(v == "READY" for v in adapter_health.values())
+    adapter_status = "ALL_ADAPTERS_READY" if adapter_ready else "ADAPTERS_NOT_READY" if adapter_health else "NOT_REPORTED"
+
     try:
         import yaml
         workflow_files = sorted((ROOT / ".github" / "workflows").glob("*.yml")) + sorted((ROOT / ".github" / "workflows").glob("*.yaml"))
@@ -145,6 +158,16 @@ def main() -> int:
             "verified_income_recorded": runtime_state.get("verified_income", 0),
             "github_actions_is_not_a_persistent_worker": True,
         },
+        "income_smoke": {
+            "scope": "disposable_one_shot_ci_smoke_not_persistent_runtime",
+            "adapter_status": adapter_status,
+            "adapter_health": adapter_health,
+            "opportunities_accepted": smoke_cycle.get("opportunities_accepted", 0),
+            "routed_actions": smoke_cycle.get("routed_actions", 0),
+            "outcomes_recorded": smoke_cycle.get("outcomes_recorded", 0),
+            "approval_required": smoke_cycle.get("approval_required", 0),
+            "queue_depth": smoke_cycle.get("queue_depth", 0),
+        },
         "federation": {
             "configured_targets": len(valid_targets),
             "dispatch_credential_presence": "not_read_by_this_report",
@@ -160,7 +183,9 @@ def main() -> int:
             "independent_verification_cannot_be_claimed_from_workflow_success": True,
         },
         "overall_status": (
-            "CONTRACTS_PASS_RUNTIME_NOT_VERIFIED"
+            "CONTRACTS_PASS_RUNTIME_NOT_VERIFIED_ADAPTERS_NOT_READY"
+            if contract_ok and not runtime_observed and adapter_status == "ADAPTERS_NOT_READY"
+            else "CONTRACTS_PASS_RUNTIME_NOT_VERIFIED"
             if contract_ok and not runtime_observed
             else "CONTRACTS_AND_RUNTIME_EVIDENCE_PRESENT"
             if contract_ok and runtime_observed
@@ -169,6 +194,9 @@ def main() -> int:
         "next_actions": (
             ["Provision/activate the persistent Docker worker on an always-on host and record a fresh heartbeat."]
             if not runtime_observed else []
+        ) + (
+            ["Configure and health-check the authorized source adapters; the one-shot smoke did not find all income lanes ready."]
+            if adapter_status != "ALL_ADAPTERS_READY" else []
         ) + (
             ["Confirm federation credential permissions and inspect the next receiver receipt."]
         ),
