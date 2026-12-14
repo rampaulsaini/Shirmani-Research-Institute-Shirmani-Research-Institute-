@@ -55,7 +55,8 @@ jobs:
       - name: Dispatch explicitly configured repository matrix
         if: steps.federation.outputs.enabled == 'true'
         env:
-          REPOSITORY_MATRIX: ${{ vars.SHIRMANI_REPOSITORIES }}
+          # Pilot only the one repository whose receiver and receipt contract are verified on main.
+          REPOSITORY_MATRIX: ${{ vars.SHIRMANI_REPOSITORIES || '[{"repository":"rampaulsaini/omniverse-marketplace","event_type":"shirmani_automission_request"}]' }}
           MANUAL_BRIEF: ${{ inputs.brief }}
           MANUAL_FORMAT: ${{ inputs.format }}
           EVENT_BRIEF: ${{ github.event.client_payload.brief }}
