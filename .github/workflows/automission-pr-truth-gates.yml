@@ -1,0 +1,77 @@
+name: Automission PR Truth Gates
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/shirmani-supreme-product-production.yml"
+      - ".github/workflows/pages-deployed-root-smoke.yml"
+      - "scripts/production_factory_cycle.py"
+      - "scripts/pages_root_smoke.py"
+      - "generated/concrete-production-overlay.json"
+      - "products.html"
+      - "first-paid-pilot-offer.html"
+      - ".github/workflows/automission-pr-truth-gates.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: automission-pr-truth-gates-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  validate-source-truth:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Compile changed Python validation scripts
+        run: python -m py_compile scripts/production_factory_cycle.py scripts/pages_root_smoke.py
+      - name: Validate catalogue, produced and unclassified counts
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          overlay = json.loads(Path("generated/concrete-production-overlay.json").read_text(encoding="utf-8"))
+          products = overlay.get("products")
+          assert isinstance(products, list) and products, "overlay products missing"
+          assert overlay.get("product_count") == len(products), "catalogue row count mismatch"
+          states = [str(row.get("production_state") or "").strip() for row in products]
+          produced = sum(state in {"PRODUCED", "PRODUCED_PENDING_QC"} for state in states)
+          unclassified = sum(not state for state in states)
+          unknown = sorted({state for state in states if state and state not in {"PRODUCED", "PRODUCED_PENDING_QC"}})
+          assert not unknown, f"unknown production states: {unknown}"
+          assert overlay.get("produced_count") == produced, "produced_count does not match explicit produced states"
+          if "unclassified_count" in overlay:
+              assert overlay["unclassified_count"] == unclassified, "unclassified_count mismatch"
+          print(f"PASS catalogue={len(products)} produced={produced} unclassified={unclassified}")
+          PY
+      - name: Validate revised public-page source markers
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+
+          checks = {
+              "products.html": (
+                  "SHIRMANI — Income-First Pilot",
+                  "Product ID: SRI-SVC-001",
+                  "₹999",
+              ),
+              "first-paid-pilot-offer.html": (
+                  "Research & Writing — First Client Pilot",
+                  "₹999",
+                  "one consolidated revision",
+              ),
+          }
+          for path, markers in checks.items():
+              body = Path(path).read_text(encoding="utf-8")
+              missing = [marker for marker in markers if marker not in body]
+              assert not missing, f"{path} missing markers: {missing}"
+              print(f"PASS {path}: {len(markers)} markers")
+          PY
