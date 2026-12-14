@@ -50,8 +50,8 @@ def inventory_workflows() -> list[dict]:
     for path in sorted((*WORKFLOW_DIR.glob("*.yml"), *WORKFLOW_DIR.glob("*.yaml"))):
         source = path.read_text(encoding="utf-8")
         match = re.search(r"^name:\s*(.+?)\s*$", source, re.MULTILINE)
-        name = match.group(1).strip().strip("\\"'") if match else path.stem
-        crons = re.findall(r"^\s*-\s*cron:\s*['\\"]?([^'\\"]+)['\\"]?\s*$", source, re.MULTILINE)
+        name = match.group(1).strip().strip(chr(34) + chr(39)) if match else path.stem
+        crons = re.findall("cron:\\s*[\\\"']?([^\\\"'\\n]+)", source)
         triggers = []
         for key in ("schedule", "workflow_dispatch", "push", "pull_request", "issues", "workflow_call", "repository_dispatch"):
             if re.search(r"^\s{0,4}" + re.escape(key) + r":", source, re.MULTILINE):
