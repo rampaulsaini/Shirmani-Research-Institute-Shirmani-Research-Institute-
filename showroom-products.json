@@ -28,7 +28,8 @@
       "sales_verified": false,
       "payment_verified": false,
       "description": "A small Hindi or English writing/editing pilot for up to 500 words in one language per order. Source-aware research summaries are a separate scope and must be agreed in writing.",
-      "category": "Writing & Editing"
+      "category": "Writing & Editing",
+      "offer": "QUOTE_REQUIRED_AFTER_SCOPE_REVIEW"
     }
   ]
 }
