@@ -1,0 +1,210 @@
+"""Free, read-only RSS opportunity discovery.
+
+Every RSS result is a lead, not a verified opportunity. No applications,
+messages, bids, payments, or other external actions are performed.
+"""
+from __future__ import annotations
+
+import argparse
+import html
+import json
+import re
+import sys
+import urllib.request
+import xml.etree.ElementTree as ET
+from datetime import datetime, timezone
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urlparse
+
+
+USER_AGENT = "ShirmaniAutomissionOpportunityDiscovery/1.0"
+MAX_FEED_BYTES = 2_000_000
+CHANNEL_KEYWORDS = {
+    "employment": ("job", "jobs", "vacancy", "vacancies", "recruitment", "hiring", "employment"),
+    "freelancing": ("freelance", "freelancer", "gig", "contract", "project"),
+    "ai_marketing": ("content writing", "writer", "translation", "translator", "seo", "blog"),
+    "digital_store": ("template", "ebook", "digital product"),
+}
+
+
+class _TextExtractor(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.parts = []
+
+    def handle_data(self, data):
+        self.parts.append(data)
+
+
+def clean_text(value: str) -> str:
+    parser = _TextExtractor()
+    parser.feed(html.unescape(value or ""))
+    return re.sub(r"\\s+", " ", " ".join(parser.parts)).strip()
+
+
+def safe_https_url(value: str) -> str:
+    value = (value or "").strip()
+    parsed = urlparse(value)
+    if parsed.scheme != "https" or not parsed.netloc or parsed.username or parsed.password:
+        return ""
+    return value
+
+
+def _child_text(node, name: str) -> str:
+    child = node.find(name)
+    return "".join(child.itertext()).strip() if child is not None else ""
+
+
+def _entry_fields(node, atom: bool = False):
+    title = _child_text(node, "title")
+    if atom:
+        link = ""
+        for child in node:
+            if child.tag.rsplit("}", 1)[-1] == "link":
+                rel = child.attrib.get("rel", "alternate")
+                if rel == "alternate" or not link:
+                    link = child.attrib.get("href", "")
+        description = _child_text(node, "summary") or _child_text(node, "content")
+        published = _child_text(node, "published") or _child_text(node, "updated")
+        guid = _child_text(node, "id")
+    else:
+        link = _child_text(node, "link")
+        description = _child_text(node, "description") or _child_text(node, "content:encoded")
+        published = _child_text(node, "pubDate")
+        guid = _child_text(node, "guid")
+    return title, link, description, published, guid
+
+
+def _official_links(text: str):
+    urls = re.findall(r"https?://[^\\s<>\"']+", html.unescape(text or ""))
+    accepted = []
+    for raw in urls:
+        candidate = safe_https_url(raw.rstrip(").,;]"))
+        host = urlparse(candidate).hostname or ""
+        if candidate and (host == "gov.in" or host.endswith(".gov.in") or host == "gem.gov.in" or host.endswith(".gem.gov.in")):
+            accepted.append(candidate)
+    return list(dict.fromkeys(accepted))
+
+
+def classify(title: str, description: str):
+    text = (title + " " + description).lower()
+    for channel, words in CHANNEL_KEYWORDS.items():
+        if any(word in text for word in words):
+            return channel
+    return None
+
+
+def parse_feed(xml_text: str, feed_url: str):
+    root = ET.fromstring(xml_text)
+    root_name = root.tag.rsplit("}", 1)[-1].lower()
+    entries = []
+    if root_name == "rss":
+        channel = next((x for x in root if x.tag.rsplit("}", 1)[-1].lower() == "channel"), root)
+        entries = [x for x in channel if x.tag.rsplit("}", 1)[-1].lower() == "item"]
+    elif root_name == "feed":
+        entries = [x for x in root if x.tag.rsplit("}", 1)[-1].lower() == "entry"]
+    else:
+        raise ValueError("unsupported_feed_format")
+
+    results, seen = [], set()
+    for entry in entries:
+        atom = entry.tag.rsplit("}", 1)[-1].lower() == "entry"
+        title, raw_link, raw_description, published, guid = _entry_fields(entry, atom)
+        item_url = safe_https_url(raw_link)
+        description = clean_text(raw_description)
+        title = clean_text(title)
+        channel = classify(title, description)
+        if not title or not item_url or not channel:
+            continue
+        identity = (guid or item_url or title).strip().lower()
+        if identity in seen:
+            continue
+        seen.add(identity)
+        official_links = _official_links(raw_description)
+        results.append({
+            "id": identity,
+            "title": title,
+            "description": description[:1200],
+            "channel": channel,
+            "url": item_url,
+            "source": feed_url,
+            "source_trust": "SECONDARY_DISCOVERY_ONLY",
+            "evidence_url": official_links[0] if official_links else item_url,
+            "official_reference_found": bool(official_links),
+            "evidence_status": "OFFICIAL_REFERENCE_PRESENT_NOT_VERIFIED" if official_links else "OFFICIAL_REFERENCE_NOT_FOUND",
+            "status": "REVIEW_REQUIRED",
+            "published": published,
+            "automatic_action": False,
+        })
+    return results
+
+
+def fetch_feed(url: str, timeout: int = 20):
+    safe_url = safe_https_url(url)
+    if not safe_url:
+        raise ValueError("feed_url_must_be_https")
+    request = urllib.request.Request(safe_url, headers={"User-Agent": USER_AGENT, "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml"})
+    with urllib.request.urlopen(request, timeout=timeout) as response:
+        body = response.read(MAX_FEED_BYTES + 1)
+    if len(body) > MAX_FEED_BYTES:
+        raise ValueError("feed_too_large")
+    return body.decode("utf-8-sig", errors="replace")
+
+
+def build_report(feed_urls, fetcher=fetch_feed):
+    candidates, source_reports = [], []
+    for url in feed_urls:
+        try:
+            items = parse_feed(fetcher(url), url)
+            candidates.extend(items)
+            source_reports.append({"source": url, "status": "FETCHED", "items": len(items)})
+        except Exception as exc:
+            source_reports.append({"source": url, "status": "UNAVAILABLE", "error": type(exc).__name__})
+    unique, seen = [], set()
+    for item in candidates:
+        key = (item["url"], item["title"].casefold())
+        if key not in seen:
+            seen.add(key)
+            unique.append(item)
+    return {
+        "schema_version": "1.0",
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "status": "DISCOVERY_COMPLETE" if any(x["status"] == "FETCHED" for x in source_reports) else "SOURCE_UNAVAILABLE",
+        "mode": "READ_ONLY_LEAD_DISCOVERY",
+        "source_reports": source_reports,
+        "candidate_count": len(unique),
+        "verified_opportunity_count": 0,
+        "income_count": 0,
+        "candidates": unique,
+        "safety": {
+            "all_candidates_require_human_review": True,
+            "secondary_sources_are_not_authoritative": True,
+            "official_references_are_not_independently_verified": True,
+            "applications_messages_bids_payments_and_publication_performed": False,
+            "revenue_claimed": False,
+        },
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--feed-url", action="append", default=[])
+    parser.add_argument("--config", default="income/opportunity-sources.json")
+    parser.add_argument("--output", default="artifacts/opportunity-discovery/report.json")
+    args = parser.parse_args()
+    urls = list(args.feed_url)
+    if not urls:
+        config = json.loads(Path(args.config).read_text(encoding="utf-8"))
+        urls = [safe_https_url(x.get("url", "")) for x in config.get("feeds", []) if x.get("enabled") is True]
+        urls = [x for x in urls if x]
+    report = build_report(urls)
+    output = Path(args.output)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    print(json.dumps({k: report[k] for k in ("status", "candidate_count", "verified_opportunity_count", "income_count", "source_reports", "safety")}, ensure_ascii=False))
+    return 0 if report["status"] == "DISCOVERY_COMPLETE" else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
