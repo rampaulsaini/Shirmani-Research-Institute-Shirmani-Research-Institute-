@@ -176,6 +176,28 @@ def parse_feed(xml_text: str, feed_url: str):
             "evidence_status": "OFFICIAL_REFERENCE_PRESENT_NOT_VERIFIED" if official_links else "OFFICIAL_REFERENCE_NOT_FOUND",
             "status": "REVIEW_REQUIRED",
             "published": published,
+            # Unknown fields remain null; discovery metadata is not proof.
+            "qualification": {
+                "organization": None,
+                "original_employer_url": None,
+                "contact_or_application_url": None,
+                "deadline": None,
+                "work_scope": None,
+                "eligibility": None,
+                "compensation_details": None,
+                "fee_requirement": None,
+                "independent_verification": "NOT_DONE",
+                "required_checks": [
+                    "identify_original_organization",
+                    "open_original_employer_or_official_notice",
+                    "confirm_listing_is_current_and_deadline",
+                    "confirm_scope_and_required_deliverables",
+                    "confirm_eligibility_and_location",
+                    "confirm_compensation_and_payment_schedule",
+                    "check_registration_training_and_application_fees",
+                    "verify_contact_or_application_channel",
+                ],
+            },
             "automatic_action": False,
         })
     return results
