@@ -46,6 +46,34 @@
       "purpose": "Official GeM bid search; tender participation may require seller registration and compliance.",
       "trust": "OFFICIAL_GOVERNMENT_SOURCE",
       "enabled": true
+    },
+    {
+      "name": "HinduTone freelance devotional writer — Hindi/English",
+      "url": "https://hindutone.com/careers/freelance-devotional-content-writer/",
+      "purpose": "Employer-posted remote freelance writing; India-wide; paid per assignment; rate undisclosed; deadline 31 March 2027; requires 3–5 published samples on culture/festivals/temples. Human review before application.",
+      "trust": "EMPLOYER_CAREERS_PAGE_NOT_INDEPENDENTLY_VERIFIED",
+      "enabled": true
+    },
+    {
+      "name": "HinduTone freelance translator — English to Hindi",
+      "url": "https://hindutone.com/careers/freelance-translator-hindi-telugu/",
+      "purpose": "Employer-posted remote freelance translation; India-wide; paid per assignment; rate undisclosed; deadline 31 March 2027; requires translation samples and fluent English/native Hindi or Telugu. Human review before application.",
+      "trust": "EMPLOYER_CAREERS_PAGE_NOT_INDEPENDENTLY_VERIFIED",
+      "enabled": true
+    },
+    {
+      "name": "eGig writing and translation listings",
+      "url": "https://egig.in/content-writers",
+      "purpose": "Secondary marketplace listings for content writing and translation; verify each client, scope, payment, fees and project status before responding.",
+      "trust": "SECONDARY_MARKETPLACE",
+      "enabled": true
+    },
+    {
+      "name": "SwifteKart content and writing requirements",
+      "url": "https://freelancer.swiftekart.com/projects?category=content-writing",
+      "purpose": "Secondary marketplace lead board; inspect each listing date and current availability; verify client and funded payment terms.",
+      "trust": "SECONDARY_MARKETPLACE",
+      "enabled": true
     }
   ]
 }
