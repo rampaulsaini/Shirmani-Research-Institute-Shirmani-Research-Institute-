@@ -9,3 +9,8 @@ __pycache__/
 
 # OS/editor
 .DS_Store
+
+# Local secrets and environment configuration
+.env
+.env.*
+!.env.example
