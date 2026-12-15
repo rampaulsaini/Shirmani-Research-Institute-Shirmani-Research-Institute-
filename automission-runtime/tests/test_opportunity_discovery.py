@@ -65,3 +65,27 @@ def test_atom_feed_with_namespace_is_supported():
     assert len(items) == 1
     assert items[0]["channel"] == "freelancing"
     assert items[0]["status"] == "REVIEW_REQUIRED"
+
+
+def test_fit_scoring_prioritizes_paid_service_relevance_and_flags_unpaid():
+    from opportunity_discovery import assess_sri_fit
+
+    strong = assess_sri_fit(
+        "Remote Hindi English Content Writer",
+        "Freelance research summary and website content project",
+    )
+    weak = assess_sri_fit("General warehouse assistant", "On-site inventory role")
+    risky = assess_sri_fit("Unpaid content writing internship", "Training fee required")
+
+    assert strong["fit_band"] == "HIGH"
+    assert strong["fit_score"] >= 60
+    assert weak["fit_band"] == "LOW"
+    assert "unpaid" in risky["risk_flags"]
+    assert risky["fit_score"] < strong["fit_score"]
+
+
+def test_fit_fields_are_included_in_discovery_leads():
+    item = parse_feed(RSS, "https://feeds.example.org/rss")[0]
+    assert "fit_score" in item
+    assert "sri_service_match" in item
+    assert "risk_flags" in item
