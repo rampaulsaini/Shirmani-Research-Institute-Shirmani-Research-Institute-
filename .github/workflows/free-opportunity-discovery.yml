@@ -36,7 +36,13 @@ jobs:
             --config income/opportunity-sources.json \
             --output artifacts/opportunity-discovery/report.json
 
-      - name: Run bounded official employer page checks\n        run: |\n          python automission-runtime/official_page_discovery.py \\\n            --config income/opportunity-sources.json \\\n            --output artifacts/opportunity-discovery/official-pages.json\n\n      - name: Upload discovery reports
+      - name: Run bounded official employer page checks
+        run: |
+          python automission-runtime/official_page_discovery.py \
+            --config income/opportunity-sources.json \
+            --output artifacts/opportunity-discovery/official-pages.json
+
+      - name: Upload discovery reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
