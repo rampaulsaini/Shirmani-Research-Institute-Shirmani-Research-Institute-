@@ -104,11 +104,12 @@ def classify(title: str, description: str):
 
 SRI_SERVICE_KEYWORDS = {
     "writing": ("content writer", "content writing", "writer", "writing", "copywriter", "blog", "article", "scriptwriter", "ghostwriter"),
-    "translation": ("translation", "translator", "transcription", "localization", "hindi", "english"),
+    "translation": ("translation", "translator", "transcription", "localization", "hindi to english", "english to hindi", "hindi translator", "english translator", "hindi translation", "english translation"),
     "research": ("research", "researcher", "research summary", "market research", "desk research"),
     "website_content": ("website content", "web content", "seo content", "product description"),
 }
 LOW_FIT_FLAGS = ("internship", "unpaid", "commission only", "registration fee", "training fee", "course fee")
+PAYMENT_TERMS = ("paid", "payment", "compensation", "remuneration", "salary", "stipend", "per assignment", "per article", "per word", "₹", "$", "rate discussed")
 
 
 def assess_sri_fit(title: str, description: str):
@@ -118,12 +119,17 @@ def assess_sri_fit(title: str, description: str):
     score = min(100, len(matched) * 25)
     if "remote" in text or "work from home" in text:
         score = min(100, score + 10)
-    if risk_flags:
+    payment_disclosed = any(term in text for term in PAYMENT_TERMS)
+    if not payment_disclosed:
+        risk_flags.append("payment_not_disclosed")
+        score = max(0, score - 15)
+    if any(flag != "payment_not_disclosed" for flag in risk_flags):
         score = max(0, score - 35)
     return {
         "sri_service_match": matched,
         "fit_score": score,
         "fit_band": "HIGH" if score >= 60 else "MEDIUM" if score >= 25 else "LOW",
+        "payment_status": "PAID_TERMS_MENTIONED_RATE_UNCONFIRMED" if payment_disclosed else "NOT_DISCLOSED",
         "risk_flags": risk_flags,
     }
 
