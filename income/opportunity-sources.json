@@ -10,5 +10,42 @@
       "enabled": true,
       "verification_required": true
     }
+  ],
+  "watch_pages": [
+    {
+      "name": "AvasarAI India remote writing jobs",
+      "url": "https://avasarai.com/remote-jobs/writing",
+      "purpose": "Remote writing roles; verify employer and apply destination on original employer website.",
+      "trust": "SECONDARY_AGGREGATOR",
+      "enabled": true
+    },
+    {
+      "name": "Indeed India freelance content writing",
+      "url": "https://in.indeed.com/q-freelance-content-writer-l-india-jobs.html",
+      "purpose": "Freelance content-writing leads; confirm each role on employer website.",
+      "trust": "SECONDARY_JOB_BOARD",
+      "enabled": true
+    },
+    {
+      "name": "Freelance Radar India writing leads",
+      "url": "https://www.freelanceradar.co/in/freelance-jobs/content-writer",
+      "purpose": "Writing leads aggregated from LinkedIn; account/contact details may be gated; verify original LinkedIn post.",
+      "trust": "SECONDARY_AGGREGATOR",
+      "enabled": true
+    },
+    {
+      "name": "Central Public Procurement Portal",
+      "url": "https://eprocure.gov.in/epublish/app?component=view1&page=ViewTenders",
+      "purpose": "Official government tender publication; inspect eligibility, fees, EMD, turnover and closing date before considering any bid.",
+      "trust": "OFFICIAL_GOVERNMENT_SOURCE",
+      "enabled": true
+    },
+    {
+      "name": "Government e Marketplace published bids",
+      "url": "https://bidplus.gem.gov.in/published-bids",
+      "purpose": "Official GeM bid search; tender participation may require seller registration and compliance.",
+      "trust": "OFFICIAL_GOVERNMENT_SOURCE",
+      "enabled": true
+    }
   ]
 }
