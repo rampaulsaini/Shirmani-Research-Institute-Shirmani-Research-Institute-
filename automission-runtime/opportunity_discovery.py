@@ -98,7 +98,7 @@ def classify(title: str, description: str):
     # a writing, translation, research, or website-content role. Incidental
     # words in a long job notice must not create a false SRI service match.
     vacancy_notice = any(term in title_text for term in (
-        "recruitment", "vacancy", "vacancies", "government jobs",
+        "recruitment", "vacancy", "vacancies", "job", "jobs", "government jobs",
         "apply online for", "apprentice", "junior officer", "faculty",
     ))
     title_has_service_role = any(term in title_text for term in (
