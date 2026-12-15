@@ -180,7 +180,7 @@ def fetch_feed(url: str, timeout: int = 20):
     return body.decode("utf-8-sig", errors="replace")
 
 
-def build_report(feed_urls, fetcher=fetch_feed):
+def build_report(feed_urls, watch_pages=None, fetcher=fetch_feed):
     candidates, source_reports = [], []
     for url in feed_urls:
         try:
@@ -201,6 +201,7 @@ def build_report(feed_urls, fetcher=fetch_feed):
         "status": "DISCOVERY_COMPLETE" if any(x["status"] == "FETCHED" for x in source_reports) else "SOURCE_UNAVAILABLE",
         "mode": "READ_ONLY_LEAD_DISCOVERY",
         "source_reports": source_reports,
+        "manual_review_sources": watch_pages or [],
         "candidate_count": len(unique),
         "high_fit_candidate_count": sum(1 for item in unique if item["fit_band"] == "HIGH"),
         "medium_fit_candidate_count": sum(1 for item in unique if item["fit_band"] == "MEDIUM"),
@@ -224,11 +225,17 @@ def main():
     parser.add_argument("--output", default="artifacts/opportunity-discovery/report.json")
     args = parser.parse_args()
     urls = list(args.feed_url)
+    config = json.loads(Path(args.config).read_text(encoding="utf-8"))
     if not urls:
-        config = json.loads(Path(args.config).read_text(encoding="utf-8"))
         urls = [safe_https_url(x.get("url", "")) for x in config.get("feeds", []) if x.get("enabled") is True]
         urls = [x for x in urls if x]
-    report = build_report(urls)
+    watch_pages = [
+        {"name": x.get("name", "Unspecified"), "url": safe_https_url(x.get("url", "")),
+         "purpose": x.get("purpose", ""), "trust": x.get("trust", "SECONDARY_DISCOVERY_ONLY"),
+         "mode": "LINK_ONLY_NOT_AUTOMATICALLY_FETCHED"}
+        for x in config.get("watch_pages", []) if x.get("enabled") is True and safe_https_url(x.get("url", ""))
+    ]
+    report = build_report(urls, watch_pages=watch_pages)
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
