@@ -132,3 +132,16 @@ def test_language_names_alone_do_not_trigger_translation_skill():
 
     result = assess_sri_fit('Hindi English language annotator', 'Remote language data project')
     assert 'translation' not in result['sri_service_match']
+
+
+def test_discovered_leads_keep_unverified_facts_null_and_require_checks():
+    item = parse_feed(RSS, "https://feeds.example.org/rss")[0]
+    qualification = item["qualification"]
+    assert qualification["organization"] is None
+    assert qualification["original_employer_url"] is None
+    assert qualification["deadline"] is None
+    assert qualification["compensation_details"] is None
+    assert qualification["independent_verification"] == "NOT_DONE"
+    assert "confirm_compensation_and_payment_schedule" in qualification["required_checks"]
+    assert item["status"] == "REVIEW_REQUIRED"
+    assert item["automatic_action"] is False
