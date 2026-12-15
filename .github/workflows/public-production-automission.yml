@@ -342,13 +342,13 @@ jobs:
               "truth_boundary": "This records pre-upload workspace bytes; deployed responses must match. It does not independently inspect the uploaded ZIP."
           }
           (root / "generated/pages-artifact-manifest.json").write_text(
-              json.dumps(manifest, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8"
+              json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
           )
           by_path = {item["path"]: item for item in records}
           with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as env:
-              env.write(f"EXPECTED_LIVE_STATE_SHA256={by_path[required[0]]['sha256']}\\n")
-              env.write(f"EXPECTED_OVERLAY_SHA256={by_path[required[1]]['sha256']}\\n")
-              env.write(f"EXPECTED_LIVE_STATE_GENERATED_AT={live.get('generated_at', '')}\\n")
+              env.write(f"EXPECTED_LIVE_STATE_SHA256={by_path[required[0]]['sha256']}\n")
+              env.write(f"EXPECTED_OVERLAY_SHA256={by_path[required[1]]['sha256']}\n")
+              env.write(f"EXPECTED_LIVE_STATE_GENERATED_AT={live.get('generated_at', '')}\n")
           print(json.dumps({
               "gate": "PAGES_PREUPLOAD_MANIFEST",
               "required_files": records,
