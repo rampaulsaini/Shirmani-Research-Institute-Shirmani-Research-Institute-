@@ -52,7 +52,7 @@ def safe_https_url(value: str) -> str:
 
 
 def _child_text(node, name: str) -> str:
-    child = node.find(name)
+    child = next((x for x in node if x.tag.rsplit("}", 1)[-1] == name), None)
     return "".join(child.itertext()).strip() if child is not None else ""
 
 
@@ -80,7 +80,7 @@ def _official_links(text: str):
     urls = re.findall(r"https?://[^\s<>\"']+", html.unescape(text or ""))
     accepted = []
     for raw in urls:
-        candidate = safe_https_url(raw.rstrip(").,;]"))
+        candidate = safe_https_url(raw.rstrip(").,;]>"))
         host = urlparse(candidate).hostname or ""
         if candidate and (host == "gov.in" or host.endswith(".gov.in") or host == "gem.gov.in" or host.endswith(".gem.gov.in")):
             accepted.append(candidate)
