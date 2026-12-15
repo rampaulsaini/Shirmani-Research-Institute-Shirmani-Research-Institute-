@@ -1,0 +1,78 @@
+name: shirmani
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?Set POSTGRES_DB in .env}
+      POSTGRES_USER: ${POSTGRES_USER:?Set POSTGRES_USER in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./server/sql/schema.sql:/docker-entrypoint-initdb.d/001-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$POSTGRES_USER\" -d \"$POSTGRES_DB\""]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    networks: [shirmani]
+
+  api:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    init: true
+    environment:
+      NODE_ENV: production
+      PORT: "8787"
+      CORS_ORIGIN: ${CORS_ORIGIN:?Set CORS_ORIGIN in .env}
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      OWNER_EMAIL: ${OWNER_EMAIL:-}
+      OWNER_ACCOUNT_ID: ${OWNER_ACCOUNT_ID:-}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${API_PORT:-8787}:8787"
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:8787/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    networks: [shirmani]
+
+  automission:
+    build:
+      context: .
+      dockerfile: automission-runtime/Dockerfile
+    restart: unless-stopped
+    init: true
+    environment:
+      PYTHONUNBUFFERED: "1"
+      AUTOMISSION_STATE_DIR: /app/automission-runtime/state
+      AUTOMISSION_HEARTBEAT_SECONDS: ${AUTOMISSION_HEARTBEAT_SECONDS:-300}
+      AUTOMISSION_STALE_PROCESSING_SECONDS: ${AUTOMISSION_STALE_PROCESSING_SECONDS:-1800}
+      AUTOMISSION_MAX_CONSECUTIVE_FAILURES: ${AUTOMISSION_MAX_CONSECUTIVE_FAILURES:-3}
+      AUTOMISSION_SOURCE_FEEDS: ${AUTOMISSION_SOURCE_FEEDS:-}
+      AUTOMISSION_ADAPTER_ALLOWLIST: ${AUTOMISSION_ADAPTER_ALLOWLIST:-}
+    volumes:
+      - automission_state:/app/automission-runtime/state
+    stop_grace_period: 45s
+    networks: [shirmani]
+
+volumes:
+  postgres_data:
+  automission_state:
+
+networks:
+  shirmani:
+    driver: bridge
