@@ -2,6 +2,8 @@ name: Free Opportunity Discovery Automission
 
 on:
   workflow_dispatch:
+  push:
+    branches: ["automission/**"]
   pull_request:
     branches: ["main"]
   schedule:
