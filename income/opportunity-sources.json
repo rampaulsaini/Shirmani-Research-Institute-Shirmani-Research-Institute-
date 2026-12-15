@@ -95,6 +95,13 @@
       "purpose": "Employer careers page lists remote part-time Hindi translation/editor role, paid per published piece; specific rate promised before work commitment. Verify current vacancy and written payment/cancellation terms.",
       "trust": "EMPLOYER_CAREERS_PAGE_NOT_INDEPENDENTLY_VERIFIED",
       "enabled": true
+    },
+    {
+      "name": "BuzzMelt remote part-time article writer",
+      "url": "https://buzzmelt.com/careers",
+      "purpose": "Employer careers page lists a remote India part-time film/TV article writer role; 2–4 researched articles weekly, 1+ year published writing and 2–3 samples required; pay per article or monthly retainer agreed at interview; apply by 22 January 2027. Niche expertise and rate must be reviewed before any application.",
+      "trust": "EMPLOYER_CAREERS_PAGE_NOT_INDEPENDENTLY_VERIFIED",
+      "enabled": true
     }
   ]
 }
