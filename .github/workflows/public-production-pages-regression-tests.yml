@@ -1,0 +1,43 @@
+name: Public Production Pages Regression Tests
+
+on:
+  pull_request:
+    paths:
+      - "tests/public_production_status_test.py"
+      - "tests/public_pages_route_diagnostics_test.py"
+      - "tests/public_pages_cadence_test.py"
+      - ".github/workflows/public-production-automission.yml"
+      - ".github/workflows/public-production-pages-regression-tests.yml"
+  push:
+    branches: [main]
+    paths:
+      - "tests/public_production_status_test.py"
+      - "tests/public_pages_route_diagnostics_test.py"
+      - "tests/public_pages_cadence_test.py"
+      - ".github/workflows/public-production-automission.yml"
+      - ".github/workflows/public-production-pages-regression-tests.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: public-production-pages-regression-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  regression-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Test public production status contract
+        run: python3 -m unittest discover -s tests -p 'public_production_status_test.py' -v
+      - name: Test public Pages route diagnostics
+        run: python3 -m unittest discover -s tests -p 'public_pages_route_diagnostics_test.py' -v
+      - name: Test public Pages cadence
+        run: python3 -m unittest discover -s tests -p 'public_pages_cadence_test.py' -v
