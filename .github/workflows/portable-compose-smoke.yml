@@ -18,7 +18,7 @@ permissions:
 jobs:
   compose-smoke:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -35,6 +35,29 @@ jobs:
 
       - name: Build API and Automission images
         run: docker compose -f compose.yaml build
+
+      # OCI Ampere A1 is ARM64. Build both application images for that
+      # architecture under QEMU so the portable package is not assumed
+      # compatible based only on an x86_64 build.
+      - name: Enable ARM64 emulation
+        uses: docker/setup-qemu-action@v3
+        with:
+          platforms: arm64
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build and inspect ARM64 API image
+        run: |
+          docker buildx build --platform linux/arm64 --load -t sri-api:arm64 ./server
+          test "$(docker image inspect sri-api:arm64 --format '{{.Architecture}}')" = "arm64"
+          docker run --rm --platform linux/arm64 --entrypoint node sri-api:arm64 --version
+
+      - name: Build and inspect ARM64 Automission image
+        run: |
+          docker buildx build --platform linux/arm64 --load -t sri-automission:arm64 -f automission-runtime/Dockerfile .
+          test "$(docker image inspect sri-automission:arm64 --format '{{.Architecture}}')" = "arm64"
+          docker run --rm --platform linux/arm64 --entrypoint python sri-automission:arm64 --version
 
       - name: Start PostgreSQL and API
         run: docker compose -f compose.yaml up -d db api
