@@ -26,7 +26,7 @@ def test_rss_items_are_discovery_only_and_not_verified():
     items = parse_feed(RSS, "https://feeds.example.org/rss")
     assert len(items) == 1
     item = items[0]
-    assert item["channel"] == "ai_marketing"
+    assert item["channel"] == "employment"
     assert item["source_trust"] == "SECONDARY_DISCOVERY_ONLY"
     assert item["official_reference_found"] is True
     assert item["evidence_status"] == "OFFICIAL_REFERENCE_PRESENT_NOT_VERIFIED"
