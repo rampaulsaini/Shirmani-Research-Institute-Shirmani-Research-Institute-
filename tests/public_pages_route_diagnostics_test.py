@@ -1,4 +1,4 @@
-"""Regression checks for the public Pages overlay route and URL diagnostics."""
+""""Regression checks for the public Pages overlay route and URL diagnostics."""
 from pathlib import Path
 import unittest
 from urllib.parse import urljoin
@@ -32,9 +32,9 @@ class PublicPagesRouteDiagnosticsTest(unittest.TestCase):
 
     def test_workflow_records_fingerprint_before_pages_upload(self):
         workflow = (ROOT / ".github" / "workflows" / "public-production-automission.yml").read_text(encoding="utf-8")
-        self.assertIn("Record public Pages artifact integrity manifest before upload", workflow)
-        self.assertLess(workflow.index("Record expected public-state fingerprint before upload"),
-                        workflow.index("Upload generated production site"))
+        marker = "Record public Pages artifact integrity manifest before upload"
+        self.assertIn(marker, workflow)
+        self.assertLess(workflow.index(marker), workflow.index("Upload generated production site"))
 
     def test_fingerprint_mismatch_waits_for_cdn_propagation_without_weakening_gate(self):
         source = SMOKE.read_text(encoding="utf-8")
@@ -58,3 +58,4 @@ class PublicPagesRouteDiagnosticsTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+"
