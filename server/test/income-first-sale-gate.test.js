@@ -41,6 +41,27 @@ test("public showroom exposes one featured SRI-SVC-001 pilot and posts only to t
     "Open service desk"
   ]) assert.ok(html.includes(contract), "missing showroom sale-gate contract: " + contract);
   assert.ok(html.includes("result.duplicate"), "duplicate response must be visible to the customer");
+  for (const contract of [
+    'id="sriSaleEnquiry"',
+    'name="name"',
+    'name="email"',
+    'name="phone"',
+    'name="topic"',
+    'name="consent"',
+    'consent: data.get("consent") === "on"',
+    'phone, mobile: phone',
+    'body: JSON.stringify(payload)',
+    'Enquiry अभी दर्ज नहीं हुई:',
+    'अभी कोई order या payment नहीं बना है।'
+  ]) assert.ok(html.includes(contract), "missing public enquiry form contract: " + contract);
+
+  const submitStart = html.indexOf('const form = document.getElementById("sriSaleEnquiry")');
+  const submitEnd = html.indexOf('})();', submitStart);
+  assert.ok(submitStart >= 0 && submitEnd > submitStart, "public enquiry submit handler must exist");
+  const submitHandler = html.slice(submitStart, submitEnd);
+  assert.ok(submitHandler.includes('"/api/enquiry"'), "form must submit to the documented enquiry API");
+  assert.ok(submitHandler.includes('if (!email && !phone)'), "form must require at least one contact method");
+  assert.ok(submitHandler.includes('if (!response.ok)'), "form must display API failures without claiming success");
 });
 
 test("payment proof instructions require human account matching and keep evidence private", () => {
