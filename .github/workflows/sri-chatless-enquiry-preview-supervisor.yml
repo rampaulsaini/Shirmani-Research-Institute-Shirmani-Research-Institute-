@@ -1,6 +1,9 @@
 name: SHIRMANI Chatless Automission Supervisor — Enquiry Preview
 
 on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
   workflow_dispatch:
   schedule:
     - cron: "*/15 * * * *"
