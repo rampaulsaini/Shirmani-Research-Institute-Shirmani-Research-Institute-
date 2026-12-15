@@ -59,7 +59,8 @@ test("public showroom exposes one featured SRI-SVC-001 pilot and posts only to t
   const submitEnd = html.indexOf('})();', submitStart);
   assert.ok(submitStart >= 0 && submitEnd > submitStart, "public enquiry submit handler must exist");
   const submitHandler = html.slice(submitStart, submitEnd);
-  assert.ok(submitHandler.includes('"/api/enquiry"'), "form must submit to the documented enquiry API");
+  assert.ok(submitHandler.includes('const endpoint = "https://shirmani-social-api-node.onrender.com/api/enquiry"'), "form must use the documented enquiry API endpoint");
+  assert.ok(submitHandler.includes("fetch(endpoint"), "form must submit to the documented enquiry API");
   assert.ok(submitHandler.includes('if (!email && !phone)'), "form must require at least one contact method");
   assert.ok(submitHandler.includes('if (!response.ok)'), "form must display API failures without claiming success");
 });
