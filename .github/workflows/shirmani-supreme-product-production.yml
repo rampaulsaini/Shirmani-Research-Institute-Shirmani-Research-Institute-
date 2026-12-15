@@ -54,7 +54,17 @@ jobs:
 
           products = overlay.get("products")
           assert isinstance(products, list) and products, "production overlay must contain products"
-          assert overlay.get("produced_count") == len(products), "overlay count mismatch"
+          assert overlay.get("product_count") == len(products), "overlay catalog row count mismatch"
+          states = [str(product.get("production_state") or "").strip() for product in products]
+          produced_count = sum(state == "PRODUCED" for state in states)
+          pending_qc_count = sum(state == "PRODUCED_PENDING_QC" for state in states)
+          unclassified_count = sum(not state for state in states)
+          unknown_states = sorted({state for state in states if state and state not in {"PRODUCED", "PRODUCED_PENDING_QC"}})
+          assert not unknown_states, f"unsupported production states: {unknown_states}"
+          assert overlay.get("produced_count") == produced_count, "overlay produced_count does not match fully produced states"
+          assert overlay.get("pending_qc_count", 0) == pending_qc_count, "overlay pending_qc_count mismatch"
+          if "unclassified_count" in overlay:
+              assert overlay.get("unclassified_count") == unclassified_count, "overlay unclassified_count mismatch"
 
           # Accept current and legacy schemas, but require at least one real local artifact.
           # Never treat a target count alone as proof that a concrete artifact exists.
