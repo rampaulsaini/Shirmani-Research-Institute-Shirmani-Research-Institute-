@@ -2,7 +2,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from opportunity_discovery import build_report, parse_feed, safe_https_url
+from opportunity_discovery import assess_sri_fit, build_report, classify, parse_feed, safe_https_url
 
 
 RSS = """<?xml version="1.0"?>
@@ -174,3 +174,14 @@ def test_salary_and_stipend_alone_are_not_sri_project_payment_signals():
         "Monthly salary and stipend details for a government apprenticeship",
     )
     assert result["payment_status"] == "NOT_DISCLOSED"
+
+
+def test_generic_railway_jobs_and_drdo_apprenticeship_are_not_sri_service_leads():
+    assert classify(
+        "Latest Railway Jobs 2026",
+        "Railway technical, non-technical and ministerial vacancies",
+    ) is None
+    assert classify(
+        "DRDO ARDE Graduate & Diploma Apprentice Recruitment 2026",
+        "Research and development establishment apprentice training with monthly stipend",
+    ) is None
