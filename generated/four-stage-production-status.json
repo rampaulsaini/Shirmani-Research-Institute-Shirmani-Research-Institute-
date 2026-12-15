@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T10:49:04.008742+00:00",
+  "generated_at": "2026-12-15T08:28:49.611351+00:00",
   "mode": "CONTINUOUS_FOUR_STAGE_PRODUCTION",
   "chat_required_for_continuity": false,
   "principle": "Production first; QC is the release gate; downstream verification evaluates results.",
