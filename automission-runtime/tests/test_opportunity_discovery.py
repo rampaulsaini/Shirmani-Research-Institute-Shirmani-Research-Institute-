@@ -106,3 +106,12 @@ def test_report_can_list_manual_review_sources_without_fetching_them():
     assert report["manual_review_sources"] == watch_pages
     assert report["source_reports"][0]["status"] == "FETCHED"
     assert report["verified_opportunity_count"] == 0
+
+
+def test_generic_job_and_unrelated_contract_are_excluded():
+    from opportunity_discovery import classify
+
+    assert classify("General clerk vacancy", "Government recruitment notice") is None
+    assert classify("Warehouse contract project", "Inventory handling role") is None
+    assert classify("Hindi content writer vacancy", "Writing role") == "employment"
+    assert classify("Freelance research project", "Research summary assignment") == "freelancing"
