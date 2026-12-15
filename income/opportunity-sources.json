@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "policy": "Discovery only. Each item remains unverified until its original notice is checked manually.",
+  "feeds": [
+    {
+      "name": "India Government Jobs (secondary discovery)",
+      "url": "https://www.indgovtjobs.in/feeds/posts/default?alt=rss",
+      "source_type": "third_party_rss",
+      "trust": "SECONDARY_DISCOVERY_ONLY",
+      "enabled": true,
+      "verification_required": true
+    }
+  ]
+}
