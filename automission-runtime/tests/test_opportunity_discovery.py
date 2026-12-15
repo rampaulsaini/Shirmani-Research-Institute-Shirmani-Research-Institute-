@@ -185,3 +185,13 @@ def test_generic_railway_jobs_and_drdo_apprenticeship_are_not_sri_service_leads(
         "DRDO ARDE Graduate & Diploma Apprentice Recruitment 2026",
         "Research and development establishment apprentice training with monthly stipend",
     ) is None
+
+
+def test_generic_railway_job_feed_with_incidental_writing_terms_is_excluded():
+    description = (
+        "Latest Indian Railway Jobs Apply Online 2026-27. Railway and RRB vacancy "
+        "notifications include technical, non-technical, assistant loco pilot, "
+        "medical, group D, ministerial and isolated category posts. "
+        "Candidates must submit written forms and follow recruitment instructions."
+    )
+    assert classify("Latest Railway Jobs 2026", description) is None
