@@ -179,3 +179,25 @@ def build_page_report(config_path="income/opportunity-sources.json", fetcher=_ne
         "safety": {"human_review_required": True, "forms_submitted": False,
                    "messages_sent": False, "payments_made": False},
     }
+
+
+def main():
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--config", default="income/opportunity-sources.json")
+    parser.add_argument("--output", default="artifacts/opportunity-discovery/official-pages.json")
+    args = parser.parse_args()
+    report = build_page_report(args.config)
+    output = Path(args.output)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    print(json.dumps({
+        "page_count": report["page_count"],
+        "fetched_for_review": sum(1 for p in report["pages"] if p["status"] == "FETCHED_REVIEW_REQUIRED"),
+        "verified_opportunity_count": 0,
+        "income_count": 0,
+    }, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()
