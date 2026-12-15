@@ -102,6 +102,13 @@
       "purpose": "Employer careers page lists a remote India part-time film/TV article writer role; 2–4 researched articles weekly, 1+ year published writing and 2–3 samples required; pay per article or monthly retainer agreed at interview; apply by 22 January 2027. Niche expertise and rate must be reviewed before any application.",
       "trust": "EMPLOYER_CAREERS_PAGE_NOT_INDEPENDENTLY_VERIFIED",
       "enabled": true
+    },
+    {
+      "name": "Keywords Studios / Descriptive Video Works — Hindi audio description script writer",
+      "url": "https://www.keywordsstudios.com/en/careers/browse-careers/xRk-audio-description-script-writer-hindi/",
+      "purpose": "Official employer careers listing for remote freelance Hindi audio-description script writing/QC; requires at least 1 year of AD writing or QC experience, excellent Hindi and English; pay not stated. Confirm current vacancy, exact rate, project volume, payment schedule and contract terms before any application.",
+      "trust": "OFFICIAL_EMPLOYER_CAREERS_PAGE_NOT_INDEPENDENTLY_VERIFIED",
+      "enabled": true
     }
   ]
 }
