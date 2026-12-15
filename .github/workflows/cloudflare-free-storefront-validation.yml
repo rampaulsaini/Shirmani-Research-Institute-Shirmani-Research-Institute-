@@ -1,0 +1,28 @@
+name: Cloudflare Free Storefront Validation
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "cloudflare-site/**"
+      - "scripts/validate_cloudflare_site.py"
+      - ".github/workflows/cloudflare-free-storefront-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate the deployable static site and free-tier boundaries
+        run: python3 scripts/validate_cloudflare_site.py
+      - name: Show deploy settings
+        run: |
+          echo "Cloudflare Pages root directory: cloudflare-site"
+          echo "Build command: (none)"
+          echo "Output directory: ."
+          echo "No paid service, Render endpoint, customer data submission, or payment integration."
