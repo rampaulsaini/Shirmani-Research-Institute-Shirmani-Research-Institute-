@@ -1,4 +1,4 @@
-name: SHIRMANI Chatless Automission Supervisor — Enquiry Preview
+name: SHIRMANI Free-First Chatless Automission Supervisor — Repository Integrity
 
 on:
   pull_request:
@@ -14,24 +14,23 @@ permissions:
   checks: read
 
 concurrency:
-  group: sri-chatless-enquiry-preview-supervisor
+  group: sri-free-first-chatless-supervisor
   cancel-in-progress: false
 
 jobs:
   monitor:
-    name: Read-only PR and preview monitor
+    name: Read-only repository and enquiry-gate monitor
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
       PR_NUMBER: "3951"
-      PREVIEW_STATIC_URL: https://shirmani-research-institute-website-pr-frla.onrender.com/
-      PREVIEW_API_HEALTH_URL: https://shirmani-research-institute-shirmani-t9zf.onrender.com/api/health
-      PREVIEW_API_READY_URL: https://shirmani-research-institute-shirmani-t9zf.onrender.com/api/ready
     steps:
-      - name: Inspect PR checks and probe preview endpoints without submitting data
-        id: inspect
+      - name: Checkout repository for local integrity checks
+        uses: actions/checkout@v4
+
+      - name: Inspect PR checks and verify public deliverable assets
         shell: bash
         run: |
           set -euo pipefail
@@ -44,42 +43,24 @@ jobs:
           head_sha="$(jq -r '.head.sha' <<<"$pr")"
           draft="$(jq -r '.draft' <<<"$pr")"
 
-          if [[ "$state" != "open" || "$merged" == "true" ]]; then
-            jq -n --arg state "$state" --arg merged "$merged" --arg sha "$head_sha" \
-              '{schema_version:"1.0",mode:"read_only",pr_state:$state,merged:($merged=="true"),head_sha:$sha,monitoring:"STOPPED_TARGET_PR_NOT_OPEN",external_data_submitted:false}' > "$report"
-            cat "$report" >> "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
-
           checks="$(gh api "repos/${GH_REPO}/commits/${head_sha}/check-runs?per_page=100")"
           check_total="$(jq '.check_runs | length' <<<"$checks")"
           check_pending="$(jq '[.check_runs[] | select(.status != "completed")] | length' <<<"$checks")"
           check_failed="$(jq '[.check_runs[] | select(.status == "completed" and .conclusion != "success" and .conclusion != "neutral" and .conclusion != "skipped")] | length' <<<"$checks")"
           check_success="$(jq '[.check_runs[] | select(.status == "completed" and (.conclusion == "success" or .conclusion == "neutral" or .conclusion == "skipped"))] | length' <<<"$checks")"
 
-          probe() {
-            local url="$1"
-            local code
-            code="$(curl --location --max-time 20 --silent --show-error --output /dev/null --write-out '%{http_code}' "$url" 2>/dev/null || true)"
-            printf '%s' "${code:-000}"
-          }
+          showroom="missing"
+          offer="missing"
+          enquiry_test="missing"
+          [[ -s supreme-clean-showroom.html ]] && showroom="present"
+          [[ -s first-paid-pilot-offer.html ]] && offer="present"
+          [[ -s server/test/income-first-sale-gate.test.js ]] && enquiry_test="present"
 
-          static_code="$(probe "$PREVIEW_STATIC_URL")"
-          api_health_code="$(probe "$PREVIEW_API_HEALTH_URL")"
-          api_ready_code="$(probe "$PREVIEW_API_READY_URL")"
-
-          static_blocker="none"
-          api_health_blocker="none"
-          api_ready_blocker="none"
-          if [[ "$static_code" != "200" ]]; then
-            static_blocker="static_preview_unavailable_check_root_dir_and_publish_path"
-          fi
-          if [[ "$api_health_code" != "200" ]]; then
-            api_health_blocker="api_health_endpoint_unavailable"
-          fi
-          if [[ "$api_ready_code" != "200" ]]; then
-            api_ready_blocker="api_readiness_blocked_check_real_environment_configuration_and_database"
-          fi
+          git diff --check
+          integrity_failures=0
+          [[ "$showroom" == "present" ]] || integrity_failures=$((integrity_failures+1))
+          [[ "$offer" == "present" ]] || integrity_failures=$((integrity_failures+1))
+          [[ "$enquiry_test" == "present" ]] || integrity_failures=$((integrity_failures+1))
 
           jq -n \
             --arg state "$state" \
@@ -89,54 +70,53 @@ jobs:
             --argjson success "$check_success" \
             --argjson pending "$check_pending" \
             --argjson failed "$check_failed" \
-            --arg static "$static_code" \
-            --arg health "$api_health_code" \
-            --arg ready "$api_ready_code" \
-            --arg static_blocker "$static_blocker" \
-            --arg api_health_blocker "$api_health_blocker" \
-            --arg api_ready_blocker "$api_ready_blocker" \
+            --arg showroom "$showroom" \
+            --arg offer "$offer" \
+            --arg enquiry_test "$enquiry_test" \
+            --argjson integrity_failures "$integrity_failures" \
             '{
-              schema_version:"1.0",
-              mode:"read_only",
+              schema_version:"1.1",
+              mode:"read_only_free_first_repository_integrity",
               pr_number:3951,
               pr_state:$state,
               draft:$draft,
               head_sha:$sha,
               checks:{total:$total,success:$success,pending:$pending,failed:$failed},
-              preview_http:{static_site:$static,api_health:$health,api_ready:$ready},
-              blockers:{static_site:$static_blocker,api_health:$api_health_blocker,api_ready:$api_ready_blocker},
+              repository_assets:{public_showroom:$showroom,first_paid_pilot_offer:$offer,enquiry_gate_test:$enquiry_test},
+              integrity_failures:$integrity_failures,
               external_data_submitted:false,
               customer_contact_sent:false,
               payment_created:false,
               production_changed:false,
-              interpretation:"HTTP GET probes only; HTTP success does not prove form submission or database persistence."
+              paid_services_used:false,
+              render_probes:false,
+              interpretation:"Repository-only checks. No hosted endpoint, form submission, database persistence, customer contact, payment, or production deployment is tested or claimed."
             }' > "$report"
 
           {
-            echo "## Chatless Automission — PR #3951"
+            echo "## Free-First Chatless Automission — PR #3951"
             echo "- PR state: $state (draft: $draft)"
             echo "- Commit: $head_sha"
             echo "- Checks: $check_success success / $check_pending pending / $check_failed failed (total $check_total)"
-            echo "- Static preview HTTP: $static_code"
-            echo "- API health HTTP: $api_health_code"
-            echo "- API ready HTTP: $api_ready_code"
-            echo "- Static blocker: $static_blocker"
-            echo "- API health blocker: $api_health_blocker"
-            echo "- API readiness blocker: $api_ready_blocker"
-            echo "- Read-only only: no form submission, customer contact, payment, or production mutation."
+            echo "- Public showroom asset: $showroom"
+            echo "- First paid pilot offer asset: $offer"
+            echo "- Enquiry gate test asset: $enquiry_test"
+            echo "- Integrity failures: $integrity_failures"
+            echo "- Render/paid-host probes: disabled; repository-only checks."
+            echo "- Read-only: no form submission, customer contact, payment, database write, or deployment."
           } >> "$GITHUB_STEP_SUMMARY"
 
-          if [[ "$check_total" -eq 0 || "$check_pending" -gt 0 || "$check_failed" -gt 0 || "$static_code" != "200" || "$api_health_code" != "200" || "$api_ready_code" != "200" ]]; then
-            echo "Automission monitor found pending/failing checks or an unavailable preview endpoint."
+          if [[ "$state" != "open" || "$merged" == "true" || "$check_total" -eq 0 || "$check_pending" -gt 0 || "$check_failed" -gt 0 || "$integrity_failures" -gt 0 ]]; then
+            echo "Automission monitor found a closed target, pending/failing checks, or missing repository assets."
             exit 1
           fi
-          echo "Read-only PR and preview checks passed."
+          echo "Free-first repository integrity checks passed."
 
       - name: Preserve machine-readable monitoring evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: sri-chatless-enquiry-preview-report
+          name: sri-free-first-chatless-report
           path: ${{ runner.temp }}/sri-chatless-supervisor/report.json
           if-no-files-found: warn
           retention-days: 14
