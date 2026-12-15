@@ -40,7 +40,7 @@ class _TextExtractor(HTMLParser):
 def clean_text(value: str) -> str:
     parser = _TextExtractor()
     parser.feed(html.unescape(value or ""))
-    return re.sub(r"\\s+", " ", " ".join(parser.parts)).strip()
+    return re.sub(r"\s+", " ", " ".join(parser.parts)).strip()
 
 
 def safe_https_url(value: str) -> str:
@@ -77,7 +77,7 @@ def _entry_fields(node, atom: bool = False):
 
 
 def _official_links(text: str):
-    urls = re.findall(r"https?://[^\\s<>\"']+", html.unescape(text or ""))
+    urls = re.findall(r"https?://[^\s<>\"']+", html.unescape(text or ""))
     accepted = []
     for raw in urls:
         candidate = safe_https_url(raw.rstrip(").,;]"))
@@ -201,7 +201,7 @@ def main():
     report = build_report(urls)
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({k: report[k] for k in ("status", "candidate_count", "verified_opportunity_count", "income_count", "source_reports", "safety")}, ensure_ascii=False))
     return 0 if report["status"] == "DISCOVERY_COMPLETE" else 1
 
