@@ -35,8 +35,8 @@ volumes:
 """,
         encoding="utf-8",
     )
-    (root / "automission-runtime/Dockerfile").write_text("FROM python:3.12-slim\\n", encoding="utf-8")
-    (root / "automission-runtime/systemd/automission.service").write_text("[Service]\\n", encoding="utf-8")
+    (root / "automission-runtime/Dockerfile").write_text("FROM python:3.12-slim\n", encoding="utf-8")
+    (root / "automission-runtime/systemd/automission.service").write_text("[Service]\n", encoding="utf-8")
 
 
 def test_complete_blueprint_is_configuration_only_not_live_proof(tmp_path):
@@ -51,7 +51,7 @@ def test_complete_blueprint_is_configuration_only_not_live_proof(tmp_path):
 
 
 def test_missing_render_worker_is_blocked(tmp_path):
-    write_blueprint(tmp_path, render_text="services: []\\n")
+    write_blueprint(tmp_path, render_text="services: []\n")
     report = build_report(tmp_path)
     assert report["gate"] == "BLOCKED"
     assert "render_worker_service_not_declared" in report["blockers"]
