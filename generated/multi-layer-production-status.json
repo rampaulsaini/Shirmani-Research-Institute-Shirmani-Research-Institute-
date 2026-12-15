@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T00:16:35.127890+00:00",
+  "generated_at": "2026-12-15T02:13:39.821200+00:00",
   "engine": "SHIRMANI Multi-Layer Production Dispatcher",
   "mode": "production-first",
   "discovered_modules": 417,
@@ -7,7 +7,7 @@
   "last_cycle_tasks": 500,
   "new_tasks_added": 500,
   "total_queued_tasks": 500,
-  "scheduled_work_units": 1755500,
+  "scheduled_work_units": 1756500,
   "lanes": [
     "ai-ml-nlp",
     "automation",
@@ -20,15 +20,15 @@
     "social-media"
   ],
   "lane_counts_last_cycle": {
-    "automation": 239,
     "platform": 116,
-    "security-quality": 22,
-    "research": 25,
-    "federation": 16,
-    "economic": 11,
-    "social-media": 11,
-    "content": 11,
-    "ai-ml-nlp": 49
+    "federation": 17,
+    "automation": 252,
+    "research": 17,
+    "security-quality": 24,
+    "ai-ml-nlp": 44,
+    "social-media": 13,
+    "content": 9,
+    "economic": 8
   },
   "production_outputs": {
     "verses": 0,
@@ -43,15 +43,15 @@
     "verified_records": 0,
     "concrete_results_this_cycle": 500,
     "lane_artifacts": {
-      "ai-ml-nlp": 49,
-      "automation": 239,
-      "content": 11,
-      "economic": 11,
-      "federation": 16,
+      "ai-ml-nlp": 44,
+      "automation": 252,
+      "content": 9,
+      "economic": 8,
+      "federation": 17,
       "platform": 116,
-      "research": 25,
-      "security-quality": 22,
-      "social-media": 11
+      "research": 17,
+      "security-quality": 24,
+      "social-media": 13
     },
     "public_catalog": "generated/public-production-catalog.json",
     "verification": "downstream",
