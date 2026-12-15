@@ -119,7 +119,7 @@ def assess_sri_fit(title: str, description: str):
     score = min(100, len(matched) * 25)
     if "remote" in text or "work from home" in text:
         score = min(100, score + 10)
-    payment_disclosed = bool(re.search(r"\\bpaid\\b", text)) or any(term in text for term in PAYMENT_TERMS)
+    payment_disclosed = bool(re.search(r"\bpaid\b", text)) or any(term in text for term in PAYMENT_TERMS)
     if not payment_disclosed:
         risk_flags.append("payment_not_disclosed")
         score = max(0, score - 15)
