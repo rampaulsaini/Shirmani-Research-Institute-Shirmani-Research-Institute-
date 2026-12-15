@@ -145,3 +145,32 @@ def test_discovered_leads_keep_unverified_facts_null_and_require_checks():
     assert "confirm_compensation_and_payment_schedule" in qualification["required_checks"]
     assert item["status"] == "REVIEW_REQUIRED"
     assert item["automatic_action"] is False
+
+
+def test_generic_recruitment_not_misclassified_as_sri_writing():
+    assert classify(
+        "Sainik Sahakari Bank Recruitment 2026",
+        "Junior Officer vacancies with salary and application details",
+    ) is None
+
+
+def test_generic_recruitment_not_misclassified_as_translation_or_research():
+    assert classify(
+        "India Seeds Recruitment 2026 - 177 Various Vacancies",
+        "Official Language department, research, Hindi and English mentioned in notice",
+    ) is None
+
+
+def test_specific_freelance_writer_role_is_retained():
+    assert classify(
+        "Freelance Content Writer — Hindi and English",
+        "Remote paid assignment for writing website articles",
+    ) == "freelancing"
+
+
+def test_salary_and_stipend_alone_are_not_sri_project_payment_signals():
+    result = assess_sri_fit(
+        "Research Assistant Recruitment",
+        "Monthly salary and stipend details for a government apprenticeship",
+    )
+    assert result["payment_status"] == "NOT_DISCLOSED"
