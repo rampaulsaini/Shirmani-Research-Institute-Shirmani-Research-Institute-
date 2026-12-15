@@ -54,7 +54,17 @@ jobs:
 
           products = overlay.get("products")
           assert isinstance(products, list) and products, "production overlay must contain products"
-          assert overlay.get("produced_count") == len(products), "overlay count mismatch"
+          # Catalogue size and production/QC status are separate measures.
+          # Legacy catalogue rows may exist without a production_state field.
+          assert overlay.get("product_count") == len(products), "catalogue product_count mismatch"
+          produced_rows = sum(
+              1 for product in products
+              if isinstance(product, dict) and product.get("production_state") == "PRODUCED"
+          )
+          assert overlay.get("produced_count") == produced_rows, (
+              f"overlay produced_count mismatch: declared={overlay.get('produced_count')}, "
+              f"records_with_PRODUCED_state={produced_rows}"
+          )
 
           # Accept current and legacy schemas, but require at least one real local artifact.
           # Never treat a target count alone as proof that a concrete artifact exists.
