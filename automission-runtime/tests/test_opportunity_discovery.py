@@ -72,14 +72,16 @@ def test_fit_scoring_prioritizes_paid_service_relevance_and_flags_unpaid():
 
     strong = assess_sri_fit(
         "Remote Hindi English Content Writer",
-        "Freelance research summary and website content project",
+        "Freelance research summary and website content project, paid per assignment",
     )
     weak = assess_sri_fit("General warehouse assistant", "On-site inventory role")
     risky = assess_sri_fit("Unpaid content writing internship", "Training fee required")
 
     assert strong["fit_band"] == "HIGH"
     assert strong["fit_score"] >= 60
+    assert strong["payment_status"] == "PAID_TERMS_MENTIONED_RATE_UNCONFIRMED"
     assert weak["fit_band"] == "LOW"
+    assert weak["payment_status"] == "NOT_DISCLOSED"
     assert "unpaid" in risky["risk_flags"]
     assert risky["fit_score"] < strong["fit_score"]
 
@@ -115,3 +117,18 @@ def test_generic_job_and_unrelated_contract_are_excluded():
     assert classify("Warehouse contract project", "Inventory handling role") is None
     assert classify("Hindi content writer vacancy", "Writing role") == "employment"
     assert classify("Freelance research project", "Research summary assignment") == "freelancing"
+
+
+def test_unpaid_is_never_misclassified_as_paid():
+    from opportunity_discovery import assess_sri_fit
+
+    result = assess_sri_fit('Unpaid Hindi content writer', 'Unpaid writing internship')
+    assert result['payment_status'] == 'NOT_DISCLOSED'
+    assert 'unpaid' in result['risk_flags']
+
+
+def test_language_names_alone_do_not_trigger_translation_skill():
+    from opportunity_discovery import assess_sri_fit
+
+    result = assess_sri_fit('Hindi English language annotator', 'Remote language data project')
+    assert 'translation' not in result['sri_service_match']
