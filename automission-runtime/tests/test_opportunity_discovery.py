@@ -89,3 +89,20 @@ def test_fit_fields_are_included_in_discovery_leads():
     assert "fit_score" in item
     assert "sri_service_match" in item
     assert "risk_flags" in item
+
+
+def test_report_can_list_manual_review_sources_without_fetching_them():
+    watch_pages = [{
+        "name": "Official procurement portal",
+        "url": "https://eprocure.gov.in",
+        "trust": "OFFICIAL_GOVERNMENT_SOURCE",
+        "mode": "LINK_ONLY_NOT_AUTOMATICALLY_FETCHED",
+    }]
+    report = build_report(
+        ["https://feeds.example.org/rss"],
+        watch_pages=watch_pages,
+        fetcher=lambda _: RSS,
+    )
+    assert report["manual_review_sources"] == watch_pages
+    assert report["source_reports"][0]["status"] == "FETCHED"
+    assert report["verified_opportunity_count"] == 0
