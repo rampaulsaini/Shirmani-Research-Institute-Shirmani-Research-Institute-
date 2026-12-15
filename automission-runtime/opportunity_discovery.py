@@ -92,7 +92,23 @@ def _official_links(text: str):
 
 
 def classify(title: str, description: str):
+    title_text = title.casefold()
     text = (title + " " + description).casefold()
+    # Reject generic recruitment/vacancy notices unless the actual title names
+    # a writing, translation, research, or website-content role. Incidental
+    # words in a long job notice must not create a false SRI service match.
+    vacancy_notice = any(term in title_text for term in (
+        "recruitment", "vacancy", "vacancies", "government jobs",
+        "apply online for", "apprentice", "junior officer", "faculty",
+    ))
+    title_has_service_role = any(term in title_text for term in (
+        "content writer", "content writing", "writer", "copywriter",
+        "translator", "translation", "transcription", "localization",
+        "research assistant", "research writer", "research analyst",
+        "researcher", "website content", "web content", "seo content",
+    ))
+    if vacancy_notice and not title_has_service_role:
+        return None
     if not any(term in text for term in CHANNEL_KEYWORDS["service_terms"]):
         return None
     if any(term in text for term in CHANNEL_KEYWORDS["freelance_terms"]):
@@ -109,7 +125,7 @@ SRI_SERVICE_KEYWORDS = {
     "website_content": ("website content", "web content", "seo content", "product description"),
 }
 LOW_FIT_FLAGS = ("internship", "unpaid", "commission only", "registration fee", "training fee", "course fee")
-PAYMENT_TERMS = ("payment", "compensation", "remuneration", "salary", "stipend", "per assignment", "per article", "per word", "₹", "$", "rate discussed")
+PAYMENT_TERMS = ("per assignment", "per article", "per word", "paid freelance", "paid project", "payment terms", "rate discussed")
 
 
 def assess_sri_fit(title: str, description: str):
