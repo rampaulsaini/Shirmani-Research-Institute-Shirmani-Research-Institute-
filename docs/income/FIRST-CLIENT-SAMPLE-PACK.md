@@ -51,7 +51,11 @@ A responsible guide should also cover privacy and security basics: protect passw
 
 **Scope note:** This is an introductory synthesis and checklist, not a systematic literature review. The links are starting points for further checking; this sample does not claim that every page or programme detail was independently audited at publication time. For paid work, sources, date range, depth, citation style, and verification level must be agreed with the client.
 
-## 4. Human quality-control checklist
+## 4. Additional bilingual culture/visitor-writing sample
+
+See [Demonstration Sample — A Respectful Temple Visit](samples/DEMO-BILINGUAL-TEMPLE-VISITOR-GUIDE.md). This is original illustrative writing, not commissioned work or a description of any named temple. Local customs must be checked with the relevant temple before adapting it.
+
+## 5. Human quality-control checklist
 
 Before delivery, check each item and record any exception:
 
@@ -65,7 +69,7 @@ Before delivery, check each item and record any exception:
 - [ ] A second review or client-requested revision is complete, if included in scope.
 - [ ] Final delivery date and customer acceptance are recorded.
 
-## 5. Manual outreach draft — not sent
+## 6. Manual outreach draft — not sent
 
 **Subject:** Hindi/English writing and research-summary support
 
@@ -83,7 +87,7 @@ Shirmani Research Institute
 
 **Sending rule:** Personalise each message, use only a verified official contact channel, respect opt-outs and applicable rules, and log a message only after it has actually been sent.
 
-## 6. Pilot service menu — indicative only
+## 7. Pilot service menu — indicative only
 
 | Service | Draft scope | Suggested pilot reference |
 |---|---|---:|
@@ -93,7 +97,7 @@ Shirmani Research Institute
 
 These are discussion references, not binding quotes or guarantees of acceptance. Confirm effort, scope, taxes if applicable, revisions, deadline, and payment terms with each customer before work begins.
 
-## 7. Evidence ledger
+## 8. Evidence ledger
 
 | Event | Current status | Evidence required to change status |
 |---|---|---|
