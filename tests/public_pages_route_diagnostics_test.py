@@ -1,4 +1,4 @@
-""""Regression checks for the public Pages overlay route and URL diagnostics."""
+"""Regression checks for the public Pages overlay route and URL diagnostics."""
 from pathlib import Path
 import unittest
 from urllib.parse import urljoin
@@ -58,4 +58,3 @@ class PublicPagesRouteDiagnosticsTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-"
