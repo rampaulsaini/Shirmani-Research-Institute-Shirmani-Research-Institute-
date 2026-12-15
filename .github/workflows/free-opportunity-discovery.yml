@@ -28,7 +28,7 @@ jobs:
       - name: Test discovery parser and safety boundaries
         run: |
           python -m pip install --disable-pip-version-check "pytest>=8,<9"
-          python -m pytest -q automission-runtime/tests/test_opportunity_discovery.py
+          python -m pytest -q automission-runtime/tests/test_opportunity_discovery.py automission-runtime/tests/test_official_page_discovery.py
 
       - name: Run read-only RSS discovery
         run: |
@@ -36,11 +36,11 @@ jobs:
             --config income/opportunity-sources.json \
             --output artifacts/opportunity-discovery/report.json
 
-      - name: Upload discovery report
+      - name: Run bounded official employer page checks\n        run: |\n          python automission-runtime/official_page_discovery.py \\\n            --config income/opportunity-sources.json \\\n            --output artifacts/opportunity-discovery/official-pages.json\n\n      - name: Upload discovery reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: opportunity-discovery-${{ github.run_number }}
-          path: artifacts/opportunity-discovery/report.json
+          path: artifacts/opportunity-discovery/
           if-no-files-found: warn
           retention-days: 14
