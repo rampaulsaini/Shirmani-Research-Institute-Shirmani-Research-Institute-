@@ -74,6 +74,27 @@
       "purpose": "Secondary marketplace lead board; inspect each listing date and current availability; verify client and funded payment terms.",
       "trust": "SECONDARY_MARKETPLACE",
       "enabled": true
+    },
+    {
+      "name": "BahiKhata Hindi content writer and regional translators",
+      "url": "https://bahikhata.com/careers/",
+      "purpose": "Employer careers page lists freelance Hindi content writing paid per article and regional-language translation; verify current vacancy, Hindi role availability, exact rate, brief and terms before application.",
+      "trust": "EMPLOYER_CAREERS_PAGE_NOT_INDEPENDENTLY_VERIFIED",
+      "enabled": true
+    },
+    {
+      "name": "WebIndia Inc. freelance content writer",
+      "url": "https://webindiainc.zohorecruit.in/jobs/Careers/194361000001130175/",
+      "purpose": "Employer recruitment page describes remote pay-per-content freelance writing; rate undisclosed, minimum two years experience, human-written content requirement. Verify vacancy remains open and agree rate/acceptance/payment terms before application.",
+      "trust": "EMPLOYER_CAREERS_PAGE_NOT_INDEPENDENTLY_VERIFIED",
+      "enabled": true
+    },
+    {
+      "name": "TimeScribe Hindi translator and associate editor",
+      "url": "https://www.timescribe.in/hi/careers",
+      "purpose": "Employer careers page lists remote part-time Hindi translation/editor role, paid per published piece; specific rate promised before work commitment. Verify current vacancy and written payment/cancellation terms.",
+      "trust": "EMPLOYER_CAREERS_PAGE_NOT_INDEPENDENTLY_VERIFIED",
+      "enabled": true
     }
   ]
 }
