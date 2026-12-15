@@ -21,10 +21,14 @@ from urllib.parse import urlparse
 USER_AGENT = "ShirmaniAutomissionOpportunityDiscovery/1.0"
 MAX_FEED_BYTES = 2_000_000
 CHANNEL_KEYWORDS = {
-    "employment": ("job", "jobs", "vacancy", "vacancies", "recruitment", "hiring", "employment"),
-    "freelancing": ("freelance", "freelancer", "gig", "contract", "project"),
-    "ai_marketing": ("content writing", "writer", "translation", "translator", "seo", "blog"),
-    "digital_store": ("template", "ebook", "digital product"),
+    "service_terms": (
+        "content writer", "content writing", "writer", "writing", "copywriter",
+        "blog", "article", "scriptwriter", "ghostwriter", "translation",
+        "translator", "transcription", "localization", "research", "researcher",
+        "website content", "web content", "seo content", "product description",
+    ),
+    "freelance_terms": ("freelance", "freelancer", "gig", "contract", "project"),
+    "marketing_terms": ("seo", "digital marketing", "content marketing"),
 }
 
 
@@ -88,11 +92,14 @@ def _official_links(text: str):
 
 
 def classify(title: str, description: str):
-    text = (title + " " + description).lower()
-    for channel, words in CHANNEL_KEYWORDS.items():
-        if any(word in text for word in words):
-            return channel
-    return None
+    text = (title + " " + description).casefold()
+    if not any(term in text for term in CHANNEL_KEYWORDS["service_terms"]):
+        return None
+    if any(term in text for term in CHANNEL_KEYWORDS["freelance_terms"]):
+        return "freelancing"
+    if any(term in text for term in CHANNEL_KEYWORDS["marketing_terms"]):
+        return "ai_marketing"
+    return "employment"
 
 
 SRI_SERVICE_KEYWORDS = {
