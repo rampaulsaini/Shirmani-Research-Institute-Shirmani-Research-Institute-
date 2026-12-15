@@ -60,7 +60,11 @@ jobs:
           docker run --rm --platform linux/arm64 --entrypoint python sri-automission:arm64 --version
 
       - name: Start PostgreSQL and API
-        run: docker compose -f compose.yaml up -d db api
+        run: |
+          if ! docker compose -f compose.yaml up -d db api; then
+            docker compose -f compose.yaml logs --no-color db api
+            exit 1
+          fi
 
       - name: Wait for API health
         run: |
