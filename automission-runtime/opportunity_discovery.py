@@ -95,6 +95,32 @@ def classify(title: str, description: str):
     return None
 
 
+SRI_SERVICE_KEYWORDS = {
+    "writing": ("content writer", "content writing", "writer", "writing", "copywriter", "blog", "article", "scriptwriter", "ghostwriter"),
+    "translation": ("translation", "translator", "transcription", "localization", "hindi", "english"),
+    "research": ("research", "researcher", "research summary", "market research", "desk research"),
+    "website_content": ("website content", "web content", "seo content", "product description"),
+}
+LOW_FIT_FLAGS = ("internship", "unpaid", "commission only", "registration fee", "training fee", "course fee")
+
+
+def assess_sri_fit(title: str, description: str):
+    text = (title + " " + description).casefold()
+    matched = [service for service, terms in SRI_SERVICE_KEYWORDS.items() if any(term in text for term in terms)]
+    risk_flags = [flag for flag in LOW_FIT_FLAGS if flag in text]
+    score = min(100, len(matched) * 25)
+    if "remote" in text or "work from home" in text:
+        score = min(100, score + 10)
+    if risk_flags:
+        score = max(0, score - 35)
+    return {
+        "sri_service_match": matched,
+        "fit_score": score,
+        "fit_band": "HIGH" if score >= 60 else "MEDIUM" if score >= 25 else "LOW",
+        "risk_flags": risk_flags,
+    }
+
+
 def parse_feed(xml_text: str, feed_url: str):
     root = ET.fromstring(xml_text)
     root_name = root.tag.rsplit("}", 1)[-1].lower()
@@ -122,8 +148,10 @@ def parse_feed(xml_text: str, feed_url: str):
             continue
         seen.add(identity)
         official_links = _official_links(raw_description)
+        fit = assess_sri_fit(title, description)
         results.append({
             "id": identity,
+            **fit,
             "title": title,
             "description": description[:1200],
             "channel": channel,
@@ -174,6 +202,8 @@ def build_report(feed_urls, fetcher=fetch_feed):
         "mode": "READ_ONLY_LEAD_DISCOVERY",
         "source_reports": source_reports,
         "candidate_count": len(unique),
+        "high_fit_candidate_count": sum(1 for item in unique if item["fit_band"] == "HIGH"),
+        "medium_fit_candidate_count": sum(1 for item in unique if item["fit_band"] == "MEDIUM"),
         "verified_opportunity_count": 0,
         "income_count": 0,
         "candidates": unique,
@@ -202,7 +232,7 @@ def main():
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(json.dumps({k: report[k] for k in ("status", "candidate_count", "verified_opportunity_count", "income_count", "source_reports", "safety")}, ensure_ascii=False))
+    print(json.dumps({k: report[k] for k in ("status", "candidate_count", "high_fit_candidate_count", "medium_fit_candidate_count", "verified_opportunity_count", "income_count", "source_reports", "safety")}, ensure_ascii=False))
     return 0 if report["status"] == "DISCOVERY_COMPLETE" else 1
 
 
