@@ -26,8 +26,10 @@ jobs:
       - name: Prepare disposable CI-only environment
         run: |
           cp .env.example .env
-          sed -i 's/REPLACE_WITH_RANDOM_HEX_VALUE/0123456789abcdef0123456789abcdef0123456789abcdef/' .env
-          sed -i 's/REPLACE_WITH_RANDOM_SECRET/0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef/' .env
+          postgres_password="$(openssl rand -hex 24)"
+          jwt_secret="$(openssl rand -hex 32)"
+          sed -i "s/REPLACE_WITH_RANDOM_HEX_VALUE/$postgres_password/" .env
+          sed -i "s/REPLACE_WITH_RANDOM_SECRET/$jwt_secret/" .env
           ! grep -q 'REPLACE_WITH_' .env
 
       - name: Validate Compose configuration
