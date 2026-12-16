@@ -5,7 +5,7 @@ import fs from "node:fs";
 const page = fs.readFileSync(new URL("../../account-access.html", import.meta.url), "utf8");
 
 test("member account page targets the deployed SRI API by default and allows explicit override", () => {
-  assert.ok(page.includes("https://shirmani-social-api-node.onrender.com"));
+  assert.match(page, /apiBase=\(window\.SHIRMANI_AUTH_API_BASE\|\|\x27https:\/\/shirmani-social-api-node\.onrender\.com\x27\)/);
   assert.ok(page.includes("window.SHIRMANI_AUTH_API_BASE"));
   assert.ok(page.includes("'/v1/auth/register'"));
   assert.ok(page.includes("'/v1/auth/login'"));
