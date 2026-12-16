@@ -1,3 +1,8 @@
+
+## पाँच वर्षों की कार्य-यात्रा
+
+- [2021–2026: SRI और लेखक के कार्यों का सार्वजनिक इतिहास](five-year-work-archive.html) — परियोजनाएँ, मूल विचार, पुस्तक, शोध-प्रक्रिया, डिजिटल उपकरण, AI/संगीत प्रयास और उपलब्ध प्रमाण; अधूरे पुराने अभिलेखों तथा prototype सीमाओं को स्पष्ट रूप से चिह्नित करता है।
+
 - **Universal Synchronization & NLP Architecture:** [read the integration plan](docs/architecture/UNIVERSAL-SYNCHRONIZATION-AND-NLP-INTEGRATION.md) — defines the roles of Koyab, NVIDIA Omniverse Kit and C-Labs; a shared evidence-aware record contract; safe source synchronization; plain-Hindi NLP; scientific visualization boundaries; licensing checks; and staged acceptance gates. Documentation proposal only; integrations are not claimed live.
 
 ## New public entry point — 2026-10-19
