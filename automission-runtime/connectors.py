@@ -34,3 +34,38 @@ def health_all():
         except Exception as exc:
             result[channel] = "ERROR:" + str(exc)
     return result
+
+def discover_all():
+    """Collect adapter candidates without treating source URLs as verified evidence.
+
+    Every candidate remains subject to the normal preparation and human-review gates.
+    """
+    items = []
+    status = {}
+    for channel in CHANNELS:
+        try:
+            adapter = load(channel)
+            if adapter is None:
+                status[channel] = "NOT_CONFIGURED"
+                continue
+            if not adapter.health():
+                status[channel] = "NOT_READY"
+                continue
+            records = adapter.discover()
+            if not isinstance(records, list):
+                raise TypeError("adapter discover() must return a list")
+            accepted = 0
+            for record in records:
+                if not isinstance(record, dict):
+                    continue
+                candidate = dict(record)
+                candidate["channel"] = channel
+                candidate.setdefault("source", "adapter:" + module_for(channel))
+                if not candidate.get("evidence_url") and candidate.get("url"):
+                    candidate["evidence_url"] = candidate["url"]
+                items.append(candidate)
+                accepted += 1
+            status[channel] = "CANDIDATES_FOUND" if accepted else "READY_EMPTY"
+        except Exception as exc:
+            status[channel] = "ERROR:" + str(exc)
+    return {"items": items, "status": status}
