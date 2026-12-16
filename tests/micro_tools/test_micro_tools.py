@@ -1,10 +1,14 @@
+import json
 import os
 import re
+from pathlib import Path
 import pytest
 from playwright.sync_api import Page, expect
 
 BASE_URL = os.getenv("SRI_BASE_URL", "http://127.0.0.1:8765")
 ROOT = f"{BASE_URL}/products/micro"
+REPO_ROOT = Path(__file__).resolve().parents[2]
+MANIFEST = REPO_ROOT / "products" / "micro-product-manifest.json"
 
 TOOLS = [
     ("word-counter.html", "Word & Character Counter"),
@@ -147,3 +151,15 @@ def test_seo_generator_escapes_html_sensitive_input(page: Page, open_tool):
     assert "<description>" not in output
     assert "research &amp; tools" in output
     assert "&lt;description&gt;" in output
+
+
+def test_browser_tool_list_matches_authoritative_manifest():
+    manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    listed = {
+        (item["path"].removeprefix("products/micro/"), item["name"])
+        for item in manifest["products"]
+        if item.get("type") == "browser-tool"
+    }
+    assert set(TOOLS) == listed
+    for relative_path, _name in TOOLS:
+        assert (REPO_ROOT / "products" / "micro" / relative_path).is_file()
