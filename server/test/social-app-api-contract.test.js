@@ -39,3 +39,12 @@ test("public publishing stays disabled until approval controls exist", () => {
 test("social API client parses as valid JavaScript", () => {
   assert.doesNotThrow(() => new vm.Script(client));
 });
+
+test("owner moderation UI uses only authenticated owner endpoints and safe text rendering", () => {
+  assert.ok(page.includes('id="ownerModerationPanel"'));
+  assert.ok(page.includes('id="loadPendingPosts"'));
+  assert.ok(client.includes('"/v1/owner/posts/pending"'));
+  assert.ok(client.includes('"/v1/owner/posts/"+encodeURIComponent(post.id)+"/review"'));
+  assert.ok(client.includes("node.textContent=content"));
+  assert.ok(client.includes('$("ownerModerationPanel").hidden=!isLoggedIn'));
+});
