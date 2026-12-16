@@ -102,3 +102,14 @@ Shirmani Research Institute
 - Do not record a message as sent without actual sent-message evidence.
 - Do not count an enquiry as an order or an invoice as received income.
 - Preserve opt-outs, refusals, and privacy.
+
+
+## Additional official recruitment notice found — historical, closed
+
+**Official notice:** https://www.iiap.res.in/iia_jobs/download_details.php?uslzq=TXpJNA%3D%3D
+
+The IIA notice dated 21 July 2026 advertised one **Project Associate-II** position in SCOPE, with remuneration listed as ₹28,000 or ₹35,000 per month plus applicable HRA depending on eligibility. The application deadline was **21 August 2026 at 17:30**. This deadline has passed as of this 16 December 2026 recheck, so this is **not an open opportunity** and must not be counted as a current lead. The role was a temporary institutional contract position, not a freelance writing commission.
+
+The notice required a Master's/BS-MS in Physics/Mathematics or a Bachelor's in Engineering/Technology, at least 60%, and two years of relevant scientific/research experience, plus astronomy/outreach-related skills. Do not assume eligibility; the candidate would need to satisfy the full official criteria. No application was made.
+
+**Record correction:** The earlier phrase “no paid vacancy identified” should be read as “no currently open paid freelance writing commission identified.” A historical paid staff recruitment notice was found, but it is closed and is not a current income opportunity.
