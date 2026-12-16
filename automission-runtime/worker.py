@@ -7,7 +7,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from queue import QueueStore
-from sources import discover
+from sources import discover, discovery_report
 from agents import prepare
 from router import route_pending
 from execution import run
@@ -166,7 +166,9 @@ def cycle():
         emit("queue_recovery", {"stale_processing_requeued": recovered})
     adapter_health = health_all()
     accepted = 0
-    for raw in discover():
+    discovered_items = discover()
+    emit("source_discovery", discovery_report())
+    for raw in discovered_items:
         item = prepare(raw)
         if item:
             store.upsert_opportunity(item)
