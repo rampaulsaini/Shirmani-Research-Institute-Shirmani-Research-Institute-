@@ -35,4 +35,7 @@ test("owner-only enquiry status changes use an allowlist and atomic audit record
   assert.match(source, /await client\.query\("rollback"\)/);
   assert.match(source, /access: "owner_only", audit_recorded: true/);
   assert.match(source, /INVALID_ENQUIRY_STATUS_UPDATE/);
+  assert.match(source, /const enquiryStatusTransitions = \{/);
+  assert.match(source, /quote_sent: \["accepted", "declined", "closed"\]/);
+  assert.match(source, /INVALID_ENQUIRY_STATUS_TRANSITION/);
 });
