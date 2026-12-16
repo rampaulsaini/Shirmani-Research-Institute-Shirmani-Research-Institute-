@@ -1,6 +1,7 @@
 (() => {
 "use strict";
-const API=(window.SHIRMANI_AUTH_API_BASE||"https://shirmani-social-api-node.onrender.com").trim().replace(/\\/$/,"");
+const rawAPI=(window.SHIRMANI_AUTH_API_BASE||"https://shirmani-social-api-node.onrender.com").trim();
+const API=rawAPI.endsWith("/")?rawAPI.slice(0,-1):rawAPI;
 let token=null,account=null,profile=null;
 const $=id=>document.getElementById(id);
 async function request(path,options={}) {
