@@ -64,8 +64,8 @@ def test_unit_converter_known_length_case(page: Page, open_tool):
     page.locator("#u").select_option("m")
     page.get_by_role("button", name="Convert").click()
     result = page.locator("#r").inner_text()
-    assert re.search(r"100\\s*cm", result), result
-    assert re.search(r"3\\.2808[0-9]*\\s*ft", result), result
+    assert re.search(r"100\s*cm", result), result
+    assert re.search(r"3\.2808[0-9]*\s*ft", result), result
 
 
 def test_json_formatter_valid_and_invalid_inputs(page: Page, open_tool):
