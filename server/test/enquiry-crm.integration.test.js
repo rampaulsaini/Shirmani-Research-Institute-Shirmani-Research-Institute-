@@ -110,7 +110,7 @@ test("PostgreSQL-backed enquiry intake and owner CRM lifecycle", { skip: !databa
 
       const duplicateByPhone = await fetch(baseUrl + "/api/enquiry", {
         method: "POST", headers,
-        body: JSON.stringify({ ...payload, email: "different-address@example.invalid", phone: "9876543210" })
+        body: JSON.stringify({ ...payload, email: "different-address@example.invalid", phone: "+91-9876543210" })
       });
       assert.equal(duplicateByPhone.status, 200);
       const duplicateBody = await duplicateByPhone.json();
