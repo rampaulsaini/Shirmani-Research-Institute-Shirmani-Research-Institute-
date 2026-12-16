@@ -1,0 +1,48 @@
+name: SRI Micro Tools Browser QC
+
+on:
+  pull_request:
+    paths:
+      - "products/micro/**"
+      - "products/micro-product-manifest.json"
+      - "tests/micro_tools/**"
+      - ".github/workflows/micro-tools-browser-qc.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sri-micro-tools-qc-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  browser-qc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install test dependencies
+        run: |
+          python -m pip install --disable-pip-version-check "pytest>=8,<9" "playwright>=1.50,<2" "pytest-playwright>=0.7,<1"
+          python -m playwright install --with-deps chromium
+      - name: Start local static server
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/sri-http.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:8765/products/micro/word-counter.html >/dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/sri-http.log
+          exit 1
+      - name: Run browser acceptance tests
+        env:
+          SRI_BASE_URL: http://127.0.0.1:8765
+        run: python -m pytest -q tests/micro_tools
