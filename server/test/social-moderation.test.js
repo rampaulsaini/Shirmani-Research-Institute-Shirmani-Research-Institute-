@@ -4,6 +4,7 @@ import fs from "node:fs";
 
 const source = fs.readFileSync(new URL("../src/index.js", import.meta.url), "utf8");
 const migration = fs.readFileSync(new URL("../sql/migrations/006_social_content_moderation.sql", import.meta.url), "utf8");
+const baseSchema = fs.readFileSync(new URL("../sql/schema.sql", import.meta.url), "utf8");
 
 test("new social posts enter pending review and are not published directly", () => {
   assert.ok(source.includes("visibility_status) values($1,$2,$3,'PENDING_REVIEW')"));
@@ -42,4 +43,11 @@ test("owner middleware fails closed unless configured identity matches the authe
   assert.ok(source.includes('if (!ownerEmail)'));
   assert.ok(source.includes('"OWNER_IDENTITY_NOT_CONFIGURED"'));
   assert.ok(source.includes('"OWNER_ACCESS_REQUIRED"'));
+});
+
+test("fresh database schema includes the same moderation visibility model", () => {
+  assert.ok(baseSchema.includes("visibility_status text not null default 'PENDING_REVIEW'"));
+  assert.ok(baseSchema.includes("'PUBLIC_APPROVED'"));
+  assert.ok(baseSchema.includes("posts_public_feed_idx"));
+  assert.ok(baseSchema.includes("posts_pending_review_idx"));
 });
