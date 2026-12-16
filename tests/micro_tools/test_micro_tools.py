@@ -136,10 +136,6 @@ def test_markdown_preview_renders_basic_markup_and_escapes_raw_html(
     assert "alert(1)" in preview.inner_text()
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="Known defect: generated SEO markup does not fully escape &, < and > in attribute values.",
-)
 def test_seo_generator_escapes_html_sensitive_input(page: Page, open_tool):
     open_tool("seo-meta-generator.html")
     page.locator("#title").fill('SRI <script>alert("x")</script>')
