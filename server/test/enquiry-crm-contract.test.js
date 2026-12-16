@@ -8,6 +8,8 @@ test("legacy and current enquiry endpoints share one consent-gated intake handle
   assert.match(source, /app\.post\("\/v1\/enquiries", dbRequired, enquiryLimiter, \(req, res\) => saveClientEnquiry\(req, res\)\)/);
   assert.match(source, /app\.post\("\/api\/enquiry", dbRequired, enquiryLimiter, \(req, res\) => saveClientEnquiry\(req, res, \{ legacy: true \}\)\)/);
   assert.match(source, /async function saveClientEnquiry\(/);
+  assert.equal((source.match(/app\\.post\\("\\/api\\/enquiry"/g) || []).length, 1, "legacy endpoint must be registered exactly once");
+  assert.equal((source.match(/app\\.post\\("\\/v1\\/enquiries"/g) || []).length, 1, "current endpoint must be registered exactly once");
   assert.match(source, /if \(body\.consent !== true\)/);
   assert.match(source, /pg_advisory_xact_lock\(hashtext\(\$1\)\)/);
   assert.match(source, /created_at > now\(\) - interval '24 hours'/);
