@@ -63,14 +63,17 @@ def main() -> int:
         print(f"INCOME FUNNEL SMOKE CHECK: FAILED\n- {exc}")
         return 1
 
-    # One canonical entry page must point to the live offer, showroom and income workspace.
-    for route in (
-        "first-paid-pilot-offer.html",
-        "showroom-public-interface.html",
-        "income-action-center.html",
-    ):
-        if route not in [urlsplit(link).path for link in index.links]:
-            errors.append(f"index.html is missing canonical route: {route}")
+    # The public root index must expose customer routes only. Owner income/work
+    # dashboards remain out of public navigation; the canonical pilot and public
+    # showroom are the customer entry points.
+    public_index_paths = [urlsplit(link).path for link in index.links]
+    for route in ("first-paid-pilot-offer.html", "supreme-clean-showroom.html"):
+        if route not in public_index_paths:
+            errors.append(f"index.html is missing canonical customer route: {route}")
+    for private_route in ("income-action-center.html", "factory-dashboard.html",
+                          "global-customer-operations.html"):
+        if private_route in public_index_paths:
+            errors.append(f"index.html must not expose internal workspace route: {private_route}")
 
     offer_text = " ".join(offer.text)
     for phrase in ("₹999", "500 words", "scope", "payment terms", "not an order", "sale"):
