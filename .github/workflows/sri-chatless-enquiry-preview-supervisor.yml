@@ -1,0 +1,122 @@
+name: SHIRMANI Free-First Chatless Automission Supervisor — Repository Integrity
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+  workflow_dispatch:
+  schedule:
+    - cron: "*/15 * * * *"
+
+permissions:
+  contents: read
+  pull-requests: read
+  checks: read
+
+concurrency:
+  group: sri-free-first-chatless-supervisor
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    name: Read-only repository and enquiry-gate monitor
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      PR_NUMBER: "3951"
+    steps:
+      - name: Checkout repository for local integrity checks
+        uses: actions/checkout@v4
+
+      - name: Inspect PR checks and verify public deliverable assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "${RUNNER_TEMP}/sri-chatless-supervisor"
+          report="${RUNNER_TEMP}/sri-chatless-supervisor/report.json"
+
+          pr="$(gh api "repos/${GH_REPO}/pulls/${PR_NUMBER}")"
+          state="$(jq -r '.state' <<<"$pr")"
+          merged="$(jq -r '.merged' <<<"$pr")"
+          head_sha="$(jq -r '.head.sha' <<<"$pr")"
+          draft="$(jq -r '.draft' <<<"$pr")"
+
+          checks="$(gh api "repos/${GH_REPO}/commits/${head_sha}/check-runs?per_page=100")"
+          check_total="$(jq '.check_runs | length' <<<"$checks")"
+          check_pending="$(jq '[.check_runs[] | select(.status != "completed")] | length' <<<"$checks")"
+          check_failed="$(jq '[.check_runs[] | select(.status == "completed" and .conclusion != "success" and .conclusion != "neutral" and .conclusion != "skipped")] | length' <<<"$checks")"
+          check_success="$(jq '[.check_runs[] | select(.status == "completed" and (.conclusion == "success" or .conclusion == "neutral" or .conclusion == "skipped"))] | length' <<<"$checks")"
+
+          showroom="missing"
+          offer="missing"
+          enquiry_test="missing"
+          [[ -s supreme-clean-showroom.html ]] && showroom="present"
+          [[ -s first-paid-pilot-offer.html ]] && offer="present"
+          [[ -s server/test/income-first-sale-gate.test.js ]] && enquiry_test="present"
+
+          git diff --check
+          integrity_failures=0
+          [[ "$showroom" == "present" ]] || integrity_failures=$((integrity_failures+1))
+          [[ "$offer" == "present" ]] || integrity_failures=$((integrity_failures+1))
+          [[ "$enquiry_test" == "present" ]] || integrity_failures=$((integrity_failures+1))
+
+          jq -n \
+            --arg state "$state" \
+            --arg sha "$head_sha" \
+            --argjson draft "$draft" \
+            --argjson total "$check_total" \
+            --argjson success "$check_success" \
+            --argjson pending "$check_pending" \
+            --argjson failed "$check_failed" \
+            --arg showroom "$showroom" \
+            --arg offer "$offer" \
+            --arg enquiry_test "$enquiry_test" \
+            --argjson integrity_failures "$integrity_failures" \
+            '{
+              schema_version:"1.1",
+              mode:"read_only_free_first_repository_integrity",
+              pr_number:3951,
+              pr_state:$state,
+              draft:$draft,
+              head_sha:$sha,
+              checks:{total:$total,success:$success,pending:$pending,failed:$failed},
+              repository_assets:{public_showroom:$showroom,first_paid_pilot_offer:$offer,enquiry_gate_test:$enquiry_test},
+              integrity_failures:$integrity_failures,
+              external_data_submitted:false,
+              customer_contact_sent:false,
+              payment_created:false,
+              production_changed:false,
+              paid_services_used:false,
+              render_probes:false,
+              interpretation:"Repository-only checks. No hosted endpoint, form submission, database persistence, customer contact, payment, or production deployment is tested or claimed."
+            }' > "$report"
+
+          {
+            echo "## Free-First Chatless Automission — PR #3951"
+            echo "- PR state: $state (draft: $draft)"
+            echo "- Commit: $head_sha"
+            echo "- Checks: $check_success success / $check_pending pending / $check_failed failed (total $check_total)"
+            echo "- Public showroom asset: $showroom"
+            echo "- First paid pilot offer asset: $offer"
+            echo "- Enquiry gate test asset: $enquiry_test"
+            echo "- Integrity failures: $integrity_failures"
+            echo "- Render/paid-host probes: disabled; repository-only checks."
+            echo "- Read-only: no form submission, customer contact, payment, database write, or deployment."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          if [[ "$state" != "open" || "$merged" == "true" || "$check_total" -eq 0 || "$check_pending" -gt 0 || "$check_failed" -gt 0 || "$integrity_failures" -gt 0 ]]; then
+            echo "Automission monitor found a closed target, pending/failing checks, or missing repository assets."
+            exit 1
+          fi
+          echo "Free-first repository integrity checks passed."
+
+      - name: Preserve machine-readable monitoring evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sri-free-first-chatless-report
+          path: ${{ runner.temp }}/sri-chatless-supervisor/report.json
+          if-no-files-found: warn
+          retention-days: 14
