@@ -100,7 +100,7 @@ test("heart-view brief blocks empty topic and does not create a false research r
   const h = harness(files.heart);
   h.el.make.onclick();
   assert.match(h.el.status.textContent, /enter a topic/i);
-  assert.equal(h.el.output.textContent, "Your brief will appear here.");
+  assert.equal(h.el.output.textContent, "");
 });
 
 test("heart-view brief labels generated work as draft and states research was not completed", () => {
