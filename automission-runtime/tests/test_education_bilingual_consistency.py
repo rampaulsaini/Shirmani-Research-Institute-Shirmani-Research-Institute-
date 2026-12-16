@@ -91,7 +91,7 @@ class EducationBilingualConsistencyTests(unittest.TestCase):
         required = {
             "module_hi": ("गोपनीयता", "बाल-सुरक्षा"),
             "module_en": ("privacy", "safeguarding"),
-            "workbook_hi": ("निजी", "बाल-सुरक्षा"),
+            "workbook_hi": ("निजी", "बच्चों के साथ"),
             "workbook_en": ("private", "child-protection"),
             "guide_hi": ("गोपनीयता", "safeguarding"),
             "guide_en": ("privacy", "safeguarding"),
