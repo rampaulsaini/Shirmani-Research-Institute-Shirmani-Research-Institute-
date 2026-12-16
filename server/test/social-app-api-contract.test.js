@@ -46,5 +46,7 @@ test("owner moderation UI uses only authenticated owner endpoints and safe text 
   assert.ok(client.includes('"/v1/owner/posts/pending"'));
   assert.ok(client.includes('"/v1/owner/posts/"+encodeURIComponent(post.id)+"/review"'));
   assert.ok(client.includes("node.textContent=content"));
-  assert.ok(client.includes('$("ownerModerationPanel").hidden=!isLoggedIn'));
+  assert.ok(client.includes('$("ownerModerationPanel").hidden=true'));
+  assert.ok(client.includes('$("ownerModerationPanel").hidden=false'));
+  assert.ok(client.includes("await loadPendingPosts()"));
 });
