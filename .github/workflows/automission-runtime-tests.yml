@@ -1,0 +1,42 @@
+name: SRI Automission Runtime Tests
+
+on:
+  pull_request:
+    paths:
+      - "automission-runtime/**"
+      - ".github/workflows/automission-runtime-tests.yml"
+      - "income/**"
+      - "render.yaml"
+  push:
+    branches:
+      - main
+    paths:
+      - "automission-runtime/**"
+      - ".github/workflows/automission-runtime-tests.yml"
+      - "income/**"
+      - "render.yaml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: automission-runtime-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install runtime requirements
+        run: python -m pip install -r automission-runtime/requirements.txt
+      - name: Compile runtime modules
+        run: python -m compileall -q automission-runtime
+      - name: Run Automission runtime tests
+        run: python -m unittest discover -s automission-runtime/tests -p "test_*.py" -v
