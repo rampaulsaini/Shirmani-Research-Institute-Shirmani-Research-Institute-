@@ -13,7 +13,7 @@ from router import route_pending
 from execution import run
 from outcomes import record
 from learning import capture_cycle_features, prioritize_score
-from connectors import health_all
+from connectors import health_all, discover_all
 from master_automission import MasterAutomission
 from factory_cycle import load_requests, run_factory_cycle
 from education_factory import build_program, validate_program
@@ -165,8 +165,10 @@ def cycle():
     if recovered:
         emit("queue_recovery", {"stale_processing_requeued": recovered})
     adapter_health = health_all()
+    adapter_discovery = discover_all()
     accepted = 0
-    for raw in discover():
+    discovered_items = list(discover()) + adapter_discovery["items"]
+    for raw in discovered_items:
         item = prepare(raw)
         if item:
             store.upsert_opportunity(item)
@@ -225,6 +227,7 @@ def cycle():
                     "chatgpt_dependency":False,
                     "execution":"discover-verify-route-atomic-claim-adapter-outcome-learn",
                     "adapter_health":adapter_health,
+                    "adapter_discovery":adapter_discovery["status"],
                     "opportunities_accepted":accepted,"routed_actions":len(routed),
                     "outcomes_recorded":len(results),"approval_required":approvals,
                     "queue_depth":len(store.pending()),"learning_features":features})
