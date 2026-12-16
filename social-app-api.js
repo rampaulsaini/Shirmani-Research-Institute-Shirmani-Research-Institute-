@@ -17,7 +17,7 @@ function setAuthUI(isLoggedIn) {
  $("memberLogout").hidden=!isLoggedIn;
  $("memberAuthStatus").textContent=isLoggedIn?"Login: "+(account?.email||"सदस्य")+" · Session केवल इस tab की memory में सक्रिय है।":"अभी login नहीं है।";
  $("memberAuthBox").querySelector("h3").textContent=isLoggedIn?"सदस्य Session":"सदस्य Login / Signup";
- $("ownerModerationPanel").hidden=!isLoggedIn;
+ $("ownerModerationPanel").hidden=true;
  if(!isLoggedIn){$("pendingPostsList").replaceChildren();$("moderationStatus").textContent="Owner login के बाद ही अनुरोध किया जा सकता है।";}
 }
 $("memberAuthMode").addEventListener("change",()=>{
@@ -41,7 +41,8 @@ $("memberAuthForm").addEventListener("submit",async event=>{
   $("displayName").value=profile.display_name||"";
   $("bio").value=profile.bio||"";
   $("language").value=profile.language||"हिंदी";
-  setAuthUI(true);authStatus("सदस्य login सफल। Profile API से जुड़ी है। Public publishing अभी approval workflow बनने तक बंद है।");
+  setAuthUI(true);authStatus("सदस्य login सफल। Profile API से जुड़ी है। Owner access अलग से server द्वारा जाँचा जाएगा।");
+  await loadPendingPosts();
  } catch(error) {token=null;account=null;profile=null;authStatus("Login/Signup पूरा नहीं हुआ: "+error.message+". API, database, JWT और CORS status जाँचें।");}
  finally {$("memberAuthSubmit").disabled=false;}
 });
@@ -68,6 +69,7 @@ async function loadPendingPosts(){
  $("loadPendingPosts").disabled=true;moderationMessage("Server से Owner permission और pending posts जाँची जा रही हैं…");
  try{
   const data=await request("/v1/owner/posts/pending");
+  $("ownerModerationPanel").hidden=false;
   const items=Array.isArray(data.items)?data.items:[];
   const list=$("pendingPostsList");list.replaceChildren();
   if(!items.length){list.append(element("p","कोई Pending post नहीं है।","small"));}
@@ -95,8 +97,9 @@ async function loadPendingPosts(){
   }
   moderationMessage("Server ने Owner access स्वीकार किया। Pending posts: "+items.length+".");
  }catch(error){
+  $("ownerModerationPanel").hidden=true;
   $("pendingPostsList").replaceChildren();
-  moderationMessage("Owner Inbox उपलब्ध नहीं: "+error.message+". Server OWNER_ACCOUNT_ID / OWNER_EMAIL और API readiness जाँचें।");
+  authStatus("सदस्य login सफल है, लेकिन इस account को Owner Moderation access नहीं मिला ("+error.message+")।");
  }finally{$("loadPendingPosts").disabled=false;}
 }
 $("loadPendingPosts").addEventListener("click",loadPendingPosts);
