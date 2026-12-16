@@ -23,7 +23,7 @@ The migration checks these prerequisites and aborts if either is absent. Apply i
 
 Migration 007 is transactional. It creates:
 - `client_enquiry_events`: append-only status transition history with actor, note and timestamp;
-- `service_proposals`: versioned scope, deliverables, price, deadline, revision count, payment terms and evidence-gated status.
+- `service_proposals`: versioned scope, deliverables, price, deadline, revision count, payment terms and evidence-gated status.\n- `service_proposal_events`: immutable status-transition history for proposals.\n\nDatabase triggers reject UPDATE/DELETE operations on both audit-event tables; history is append-only at the database layer.
 
 ## Owner API
 
@@ -32,7 +32,7 @@ All routes require a valid bearer token and the configured owner identity.
 - `GET /v1/owner/enquiries/:id/events`
 - `PATCH /v1/owner/enquiries/:id` — status and optional note; invalid transitions return 409.
 - `POST /v1/owner/enquiries/:id/proposals` — creates a draft proposal. `amount_minor` is the smallest currency unit (for INR, paise); zero is permitted for explicitly free work.
-- `PATCH /v1/owner/proposals/:id` — controlled state transitions.
+- `PATCH /v1/owner/proposals/:id` — controlled state transitions.\n- `GET /v1/owner/proposals/:id/events` — proposal history.
 
 Proposal lifecycle:
 `DRAFT → READY_TO_SHARE → SHARED → ACCEPTED | DECLINED`, with `WITHDRAWN` available before a terminal decision.
