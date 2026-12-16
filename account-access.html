@@ -14,7 +14,7 @@
 <body><main class="wrap">
 <header><p>SHIRMANI RESEARCH INSTITUTE · CUSTOMER ACCOUNTS</p><h1>ग्राहक खाता</h1><p>सेवा और उत्पादों के लिए registration या login का प्रवेश-पृष्ठ।</p><a href="index.html">← मुख्य प्लेटफ़ॉर्म पर लौटें</a></header>
 <section>
-<div class="notice" id="integrationNotice" role="status">सुरक्षा स्थिति: authentication backend अभी configure नहीं है। यह पृष्ठ अकेले खाता नहीं बनाता, password सहेजता नहीं, और login का झूठा success नहीं दिखाता।</div>
+<div class="notice" id="integrationNotice" role="status">Authentication API: configured endpoint से वास्तविक registration/login का प्रयास होगा। सफल होने पर profile इसी tab की memory-only session में खुलेगी।</div>
 <div class="tabs" role="group" aria-label="Account action"><button type="button" id="signupTab" aria-pressed="true">Register / Signup</button><button type="button" id="loginTab" class="secondary" aria-pressed="false">Login</button></div>
 <form id="accountForm" novalidate>
 <div id="nameField"><label for="name">पूरा नाम</label><input id="name" name="name" autocomplete="name" maxlength="80" required></div>
@@ -23,7 +23,19 @@
 <div id="confirmField"><label for="confirmPassword">Password दोबारा लिखें</label><input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" minlength="12" maxlength="128" required></div>
 <div class="form-actions"><button type="submit" id="submitButton">Signup backend से जोड़ें</button><button type="reset" class="secondary">साफ़ करें</button></div>
 </form>
-<p id="formStatus" class="notice" role="status" aria-live="polite">स्थिति: backend integration pending — कोई account अभी create/login नहीं हुआ।</p>
+<p id="formStatus" class="notice" role="status" aria-live="polite">स्थिति: API से संपर्क के बाद ही account बनने या login होने की पुष्टि होगी।</p>
+</section>
+<section id="profilePanel" hidden>
+<h2>आपका Member Profile</h2>
+<p class="muted">यह profile authenticated API से लोड होती है। Session token केवल इस खुले tab की memory में रखा जाता है।</p>
+<form id="profileForm">
+<label for="profileName">Display name</label><input id="profileName" maxlength="80" required>
+<label for="profileBio">Bio</label><input id="profileBio" maxlength="1000">
+<label for="profileLanguage">Language</label><input id="profileLanguage" maxlength="32">
+<div class="form-actions"><button type="submit" id="saveProfile">Profile सहेजें</button><button type="button" class="secondary" id="logoutButton">इस tab से Logout</button></div>
+</form>
+<p id="profileStatus" class="notice" role="status" aria-live="polite"></p>
+<p class="muted">ध्यान दें: यह tab logout केवल इस browser tab से token हटाता है; मौजूदा API में server-side token revocation और email verification अभी उपलब्ध/प्रमाणित नहीं हैं। Tab बंद या reload होने पर token memory से हट जाता है।</p>
 </section>
 <section><h2>Production activation के लिए आवश्यक</h2><ul><li>HTTPS पर deployed authentication API और durable database</li><li>Server-side password hashing, email verification और rate limiting</li><li>Secure session/cookie, logout, account recovery और abuse controls</li><li>Privacy notice, data export/deletion और access-control tests</li><li>Successful end-to-end registration/login tests और deployment evidence</li></ul><p class="muted">API configure होने तक credentials भेजे नहीं जाते। केवल frontend बनना production authentication का प्रमाण नहीं है।</p></section>
 <footer>Evidence-first · Privacy-first · No false account or revenue claims</footer>
@@ -31,20 +43,19 @@
 <script>
 (function(){
 'use strict';
-const apiBase=(window.SHIRMANI_AUTH_API_BASE||'').trim().replace(/\/$/,'');
+const apiBase=(window.SHIRMANI_AUTH_API_BASE||'https://shirmani-social-api-node.onrender.com').trim().replace(/\/$/,'');
 const form=document.getElementById('accountForm'),signupTab=document.getElementById('signupTab'),loginTab=document.getElementById('loginTab');
 const nameField=document.getElementById('nameField'),confirmField=document.getElementById('confirmField'),password=document.getElementById('password'),confirmPassword=document.getElementById('confirmPassword'),submit=document.getElementById('submitButton'),status=document.getElementById('formStatus'),notice=document.getElementById('integrationNotice');
-let mode='signup';
-function setMode(next){mode=next;const signup=mode==='signup';signupTab.setAttribute('aria-pressed',String(signup));loginTab.setAttribute('aria-pressed',String(!signup));signupTab.classList.toggle('secondary',!signup);loginTab.classList.toggle('secondary',signup);nameField.hidden=!signup;confirmField.hidden=!signup;document.getElementById('name').required=signup;confirmPassword.required=signup;password.autocomplete=signup?'new-password':'current-password';confirmPassword.value='';submit.textContent=signup?'Signup':'Login';status.textContent=apiBase?'Backend endpoint configured; submit only when your deployment is ready.':'स्थिति: backend integration pending — कोई credentials भेजे नहीं जाएंगे।';}
+const profilePanel=document.getElementById('profilePanel'),profileForm=document.getElementById('profileForm'),profileStatus=document.getElementById('profileStatus');
+let mode='signup',sessionToken=null,account=null;
+function setMode(next){mode=next;const signup=mode==='signup';signupTab.setAttribute('aria-pressed',String(signup));loginTab.setAttribute('aria-pressed',String(!signup));signupTab.classList.toggle('secondary',!signup);loginTab.classList.toggle('secondary',signup);nameField.hidden=!signup;confirmField.hidden=!signup;document.getElementById('name').required=signup;confirmPassword.required=signup;password.autocomplete=signup?'new-password':'current-password';confirmPassword.value='';submit.textContent=signup?'Signup':'Login';status.textContent='API: '+apiBase;}
+async function api(path,options={}){const headers={'Accept':'application/json',...(options.body?{'Content-Type':'application/json'}:{}),...(sessionToken?{'Authorization':'Bearer '+sessionToken}:{})};const response=await fetch(apiBase+path,{...options,headers,credentials:'omit',cache:'no-store'});const payload=await response.json().catch(()=>({}));if(!response.ok)throw new Error(typeof payload.error==='string'?payload.error:'HTTP_'+response.status);return payload;}
+function openProfile(profile){document.getElementById('accountForm').hidden=true;document.querySelector('.tabs').hidden=true;profilePanel.hidden=false;document.getElementById('profileName').value=profile.display_name||'';document.getElementById('profileBio').value=profile.bio||'';document.getElementById('profileLanguage').value=profile.language||'हिंदी';profileStatus.textContent='Authenticated profile loaded: '+(account?.email||'account');}
 signupTab.addEventListener('click',()=>setMode('signup'));loginTab.addEventListener('click',()=>setMode('login'));
-form.addEventListener('submit',async event=>{event.preventDefault();status.classList.remove('error');if(!apiBase){status.classList.add('error');status.textContent='अभी account नहीं बनाया गया: सुरक्षित authentication backend configure नहीं है। कोई password कहीं भेजा या सहेजा नहीं गया।';return;}
-const email=document.getElementById('email').value.trim(),name=document.getElementById('name').value.trim();
-if(!form.reportValidity())return;if(mode==='signup'&&password.value!==confirmPassword.value){status.classList.add('error');status.textContent='दोनों password मेल नहीं खाते।';return;}
-submit.disabled=true;status.textContent='सुरक्षित authentication service से संपर्क हो रहा है…';
-try{const response=await fetch(apiBase+(mode==='signup'?'/v1/auth/register':'/v1/auth/login'),{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},credentials:'omit',body:JSON.stringify(mode==='signup'?{display_name:name,email,password:password.value}:{email,password:password.value})});const payload=await response.json().catch(()=>({}));if(!response.ok)throw new Error(typeof payload.error==='string'?payload.error:'SERVICE_REQUEST_REJECTED');status.textContent=mode==='signup'?'Backend ने account और profile record बनाया। इस पृष्ठ में login session सुरक्षित रूप से स्थापित/सहेजा नहीं गया है; account features अभी सक्रिय न मानें।':'Backend ने credentials स्वीकार किए। इस पृष्ठ में returned session token सहेजा नहीं गया है; account features अभी सक्रिय न मानें।';form.reset();}catch(error){status.classList.add('error');status.textContent='Authentication पूरा नहीं हुआ: '+String(error.message||'service unavailable')+' कृपया deployment/backend status जाँचें।';}finally{submit.disabled=false;}
-});
-form.addEventListener('reset',()=>{setTimeout(()=>{status.classList.remove('error');status.textContent='स्थिति: कोई account create/login नहीं हुआ।';},0);});
-if(!apiBase){notice.textContent='सुरक्षा स्थिति: backend URL configure नहीं है। अभी registration/login निष्क्रिय है; यह page credentials को कहीं भेजे बिना स्पष्ट स्थिति दिखाता है।';}
+form.addEventListener('submit',async event=>{event.preventDefault();status.classList.remove('error');if(!form.reportValidity())return;const email=document.getElementById('email').value.trim(),name=document.getElementById('name').value.trim();if(mode==='signup'&&password.value!==confirmPassword.value){status.classList.add('error');status.textContent='दोनों password मेल नहीं खाते।';return;}submit.disabled=true;status.textContent='Authentication API से संपर्क हो रहा है…';try{const payload=await api(mode==='signup'?'/v1/auth/register':'/v1/auth/login',{method:'POST',body:JSON.stringify(mode==='signup'?{display_name:name,email,password:password.value}:{email,password:password.value})});if(typeof payload.token!=='string'||!payload.account?.id)throw new Error('AUTH_RESPONSE_INCOMPLETE');sessionToken=payload.token;account=payload.account;let profile=payload.profile;if(!profile)profile=await api('/v1/profile/'+encodeURIComponent(account.id),{method:'GET'});openProfile(profile);form.reset();}catch(error){sessionToken=null;account=null;status.classList.add('error');status.textContent='Authentication पूरा नहीं हुआ: '+String(error.message||'service unavailable')+' कृपया API/database/JWT/CORS status जाँचें।';}finally{submit.disabled=false;}});
+profileForm.addEventListener('submit',async event=>{event.preventDefault();if(!sessionToken||!account?.id)return;const button=document.getElementById('saveProfile');button.disabled=true;profileStatus.textContent='Profile update हो रही है…';try{const profile=await api('/v1/profile/'+encodeURIComponent(account.id),{method:'PATCH',body:JSON.stringify({display_name:document.getElementById('profileName').value.trim(),bio:document.getElementById('profileBio').value.trim(),language:document.getElementById('profileLanguage').value.trim()})});document.getElementById('profileName').value=profile.display_name||'';profileStatus.textContent='Profile API में सफलतापूर्वक update हुई।';}catch(error){profileStatus.textContent='Profile update नहीं हुई: '+String(error.message||'service unavailable');}finally{button.disabled=false;}});
+document.getElementById('logoutButton').addEventListener('click',()=>{sessionToken=null;account=null;profilePanel.hidden=true;form.hidden=false;document.querySelector('.tabs').hidden=false;form.reset();profileForm.reset();profileStatus.textContent='';setMode('signup');status.textContent='इस tab की session memory साफ़ कर दी गई।';});
+notice.textContent='Authentication API configured: '+apiBase+'. Database/JWT/CORS अनुपलब्ध होने पर API request fail होगी; कोई झूठा success नहीं दिखाया जाएगा.';
 setMode('signup');
 })();
 </script>
