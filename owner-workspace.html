@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#07101a">
+<title>Owner Workspace · SHIRMANI Research Institute</title>
+<style>
+:root{color-scheme:dark;--bg:#07101a;--panel:#102235;--line:#304b61;--gold:#f2d17c;--mint:#8ce2ce;--text:#f4f7fb;--muted:#b9c7d5;--red:#ffaaa3}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% 0,#25435a 0,transparent 38rem),var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Noto Sans Devanagari",sans-serif}.wrap{max-width:1100px;margin:auto;padding:18px}.top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:12px 0}.brand{color:var(--gold);font-weight:900}.panel,.card{background:linear-gradient(145deg,#14283b,#0b1826);border:1px solid var(--line);border-radius:16px;padding:18px;margin:16px 0}.panel{max-width:600px;margin:40px auto}h1,h2{color:var(--gold)}label{display:block;margin:12px 0 5px;font-weight:700}input{width:100%;padding:12px;border:1px solid #486177;border-radius:9px;background:#07131f;color:var(--text);font:inherit}button{padding:11px 16px;border:0;border-radius:9px;background:var(--gold);color:#17202a;font-weight:900;cursor:pointer;margin-top:14px}button:disabled{opacity:.5;cursor:wait}.muted{color:var(--muted)}.status{min-height:1.6em;color:var(--mint)}.error{color:var(--red)}.hidden{display:none!important}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}.stat{padding:13px;border:1px solid var(--line);border-radius:12px;background:#091725}.stat b{display:block;color:var(--gold);font-size:1.4rem}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:700px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mint)}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.small{font-size:.9rem}
+</style>
+</head>
+<body><div class="wrap">
+<header class="top"><div class="brand">◈ SHIRMANI RESEARCH INSTITUTE</div><div class="muted">OWNER-ONLY WORKSPACE · निजी कार्यक्षेत्र</div></header>
+<main>
+<section id="loginPanel" class="panel">
+<div class="muted">AUTHENTICATED ACCESS ONLY</div>
+<h1>Shirmani Rampal Saini</h1>
+<p class="muted">यह निजी कार्यक्षेत्र है। Login के बाद API आपके account की owner पहचान verify करेगी। केवल सही owner account को private enquiry inbox मिलेगा।</p>
+<form id="loginForm">
+<label for="email">Owner account email</label><input id="email" type="email" autocomplete="username" required maxlength="254">
+<label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required minlength="12" maxlength="200>
+<button id="loginButton" type="submit">Secure login →</button>
+<p id="loginStatus" class="status" role="status" aria-live="polite"></p>
+</form>
+<p class="small muted">यह पेज password को store नहीं करता। Session token केवल इस browser tab session में रखा जाता है। यदि owner account या API owner identity configure नहीं है, access बंद रहेगा।</p>
+</section>
+<section id="workspace" class="hidden">
+<div class="toolbar"><div><div class="muted">PRIVATE OWNER SESSION</div><h1>Working Interface</h1><p class="muted">Customer enquiries · private review inbox</p></div><button id="logoutButton" type="button">Logout</button></div>
+<div class="grid"><div class="stat"><b id="count">—</b>Loaded enquiries</div><div class="stat"><b>OWNER ONLY</b>API access policy</div><div class="stat"><b>UNVERIFIED</b>Income status until payment evidence</div></div>
+<section class="card"><h2>Customer Enquiry Inbox</h2><p class="muted small">यह केवल enquiry review inbox है। Enquiry order, payment या income नहीं होती।</p><div class="tablewrap"><table><thead><tr><th>Received</th><th>Customer</th><th>Contact</th><th>Service / Topic</th><th>Status</th></tr></thead><tbody id="rows"><tr><td colspan="5">Loading…</td></tr></tbody></table></div><p id="workspaceStatus" class="status" role="status" aria-live="polite"></p></section>
+</section>
+</main>
+</div>
+<script>
+(()=>{
+const API="https://shirmani-social-api-node.onrender.com";
+const $=id=>document.getElementById(id);
+const escapeHtml=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let token="";
+function showLogin(message="",isError=false){$("workspace").classList.add("hidden");$("loginPanel").classList.remove("hidden");$("loginStatus").textContent=message;$("loginStatus").classList.toggle("error",isError);}
+function showWorkspace(){ $("loginPanel").classList.add("hidden");$("workspace").classList.remove("hidden");}
+async function loadInbox(){
+ const response=await fetch(API+"/v1/owner/enquiries?limit=100",{headers:{Authorization:"Bearer "+token},cache:"no-store"});
+ const data=await response.json().catch(()=>({}));
+ if(!response.ok){if(response.status===401||response.status===403){sessionStorage.removeItem("sri_owner_token");token="";showLogin("यह account owner-authorized नहीं है। निजी access अस्वीकृत।",true);return;}throw new Error(data.error||"Owner inbox unavailable ("+response.status+")");}
+ if(data.access!=="owner_only"||!Array.isArray(data.items))throw new Error("Unexpected owner inbox response");
+ $("count").textContent=String(data.count??data.items.length);
+ $("rows").innerHTML=data.items.map(item=>"<tr><td>"+escapeHtml(item.created_at?new Date(item.created_at).toLocaleString():"—")+"</td><td>"+escapeHtml(item.name)+"</td><td>"+escapeHtml([item.email,item.phone].filter(Boolean).join(" · ")||"—")+"</td><td><b>"+escapeHtml(item.service)+"</b><br>"+escapeHtml(item.topic)+"</td><td>"+escapeHtml(item.status)+"</td></tr>").join("")||'<tr><td colspan="5">अभी कोई enquiry उपलब्ध नहीं है।</td></tr>';
+ $("workspaceStatus").textContent="Owner-only API ने access की पुष्टि की। कोई order या payment इस view से स्वतः नहीं बनता।";
+ showWorkspace();
+}
+$("loginForm").addEventListener("submit",async event=>{
+ event.preventDefault();const button=$("loginButton");button.disabled=true;$("loginStatus").classList.remove("error");$("loginStatus").textContent="Account verify हो रहा है…";
+ try{const response=await fetch(API+"/v1/auth/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:$("email").value.trim(),password:$("password").value})});const data=await response.json().catch(()=>({}));if(!response.ok||!data.token)throw new Error(data.error||"Login failed");token=data.token;sessionStorage.setItem("sri_owner_token",token);$("password").value="";await loadInbox();}
+ catch(error){token="";sessionStorage.removeItem("sri_owner_token");showLogin("Login/access failed: "+error.message,true);}
+ finally{button.disabled=false;}
+});
+$("logoutButton").addEventListener("click",()=>{token="";sessionStorage.removeItem("sri_owner_token");$("rows").innerHTML="";showLogin("आप सुरक्षित रूप से logout हो गए।");});
+token=sessionStorage.getItem("sri_owner_token")||"";
+if(token){loadInbox().catch(error=>{token="";sessionStorage.removeItem("sri_owner_token");showLogin("Session verify नहीं हुई: "+error.message,true);});}
+})();
+</script>
+</body></html>
