@@ -49,7 +49,7 @@ class EducationBilingualConsistencyTests(unittest.TestCase):
             text = read_artifact(key)
             with self.subTest(artifact=key):
                 self.assertEqual(len(re.findall(heading_pattern, text, re.M)), 4)
-                session_headings = re.findall(r"^### .*", text, re.M)
+                session_headings = re.findall(heading_pattern + r".*", text, re.M)
                 self.assertEqual(len(session_headings), 4)
                 self.assertTrue(all(re.search(duration_pattern, heading) for heading in session_headings))
 
