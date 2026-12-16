@@ -49,6 +49,18 @@ class PublicPagesRouteDiagnosticsTest(unittest.TestCase):
             with self.subTest(marker=marker):
                 self.assertIn(marker, source)
 
+    def test_overlay_fingerprint_retries_for_cdn_propagation_without_weakening_gate(self):
+        source = SMOKE.read_text(encoding="utf-8")
+        for marker in (
+            "OVERLAY_FINGERPRINT_PROPAGATION_ATTEMPTS = 24",
+            "PUBLIC_OVERLAY_PROPAGATION_WAIT",
+            "PUBLIC_OVERLAY_FINGERPRINT_MATCH",
+            "if actual_overlay_sha256 != expected_overlay_sha256",
+            "deployed overlay did not reach",
+        ):
+            with self.subTest(marker=marker):
+                self.assertIn(marker, source)
+
     def test_failure_diagnostics_preserve_http_evidence(self):
         source = SMOKE.read_text(encoding="utf-8")
         for marker in ("requested_url=", "final_url=", "content_type=", "body_snippet=", "status="):
