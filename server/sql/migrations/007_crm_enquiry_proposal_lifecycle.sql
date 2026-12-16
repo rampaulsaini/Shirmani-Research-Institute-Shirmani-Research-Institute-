@@ -59,4 +59,35 @@ create index if not exists service_proposals_enquiry_idx
 create index if not exists service_proposals_status_idx
   on service_proposals(status, updated_at desc);
 
+create table if not exists service_proposal_events (
+  id uuid primary key default gen_random_uuid(),
+  proposal_id uuid not null references service_proposals(id) on delete restrict,
+  actor_id uuid references accounts(id) on delete set null,
+  from_status text,
+  to_status text not null check (to_status in ('DRAFT','READY_TO_SHARE','SHARED','ACCEPTED','DECLINED','WITHDRAWN')),
+  evidence_reference text not null default '' check (length(evidence_reference) <= 1000),
+  note text not null default '' check (length(note) <= 2000),
+  created_at timestamptz not null default now()
+);
+create index if not exists service_proposal_events_proposal_idx
+  on service_proposal_events(proposal_id, created_at desc);
+
+-- Enforce immutability of the audit trail at the database layer, not only by API convention.
+create or replace function sri_reject_crm_audit_mutation()
+returns trigger language plpgsql as $
+begin
+  raise exception 'CRM_AUDIT_EVENTS_IMMUTABLE';
+end;
+$;
+
+drop trigger if exists client_enquiry_events_immutable on client_enquiry_events;
+create trigger client_enquiry_events_immutable
+before update or delete on client_enquiry_events
+for each row execute function sri_reject_crm_audit_mutation();
+
+drop trigger if exists service_proposal_events_immutable on service_proposal_events;
+create trigger service_proposal_events_immutable
+before update or delete on service_proposal_events
+for each row execute function sri_reject_crm_audit_mutation();
+
 commit;
