@@ -10,7 +10,7 @@ on:
       - 'index.html'
       - 'public-interface-v3.html'
   schedule:
-    - cron: '*/15 * * * *'
+    - cron: '17 3 * * *'
   workflow_dispatch:
 
 permissions:

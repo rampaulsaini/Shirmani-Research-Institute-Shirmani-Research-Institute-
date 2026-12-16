@@ -3,7 +3,7 @@ name: SHIRMANI Supreme Continuous Improvement
 on:
   workflow_dispatch:
   schedule:
-    - cron: "*/5 * * * *"
+    - cron: '39 3 * * *'
   push:
     paths:
       - "agents/supreme_nlp_engine.py"

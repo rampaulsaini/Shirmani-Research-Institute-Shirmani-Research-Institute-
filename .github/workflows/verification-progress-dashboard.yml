@@ -3,7 +3,7 @@ name: SHIRMANI Verification Progress Dashboard
 on:
   workflow_dispatch:
   schedule:
-    - cron: "*/5 * * * *"
+    - cron: '59 3 * * *'
   push:
     branches: [main]
     paths:

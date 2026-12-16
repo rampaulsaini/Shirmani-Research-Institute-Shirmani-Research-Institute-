@@ -3,7 +3,7 @@ name: SHIRMANI Supreme Presence v2
 on:
   workflow_dispatch:
   schedule:
-    - cron: "*/5 * * * *"
+    - cron: '35 3 * * *'
   push:
     paths:
       - "automation/supreme_presence_v2.json"

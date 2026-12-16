@@ -2,7 +2,7 @@ name: SHIRMANI Live Presentation Readiness Audit
 
 on:
   schedule:
-    - cron: '*/5 * * * *'
+    - cron: '21 3 * * *'
   workflow_dispatch:
 
 permissions:

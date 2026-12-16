@@ -2,7 +2,7 @@ name: SHIRMANI Supreme Total AI-ML-NLP Automission
 on:
   workflow_dispatch:
   schedule:
-    - cron: "*/5 * * * *"
+    - cron: '57 3 * * *'
   push:
     branches: [main]
     paths: ["agents/**","factory/**","schemas/**","docs/**","research/**",".github/workflows/supreme-total-orchestrator.yml"]

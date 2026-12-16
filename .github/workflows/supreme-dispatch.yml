@@ -11,7 +11,7 @@ on:
       - "scripts/validate-social-publishing-manifest.js"
       - ".github/workflows/supreme-dispatch.yml"
   schedule:
-    - cron: "*/5 * * * *"
+    - cron: '41 3 * * *'
 permissions:
   contents: read
 concurrency:
