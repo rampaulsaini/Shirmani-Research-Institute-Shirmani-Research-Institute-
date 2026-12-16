@@ -34,11 +34,23 @@ Never commit real secret values.
 
 ## 3. Database
 
-Apply the baseline schema using a protected database connection:
+Use a disposable PostgreSQL 18 database first. The canonical baseline is followed by the exact migration files below; the two `004_*` files have an explicit order and must not be sorted by numeric prefix:
 
 ```bash
-psql "$DATABASE_URL" -f server/sql/schema.sql
+psql "$DATABASE_URL" --set ON_ERROR_STOP=1 --file server/sql/schema.sql
+for migration in \
+  server/sql/migrations/002_platform_hardening.sql \
+  server/sql/migrations/003_private_income_proof.sql \
+  server/sql/migrations/004_delivery_acceptance_evidence.sql \
+  server/sql/migrations/004_yatharth_genesis_account_registry.sql \
+  server/sql/migrations/005_yatharth_public_verification.sql \
+  server/sql/migrations/006_yatharth_identity_canonicalization.sql
+do
+  psql "$DATABASE_URL" --set ON_ERROR_STOP=1 --file "$migration"
+done
 ```
+
+Migration 006 preserves the former public verification table as `yatharth_accounts_legacy` and replaces `yatharth_accounts` with a read-only compatibility view over the canonical registry/event log. Deploy the matching API code only after migration 006 has succeeded. This runbook does not authorize a production migration: take and verify a restorable backup, rehearse on a disposable clone, and obtain explicit release approval first.
 
 Before a production release, test backup restoration against a disposable environment.
 

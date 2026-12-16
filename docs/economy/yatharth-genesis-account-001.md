@@ -32,3 +32,10 @@ Before operating an exchange, custody, transfer, or fiat/virtual-asset conversio
 ## Evidence distinction
 
 `ACCOUNT_RESERVED` means only that this platform identity has been recorded. It does not mean `WALLET_CREATED`, `TOKEN_ISSUED`, `FUNDS_RECEIVED`, `EXCHANGE_LIVE`, or `INCOME_EARNED`.
+
+
+## Canonical database verification
+
+The canonical identity record is stored in `yatharth_account_registry`, and lifecycle state is derived from `yatharth_account_events`. The public `yatharth_accounts` relation is a read-only compatibility view over that canonical registry. The former verification table is preserved as `yatharth_accounts_legacy` for traceability; its fixed marker is historical compatibility data only.
+
+The public lookup reports `reservation_recorded: true` only when the canonical database identity and event record exist. It deliberately returns `verified: false` because no cryptographic signature, wallet-ownership proof, independent audit, token proof, or funds verification is implemented. The historical fixed marker remains in `yatharth_accounts_legacy` only and is not exposed by the compatibility view as a proof field.
