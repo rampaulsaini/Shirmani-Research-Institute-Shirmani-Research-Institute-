@@ -49,13 +49,9 @@ class EducationBilingualConsistencyTests(unittest.TestCase):
             text = read_artifact(key)
             with self.subTest(artifact=key):
                 self.assertEqual(len(re.findall(heading_pattern, text, re.M)), 4)
-                session_headings = re.findall(
-                    r"^### .*?(?:\n)(.*?)(?=^### |^## |\Z)",
-                    text,
-                    re.M | re.S,
-                )
+                session_headings = re.findall(r"^### .*", text, re.M)
                 self.assertEqual(len(session_headings), 4)
-                self.assertTrue(all(re.search(duration_pattern, block) for block in session_headings))
+                self.assertTrue(all(re.search(duration_pattern, heading) for heading in session_headings))
 
     def test_curricula_have_five_scored_assessment_items(self):
         for key, heading in (
