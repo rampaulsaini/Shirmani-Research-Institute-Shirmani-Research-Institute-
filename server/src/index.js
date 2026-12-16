@@ -85,6 +85,15 @@ app.get("/health", async (_req, res) => {
 // Public client enquiries are leads only: they do not create orders or payment records.
 const enquiryLimiter = rateLimit({ windowMs: 15 * 60_000, limit: 8, standardHeaders: true, legacyHeaders: false });
 const enquiryStatuses = new Set(["new", "reviewing", "qualified", "quote_sent", "accepted", "declined", "closed"]);
+const enquiryStatusTransitions = {
+  new: ["reviewing", "declined", "closed"],
+  reviewing: ["qualified", "declined", "closed"],
+  qualified: ["quote_sent", "declined", "closed"],
+  quote_sent: ["accepted", "declined", "closed"],
+  accepted: ["closed"],
+  declined: ["reviewing", "closed"],
+  closed: []
+};
 
 async function saveClientEnquiry(req, res, { legacy = false } = {}) {
   const body = req.body || {};
@@ -202,6 +211,10 @@ app.patch("/v1/owner/enquiries/:id/status", dbRequired, auth, ownerOnly, async (
       return res.status(404).json({ error: "ENQUIRY_NOT_FOUND" });
     }
     const previousStatus = current.rows[0].status;
+    if (status !== previousStatus && !enquiryStatusTransitions[previousStatus]?.includes(status)) {
+      await client.query("rollback");
+      return res.status(409).json({ error: "INVALID_ENQUIRY_STATUS_TRANSITION", current_status: previousStatus, requested_status: status });
+    }
     const updated = await client.query(
       "update client_enquiries set status=$2,updated_at=now() where id=$1 returning id,status,updated_at",
       [id, status]
