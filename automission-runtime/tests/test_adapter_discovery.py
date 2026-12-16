@@ -44,6 +44,22 @@ class AdapterDiscoveryTests(unittest.TestCase):
             "status": {"freelancing": "NOT_CONFIGURED"},
         })
 
+
+    def test_configured_adapter_is_rejected_when_allowlist_is_empty(self):
+        module = types.ModuleType("adapters.unapproved")
+        module.health = lambda: True
+        module.discover = lambda: []
+        module.prepare = lambda item: item
+        module.execute = lambda item: {"status": "PLANNED"}
+        with patch.dict(os.environ, {"AUTOMISSION_FREELANCING_ADAPTER": "adapters.unapproved"}, clear=True), \
+             patch.object(connectors, "CHANNELS", ("freelancing",)), \
+             patch.object(connectors, "ALLOWED_ADAPTERS", ()), \
+             patch.dict(sys.modules, {"adapters.unapproved": module}):
+            result = connectors.discover_all()
+
+        self.assertEqual(result["items"], [])
+        self.assertIn("not explicitly allowlisted", result["status"]["freelancing"])
+
     def test_invalid_adapter_discovery_shape_fails_closed_and_is_reported(self):
         module = types.ModuleType("adapters.bad_feed")
         module.health = lambda: True
