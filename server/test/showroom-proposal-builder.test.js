@@ -7,11 +7,11 @@ import { dirname, resolve } from "node:path";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const html = readFileSync(resolve(here, "../../showroom/client-proposal-scope-builder.html"), "utf8");
-const script = html.match(/<script>([\\s\\S]*?)<\\/script>/)?.[1];
+const script = html.match(/<script>([\s\S]*?)<\/script>/)?.[1];
 assert.ok(script, "proposal builder script exists");
 
 function createHarness() {
-  const ids = [...html.matchAll(/\\bid=["']([^"']+)["']/g)].map((m) => m[1]);
+  const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map((m) => m[1]);
   const elements = Object.fromEntries([...new Set(ids)].map((id) => [id, {
     value: "", textContent: "", onclick: null, onchange: null,
   }]));
