@@ -25,7 +25,11 @@ test("canonical PostgreSQL baseline and ordered migrations execute on a fresh da
   try {
     for (const relativePath of sqlFiles) {
       const sql = fs.readFileSync(path.join(here, relativePath), "utf8");
-      await client.query(sql);
+      try {
+        await client.query(sql);
+      } catch (error) {
+        throw new Error(`Failed applying ${relativePath}: ${error.message}`, { cause: error });
+      }
     }
 
     const { rows } = await client.query(
