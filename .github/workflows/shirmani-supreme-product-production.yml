@@ -2,9 +2,6 @@ name: SHIRMANI Supreme Product Production Cycle
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "17,47 * * * *"
-
 permissions:
   contents: write
   pull-requests: write

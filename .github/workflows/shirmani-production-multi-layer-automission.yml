@@ -1,8 +1,6 @@
 name: SHIRMANI Production Multi-Layer Automission
 
 on:
-  schedule:
-    - cron: "*/5 * * * *"
   workflow_dispatch:
 
 permissions:

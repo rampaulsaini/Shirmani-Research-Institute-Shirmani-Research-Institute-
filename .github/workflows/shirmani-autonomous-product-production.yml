@@ -4,8 +4,6 @@ on:
     inputs:
       batch: {description: "Concrete products per cycle", required: false, default: "100"}
       media_batch: {description: "Product-specific demo videos per cycle", required: false, default: "25"}
-  schedule:
-    - cron: "*/15 * * * *"
 concurrency:
   group: shirmani-autonomous-product-production
   cancel-in-progress: false

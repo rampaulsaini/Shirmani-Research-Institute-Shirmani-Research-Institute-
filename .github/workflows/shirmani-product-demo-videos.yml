@@ -1,15 +1,6 @@
 name: SHIRMANI Product Demo Video Production
 on:
-  schedule:
-    - cron: "*/15 * * * *"
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - "factory/generate_product_demo_videos.py"
-      - "generated/1000-digital-products.json"
-      - "product-demo.html"
-      - ".github/workflows/shirmani-product-demo-videos.yml"
 permissions:
   contents: write
 concurrency:

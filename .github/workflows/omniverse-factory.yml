@@ -2,8 +2,6 @@ name: Omniverse Research Factory
 
 on:
   # Rebuild immediately after controlled main-branch changes, then continue on the 5-minute schedule.
-  push:
-    branches: [main]
   workflow_dispatch:
     inputs:
       review_batch_size:
@@ -16,10 +14,6 @@ on:
         required: false
         default: "0"
         type: string
-  schedule:
-    # Continuous resumable execution: every 5 minutes.
-    - cron: "*/5 * * * *"
-
 permissions:
   contents: write
   pull-requests: write

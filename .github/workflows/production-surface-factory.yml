@@ -1,8 +1,6 @@
 name: SHIRMANI Production Surface + 150K Catalogue Factory
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "0 * * * *"
 permissions:
   contents: write
   pull-requests: write
