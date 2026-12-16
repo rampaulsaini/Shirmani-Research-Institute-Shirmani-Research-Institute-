@@ -1,0 +1,87 @@
+name: Portable Compose Smoke Test
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "compose.yaml"
+      - ".env.example"
+      - "server/**"
+      - "automission-runtime/**"
+      - ".github/workflows/portable-compose-smoke.yml"
+  push:
+    branches: [portable-compose-coolify-do-20261215]
+
+permissions:
+  contents: read
+
+jobs:
+  compose-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Prepare disposable CI-only environment
+        run: |
+          cp .env.example .env
+          postgres_password="$(openssl rand -hex 24)"
+          jwt_secret="$(openssl rand -hex 32)"
+          sed -i "s/REPLACE_WITH_RANDOM_HEX_VALUE/$postgres_password/" .env
+          sed -i "s/REPLACE_WITH_RANDOM_SECRET/$jwt_secret/" .env
+          ! grep -q 'REPLACE_WITH_' .env
+
+      - name: Validate Compose configuration
+        run: docker compose -f compose.yaml config --quiet
+
+      - name: Build API and Automission images
+        run: docker compose -f compose.yaml build
+
+      # OCI Ampere A1 is ARM64. Build both application images for that
+      # architecture under QEMU so the portable package is not assumed
+      # compatible based only on an x86_64 build.
+      - name: Enable ARM64 emulation
+        uses: docker/setup-qemu-action@v3
+        with:
+          platforms: arm64
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build and inspect ARM64 API image
+        run: |
+          docker buildx build --platform linux/arm64 --load -t sri-api:arm64 ./server
+          test "$(docker image inspect sri-api:arm64 --format '{{.Architecture}}')" = "arm64"
+          docker run --rm --platform linux/arm64 --entrypoint node sri-api:arm64 --version
+
+      - name: Build and inspect ARM64 Automission image
+        run: |
+          docker buildx build --platform linux/arm64 --load -t sri-automission:arm64 -f automission-runtime/Dockerfile .
+          test "$(docker image inspect sri-automission:arm64 --format '{{.Architecture}}')" = "arm64"
+          docker run --rm --platform linux/arm64 --entrypoint python sri-automission:arm64 --version
+
+      - name: Start PostgreSQL and API
+        run: |
+          if ! docker compose -f compose.yaml up -d db api; then
+            docker compose -f compose.yaml logs --no-color db api
+            exit 1
+          fi
+
+      - name: Wait for API health
+        run: |
+          for attempt in $(seq 1 40); do
+            if curl --fail --silent http://127.0.0.1:8787/health; then
+              exit 0
+            fi
+            sleep 3
+          done
+          docker compose -f compose.yaml logs db api
+          exit 1
+
+      - name: Run one Automission cycle
+        run: docker compose -f compose.yaml run --rm -e AUTOMISSION_RUN_ONCE=true automission
+
+      - name: Tear down disposable test stack
+        if: always()
+        run: docker compose -f compose.yaml down -v
