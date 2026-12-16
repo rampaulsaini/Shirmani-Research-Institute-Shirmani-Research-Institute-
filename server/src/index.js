@@ -187,7 +187,7 @@ app.patch("/v1/owner/enquiries/:id/status", dbRequired, auth, ownerOnly, async (
   const id = typeof req.params.id === "string" ? req.params.id : "";
   const status = typeof req.body?.status === "string" ? req.body.status.trim() : "";
   const note = typeof req.body?.note === "string" ? req.body.note.trim().slice(0, 500) : "";
-  if (!/^[0-9a-f-]{36}$/i.test(id) || !enquiryStatuses.has(status) ||
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id) || !enquiryStatuses.has(status) ||
       (typeof req.body?.note !== "undefined" && typeof req.body.note !== "string")) {
     return res.status(400).json({ error: "INVALID_ENQUIRY_STATUS_UPDATE" });
   }
