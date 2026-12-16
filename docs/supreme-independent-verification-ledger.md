@@ -4,22 +4,30 @@
 
 Create an explicit boundary between automated preparation/QC and independent verification.
 
-The ledger does not manufacture verification. It counts only records that contain the required independent evidence and reviewer attestation.
+The ledger does not manufacture verification. It counts only records that contain the required evidence declarations and, for VERIFIED records, a human or external-auditor attestation reference.
 
 ## Verification rule
 
-A record may be VERIFIED only when all required fields are present:
+A record must contain:
 
-- source record identity,
-- clearly defined verification scope,
-- one or more evidence references,
-- an identified independent verifier,
-- a documented verification method,
-- review timestamp,
-- explicit VERIFIED state,
+- source record identity;
+- clearly defined claim and verification scope;
+- one or more non-empty evidence references;
+- a documented verification method;
+- a valid ISO-8601 review timestamp with timezone;
 - stated limitations.
 
-Automation health, workflow success, QC PASS, benchmark PASS, model confidence or provenance alone cannot promote a record to VERIFIED.
+A VERIFIED record additionally requires:
+
+- reviewer type HUMAN or EXTERNAL_AUDITOR;
+- reviewer attestation reference;
+- SHA-256 digest of the attestation artifact.
+
+AI-assisted review may be recorded as REVIEW, but an AI identity cannot independently attest VERIFIED.
+
+## Important limitation
+
+The ledger validates record structure, declared reviewer type, attestation reference and digest format. It does **not** authenticate the reviewer, verify the attestation signature, or independently establish that the underlying claim is true. Those require a separately trusted review process. A digest is an integrity identifier, not proof of reviewer identity.
 
 ## Fail-closed states
 
@@ -29,9 +37,9 @@ BLOCKED remains terminal until its blocking condition is resolved.
 
 If no eligible verification records exist, the ledger reports:
 
-- verified_count = 0
-- verification_completion_percent = 0
-- status = AWAITING_INDEPENDENT_EVIDENCE
+- verified_count = 0;
+- verification_completion_percent = 0;
+- status = AWAITING_INDEPENDENT_EVIDENCE.
 
 No target count is converted into a claim of completion.
 
@@ -41,4 +49,4 @@ The ledger audit scans the verification-record directory, validates every record
 
 ## Independence boundary
 
-The audit automation validates structure and evidence declarations. It does not itself become the independent verifier. Human review or another genuinely independent verification process remains responsible for the substantive verification decision.
+Automation validates structure and declared attestations. It does not itself become the independent verifier. Human review or another genuinely independent verification process remains responsible for the substantive verification decision.
