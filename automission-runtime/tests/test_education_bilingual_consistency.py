@@ -28,7 +28,7 @@ def markdown_table_rows(section):
         line for line in section.splitlines()
         if line.strip().startswith("|")
         and not re.match(r"^\|\s*:?-{3,}", line.strip())
-    [1:]
+    ][1:]
 
 
 class EducationBilingualConsistencyTests(unittest.TestCase):
