@@ -81,7 +81,7 @@ Answer: AI may help explain general information, but personal decisions should b
 
 ## 4. Assessment and record keeping
 
-- Use the workbook rubric without names unless identity is necessary and appropriate under an approved programme.
+- Use the five items and 0–2 scoring rubric in Section 5 of the module for the pre/post assessment. The workbook self-assessment is learner reflection only; it is not the scored assessment. Record responses without names wherever possible.
 - Keep only the minimum necessary information, such as total participation, sessions attended, item-level responses and missing responses.
 - Before collecting data, clarify purpose, consent, access, retention and deletion procedures.
 - Do not describe a small exercise as an impact study. Report sample size, context, method and limitations.
