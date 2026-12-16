@@ -30,6 +30,7 @@ test("owner CRM routes are authenticated, owner-only, and evidence-gated", () =>
   for (const contract of [
     'app.get("/v1/owner/enquiries/:id/events", dbRequired, auth, ownerOnly',
     'app.patch("/v1/owner/enquiries/:id", dbRequired, auth, ownerOnly',
+    'app.get("/v1/owner/enquiries/:id/proposals", dbRequired, auth, ownerOnly',
     'app.post("/v1/owner/enquiries/:id/proposals", dbRequired, auth, ownerOnly',
     'app.patch("/v1/owner/proposals/:id", dbRequired, auth, ownerOnly',
     "client_enquiry_events",
