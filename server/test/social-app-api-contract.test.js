@@ -41,7 +41,7 @@ test("social API client parses as valid JavaScript", () => {
 });
 
 test("owner moderation UI uses only authenticated owner endpoints and safe text rendering", () => {
-  assert.ok(page.includes('id="ownerModerationPanel"'));
+  assert.ok(page.includes('id="ownerModerationPanel" hidden'));
   assert.ok(page.includes('id="loadPendingPosts"'));
   assert.ok(client.includes('"/v1/owner/posts/pending"'));
   assert.ok(client.includes('"/v1/owner/posts/"+encodeURIComponent(post.id)+"/review"'));
