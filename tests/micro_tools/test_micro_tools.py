@@ -40,7 +40,7 @@ def test_each_manifest_tool_loads_without_uncaught_javascript_error(
     page: Page, open_tool, filename: str, heading: str
 ):
     errors = open_tool(filename)
-    expect(page.locator("h1")).to_contain_text(heading)
+    expect(page.locator("h1").first).to_contain_text(heading)
     assert errors == [], f"{filename} raised browser errors: {errors}"
 
 
