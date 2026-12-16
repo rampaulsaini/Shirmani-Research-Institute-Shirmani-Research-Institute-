@@ -47,7 +47,12 @@ jobs:
       - name: Install server dependencies
         working-directory: server
         run: npm install --no-package-lock --ignore-scripts --no-audit --no-fund
-      - name: Run server test suite and fresh-database migration test
+      - name: Run explicit PostgreSQL baseline and migration test
+        working-directory: server
+        env:
+          TEST_DATABASE_URL: postgres://postgres:postgres@localhost:5432/sri_test
+        run: node --test test/schema-migrations.test.js
+      - name: Run server test suite
         working-directory: server
         env:
           TEST_DATABASE_URL: postgres://postgres:postgres@localhost:5432/sri_test
