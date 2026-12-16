@@ -35,3 +35,11 @@ test("migration defaults existing and future posts to pending review and indexes
   assert.ok(migration.includes("where visibility_status='PUBLIC_APPROVED'"));
   assert.ok(migration.includes("where visibility_status='PENDING_REVIEW'"));
 });
+
+test("owner middleware fails closed unless configured identity matches the authenticated account", () => {
+  assert.ok(source.includes('const ownerAccountId = process.env.OWNER_ACCOUNT_ID'));
+  assert.ok(source.includes('if (ownerAccountId && req.user?.sub === ownerAccountId) return next()'));
+  assert.ok(source.includes('if (!ownerEmail)'));
+  assert.ok(source.includes('"OWNER_IDENTITY_NOT_CONFIGURED"'));
+  assert.ok(source.includes('"OWNER_ACCESS_REQUIRED"'));
+});
