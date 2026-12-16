@@ -17,6 +17,8 @@ function setAuthUI(isLoggedIn) {
  $("memberLogout").hidden=!isLoggedIn;
  $("memberAuthStatus").textContent=isLoggedIn?"Login: "+(account?.email||"सदस्य")+" · Session केवल इस tab की memory में सक्रिय है।":"अभी login नहीं है।";
  $("memberAuthBox").querySelector("h3").textContent=isLoggedIn?"सदस्य Session":"सदस्य Login / Signup";
+ $("ownerModerationPanel").hidden=!isLoggedIn;
+ if(!isLoggedIn){$("pendingPostsList").replaceChildren();$("moderationStatus").textContent="Owner login के बाद ही अनुरोध किया जा सकता है।";}
 }
 $("memberAuthMode").addEventListener("change",()=>{
  const signup=$("memberAuthMode").value==="signup";
@@ -54,5 +56,49 @@ $("profileForm").addEventListener("submit",async event=>{
  catch(error){status("Profile update नहीं हुई: "+error.message);}
  finally{button.disabled=false;}
 },true);
+function moderationMessage(message){$("moderationStatus").textContent=message;}
+function element(tag,content,className){
+ const node=document.createElement(tag);
+ if(typeof content==="string")node.textContent=content;
+ if(className)node.className=className;
+ return node;
+}
+async function loadPendingPosts(){
+ if(!token||!account){moderationMessage("पहले Login करें।");return;}
+ $("loadPendingPosts").disabled=true;moderationMessage("Server से Owner permission और pending posts जाँची जा रही हैं…");
+ try{
+  const data=await request("/v1/owner/posts/pending");
+  const items=Array.isArray(data.items)?data.items:[];
+  const list=$("pendingPostsList");list.replaceChildren();
+  if(!items.length){list.append(element("p","कोई Pending post नहीं है।","small"));}
+  for(const post of items){
+   const card=element("article",null,"box");
+   card.append(element("h4",post.display_name||"सदस्य"));
+   card.append(element("p",post.text||""));
+   card.append(element("p",(post.type||"विचार")+" · "+(post.created_at?new Date(post.created_at).toLocaleString():""),"small"));
+   const note=element("input");note.type="text";note.maxLength=1000;note.placeholder="वैकल्पिक Moderation note";note.setAttribute("aria-label","Moderation note");
+   card.append(note);
+   const actions=element("div",null,"row");
+   for(const [decision,label] of [["PUBLIC_APPROVED","Approve Public"],["REJECTED","Reject"],["ARCHIVED","Archive"]]){
+    const button=element("button",label);button.type="button";
+    button.addEventListener("click",async()=>{
+     button.disabled=true;
+     try{
+      const result=await request("/v1/owner/posts/"+encodeURIComponent(post.id)+"/review",{method:"PATCH",body:JSON.stringify({decision,note:note.value})});
+      card.replaceChildren(element("p",decision+" · "+(result.public?"अब Public Approved":"निर्णय दर्ज हुआ"),"small"));
+      moderationMessage("Moderation decision server पर दर्ज हुआ।");
+     }catch(error){moderationMessage("निर्णय दर्ज नहीं हुआ: "+error.message);button.disabled=false;}
+    });
+    actions.append(button);
+   }
+   card.append(actions);list.append(card);
+  }
+  moderationMessage("Server ने Owner access स्वीकार किया। Pending posts: "+items.length+".");
+ }catch(error){
+  $("pendingPostsList").replaceChildren();
+  moderationMessage("Owner Inbox उपलब्ध नहीं: "+error.message+". Server OWNER_ACCOUNT_ID / OWNER_EMAIL और API readiness जाँचें।");
+ }finally{$("loadPendingPosts").disabled=false;}
+}
+$("loadPendingPosts").addEventListener("click",loadPendingPosts);
 $("memberAuthStatus").textContent="Account API configured: "+API+". अभी Login नहीं है।";
 })();
