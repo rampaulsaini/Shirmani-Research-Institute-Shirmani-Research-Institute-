@@ -1,164 +1,164 @@
-# SRI Demonstration Module — AI & Digital Literacy for Everyday Life
+# SRI प्रदर्शन मॉड्यूल — दैनिक जीवन के लिए AI और डिजिटल साक्षरता
 
-**Artifact ID:** SRI-EDU-DEMO-001  
-**Status:** Original demonstration draft for capability review; not a commissioned curriculum, accredited course, field-tested intervention, or client deliverable.  
-**Primary language:** Hindi  
-**Audience concept:** Women and adolescent learners (suggested adaptation for ages 13+; facilitator must separate age groups and apply local safeguarding requirements).  
-**Format:** Four facilitated sessions; adaptable to low-bandwidth, shared-device and offline settings.  
-**Duration:** 4 sessions × 60 minutes (240 minutes total), plus optional practice.  
-**Prepared by:** Shirmani Research Institute — demonstration material.
+**आर्टिफैक्ट ID:** SRI-EDU-DEMO-001  
+**स्थिति:** क्षमता-समीक्षा हेतु मौलिक प्रदर्शन मसौदा; यह किसी ग्राहक के लिए तैयार पाठ्यक्रम, मान्यता-प्राप्त कोर्स, क्षेत्र-परीक्षित कार्यक्रम या ग्राहक को दिया गया deliverable नहीं है।  
+**मुख्य भाषा:** हिंदी  
+**लक्षित समूह की अवधारणा:** महिलाएँ और किशोर/किशोरियाँ (13 वर्ष और उससे अधिक आयु के लिए सुझाया गया अनुकूलन; संचालक अलग-अलग आयु समूहों के अनुसार सामग्री और सुरक्षा व्यवस्था लागू करें)।  
+**प्रारूप:** चार संचालित सत्र; कम इंटरनेट, साझा उपकरण और ऑफलाइन परिस्थितियों के अनुकूल।  
+**अवधि:** 4 सत्र × 60 मिनट (कुल 240 मिनट), साथ में वैकल्पिक अभ्यास।  
+**तैयारकर्ता:** Shirmani Research Institute — प्रदर्शन सामग्री।
 
-## 1. Purpose and design boundaries
+## 1. उद्देश्य और सीमाएँ
 
-This module introduces practical digital safety and responsible use of generative AI. It is designed to build informed judgement, not to encourage dependence on AI tools. Learners should be able to complete the activities without creating an account or disclosing personal information.
+यह मॉड्यूल व्यावहारिक डिजिटल सुरक्षा और जनरेटिव AI के जिम्मेदार उपयोग का परिचय देता है। इसका उद्देश्य समझ-बूझकर निर्णय लेने की क्षमता विकसित करना है, न कि AI उपकरणों पर निर्भरता बढ़ाना। शिक्षार्थी बिना कोई खाता बनाए या निजी जानकारी साझा किए गतिविधियाँ पूरी कर सकें।
 
-This is an original SRI demonstration draft informed by the public UNESCO AI Competency Framework for Students and UNICEF's child-centred AI guidance. It is not endorsed, approved, certified or funded by UNESCO, UNICEF, NCERT, KMIT, or any other institution.
+यह SRI का मौलिक प्रदर्शन मसौदा है, जिसकी रूपरेखा UNESCO के सार्वजनिक AI Competency Framework for Students और UNICEF के बच्चों-केंद्रित AI मार्गदर्शन से प्रेरित है। इसे UNESCO, UNICEF, NCERT, KMIT या किसी अन्य संस्था का समर्थन, अनुमोदन, प्रमाणन या वित्तपोषण प्राप्त होने का दावा नहीं किया जाता।
 
-## 2. Intended learning outcomes
+## 2. अपेक्षित सीखने के परिणाम
 
-By the end of the four sessions, learners should be able to:
+चारों सत्रों के बाद शिक्षार्थी सक्षम होंगे:
 
-1. Identify the original source, author/publisher, date and evidence behind a digital claim.
-2. Recognise common warning signs in suspicious links, messages, requests for OTPs, passwords or urgent payments.
-3. Explain why personal, financial, identity and location data should not be entered into untrusted websites or AI tools.
-4. Describe, in plain language, that generative AI can produce useful but incorrect or fabricated answers.
-5. Verify important AI-generated claims against independent, authoritative sources before acting or sharing.
-6. Use a simple, non-sensitive prompt to ask an AI tool for help with a low-risk learning task, where tool use is permitted.
-7. Identify when a human, teacher, trusted adult or relevant service must make or review a decision.
+1. किसी डिजिटल दावे के मूल स्रोत, लेखक/प्रकाशक, तारीख और प्रमाण की पहचान करना।
+2. संदिग्ध लिंक, संदेशों, OTP/पासवर्ड माँगने या तुरंत भुगतान के दबाव जैसे सामान्य खतरे पहचानना।
+3. समझाना कि निजी, वित्तीय, पहचान-संबंधी और स्थान-संबंधी जानकारी अविश्वसनीय वेबसाइटों या AI उपकरणों में क्यों नहीं डालनी चाहिए।
+4. सरल भाषा में बताना कि जनरेटिव AI उपयोगी उत्तर दे सकता है, लेकिन गलत या गढ़ी हुई जानकारी भी दे सकता है।
+5. किसी महत्त्वपूर्ण AI-निर्मित दावे पर कार्रवाई या उसे साझा करने से पहले स्वतंत्र और प्रामाणिक स्रोतों से जाँच करना।
+6. जहाँ अनुमति हो, कम जोखिम वाले सीखने के कार्य के लिए सरल और गैर-निजी prompt का उपयोग करना।
+7. पहचानना कि किन निर्णयों में किसी व्यक्ति, शिक्षक, विश्वसनीय वयस्क या संबंधित सेवा की समीक्षा आवश्यक है।
 
-## 3. Session plan
+## 3. चार सत्रों की योजना
 
-### Session 1 — Pause, check the source, then share (60 minutes)
+### सत्र 1 — साझा करने से पहले स्रोत जाँचें (60 मिनट)
 
-**Learning objective:** Distinguish a claim from evidence and practise a simple source-checking routine.
+**सीखने का उद्देश्य:** दावे और प्रमाण में अंतर समझना तथा स्रोत-जाँच की सरल प्रक्रिया अपनाना।
 
-- 0–10 min: Opening question: "What makes an online message trustworthy?"
-- 10–20 min: Facilitator explains publisher, author, publication date, original source and supporting evidence.
-- 20–35 min: Pair activity. Learners compare two fictional notices: one names an official publisher and date; the other is an unattributed forwarded message.
-- 35–50 min: Small groups complete the source-check checklist below.
-- 50–60 min: Exit ticket: name two things to check before forwarding a claim.
+- 0–10 मिनट: शुरुआती प्रश्न — “ऑनलाइन संदेश को विश्वसनीय मानने से पहले आप क्या देखेंगे?”
+- 10–20 मिनट: संचालक प्रकाशक, लेखक, प्रकाशन तारीख, मूल स्रोत और सहायक प्रमाण समझाए।
+- 20–35 मिनट: जोड़ी में गतिविधि। दो काल्पनिक सूचनाओं की तुलना करें—एक में संस्था और तारीख दी गई है, दूसरी बिना स्रोत का अग्रेषित संदेश है।
+- 35–50 मिनट: छोटे समूह स्रोत-जाँच सूची पूरी करें।
+- 50–60 मिनट: समापन प्रश्न—किसी दावे को आगे भेजने से पहले जाँचने योग्य दो बातें बताएँ।
 
-**Practice checklist:** Who published it? When? Can I find the original? What evidence is provided? Does another reliable source confirm it? Is the message pressuring me to act immediately?
+**अभ्यास सूची:** इसे किसने प्रकाशित किया? कब? क्या मूल सूचना मिल सकती है? कौन-सा प्रमाण दिया है? क्या कोई अन्य विश्वसनीय स्रोत इसकी पुष्टि करता है? क्या संदेश तुरंत कार्रवाई का दबाव बना रहा है?
 
-**Facilitator note:** Use fictional examples. Do not ask learners to reveal private messages, account details or personal experiences.
+**संचालक के लिए नोट:** केवल काल्पनिक उदाहरण लें। शिक्षार्थियों से निजी संदेश, खाते का विवरण या निजी अनुभव बताने को न कहें।
 
-### Session 2 — Account safety, scams and privacy (60 minutes)
+### सत्र 2 — खाते की सुरक्षा, धोखाधड़ी और गोपनीयता (60 मिनट)
 
-**Learning objective:** Practise safer responses to common digital risks.
+**सीखने का उद्देश्य:** सामान्य डिजिटल जोखिमों के प्रति सुरक्षित प्रतिक्रिया का अभ्यास करना।
 
-- 0–10 min: Recap and introduce "stop, inspect, verify".
-- 10–25 min: Explain unique passwords, multi-factor authentication, device locks, software updates and why OTPs must not be shared.
-- 25–40 min: Scenario cards: unexpected prize message; urgent payment demand; unknown link; request for identity documents. Learners choose a safe next step.
-- 40–50 min: Data-minimisation exercise: decide which information is necessary for a fictional form and which fields should be left blank or challenged.
-- 50–60 min: Learners state one safe action and one trusted reporting route appropriate to their setting.
+- 0–10 मिनट: पुनरावृत्ति और “रुकें, जाँचें, पुष्टि करें” का परिचय।
+- 10–25 मिनट: मजबूत और अलग-अलग पासवर्ड, बहु-कारक प्रमाणीकरण, डिवाइस लॉक, सॉफ्टवेयर अपडेट और OTP साझा न करने का कारण समझाएँ।
+- 25–40 मिनट: परिस्थिति कार्ड—अचानक इनाम का संदेश, तुरंत भुगतान की माँग, अज्ञात लिंक, पहचान-पत्र माँगना। शिक्षार्थी सुरक्षित अगला कदम चुनें।
+- 40–50 मिनट: डेटा-न्यूनतम गतिविधि—काल्पनिक फॉर्म में कौन-सी जानकारी जरूरी है और किन खानों को खाली छोड़ना या चुनौती देना चाहिए।
+- 50–60 मिनट: हर शिक्षार्थी अपने संदर्भ के अनुसार एक सुरक्षित कदम और सहायता/शिकायत का एक विश्वसनीय रास्ता बताए।
 
-**Safety rules:** Never practise with real passwords, OTPs, bank details, identity documents, live suspicious links or real account screenshots. Do not ask learners to demonstrate access to private accounts.
+**सुरक्षा नियम:** वास्तविक पासवर्ड, OTP, बैंक विवरण, पहचान-पत्र, सक्रिय संदिग्ध लिंक या वास्तविक खाते के स्क्रीनशॉट से अभ्यास न करें। किसी को निजी खाते में लॉगिन करके दिखाने के लिए न कहें।
 
-### Session 3 — Understanding and checking generative AI (60 minutes)
+### सत्र 3 — जनरेटिव AI को समझना और उसके उत्तर जाँचना (60 मिनट)
 
-**Learning objective:** Explain basic capabilities and limitations of generative AI and verify its output.
+**सीखने का उद्देश्य:** जनरेटिव AI की क्षमताएँ और सीमाएँ समझना तथा उसके उत्तर की पुष्टि करना।
 
-- 0–10 min: Ask what learners think an AI assistant can and cannot do.
-- 10–20 min: Explain that generative AI produces responses from patterns learned during training and may be incomplete, outdated, biased or confidently wrong.
-- 20–35 min: Facilitator supplies a fictional AI answer containing three planted issues: an unsupported statistic, a missing date and an invented source. Learners mark what needs checking.
-- 35–50 min: Demonstrate a low-risk prompt, such as asking for a simple explanation of a non-sensitive public concept. Compare the output with an authoritative source.
-- 50–60 min: Learners complete the "AI answer check" card.
+- 0–10 मिनट: पूछें कि AI सहायक क्या कर सकता है और क्या नहीं।
+- 10–20 मिनट: समझाएँ कि जनरेटिव AI उपयोगी उत्तर दे सकता है, पर उत्तर अधूरा, पुराना, पक्षपाती या आत्मविश्वास के साथ गलत भी हो सकता है।
+- 20–35 मिनट: संचालक ऐसा काल्पनिक AI उत्तर दे जिसमें तीन जानबूझकर रखी गई समस्याएँ हों—बिना प्रमाण का आँकड़ा, गायब तारीख और गढ़ा हुआ स्रोत। शिक्षार्थी जाँच योग्य बातें चिन्हित करें।
+- 35–50 मिनट: किसी सामान्य, गैर-निजी विषय पर कम जोखिम वाला prompt दिखाएँ। उत्तर की तुलना किसी प्रामाणिक स्रोत से करें।
+- 50–60 मिनट: शिक्षार्थी “AI उत्तर जाँच” कार्ड पूरा करें।
 
-**AI answer check:** What exact claim is being made? Is a source named? Does the source really support the claim? Is the information current? Could the answer unfairly stereotype someone? What happens if the answer is wrong?
+**AI उत्तर जाँच:** सटीक दावा क्या है? क्या स्रोत दिया गया है? क्या स्रोत वास्तव में उस दावे का समर्थन करता है? जानकारी वर्तमान है? क्या उत्तर किसी समूह के बारे में अनुचित धारणा बना रहा है? उत्तर गलत हुआ तो क्या नुकसान हो सकता है?
 
-**Privacy rule:** Never enter a learner's name, phone number, address, school, precise location, health information, family details, passwords, financial data, photographs or other identifying/sensitive information into a public AI tool.
+**गोपनीयता नियम:** किसी सार्वजनिक AI उपकरण में शिक्षार्थी का नाम, फोन, पता, स्कूल, सटीक स्थान, स्वास्थ्य या परिवार की जानकारी, पासवर्ड, वित्तीय विवरण, तस्वीर या अन्य पहचान योग्य/संवेदनशील जानकारी कभी न डालें।
 
-### Session 4 — Human judgement, fairness and a practical mini-project (60 minutes)
+### सत्र 4 — मानवीय विवेक, निष्पक्षता और छोटा व्यावहारिक कार्य (60 मिनट)
 
-**Learning objective:** Apply human-centred judgement to a small, low-risk task.
+**सीखने का उद्देश्य:** छोटे और कम जोखिम वाले कार्य में मानव-केंद्रित विवेक का उपयोग करना।
 
-- 0–10 min: Discuss when a person should not delegate a decision to AI.
-- 10–20 min: Discuss fairness, accessibility, language differences, disability inclusion and the right to question an automated recommendation.
-- 20–40 min: Small groups create a one-page "Safe Digital Habits" poster using fictional examples and plain language. AI assistance is optional and must be checked.
-- 40–50 min: Peer review using the quality checklist.
-- 50–60 min: Post-assessment and personal action plan.
+- 0–10 मिनट: चर्चा करें कि किन निर्णयों को AI के भरोसे अकेले नहीं छोड़ना चाहिए।
+- 10–20 मिनट: निष्पक्षता, पहुँच-सुगमता, भाषा के अंतर, दिव्यांगता समावेशन और स्वचालित सुझाव पर सवाल उठाने के अधिकार पर चर्चा करें।
+- 20–40 मिनट: छोटे समूह काल्पनिक उदाहरणों और सरल भाषा से “सुरक्षित डिजिटल आदतें” विषय पर एक पृष्ठ का पोस्टर बनाएँ। AI का उपयोग वैकल्पिक है और उसके परिणाम की जाँच आवश्यक है।
+- 40–50 मिनट: गुणवत्ता सूची से एक-दूसरे के पोस्टर की समीक्षा करें।
+- 50–60 मिनट: अंतिम मूल्यांकन और व्यक्तिगत अगला-कदम योजना।
 
-**Quality checklist:** Accurate? Understandable? No private data? No unsupported claims? Accessible language? Clear human review? Sources identified where factual claims are used?
+**गुणवत्ता सूची:** क्या सामग्री सही और समझने योग्य है? क्या निजी जानकारी हटाई गई है? क्या दावे प्रमाणित हैं? क्या भाषा सुलभ है? क्या मानवीय समीक्षा स्पष्ट है? तथ्यात्मक दावों के स्रोत दिए गए हैं?
 
-## 4. Learner handouts
+## 4. शिक्षार्थियों के लिए सामग्री
 
-### A. STOP–CHECK–DECIDE
+### A. रुकें–जाँचें–निर्णय लें
 
-1. **STOP:** Do not act because a message creates fear, urgency or excitement.
-2. **CHECK:** Find the original source and verify through a separate trusted channel.
-3. **DECIDE:** Share, act, ask for help or report only after checking.
+1. **रुकें:** डर, जल्दबाजी या लालच पैदा करने वाले संदेश पर तुरंत कार्रवाई न करें।
+2. **जाँचें:** मूल स्रोत खोजें और अलग विश्वसनीय माध्यम से पुष्टि करें।
+3. **निर्णय लें:** जाँच के बाद ही साझा करें, कार्रवाई करें, सहायता माँगें या शिकायत करें।
 
-### B. My AI use rules
+### B. AI उपयोग के मेरे नियम
 
-- I will not treat an AI answer as proof.
-- I will check important claims against reliable sources.
-- I will not enter private or sensitive information.
-- I will not use AI to impersonate, bully, threaten or mislead anyone.
-- I will ask a trusted person when a decision affects safety, money, health, rights or education.
-- I can stop using a tool if it makes me uncomfortable or asks for unnecessary data.
+- मैं AI के उत्तर को अपने-आप प्रमाण नहीं मानूँगा/मानूँगी।
+- महत्त्वपूर्ण दावों को विश्वसनीय स्रोतों से जाँचूँगा/जाँचूँगी।
+- निजी या संवेदनशील जानकारी साझा नहीं करूँगा/करूँगी।
+- AI का उपयोग किसी की नकल, उत्पीड़न, धमकी या धोखा देने के लिए नहीं करूँगा/करूँगी।
+- सुरक्षा, धन, स्वास्थ्य, अधिकार या शिक्षा से जुड़े निर्णय में विश्वसनीय व्यक्ति की सहायता लूँगा/लूँगी।
+- कोई उपकरण असहज करे या अनावश्यक जानकारी माँगे तो उसका उपयोग रोक सकता/सकती हूँ।
 
-### C. Short reflection
+### C. छोटा आत्म-चिंतन
 
-- One new thing I learned:
-- One risk I can now recognise:
-- One source or person I can ask for help:
-- One question I still have:
+- आज मैंने एक नई बात सीखी:
+- अब मैं जिस एक जोखिम को पहचान सकता/सकती हूँ:
+- सहायता के लिए जिस स्रोत या व्यक्ति से संपर्क कर सकता/सकती हूँ:
+- मेरा एक अनुत्तरित प्रश्न:
 
-## 5. Assessment plan
+## 5. मूल्यांकन योजना
 
-Use the same short, non-identifying assessment before and after the module. Do not collect names unless a separately approved programme requires them.
+मॉड्यूल से पहले और बाद में वही छोटा, गैर-पहचानकारी मूल्यांकन लें। जब तक किसी अलग से स्वीकृत कार्यक्रम में आवश्यक न हो, नाम एकत्र न करें।
 
-| Item | Skill assessed | Scoring |
+| प्रश्न/कार्य | जाँचा जाने वाला कौशल | अंक |
 |---|---|---|
-| Identify original publisher and date | Source evaluation | 0 = not identified; 1 = partly; 2 = both |
-| Choose a safe response to an OTP request | Account safety | 0 = unsafe; 1 = uncertain; 2 = safe |
-| Identify sensitive data in a mock form | Privacy | 0 = misses most; 1 = partly; 2 = identifies key fields |
-| Explain why an AI answer needs checking | AI literacy | 0 = cannot explain; 1 = partial; 2 = clear explanation |
-| Identify when human review is needed | Human agency | 0 = delegates; 1 = uncertain; 2 = identifies review need |
+| मूल प्रकाशक और तारीख पहचानना | स्रोत-मूल्यांकन | 0 = पहचान नहीं; 1 = आंशिक; 2 = दोनों |
+| OTP माँगे जाने पर सुरक्षित प्रतिक्रिया चुनना | खाता सुरक्षा | 0 = असुरक्षित; 1 = अनिश्चित; 2 = सुरक्षित |
+| काल्पनिक फॉर्म में संवेदनशील जानकारी पहचानना | गोपनीयता | 0 = अधिकांश छूटी; 1 = आंशिक; 2 = मुख्य जानकारी पहचानी |
+| बताना कि AI उत्तर की जाँच क्यों जरूरी है | AI साक्षरता | 0 = नहीं बता सके; 1 = आंशिक; 2 = स्पष्ट |
+| मानवीय समीक्षा की जरूरत पहचानना | मानवीय निर्णय क्षमता | 0 = निर्णय AI पर छोड़ता है; 1 = अनिश्चित; 2 = समीक्षा की जरूरत पहचानता है |
 
-**Interpretation:** Report the number of learners who completed each item, score distributions and missing responses. Do not claim impact or effectiveness from a small demonstration or without a suitable evaluation design. Any pilot results must state sample, context, method, limitations and consent process.
+**परिणामों की व्याख्या:** हर प्रश्न पूरा करने वाले शिक्षार्थियों की संख्या, अंकों का वितरण और छूटे हुए उत्तर दर्ज करें। छोटे प्रदर्शन-अभ्यास या उपयुक्त मूल्यांकन पद्धति के बिना प्रभावशीलता का दावा न करें। किसी पायलट के परिणाम में प्रतिभागियों की संख्या, संदर्भ, पद्धति, सीमाएँ और सहमति प्रक्रिया बताना आवश्यक है।
 
-## 6. Inclusion, safeguarding and delivery adaptations
+## 6. समावेशन, बाल-सुरक्षा और वितरण में अनुकूलन
 
-- Offer oral explanation, large-print handouts, plain language and additional practice time.
-- Use local examples only after checking that they are accurate, safe and culturally appropriate.
-- Provide offline paper alternatives; internet or personal devices must not be mandatory.
-- Do not photograph or record learners by default.
-- For minors, obtain required institutional/guardian permissions, follow child-protection procedures, maintain appropriate adult supervision and provide a safe way to opt out.
-- Do not collect sensitive personal data for attendance or assessment unless strictly necessary, approved and protected.
-- Provide a clear referral route for learners who disclose online abuse, exploitation, fraud or immediate safety concerns; facilitators should follow local law and organisational safeguarding policy rather than investigate disclosures themselves.
+- मौखिक व्याख्या, बड़े अक्षरों वाली सामग्री, सरल भाषा और अतिरिक्त अभ्यास समय दें।
+- स्थानीय उदाहरण तभी लें जब उनकी सटीकता, सुरक्षा और सांस्कृतिक उपयुक्तता जाँची गई हो।
+- कागज़ पर ऑफलाइन विकल्प दें; इंटरनेट या निजी उपकरण अनिवार्य न हों।
+- सामान्यतः शिक्षार्थियों की तस्वीर या रिकॉर्डिंग न करें।
+- नाबालिगों के लिए आवश्यक संस्था/अभिभावक अनुमति लें, बाल-सुरक्षा प्रक्रिया अपनाएँ, उपयुक्त वयस्क पर्यवेक्षण रखें और गतिविधि छोड़ने का सुरक्षित विकल्प दें।
+- उपस्थिति या मूल्यांकन के लिए संवेदनशील निजी डेटा तभी लें जब अत्यंत आवश्यक, स्वीकृत और सुरक्षित हो।
+- ऑनलाइन दुर्व्यवहार, शोषण, धोखाधड़ी या तत्काल खतरे की जानकारी देने वाले शिक्षार्थियों के लिए स्पष्ट सहायता/रेफरल व्यवस्था रखें। संचालक स्वयं जाँच-पड़ताल करने के बजाय स्थानीय कानून और संस्था की बाल-सुरक्षा नीति का पालन करें।
 
-## 7. Materials and facilitator preparation
+## 7. सामग्री और संचालक की तैयारी
 
-**Materials:** printed fictional scenario cards, blank paper, pens, large-print checklist, projector only if available, and optional internet-connected demonstration device controlled by the facilitator.
+**सामग्री:** काल्पनिक परिस्थिति कार्ड, खाली कागज़, पेन, बड़े अक्षरों वाली जाँच सूची, उपलब्ध होने पर प्रोजेक्टर और वैकल्पिक इंटरनेट-सक्षम उपकरण जिसे केवल संचालक नियंत्रित करे।
 
-**Before delivery:** verify all examples and links; review age suitability and local language; confirm safeguarding and referral contacts; check accessibility; ensure no personal data is used; test offline alternatives; brief facilitators on how to respond to disclosures.
+**सत्र से पहले:** सभी उदाहरण और लिंक जाँचें; आयु-उपयुक्तता और स्थानीय भाषा की समीक्षा करें; सुरक्षा और सहायता संपर्कों की पुष्टि करें; पहुँच-सुगमता जाँचें; निजी डेटा का उपयोग न हो यह सुनिश्चित करें; ऑफलाइन विकल्प आजमाएँ; किसी संवेदनशील जानकारी के खुलासे पर प्रतिक्रिया देने के लिए संचालकों को तैयार करें।
 
-## 8. Quality assurance and release gates
+## 8. गुणवत्ता आश्वासन और जारी करने की शर्तें
 
-This draft is not ready for public delivery or sale until all applicable gates are completed:
+यह मसौदा सार्वजनिक प्रशिक्षण या बिक्री के लिए तब तक तैयार नहीं है जब तक लागू सभी शर्तें पूरी न हों:
 
-- [ ] Subject-matter review by a qualified digital-safety/AI-literacy educator.
-- [ ] Hindi language and readability review by a competent Hindi editor.
-- [ ] Age-specific safeguarding review and local adaptation.
-- [ ] Source and link verification on the date of publication.
-- [ ] Accessibility review, including low-literacy and disability access.
-- [ ] Pilot with consenting participants under an approved safeguarding/data process.
-- [ ] Record feedback and revise; do not claim effectiveness before suitable evaluation.
-- [ ] Obtain client approval of scope, licence, deliverables, schedule and fee before commissioned work begins.
+- [ ] योग्य डिजिटल-सुरक्षा/AI-साक्षरता शिक्षाविद् द्वारा विषय-वस्तु समीक्षा।
+- [ ] सक्षम हिंदी संपादक द्वारा भाषा और पठनीयता समीक्षा।
+- [ ] आयु-विशिष्ट बाल-सुरक्षा समीक्षा और स्थानीय अनुकूलन।
+- [ ] प्रकाशन की तारीख पर स्रोत और लिंक की पुष्टि।
+- [ ] कम साक्षरता और दिव्यांगता-सुलभता सहित पहुँच-सुगमता समीक्षा।
+- [ ] स्वीकृत सुरक्षा/डेटा प्रक्रिया के तहत सहमति प्राप्त प्रतिभागियों के साथ पायलट।
+- [ ] प्रतिक्रिया दर्ज करके संशोधन; उचित मूल्यांकन से पहले प्रभावशीलता का दावा नहीं।
+- [ ] ग्राहक-कार्य शुरू होने से पहले दायरा, लाइसेंस, deliverables, समय और शुल्क की लिखित स्वीकृति।
 
-## 9. Evidence base and references
+## 9. संदर्भ और प्रमाण का आधार
 
-1. UNESCO, *AI competency framework for students* (2024; UNESCO page last updated 16 January 2026). The framework describes four dimensions—human-centred mindset, ethics of AI, AI techniques and applications, and AI system design—with progression through understand, apply and create.  
+1. UNESCO, *AI competency framework for students* (2024; UNESCO पृष्ठ 16 जनवरी 2026 को अद्यतन)। यह ढाँचा मानव-केंद्रित सोच, AI नैतिकता, AI तकनीक एवं अनुप्रयोग, और AI प्रणाली डिज़ाइन के चार आयाम बताता है; सीखने की प्रगति समझना, उपयोग करना और निर्माण करना है।  
    https://www.unesco.org/en/articles/ai-competency-framework-students
 
-2. UNICEF Office of Strategy and Evidence – Innocenti, *Guidance on AI and children*, Version 3.0. Guidance addresses child safety, privacy, fairness, transparency, accountability, inclusion and children's best interests.  
+2. UNICEF Office of Strategy and Evidence – Innocenti, *Guidance on AI and children*, Version 3.0. यह मार्गदर्शन बाल-सुरक्षा, गोपनीयता, निष्पक्षता, पारदर्शिता, जवाबदेही, समावेशन और बच्चों के सर्वोत्तम हितों पर केंद्रित है।  
    https://www.unicef.org/innocenti/reports/policy-guidance-ai-children
 
-**Evidence boundary:** These references inform the design principles; they do not validate this module, prove learning outcomes, replace local legal/safeguarding review, or establish institutional endorsement.
+**प्रमाण की सीमा:** ये संदर्भ डिज़ाइन सिद्धांतों को दिशा देते हैं; वे इस मॉड्यूल को प्रमाणित नहीं करते, सीखने के परिणाम सिद्ध नहीं करते, स्थानीय कानून/सुरक्षा समीक्षा का स्थान नहीं लेते और किसी संस्था का समर्थन स्थापित नहीं करते।
 
-## 10. Commercial and authorship disclosure
+## 10. व्यावसायिक और लेखकीय खुलासा
 
-This is an original SRI demonstration draft prepared to show a possible structure for Hindi AI/digital-literacy learning content. It is not client work, a certified curriculum, a tested intervention, a completed research study, a government-approved resource, or evidence of prior paid assignments. No learner pilot, field data collection, independent evaluation, Bengali/Odia translation, trainer qualification or institutional partnership is claimed.
+यह SRI का मौलिक प्रदर्शन मसौदा है, जो हिंदी AI/डिजिटल-साक्षरता शिक्षण सामग्री की संभावित संरचना दिखाने के लिए तैयार किया गया है। यह ग्राहक का काम, प्रमाणित पाठ्यक्रम, परीक्षण किया गया कार्यक्रम, पूर्ण शोध-अध्ययन, सरकारी स्वीकृत सामग्री या पूर्व भुगतान वाले कार्य का प्रमाण नहीं है। किसी शिक्षार्थी पायलट, क्षेत्रीय डेटा-संग्रह, स्वतंत्र मूल्यांकन, बंगाली/ओड़िया अनुवाद, प्रशिक्षक योग्यता या संस्थागत साझेदारी का दावा नहीं किया जाता।
 
-A commissioned version would require a written brief, target age group, languages, delivery setting, accessibility needs, source requirements, expert review, safeguarding requirements, pilot scope, timeline, licence and agreed fee. Work starts only after both parties approve written terms.
+ग्राहक के लिए संस्करण बनाने हेतु लिखित brief, लक्षित आयु समूह, भाषाएँ, प्रशिक्षण परिवेश, पहुँच-सुगमता की जरूरतें, स्रोत अपेक्षाएँ, विशेषज्ञ समीक्षा, सुरक्षा शर्तें, पायलट का दायरा, समयसीमा, लाइसेंस और सहमत शुल्क आवश्यक होंगे। दोनों पक्षों की लिखित स्वीकृति के बाद ही काम शुरू होगा।
