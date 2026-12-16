@@ -15,9 +15,9 @@ def load(channel):
     name = module_for(channel)
     if not name:
         return None
-    if ALLOWED_ADAPTERS and name not in ALLOWED_ADAPTERS:
-        raise RuntimeError("adapter is not allowlisted: " + name)
-    if not (name.startswith("adapters.") or (ALLOWED_ADAPTERS and name in ALLOWED_ADAPTERS)):
+    if name not in ALLOWED_ADAPTERS:
+        raise RuntimeError("adapter is not explicitly allowlisted: " + name)
+    if not name.startswith("adapters."):
         raise RuntimeError("adapter must use the adapters namespace")
     module = importlib.import_module(name)
     for fn in ("health","discover","prepare","execute"):
