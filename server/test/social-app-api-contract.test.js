@@ -13,13 +13,14 @@ test("social member UI loads the API integration and provides member authenticat
   assert.ok(page.includes('<script src="social-app-api.js"></script>'));
 });
 
-test("social client uses the deployed API for public feed and authenticated member posts", () => {
-  assert.ok(client.includes('"/v1/feed"'));
-  assert.ok(client.includes('"/v1/posts"'));
+test("social client connects account authentication and profile without bypassing publication approval", () => {
   assert.ok(client.includes('"/v1/auth/register"'));
   assert.ok(client.includes('"/v1/auth/login"'));
   assert.ok(client.includes('"/v1/profile/"+encodeURIComponent(account.id)'));
   assert.ok(client.includes('"Authorization":"Bearer "+token'));
+  assert.doesNotMatch(client, /\\/v1\\/(feed|posts)/);
+  assert.ok(page.includes("Public publishing approval workflow तैयार और सत्यापित होने तक बंद है।"));
+  assert.ok(page.includes("स्थानीय Draft सहेजें"));
 });
 
 test("social session token remains in tab memory and requests do not send browser credentials", () => {
