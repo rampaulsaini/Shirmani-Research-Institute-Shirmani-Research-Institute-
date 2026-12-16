@@ -240,11 +240,41 @@ overlay = read_json("generated/public-production-asset-overlay.json")
 manifest = read_json("generated/pages-artifact-manifest.json")
 expected_overlay_sha256 = os.environ.get("EXPECTED_OVERLAY_SHA256", "").strip()
 actual_overlay_sha256 = hashlib.sha256(responses["generated/public-production-asset-overlay.json"]).hexdigest()
+
+# GitHub Pages may serve the new live-state JSON before the larger overlay reaches
+# every CDN edge. Retry only this exact-byte check; never accept a stale overlay.
+OVERLAY_FINGERPRINT_PROPAGATION_ATTEMPTS = 24
 if expected_overlay_sha256 and actual_overlay_sha256 != expected_overlay_sha256:
-    raise SystemExit(
-        "PAGES_RUNTIME_SMOKE_FAIL: deployed overlay does not match the pre-upload workspace fingerprint "
-        f"(expected={expected_overlay_sha256}, actual={actual_overlay_sha256})"
-    )
+    for attempt in range(1, OVERLAY_FINGERPRINT_PROPAGATION_ATTEMPTS + 1):
+        print(
+            "PUBLIC_OVERLAY_PROPAGATION_WAIT "
+            f"attempt={attempt}/{OVERLAY_FINGERPRINT_PROPAGATION_ATTEMPTS} "
+            f"expected_sha256={expected_overlay_sha256} actual_sha256={actual_overlay_sha256}"
+        )
+        if attempt == OVERLAY_FINGERPRINT_PROPAGATION_ATTEMPTS:
+            break
+        time.sleep(FINGERPRINT_PROPAGATION_INTERVAL_SECONDS)
+        refreshed_body, _ = fetch("generated/public-production-asset-overlay.json")
+        refreshed_sha256 = hashlib.sha256(refreshed_body).hexdigest()
+        if refreshed_sha256 == expected_overlay_sha256:
+            responses["generated/public-production-asset-overlay.json"] = refreshed_body
+            overlay = read_json("generated/public-production-asset-overlay.json")
+            actual_overlay_sha256 = refreshed_sha256
+            print(
+                "PUBLIC_OVERLAY_FINGERPRINT_MATCH "
+                f"attempt={attempt + 1}/{OVERLAY_FINGERPRINT_PROPAGATION_ATTEMPTS} "
+                f"sha256={actual_overlay_sha256}"
+            )
+            break
+        actual_overlay_sha256 = refreshed_sha256
+    if actual_overlay_sha256 != expected_overlay_sha256:
+        raise SystemExit(
+            "PAGES_RUNTIME_SMOKE_FAIL: deployed overlay did not reach "
+            "the pre-upload workspace fingerprint within "
+            f"{OVERLAY_FINGERPRINT_PROPAGATION_ATTEMPTS * FINGERPRINT_PROPAGATION_INTERVAL_SECONDS} seconds "
+            "(deployment ordering/artifact contents may be inconsistent; "
+            f"expected={expected_overlay_sha256}, actual={actual_overlay_sha256})"
+        )
 manifest_files = manifest.get("required_files")
 if not isinstance(manifest_files, list):
     raise SystemExit("PAGES_RUNTIME_SMOKE_FAIL: Pages artifact manifest required_files must be a list")
