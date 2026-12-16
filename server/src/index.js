@@ -210,6 +210,19 @@ app.patch("/v1/owner/enquiries/:id", dbRequired, auth, ownerOnly, async (req, re
   }
 });
 
+app.get("/v1/owner/enquiries/:id/proposals", dbRequired, auth, ownerOnly, async (req, res) => {
+  try {
+    const { rows } = await pool.query(
+      "select id,enquiry_id,version,status,currency,amount_minor,scope,deliverables,deadline,revision_count,payment_terms,rights_terms,ready_to_share_at,shared_at,accepted_at,shared_evidence_reference,acceptance_evidence_reference,customer_response_note,created_at,updated_at from service_proposals where enquiry_id=$1 order by version desc limit 50",
+      [req.params.id]
+    );
+    res.json({ items: rows, access: "owner_only" });
+  } catch (error) {
+    if (error?.code === "42P01") return res.status(503).json({ error: "CRM_MIGRATION_007_REQUIRED" });
+    return res.status(500).json({ error: "PROPOSAL_LIST_READ_FAILED" });
+  }
+});
+
 app.post("/v1/owner/enquiries/:id/proposals", dbRequired, auth, ownerOnly, async (req, res) => {
   const body = req.body || {};
   const { amount_minor, currency = "INR", scope, deliverables, deadline = "", revision_count = 1, payment_terms, rights_terms = "" } = body;
