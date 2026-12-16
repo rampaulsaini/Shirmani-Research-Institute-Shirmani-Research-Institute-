@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "status": "WORKING_ASSET",
   "created": "2026-10-05",
   "products": [
@@ -7,50 +7,174 @@
       "id": "M001",
       "name": "Word & Character Counter",
       "path": "products/micro/word-counter.html",
-      "type": "browser-tool"
+      "type": "browser-tool",
+      "readiness": "SOURCE_UPGRADED_AWAITING_CI_AND_BROWSER_QA",
+      "capabilities": "Unicode-aware words and grapheme counts",
+      "outputs": "No-space characters, sentences, paragraphs, reading estimate, copy and TXT export",
+      "known_limitations": "Sentence counts are heuristic; reading speed is a default estimate.",
+      "processing": "browser_local_no_upload"
     },
     {
       "id": "M002",
       "name": "Percentage Calculator",
       "path": "products/micro/percentage-calculator.html",
-      "type": "browser-tool"
+      "type": "browser-tool",
+      "readiness": "SOURCE_UPGRADED_AWAITING_CI_AND_BROWSER_QA",
+      "capabilities": "Five percentage modes",
+      "outputs": "Finite-input validation, zero-denominator guards, formatted output",
+      "known_limitations": "Not a tax, accounting or financial advice system; no saved calculation history.",
+      "processing": "browser_local_no_upload"
     },
     {
       "id": "M003",
       "name": "Length Unit Converter",
       "path": "products/micro/unit-converter.html",
-      "type": "browser-tool"
+      "type": "browser-tool",
+      "readiness": "SOURCE_UPGRADED_AWAITING_CI_AND_BROWSER_QA",
+      "capabilities": "11 metric, imperial and nautical length units",
+      "outputs": "Live equivalent values, swap, finite-input validation",
+      "known_limitations": "Length only; no mass, area, volume or temperature conversion.",
+      "processing": "browser_local_no_upload"
     },
     {
       "id": "M004",
       "name": "JSON Formatter & Validator",
       "path": "products/micro/json-formatter.html",
-      "type": "browser-tool"
+      "type": "browser-tool",
+      "readiness": "SOURCE_UPGRADED_AWAITING_CI_AND_BROWSER_QA",
+      "capabilities": "JSON parse validation, pretty/minify, copy and download",
+      "outputs": "2 MB input limit and configurable indentation",
+      "known_limitations": "No JSON Schema, JSONPath, duplicate-key detection or large-file streaming.",
+      "processing": "browser_local_no_upload"
     },
     {
       "id": "M005",
       "name": "Color Palette Generator",
       "path": "products/micro/color-palette-generator.html",
-      "type": "browser-tool"
+      "type": "browser-tool",
+      "readiness": "SOURCE_UPGRADED_AWAITING_CI_AND_BROWSER_QA",
+      "capabilities": "Complementary, analogous, triadic and random palettes",
+      "outputs": "Base color, WCAG contrast ratio calculation, copy hex and CSS export",
+      "known_limitations": "Contrast ratios are advisory; no full accessibility or color-vision simulation.",
+      "processing": "browser_local_no_upload"
     },
     {
       "id": "M006",
       "name": "Simple Digital Drawing Board",
       "path": "products/micro/drawing-board.html",
-      "type": "browser-tool"
+      "type": "browser-tool",
+      "readiness": "SOURCE_UPGRADED_AWAITING_CI_AND_BROWSER_QA",
+      "capabilities": "Touch/pointer drawing, brush color/size, eraser and undo",
+      "outputs": "PNG download",
+      "known_limitations": "No layers, project format, collaboration or server storage.",
+      "processing": "browser_local_no_upload"
     },
     {
       "id": "M007",
       "name": "Markdown Preview",
       "path": "products/micro/markdown-preview.html",
-      "type": "browser-tool"
+      "type": "browser-tool",
+      "readiness": "SOURCE_UPGRADED_AWAITING_CI_AND_BROWSER_QA",
+      "capabilities": "Live Markdown preview, headings, lists, quotes, emphasis and code",
+      "outputs": "Raw HTML escaped; HTTP(S)-only links; copy and Markdown download",
+      "known_limitations": "Lightweight subset, not full CommonMark/GFM; no table parser or syntax highlighting.",
+      "processing": "browser_local_no_upload"
     },
     {
       "id": "M008",
       "name": "SEO Meta Draft Generator",
       "path": "products/micro/seo-meta-generator.html",
-      "type": "browser-tool"
+      "type": "browser-tool",
+      "readiness": "SOURCE_UPGRADED_AWAITING_CI_AND_BROWSER_QA",
+      "capabilities": "Title/description counters, canonical URL, robots, Open Graph and Twitter tags",
+      "outputs": "URL validation, copy and HTML download",
+      "known_limitations": "No live search-engine preview, schema/sitemap audit or ranking guarantee.",
+      "processing": "browser_local_no_upload"
     }
   ],
-  "integrity": "These are runnable repository assets. This manifest does not claim sales, revenue, external customer use, scientific verification, or completion of the 1000+ product target."
+  "integrity": "Eight public micro-tools are runnable repository assets. Source upgrades are not deployed until CI, browser QA, merge and Pages publication complete. Ten additional internal assets are inventoried separately and are not counted as verified public products. This manifest does not claim sales, revenue, external customer use, scientific verification, independent security certification, or completion of the 1000+ product target.",
+  "updated": "2026-11-29",
+  "qa_status": "SOURCE_UPGRADED_AWAITING_CI_AND_BROWSER_QA",
+  "unregistered_assets": [
+    {
+      "name": "Invoice Calculator",
+      "path": "products/micro/invoice-calculator.html",
+      "status": "INTERNAL_ASSET_UNVERIFIED",
+      "public_catalogue": false,
+      "sale_ready": false,
+      "promotion_gate": "source review + functional tests + accessibility + privacy/security review + product passport"
+    },
+    {
+      "name": "JSON Schema / Shape Checker",
+      "path": "products/micro/json-schema-checker.html",
+      "status": "INTERNAL_ASSET_UNVERIFIED",
+      "public_catalogue": false,
+      "sale_ready": false,
+      "promotion_gate": "source review + functional tests + accessibility + privacy/security review + product passport"
+    },
+    {
+      "name": "Reading Time Calculator",
+      "path": "products/micro/reading-time-calculator.html",
+      "status": "INTERNAL_ASSET_UNVERIFIED",
+      "public_catalogue": false,
+      "sale_ready": false,
+      "promotion_gate": "source review + functional tests + accessibility + privacy/security review + product passport"
+    },
+    {
+      "name": "Regex Tester",
+      "path": "products/micro/regex-tester.html",
+      "status": "INTERNAL_ASSET_UNVERIFIED",
+      "public_catalogue": false,
+      "sale_ready": false,
+      "promotion_gate": "source review + functional tests + accessibility + privacy/security review + product passport"
+    },
+    {
+      "name": "Text Diff Studio",
+      "path": "products/micro/text-diff.html",
+      "status": "INTERNAL_ASSET_UNVERIFIED",
+      "public_catalogue": false,
+      "sale_ready": false,
+      "promotion_gate": "source review + functional tests + accessibility + privacy/security review + product passport"
+    },
+    {
+      "name": "UTM Builder",
+      "path": "products/micro/utm-builder.html",
+      "status": "INTERNAL_ASSET_UNVERIFIED",
+      "public_catalogue": false,
+      "sale_ready": false,
+      "promotion_gate": "source review + functional tests + accessibility + privacy/security review + product passport"
+    },
+    {
+      "name": "Nishpaksh Understanding Brief Studio",
+      "path": "products/micro/nishpaksh-understanding-brief-studio.html",
+      "status": "INTERNAL_ASSET_UNVERIFIED",
+      "public_catalogue": false,
+      "sale_ready": false,
+      "promotion_gate": "source review + functional tests + accessibility + privacy/security review + product passport"
+    },
+    {
+      "name": "Yatharth Clarity & Evidence Mapper",
+      "path": "products/micro/yatharth-clarity-evidence-mapper.html",
+      "status": "INTERNAL_ASSET_UNVERIFIED",
+      "public_catalogue": false,
+      "sale_ready": false,
+      "promotion_gate": "source review + functional tests + accessibility + privacy/security review + product passport"
+    },
+    {
+      "name": "Yatharth Listing & Offer Studio",
+      "path": "products/micro/yatharth-listing-offer-studio.html",
+      "status": "INTERNAL_ASSET_UNVERIFIED",
+      "public_catalogue": false,
+      "sale_ready": false,
+      "promotion_gate": "source review + functional tests + accessibility + privacy/security review + product passport"
+    },
+    {
+      "name": "Yatharth Product Passport Studio",
+      "path": "products/micro/yatharth-product-passport-studio.html",
+      "status": "INTERNAL_ASSET_UNVERIFIED",
+      "public_catalogue": false,
+      "sale_ready": false,
+      "promotion_gate": "source review + functional tests + accessibility + privacy/security review + product passport"
+    }
+  ]
 }
