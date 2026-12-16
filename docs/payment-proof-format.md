@@ -4,7 +4,7 @@ This document is an internal review checklist. A screenshot or customer message 
 
 ## 1. Payment reference
 
-- Service: `SRI-SVC-001 — Hindi/English Writing & Research`
+- Service: `SRI-SVC-001 — Hindi/English Writing & Editing`
 - Agreed amount: INR ______
 - Currency: INR
 - Customer / enquiry reference: ______
