@@ -223,6 +223,19 @@ app.get("/v1/owner/enquiries/:id/proposals", dbRequired, auth, ownerOnly, async 
   }
 });
 
+app.get("/v1/owner/proposals/:id/events", dbRequired, auth, ownerOnly, async (req, res) => {
+  try {
+    const { rows } = await pool.query(
+      "select id,proposal_id,actor_id,from_status,to_status,evidence_reference,note,created_at from service_proposal_events where proposal_id=$1 order by created_at desc limit 200",
+      [req.params.id]
+    );
+    res.json({ items: rows, access: "owner_only" });
+  } catch (error) {
+    if (error?.code === "42P01") return res.status(503).json({ error: "CRM_MIGRATION_007_REQUIRED" });
+    return res.status(500).json({ error: "PROPOSAL_HISTORY_READ_FAILED" });
+  }
+});
+
 app.post("/v1/owner/enquiries/:id/proposals", dbRequired, auth, ownerOnly, async (req, res) => {
   const body = req.body || {};
   const { amount_minor, currency = "INR", scope, deliverables, deadline = "", revision_count = 1, payment_terms, rights_terms = "" } = body;
@@ -302,6 +315,15 @@ app.patch("/v1/owner/proposals/:id", dbRequired, auth, ownerOnly, async (req, re
     const updated = await client.query(
       "update service_proposals set status=$1,ready_to_share_at=case when $1='READY_TO_SHARE' then now() else ready_to_share_at end,shared_at=case when $1='SHARED' then now() else shared_at end,shared_evidence_reference=case when $2<>'' then $2 else shared_evidence_reference end,accepted_at=case when $1='ACCEPTED' then now() else accepted_at end,acceptance_evidence_reference=case when $3<>'' then $3 else acceptance_evidence_reference end,customer_response_note=case when $4<>'' then $4 else customer_response_note end,updated_at=now() where id=$5 returning id,enquiry_id,version,status,currency,amount_minor,ready_to_share_at,shared_at,accepted_at,acceptance_evidence_reference,shared_evidence_reference,customer_response_note,updated_at",
       [status, shared_evidence_reference.trim(), acceptance_evidence_reference.trim(), customer_response_note.trim(), req.params.id]
+    );
+    const evidenceReference = status === "SHARED" ? shared_evidence_reference.trim()
+      : status === "ACCEPTED" ? acceptance_evidence_reference.trim()
+      : status === "DECLINED" ? shared_evidence_reference.trim() : "";
+    const eventNote = status === "READY_TO_SHARE" ? "Proposal prepared for sharing; not sent."
+      : status === "DECLINED" ? customer_response_note.trim() : "";
+    await client.query(
+      "insert into service_proposal_events(proposal_id,actor_id,from_status,to_status,evidence_reference,note) values($1,$2,$3,$4,$5,$6)",
+      [req.params.id, req.user.sub, proposal.status, status, evidenceReference, eventNote]
     );
     if (status === "SHARED" || status === "ACCEPTED" || status === "DECLINED") {
       const targetStatus = status === "SHARED" ? "quote_sent" : status === "ACCEPTED" ? "accepted" : "declined";
