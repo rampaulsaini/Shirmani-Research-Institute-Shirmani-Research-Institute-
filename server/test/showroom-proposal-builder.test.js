@@ -7,7 +7,7 @@ import { dirname, resolve } from "node:path";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const html = readFileSync(resolve(here, "../../showroom/client-proposal-scope-builder.html"), "utf8");
-const script = html.match(/<script>([\s\S]*?)<\/script>/)?.[1];
+const script = html.match(/<script\b[^>]*>([\s\S]*?)<\/script\s*>/i)?.[1];
 assert.ok(script, "proposal builder script exists");
 
 function createHarness() {
