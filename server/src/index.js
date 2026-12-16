@@ -84,49 +84,139 @@ app.get("/health", async (_req, res) => {
 
 // Public client enquiries are leads only: they do not create orders or payment records.
 const enquiryLimiter = rateLimit({ windowMs: 15 * 60_000, limit: 8, standardHeaders: true, legacyHeaders: false });
-app.post("/v1/enquiries", dbRequired, enquiryLimiter, async (req, res) => {
+const enquiryStatuses = new Set(["new", "reviewing", "qualified", "quote_sent", "accepted", "declined", "closed"]);
+
+async function saveClientEnquiry(req, res, { legacy = false } = {}) {
   const body = req.body || {};
   const clean = (value, max) => typeof value === "string" ? value.trim().slice(0, max) : "";
   const name = clean(body.name, 120);
   const email = clean(body.email, 254).toLowerCase();
-  const phone = clean(body.phone, 32);
+  const phone = clean(body.phone || body.mobile, 32);
   const service = clean(body.service, 80);
-  const language = clean(body.language, 32);
-  const topic = clean(body.topic, 180);
+  const language = clean(body.language || "To be agreed", 32);
+  const topic = clean(body.topic || service, 180);
   const goal = clean(body.goal, 500);
   const wordCount = clean(body.word_count, 40);
   const deadline = clean(body.deadline, 100);
-  const budget = clean(body.budget, 80);
+  const budget = clean(body.budget || (legacy ? "₹999 pilot enquiry — final quote after written scope" : ""), 80);
   const sources = clean(body.sources, 1500);
   const notes = clean(body.notes, 1500);
   const honeypot = clean(body.website, 200);
 
   if (honeypot) return res.status(400).json({ error: "INVALID_ENQUIRY" });
-  if (!service || !topic || !["Hindi", "English", "Hindi + English", "To be agreed"].includes(language)) {
+  if ((legacy && !name) || !service || !topic ||
+      !["Hindi", "English", "Hindi + English", "To be agreed"].includes(language)) {
     return res.status(400).json({ error: "INVALID_ENQUIRY" });
   }
   if (body.consent !== true) return res.status(400).json({ error: "CONSENT_REQUIRED" });
-  if ((!email && !phone) || (email && !/^\S+@\S+\.\S+$/.test(email)) ||
+  if ((!email && !phone) || (email && !isValidContactEmail(email)) ||
       (phone && !/^[+0-9() .-]{7,32}$/.test(phone))) {
     return res.status(400).json({ error: "VALID_CONTACT_REQUIRED" });
   }
-  if (typeof body.name !== "undefined" && typeof body.name !== "string" ||
+  if ((typeof body.name !== "undefined" && typeof body.name !== "string") ||
       typeof body.service !== "string" || body.service.length > 80 ||
-      typeof body.topic !== "string" || body.topic.length > 180 ||
-      typeof body.goal !== "undefined" && typeof body.goal !== "string" ||
-      typeof body.sources !== "undefined" && typeof body.sources !== "string" ||
-      typeof body.notes !== "undefined" && typeof body.notes !== "string") {
+      (typeof body.topic !== "undefined" && typeof body.topic !== "string") ||
+      (typeof body.goal !== "undefined" && typeof body.goal !== "string") ||
+      (typeof body.sources !== "undefined" && typeof body.sources !== "string") ||
+      (typeof body.notes !== "undefined" && typeof body.notes !== "string")) {
     return res.status(400).json({ error: "INVALID_ENQUIRY" });
   }
 
+  let client;
   try {
-    const { rows } = await pool.query(
+    client = await pool.connect();
+    await client.query("begin");
+    // Lock both supplied contact identifiers in a stable order so concurrent
+    // submissions cannot bypass duplicate suppression by supplying email + phone.
+    const duplicateKeys = [
+      email ? "email:" + email : null,
+      phone ? "phone:" + phone.replace(/\D/g, "") : null
+    ].filter(Boolean).sort();
+    for (const key of duplicateKeys) await client.query("select pg_advisory_xact_lock(hashtext($1))", [key]);
+
+    const duplicate = await client.query(
+      "select id,status,created_at from client_enquiries where created_at > now() - interval '24 hours' and lower(service)=lower($3) and lower(topic)=lower($4) and (($1::text is not null and lower(email)=lower($1)) or ($2::text is not null and regexp_replace(coalesce(phone,''),'[^0-9]','','g')=regexp_replace($2,'[^0-9]','','g'))) order by created_at desc limit 1",
+      [email || null, phone || null, service, topic]
+    );
+    if (duplicate.rows[0]) {
+      await client.query("commit");
+      return res.status(200).json({
+        success: true,
+        duplicate: true,
+        id: duplicate.rows[0].id,
+        status: duplicate.rows[0].status,
+        message: "यह enquiry पिछले 24 घंटे में पहले से दर्ज है; नया duplicate record नहीं बनाया गया।"
+      });
+    }
+
+    const { rows } = await client.query(
       "insert into client_enquiries(name,email,phone,service,language,topic,goal,word_count,deadline,budget,sources,notes,consent_at) values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,now()) returning id,status,created_at",
       [name, email || null, phone || null, service, language, topic, goal, wordCount, deadline, budget, sources, notes]
     );
-    res.status(201).json({ ...rows[0], message: "Enquiry received for human review. No order or payment has been created." });
+    await client.query(
+      "insert into audit_events(actor_id,event_type,target_type,target_id,metadata) values(null,'public_enquiry_received','client_enquiry',$1,$2::jsonb)",
+      [rows[0].id, JSON.stringify({ service, language, consent_recorded: true, contact_data_excluded: true })]
+    );
+    await client.query("commit");
+    console.info("PUBLIC_ENQUIRY_RECEIVED", JSON.stringify({ id: rows[0].id, notification: "OWNER_INBOX_ONLY_EMAIL_DELIVERY_NOT_CONFIGURED" }));
+
+    if (legacy) {
+      return res.status(201).json({
+        success: true, id: rows[0].id, status: rows[0].status,
+        owner_notification: "NOT_CONFIGURED", payment: "PENDING", income: "₹0",
+        message: "Enquiry saved for owner review. No order or payment was created."
+      });
+    }
+    return res.status(201).json({
+      ...rows[0],
+      message: "Enquiry received for human review. No order or payment has been created."
+    });
   } catch {
-    res.status(500).json({ error: "ENQUIRY_SAVE_FAILED" });
+    if (client) { try { await client.query("rollback"); } catch {} }
+    return res.status(500).json({ error: "ENQUIRY_SAVE_FAILED" });
+  } finally {
+    client?.release();
+  }
+}
+
+app.post("/v1/enquiries", dbRequired, enquiryLimiter, (req, res) => saveClientEnquiry(req, res));
+app.post("/api/enquiry", dbRequired, enquiryLimiter, (req, res) => saveClientEnquiry(req, res, { legacy: true }));
+
+// Owner-only CRM status changes. Every change is committed with an audit event.
+app.patch("/v1/owner/enquiries/:id/status", dbRequired, auth, ownerOnly, async (req, res) => {
+  const id = typeof req.params.id === "string" ? req.params.id : "";
+  const status = typeof req.body?.status === "string" ? req.body.status.trim() : "";
+  const note = typeof req.body?.note === "string" ? req.body.note.trim().slice(0, 500) : "";
+  if (!/^[0-9a-f-]{36}$/i.test(id) || !enquiryStatuses.has(status) ||
+      (typeof req.body?.note !== "undefined" && typeof req.body.note !== "string")) {
+    return res.status(400).json({ error: "INVALID_ENQUIRY_STATUS_UPDATE" });
+  }
+
+  let client;
+  try {
+    client = await pool.connect();
+    await client.query("begin");
+    const current = await client.query("select status from client_enquiries where id=$1 for update", [id]);
+    if (!current.rows[0]) {
+      await client.query("rollback");
+      return res.status(404).json({ error: "ENQUIRY_NOT_FOUND" });
+    }
+    const previousStatus = current.rows[0].status;
+    const updated = await client.query(
+      "update client_enquiries set status=$2,updated_at=now() where id=$1 returning id,status,updated_at",
+      [id, status]
+    );
+    await client.query(
+      "insert into audit_events(actor_id,event_type,target_type,target_id,metadata) values($1,'owner_enquiry_status_changed','client_enquiry',$2,$3::jsonb)",
+      [req.user.sub, id, JSON.stringify({ previous_status: previousStatus, new_status: status, note })]
+    );
+    await client.query("commit");
+    return res.json({ ...updated.rows[0], access: "owner_only", audit_recorded: true });
+  } catch {
+    if (client) { try { await client.query("rollback"); } catch {} }
+    return res.status(500).json({ error: "ENQUIRY_STATUS_UPDATE_FAILED" });
+  } finally {
+    client?.release();
   }
 });
 
