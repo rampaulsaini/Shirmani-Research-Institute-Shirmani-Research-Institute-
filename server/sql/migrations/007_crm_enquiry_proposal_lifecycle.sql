@@ -30,7 +30,7 @@ create table if not exists service_proposals (
   enquiry_id uuid not null references client_enquiries(id) on delete restrict,
   version integer not null check (version > 0),
   status text not null default 'DRAFT'
-    check (status in ('DRAFT','READY_TO_SHARE','ACCEPTED','DECLINED','WITHDRAWN')),
+    check (status in ('DRAFT','READY_TO_SHARE','SHARED','ACCEPTED','DECLINED','WITHDRAWN')),
   currency char(3) not null default 'INR',
   amount_minor bigint not null check (amount_minor >= 0),
   scope text not null check (length(trim(scope)) between 1 and 10000),
@@ -41,6 +41,8 @@ create table if not exists service_proposals (
   rights_terms text not null default '' check (length(rights_terms) <= 2000),
   created_by uuid references accounts(id) on delete set null,
   ready_to_share_at timestamptz,
+  shared_at timestamptz,
+  shared_evidence_reference text not null default '' check (length(shared_evidence_reference) <= 1000),
   accepted_at timestamptz,
   acceptance_evidence_reference text not null default ''
     check (length(acceptance_evidence_reference) <= 1000),
@@ -49,6 +51,7 @@ create table if not exists service_proposals (
   updated_at timestamptz not null default now(),
   unique(enquiry_id, version),
   check ((status <> 'READY_TO_SHARE') or ready_to_share_at is not null),
+  check ((status <> 'SHARED') or (shared_at is not null and length(trim(shared_evidence_reference)) > 0)),
   check ((status <> 'ACCEPTED') or (accepted_at is not null and length(trim(acceptance_evidence_reference)) > 0))
 );
 create index if not exists service_proposals_enquiry_idx
