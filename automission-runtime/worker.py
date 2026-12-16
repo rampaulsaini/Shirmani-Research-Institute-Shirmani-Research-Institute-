@@ -3,6 +3,7 @@ import os
 import signal
 import sqlite3
 import time
+import threading
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -33,7 +34,7 @@ PRODUCT_REQUEST_FILE = os.getenv("AUTOMISSION_PRODUCT_REQUEST_FILE", "")
 EDUCATION_REQUEST_FILE = os.getenv("AUTOMISSION_EDUCATION_REQUEST_FILE", "")
 JUSTICE_REQUEST_FILE = os.getenv("AUTOMISSION_JUSTICE_REQUEST_FILE", "")
 RUN_ONCE = os.getenv("AUTOMISSION_RUN_ONCE", "false").lower() == "true"
-stop = False
+stop_event = threading.Event()
 
 def utc_now():
     return datetime.now(timezone.utc).isoformat()
@@ -231,8 +232,7 @@ def cycle():
     heartbeat()
 
 def shutdown(signum, frame):
-    global stop
-    stop = True
+    stop_event.set()
     emit("shutdown", {"signal":signum})
 
 if __name__ == "__main__":
@@ -240,7 +240,7 @@ if __name__ == "__main__":
     signal.signal(signal.SIGINT, shutdown)
     init_db()
     consecutive_failures = 0
-    while not stop:
+    while not stop_event.is_set():
         try:
             cycle()
             consecutive_failures = 0
@@ -252,4 +252,5 @@ if __name__ == "__main__":
                 raise SystemExit(2)
         if RUN_ONCE:
             break
-        time.sleep(INTERVAL)
+        # Event.wait is interruptible: SIGTERM/SIGINT can stop the worker promptly.
+        stop_event.wait(INTERVAL)
