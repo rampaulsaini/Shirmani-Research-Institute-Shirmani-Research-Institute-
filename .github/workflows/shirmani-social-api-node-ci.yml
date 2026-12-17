@@ -49,10 +49,7 @@ jobs:
       - name: Install server dependencies
         working-directory: server
         run: npm install --no-package-lock --ignore-scripts --no-audit --no-fund
-      - name: Run PostgreSQL-backed CRM integration test
-        working-directory: server
-        run: node --test test/enquiry-crm.integration.test.js
-      - name: Run server test suite
+      - name: Run server test suite (includes PostgreSQL-backed CRM integration)
         working-directory: server
         run: npm test
       - name: Check server entrypoint syntax
