@@ -33,6 +33,7 @@ ROUTES = (
     "outreach-income-workbench.html",
     "showroom/first-client-deliverable-studio.html",
     "generated/live-production-state.json",
+    "generated/pages-artifact-manifest.json",
     "generated/public-production-asset-overlay.json",
     "generated/public-production-index.html",
     "generated/public-production-catalog.json",
@@ -236,6 +237,39 @@ if expected_live_sha256 and actual_live_sha256 != expected_live_sha256:
             f"expected_sha256={expected_live_sha256}, actual_sha256={actual_live_sha256})"
         )
 overlay = read_json("generated/public-production-asset-overlay.json")
+manifest = read_json("generated/pages-artifact-manifest.json")
+expected_overlay_sha256 = os.environ.get("EXPECTED_OVERLAY_SHA256", "").strip()
+actual_overlay_sha256 = hashlib.sha256(responses["generated/public-production-asset-overlay.json"]).hexdigest()
+if expected_overlay_sha256 and actual_overlay_sha256 != expected_overlay_sha256:
+    raise SystemExit(
+        "PAGES_RUNTIME_SMOKE_FAIL: deployed overlay does not match the pre-upload workspace fingerprint "
+        f"(expected={expected_overlay_sha256}, actual={actual_overlay_sha256})"
+    )
+manifest_files = manifest.get("required_files")
+if not isinstance(manifest_files, list):
+    raise SystemExit("PAGES_RUNTIME_SMOKE_FAIL: Pages artifact manifest required_files must be a list")
+for item in manifest_files:
+    if not isinstance(item, dict) or not isinstance(item.get("path"), str):
+        raise SystemExit("PAGES_RUNTIME_SMOKE_FAIL: malformed Pages artifact manifest entry")
+    route = item["path"]
+    if route not in responses:
+        raise SystemExit(f"PAGES_RUNTIME_SMOKE_FAIL: manifest route was not fetched: {route}")
+    body = responses[route]
+    actual = hashlib.sha256(body).hexdigest()
+    if len(body) != item.get("bytes") or actual != item.get("sha256"):
+        raise SystemExit(
+            f"PAGES_RUNTIME_SMOKE_FAIL: deployed artifact mismatch for {route}; "
+            f"expected_bytes={item.get('bytes')} actual_bytes={len(body)} "
+            f"expected_sha256={item.get('sha256')} actual_sha256={actual}"
+        )
+print(json.dumps({
+    "gate": "PAGES_ARTIFACT_DEPLOYED_FINGERPRINT",
+    "result": "PASS",
+    "manifest_run_id": manifest.get("run_id"),
+    "verified_files": len(manifest_files),
+    "overlay_sha256": actual_overlay_sha256,
+    "truth_boundary": "Public deployed bytes are compared with the pre-upload workspace manifest; the Actions ZIP is not directly inspected."
+}, ensure_ascii=False))
 catalog = read_json("generated/public-production-catalog.json")
 modules = read_json("generated/public-production-module-index.json")
 

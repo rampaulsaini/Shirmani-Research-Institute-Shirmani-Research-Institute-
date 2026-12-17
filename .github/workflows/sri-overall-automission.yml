@@ -111,6 +111,13 @@ jobs:
           print("Production readiness contract: PASS")
           PY
 
+      - name: Audit persistent worker deployment configuration (read-only)
+        run: |
+          mkdir -p "${RUNNER_TEMP}/sri-automission-audit"
+          PYTHONPATH=automission-runtime python automission-runtime/deployment_readiness.py \
+            --output "${RUNNER_TEMP}/sri-automission-audit/deployment-readiness.json"
+          PYTHONPATH=automission-runtime python -m pytest -q automission-runtime/tests/test_deployment_readiness.py
+
       - name: Execute isolated one-cycle runtime smoke test
         run: |
           python automission-runtime/worker.py
