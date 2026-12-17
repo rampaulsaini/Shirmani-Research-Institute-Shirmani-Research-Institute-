@@ -1,5 +1,8 @@
 {
-  "generated_at": "2026-12-17T16:07:03.038748+00:00",
+  "generated_at": "2026-12-17T16:13:40.334877+00:00",
+  "source_produced_at": "2026-12-17T16:13:39.605570+00:00",
+  "source_latest_produced_at": "2026-12-17T16:13:39.972137+00:00",
+  "source_cycle": 3549,
   "shard_strategy": "one JSONL file per production cycle",
   "cycle_shards": 2562,
   "files": [
@@ -2564,12 +2567,17 @@
     "production-cycle-003546.jsonl",
     "production-cycle-003547.jsonl",
     "production-cycle-003548.jsonl",
+    "production-cycle-003549.jsonl"
+  ],
+  "ignored_malformed_archive_files": [
     "production-cycle-5970968.jsonl"
   ],
-  "latest_cycle": 3548,
+  "latest_cycle": 3549,
   "latest_cycle_records": 500,
   "integrity": {
     "records_are_produced_artifacts": true,
+    "queue_to_lane_records_one_to_one": true,
+    "archive_index_excludes_malformed_shard_names": true,
     "independent_verification_claim": false
   }
 }
