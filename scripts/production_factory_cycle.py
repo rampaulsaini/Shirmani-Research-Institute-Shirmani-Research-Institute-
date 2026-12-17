@@ -15,12 +15,28 @@ def main():
     visual_manifest_path=Path("products/visuals/manifest.json")
     overlay=load(overlay_path,{"schema_version":1,"architecture":["INSTITUTE","FACTORY","QC","SHOWROOM_SALE"],"products":[],"product_count":5000})
     products=overlay.setdefault("products",[])
-    nums=[int(m.group(1)) for p in products if (m:=re.fullmatch(r"SP-(\d+)",str(p.get("id",""))))]
-    n=max(nums or [0])+1
-    if n>5000:
-        print("5000 concrete product target reached; no duplicate generated.")
+    catalog=load("generated/1000-digital-products.json",{"products":[]}).get("products",[])
+    if not isinstance(catalog,list) or not catalog:
+        raise SystemExit("No product catalogue available; refusing to infer the next product ID.")
+    # An ID in the overlay is not proof that its concrete artifact exists.
+    # Select the first catalog identity whose expected concrete HTML is absent
+    # or empty, rather than stopping at max(ID), which can hide production gaps.
+    pending=[]
+    for product in catalog:
+        if not isinstance(product,dict):
+            continue
+        candidate=str(product.get("id",""))
+        if not re.fullmatch(r"SP-\d{4}",candidate):
+            continue
+        artifact_path=Path("products/concrete")/(candidate+".html")
+        if not artifact_path.is_file() or artifact_path.stat().st_size < 100:
+            pending.append((candidate,product))
+    if not pending:
+        print(f"{len(catalog)} catalog identities have concrete artifacts; no new product generated.")
         return
-    pid=f"SP-{n:04d}"
+    pid, catalog_product=pending[0]
+    n=int(pid.split("-")[-1])
+    prior_by_id={str(p.get("id")):p for p in products if isinstance(p,dict)}
     families=[
       ("Yatharth Product Passport Builder","Product Operations","passport-builder","Build a structured digital product passport with description, pricing, guarantee, and production-state fields; export JSON."),
       ("Heart-View Review Insight Board","Customer Experience","review-insight","Capture customer feedback, summarize ratings, and turn comments into actionable quality-improvement notes."),
@@ -28,7 +44,10 @@ def main():
       ("Yatharth Usage Guide Composer","Documentation","usage-guide","Create a practical usage guide with intended use, steps, limitations, and support notes.")
     ]
     title,family,engine,desc=families[(n-1)%len(families)]
-    name=f"SHIRMANI {title} {n:04d}"
+    name=str(catalog_product.get("name") or catalog_product.get("title") or f"SHIRMANI {title} {n:04d}")
+    family=str(catalog_product.get("family") or catalog_product.get("category") or family)
+    engine=str(catalog_product.get("engine") or engine)
+    desc=str(catalog_product.get("description") or catalog_product.get("short_description") or desc)
     now=datetime.now(timezone.utc).isoformat()
     artifact=f"products/concrete/{pid}.html"
     passport={"id":pid,"name":name,"category":family,"engine":engine,"module":artifact,"asset":artifact,
@@ -45,10 +64,14 @@ def main():
     visual_dir=Path("products/visuals"); visual_dir.mkdir(parents=True,exist_ok=True)
     svg=f'''<svg xmlns="http://www.w3.org/2000/svg" width="3840" height="2160" viewBox="0 0 3840 2160"><defs><linearGradient id="bg"><stop stop-color="#07101a"/><stop offset="1" stop-color="#18354b"/></linearGradient></defs><rect width="3840" height="2160" fill="url(#bg)"/><rect x="80" y="80" width="3680" height="2000" rx="64" fill="none" stroke="#f0cf5a" stroke-width="8"/><text x="170" y="250" fill="#67e8f9" font-family="sans-serif" font-size="54">꙰ SHIRMANI · {pid}</text><text x="170" y="820" fill="#f0cf5a" font-family="sans-serif" font-weight="700" font-size="130">{esc(name)}</text><foreignObject x="170" y="930" width="3100" height="420"><div xmlns="http://www.w3.org/1999/xhtml" style="font:62px/1.35 sans-serif;color:#edf5ff">{esc(desc)}</div></foreignObject><text x="170" y="1830" fill="#67e8f9" font-family="sans-serif" font-size="48">Shiromani Rampal Saini · Impartial Understanding · Real · Natural Truth</text><text x="170" y="1940" fill="#f0cf5a" font-family="sans-serif" font-size="42">PRODUCTION ARTWORK · QC PENDING · DISPATCH NO</text></svg>'''
     (visual_dir/f"{pid.lower()}.svg").write_text(svg,encoding="utf-8")
-    products.append({"id":pid,"name":name,"family":family,"engine":engine,"short_description":desc,
+    new_row={"id":pid,"name":name,"family":family,"engine":engine,"short_description":desc,
       "production_state":"PRODUCED_PENDING_QC","sale_state":"NOT_DISPATCHED","artifact_url":artifact,
       "production_batch":"AUTOMISSION-CYCLE","produced_at":now,"qc_code":"QC-PENDING","gate_no":"GATE-PENDING",
-      "dispatch_no":"NO","price_inr":199,"offer_price_inr":149,"offer":"INTRODUCTORY OFFER"})
+      "dispatch_no":"NO","price_inr":199,"offer_price_inr":149,"offer":"INTRODUCTORY OFFER"}
+    if pid in prior_by_id:
+        products[products.index(prior_by_id[pid])]=new_row
+    else:
+        products.append(new_row)
     overlay.update({"generated_at":now,"product_count":max(int(overlay.get("product_count",5000)),len(products)),
       "produced_count":len(products),"remaining_count":max(0,5000-len(products)),
       "last_cycle_product_id":pid,"last_cycle_concrete_results":1,"verification_is_downstream":True})
