@@ -158,7 +158,11 @@ Required design elements:
 3. A tested recovery runbook with recovery-time and recovery-point objectives chosen according to service criticality.
 4. Periodic restore drills, integrity checks and documented recovery evidence.
 5. Portable data formats, export procedures, open standards and provider-exit plans.
-6. A succession register identifying legally valid roles, decision rights, dispute paths and emergency custodians.
+6. **Named succession participants for planning (owner-designated; legal effect pending):**
+   - **Rampaulsaini** — named by the founder as a succession participant.
+   - **Saneha Saini** — the founder's daughter, also named by the founder as a succession participant.
+   - SRI must document each person's consent, verified identity, intended role, decision rights, order or joint nature of authority, dispute procedure and emergency-custodian scope before relying on either person operationally.
+   - This naming records the founder's stated intention only. It does not by itself appoint either person as a legal heir, trustee, director, account holder, intellectual-property owner, executor or authorized signatory. Any such authority must be established through valid instruments and applicable law. Neither person may obtain unchecked unilateral control merely by being named here.
 7. A process for founder incapacity or death that follows valid wills, organizational documents, contracts, applicable law and verified authority.
 8. A safe mode for unresolved succession disputes: preserve assets and records, suspend high-risk actions, continue only low-risk essential services where lawful.
 9. A documented process to transfer, revoke and rotate credentials without publishing secrets or relying on a single custodian.
