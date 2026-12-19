@@ -177,7 +177,7 @@ This review-branch change adds the protocol and JSON Schema and modifies the M00
 
 - [x] Protocol and status separation documented.
 - [x] Machine-readable evidence-record schema added.
-- [ ] Schema validated with positive and negative fixtures.
+- [x] Schema validated with positive and negative fixtures (GitHub Actions run 50490264345: success; 9 positive/negative unittest cases; Draft 2020-12 schema check included).
 - [ ] M008 security fix implemented and browser-tested.
 - [ ] M006 pointer/touch fixes implemented and device-tested.
 - [ ] Independent review of the pilot evidence.
