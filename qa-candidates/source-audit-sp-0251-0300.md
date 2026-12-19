@@ -78,6 +78,7 @@ The SHA below is the Git blob SHA returned by GitHub for each inspected producti
 | SP-0278 | f2904f2666e9eb948a2fe41547f694818872d66d |
 | SP-0279 | 53ef50e374721dcfe5ec4989efc0455c817ddc70 |
 | SP-0280 | 5a0dc293446c5c21ccbdeee76d432e581009284 |
+| SP-0280 | 5a0dc293446c5c21ccbdeee76d432e581009284 |
 | SP-0281 | 0cbb29d712896da9377b8e3fe4a2532cc5b79045 |
 | SP-0282 | 79b3c9114e4a8bfa5cd5f5fb5cbd9055283a8ea7 |
 | SP-0283 | e56e18c6ce2c7a94b61ad0747f1e0fa0929d2e15 |
