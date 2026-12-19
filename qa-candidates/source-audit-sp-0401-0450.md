@@ -75,16 +75,16 @@ Representative source evidence: SP-0401 contains the generic calculator, text, S
 | SP-0438 | Monitor Accessibility | `5d904b15030dd038613dc252c234b03626d34606` |
 | SP-0439 | Archive Visualization | `75ef6039ca624aba95d1727c68828952f14ed95d` |
 | SP-0440 | Universal Security & Quality | `b28b9a2f12d3f725c78aac2a7659028733a65891` |
-| SP-0441 | Manager AI Prompt Tools | `9d155cfe294f5a98818cf44054f11e6b50beb5c5` |
-| SP-0442 | Tracker ML/NLP Tools | `635f577d52858aa6c8f911f5a970d815c1c154dc` |
-| SP-0443 | Mapper Quantum-Inspired | `4c6b23ae4083f066754d7143fb4a2f7ac42bee76` |
-| SP-0444 | Canvas Engineering | `d20e00f915c9f11f28d93508dde3124182bc3c74` |
-| SP-0445 | Workbench Knowledge | `f148671fd725e7f4ad913915a697699e3587c277` |
-| SP-0446 | Console Calendar & Time | `4dbeb10028905beac13ee8ab66283c45aa963f9e` |
-| SP-0447 | Assistant Files & Formats | `33b1d72adaf9476d708e6d961d00064d50395960` |
-| SP-0448 | Monitor Marketing | `da6fabb870846efd7b30e625e3a49fc800ba997d` |
-| SP-0449 | Archive Creator Tools | `2d0ed8cca2742a376843c1ca3b262eab2146ca0b` |
-| SP-0450 | Universal Nature & Earth | `ded42d403fd0b1ef44378e04493e64e57bfe85e` |
+| SP-0441 | Manager AI Prompt Tools | `68e907c56537ac9a7ae8ec4992921bf271ba9520` |
+| SP-0442 | Tracker ML/NLP Tools | `59943341264c7d778e0f213ba722747dd5058c14` |
+| SP-0443 | Mapper Quantum-Inspired | `cf7876e061ad2892eb72dd0bf30580078c64c442` |
+| SP-0444 | Canvas Engineering | `cb550c6ee7305c7500a81cbfe342db7ee408b993` |
+| SP-0445 | Workbench Knowledge | `010f8f73b607a2953a329d2e2036e58cea2fd9c0` |
+| SP-0446 | Console Calendar & Time | `0dae08cec5ead6398df00684aa556555a0d05b72` |
+| SP-0447 | Assistant Files & Formats | `59772b1386bfe8eddf2ba39d3306c240872fd4b8` |
+| SP-0448 | Monitor Marketing | `2026fffc0edba229042d57f20234d745780c3ed2` |
+| SP-0449 | Archive Creator Tools | `7e638d08efa15c248560240481bc0905e1e62491` |
+| SP-0450 | Universal Nature & Earth | `be24fb2b894578f75880acb255e582691ccd5af9` |
 
 ## Commercial decision
 
