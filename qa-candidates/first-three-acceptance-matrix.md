@@ -45,7 +45,7 @@ Candidate: qa/sp-0002-unicode-counter-v1 / qa-candidates/sp-0002-unicode-counter
 | T10 | Force fallback by disabling/mocking Intl.Segmenter in a test harness | Fallback explicitly reported; results may differ and must not be labeled equivalent. |
 | T11 | Long text (at least 100,000 characters) | No crash; record response time. |
 | T12 | Edit text then analyze | All metrics refresh and match current input. |
-| T13 | Analyze, edit text, then copy report before re-analysis | Old metrics are invalidated; no stale report is copied. |
+| T13 | Analyze, edit text, then copy report before re-analysis | Old metrics are invalidated; copy is blocked with an instruction to analyze again; no silent re-analysis occurs. |
 
 ## SP-0001 — Safe Calculator
 Candidate: qa/sp-0001-calculator-v1 / qa-candidates/sp-0001-safe-calculator-v1.html
