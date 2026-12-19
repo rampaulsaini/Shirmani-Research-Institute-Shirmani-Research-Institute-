@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="hi">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SRI SP-0002 Unicode Text Counter — QA Candidate v1</title>
+<style>
+:root{color-scheme:dark}body{margin:0;background:#08111b;color:#edf4fa;font:16px/1.5 system-ui}main{max-width:960px;margin:auto;padding:24px 16px 60px}section{background:#111e2b;border:1px solid #34485b;border-radius:14px;padding:18px;margin:14px 0}h1,h2{color:#ffd65a}textarea{box-sizing:border-box;width:100%;min-height:230px;background:#07101a;color:#f4f7fa;border:1px solid #52677a;border-radius:8px;padding:12px;font:16px/1.6 system-ui}button{background:#ffd65a;color:#111;padding:10px 14px;border:0;border-radius:8px;font-weight:700;margin:6px 6px 6px 0;cursor:pointer}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px}.tile{background:#07101a;padding:13px;border-radius:9px}.num{font-size:1.65rem;font-weight:800;color:#71e6ae}.muted{color:#aab9c8;font-size:13px}
+</style></head>
+<body><main>
+<h1>SRI SP-0002 — Unicode Text Counter</h1>
+<p class="muted">Isolated QA candidate v1 · हिन्दी और Unicode के लिए · अभी बिक्री हेतु प्रमाणित नहीं।</p>
+<section>
+<h2>अपना पाठ लिखें या चिपकाएँ</h2>
+<textarea id="text" lang="hi" aria-label="पाठ यहाँ लिखें">नमस्ते दुनिया! 🌍
+यह SRI का परीक्षण है। संयुक्त अक्षर: क्ष, त्र, ज्ञ।</textarea>
+<button id="analyze">गणना करें</button><button id="clear">साफ़ करें</button><button id="copy">रिपोर्ट कॉपी करें</button>
+<p id="status" class="muted" aria-live="polite">गणना तैयार है।</p>
+</section>
+<section><h2>पाठ के आँकड़े</h2><div id="metrics" class="grid"></div></section>
+<section><h2>गणना की परिभाषाएँ</h2>
+<ul>
+<li>अक्षर: Unicode grapheme clusters यानी सामान्यतः उपयोगकर्ता को दिखने वाले अक्षर/चिह्न।</li>
+<li>शब्द: भाषा-संवेदनशील word segmentation; punctuation और whitespace शब्द नहीं गिने जाते।</li>
+<li>पंक्तियाँ: खाली पाठ = 0; अन्यथा newline-separated पंक्तियाँ।</li>
+<li>वाक्य: भाषा-संवेदनशील sentence segmentation।</li>
+<li>पढ़ने का समय: 200 शब्द प्रति मिनट का अनुमान; वास्तविक समय व्यक्ति और भाषा के अनुसार बदलता है।</li>
+</ul><p class="muted">Intl.Segmenter उपलब्ध न होने पर fallback गणना इस्तेमाल होगी; fallback के परिणाम अलग हो सकते हैं।</p>
+</section>
+</main>
+<script>
+(function(){
+ const input=document.getElementById("text"),metrics=document.getElementById("metrics"),status=document.getElementById("status");
+ let latest=null;
+ function segments(value,granularity,locale){
+   if(typeof Intl!=="undefined"&&typeof Intl.Segmenter==="function"){
+     return Array.from(new Intl.Segmenter(locale,{granularity}).segment(value));
+   }
+   if(granularity==="grapheme")return Array.from(value).map(segment=>({segment}));
+   if(granularity==="word")return (value.match(/[\p{L}\p{N}]+(?:['’][\p{L}\p{N}]+)*/gu)||[]).map(segment=>({segment,isWordLike:true}));
+   if(granularity==="sentence")return (value.match(/[^.!?।॥]+[.!?।॥]*/gu)||[]).map(segment=>({segment}));
+   return [];
+ }
+ function count(value){
+   const trimmed=value.trim();
+   const locale="hi";
+   const graphemes=segments(value,"grapheme",locale).length;
+   const wordParts=segments(value,"word",locale);
+   const words=wordParts.filter(x=>x.isWordLike===true || (x.isWordLike===undefined&&/[\p{L}\p{N}]/u.test(x.segment))).length;
+   const sentenceParts=segments(value,"sentence",locale);
+   const sentences=sentenceParts.filter(x=>x.segment.trim().length>0).length;
+   const lines=value.length===0?0:value.split(/\r\n|\r|\n/).length;
+   const readingMinutes=words===0?0:Math.ceil(words/200);
+   return {graphemes,words,lines,sentences,readingMinutes,charactersIncludingSpaces:value.length,charactersExcludingWhitespace:Array.from(value).filter(c=>! /\s/u.test(c)).length};
+ }
+ function show(){
+   const result=count(input.value);latest=result;metrics.replaceChildren();
+   const labels=[["दिखने वाले अक्षर",result.graphemes],["शब्द",result.words],["पंक्तियाँ",result.lines],["वाक्य",result.sentences],["पढ़ने का अनुमान",result.readingMinutes+" मिनट"],["Whitespace सहित code units",result.charactersIncludingSpaces],["Whitespace छोड़कर code points",result.charactersExcludingWhitespace]];
+   labels.forEach(([label,value])=>{const d=document.createElement("div");d.className="tile";const n=document.createElement("div");n.className="num";n.textContent=String(value);const t=document.createElement("div");t.textContent=label;d.append(n,t);metrics.append(d);});
+   status.textContent="गणना पूरी। " +(typeof Intl!=="undefined"&&typeof Intl.Segmenter==="function"?"Intl.Segmenter सक्रिय है।":"Fallback गणना सक्रिय है।");
+ }
+ document.getElementById("analyze").addEventListener("click",show);
+ document.getElementById("clear").addEventListener("click",()=>{input.value="";show();});
+ document.getElementById("copy").addEventListener("click",async()=>{if(!latest)show();const report=Object.entries(latest).map(([k,v])=>k+": "+v).join("\n");try{await navigator.clipboard.writeText(report);status.textContent="रिपोर्ट कॉपी हो गई।";}catch(e){status.textContent="Clipboard उपलब्ध नहीं; आँकड़े स्क्रीन पर देख सकते हैं।";}});
+ input.addEventListener("input",()=>{status.textContent="पाठ बदला गया है। नई गणना के लिए बटन दबाएँ।";});
+ show();
+})();
+</script></body></html>
