@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SRI SP-0002 Unicode Text Counter — QA Candidate v1</title>
+<style>
+:root{color-scheme:dark}body{margin:0;background:#08111b;color:#edf4fa;font:16px/1.5 system-ui}main{max-width:1000px;margin:auto;padding:24px 16px 60px}section{background:#111e2b;border:1px solid #34485b;border-radius:14px;padding:18px;margin:14px 0}h1,h2{color:#ffd65a}textarea,select{box-sizing:border-box;width:100%;background:#07101a;color:#f4f7fa;border:1px solid #52677a;border-radius:8px;padding:12px}textarea{min-height:230px;font:16px/1.6 system-ui}button{background:#ffd65a;color:#111;padding:10px 14px;border:0;border-radius:8px;font-weight:700;margin:6px 6px 6px 0;cursor:pointer}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px}.tile{background:#07101a;padding:12px;border-radius:8px}.num{font-size:1.55rem;font-weight:800}.muted{color:#aab9c8}.small{font-size:13px}
+</style></head><body><main>
+<h1>SRI SP-0002 — Unicode Text Counter</h1><p class="muted">Isolated QA candidate v1 · not published · not a sale-ready certification.</p>
+<section><h2>Text input</h2><label for="locale">Segmentation language</label><select id="locale"><option value="hi">Hindi</option><option value="en">English</option><option value="auto">Auto / browser default</option></select><textarea id="text" placeholder="यहाँ हिंदी, English, emoji या अन्य भाषा का text लिखें…"></textarea><p id="method" class="small muted" aria-live="polite"></p><button id="analyze">Analyze text</button><button id="copy">Copy report</button><button id="download">Download report</button></section>
+<section><h2>Text statistics</h2><div id="stats" class="grid"><div class="tile">Enter text and analyze.</div></div></section>
+<section><h2>Report (JSON)</h2><textarea id="report" readonly aria-label="JSON report" style="min-height:170px"></textarea></section>
+<p class="small muted">Reading time is an estimate at 200 words/minute, not a promise. Text is processed locally in this browser tab.</p>
+</main>
+<script>
+(function(){
+const $=id=>document.getElementById(id);let latest=null;
+function makeSegmenter(locale,granularity){if(typeof Intl!=="undefined"&&typeof Intl.Segmenter==="function")return new Intl.Segmenter(locale,{granularity});return null;}
+function analyze(){
+ const value=$("text").value,locale=$("locale").value==="auto"?undefined:$("locale").value;
+ const hasText=value.length>0;
+ const graphemeSeg=makeSegmenter(locale,"grapheme"),wordSeg=makeSegmenter(locale,"word"),sentenceSeg=makeSegmenter(locale,"sentence");
+ const graphemes=hasText?(graphemeSeg?Array.from(graphemeSeg.segment(value)).length:Array.from(value).length):0;
+ const wordSegments=hasText&&wordSeg?Array.from(wordSeg.segment(value)):[],words=hasText?(wordSeg?wordSegments.filter(x=>x.isWordLike).length:(value.trim()?value.trim().split(/\s+/u).length:0)):0;
+ const sentenceCount=hasText&&sentenceSeg?Array.from(sentenceSeg.segment(value)).filter(x=>x.segment.trim()).length:0;
+ const lines=hasText?value.split(/\r\n|\r|\n/).length:0;
+ const charsNoSpaces=graphemeSeg&&hasText?Array.from(graphemeSeg.segment(value)).filter(x=>!/^\s+$/u.test(x.segment)).length:(hasText?Array.from(value).filter(x=>!/^\s$/u.test(x)).length:0);
+ const seconds=words?Math.ceil(words/200*60):0;
+ const time=seconds===0?"0 sec":seconds<60?seconds+" sec":Math.floor(seconds/60)+" min "+(seconds%60)+" sec";
+ const methods={character_count:graphemeSeg?"Unicode grapheme clusters":"Unicode code points fallback (combining sequences may count separately)",word_count:wordSeg?"Intl.Segmenter word-like segments":"Whitespace token approximation",sentence_count:sentenceSeg?"Intl.Segmenter sentence segments":"Not available"};
+ latest={language:locale||"browser-default",characters:graphemes,characters_excluding_whitespace:charsNoSpaces,words,lines,sentences:sentenceCount,estimated_reading_time:time,reading_speed_words_per_minute:200,methods};
+ $("method").textContent="Counting methods: "+methods.character_count+"; "+methods.word_count+".";
+ const labels=[["Characters",graphemes],["Characters (no whitespace)",charsNoSpaces],["Words",words],["Lines",lines],["Sentences",sentenceCount],["Reading time (estimate)",time]];
+ $("stats").replaceChildren();labels.forEach(([label,n])=>{const d=document.createElement("div");d.className="tile";const b=document.createElement("div");b.className="num";b.textContent=String(n);const s=document.createElement("div");s.textContent=label;d.append(b,s);$("stats").append(d);});
+ $("report").value=JSON.stringify(latest,null,2);
+}
+$("analyze").addEventListener("click",analyze);
+$("text").addEventListener("input",()=>{$("method").textContent="Text changed. Select Analyze text to refresh statistics.";});
+$("locale").addEventListener("change",analyze);
+$("copy").addEventListener("click",async()=>{if(!latest){analyze();}try{await navigator.clipboard.writeText($("report").value);$("method").textContent="Report copied.";}catch(e){$("method").textContent="Clipboard unavailable; select and copy the report manually.";}});
+$("download").addEventListener("click",()=>{if(!latest)analyze();const blob=new Blob([$("report").value+"\n"],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="sri-text-statistics.json";a.click();URL.revokeObjectURL(url);});
+analyze();
+})();
+</script></body></html>
