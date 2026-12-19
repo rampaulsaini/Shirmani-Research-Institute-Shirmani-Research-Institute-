@@ -50014,5 +50014,8 @@
       "dispatch_no": "NO",
       "production_batch": "50431408994"
     }
-  ]
+  ],
+  "catalog_count": 5000,
+  "asset_present_count": 5000,
+  "verification_status": "UNVERIFIED_UNLESS_INDEPENDENT_EVIDENCE_EXISTS"
 }
