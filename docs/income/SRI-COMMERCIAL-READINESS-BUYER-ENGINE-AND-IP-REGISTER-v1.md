@@ -242,3 +242,36 @@ Zero-upfront-cost rule: use existing authorized assets and public sources. No pa
 It creates an internal operating specification and reserves the stable internal reference `SRI-COPYRIGHT-2026-0001` in this branch. It does not modify the production website, root MIT licence, catalogue, product pages, payment settings or customer records. It does not certify ownership, issue a customer licence, complete product QA, identify a qualified buyer, send a proposal, publish an offer, or earn revenue.
 
 **Next evidence gate:** one exact product ID must pass functionality + rights + release review before a matching buyer search can produce a truthful product proposal.
+
+
+## 10. First public buyer-signal scan (19 December 2026)
+
+This is a small evidence test of the buyer-discovery method, not a qualified SRI prospect list and not permission to bid or contact anyone.
+
+### Signal 1 — National Investigation Agency (India): language translation/transcription rate contract
+
+- Public notice: [Tender ID 2026_NINVA_937387_1, No. 001/2026](https://tenderkart.in/tender/50686a3c-6144-4a38-8d46-973ac89f48c8); official e-procurement portal identified by the notice: https://eprocure.gov.in/nggepnic/#/
+- Buyer signal: active open tender published 11 Dec 2026; bid deadline 8 Jan 2027; 365-day rate contract; language translation and transcription, including Hindi/English pairs.
+- Evidence grade: **B — active procurement** (third-party tender index mirrors CPPP details; verify the live official notice and corrigenda before any action).
+- Material barriers reported in the tender summary: ₹25,000 EMD (exemption may apply only to eligible bidders); legal constitution and GST; minimum 3 years' translation/transcription experience for government/PSU; at least one similar government/PSU contract of ₹10 lakh per annum in the last 3 years; turnover above ₹10 lakh in each of the last 3 financial years. Confirm every condition against the original NIT.
+- SRI decision: **NOT QUALIFIED / DO NOT BID on current evidence.** SRI has not established the required entity, GST, government references, turnover, empanelment, EMD capacity or language coverage. Do not spend money or make legal declarations to pursue this.
+- Learning: this is a real existing buyer of translation services, but it is not a justified target until SRI's eligibility and delivery capability are independently proven.
+
+### Signal 2 — UNDP Nepal: translation/proofreading/editing titled RFQ
+
+- Official notice: [UNDP/UNGM Notice 325263 — UNDP-NPL-00774](https://www.ungm.org/Public/Notice/325263).
+- Published 9 Dec 2026; closing 21 Dec 2026 at 07:15 (GMT-4) as shown on the notice. The notice description says the work is to design and release vacancy/procurement advertisements in national and regional newspapers.
+- Evidence grade: **B — active procurement**, but product/service match is weak: the detailed description emphasizes newspaper media placement, not merely proofreading or editing.
+- SRI decision: **DO NOT PROPOSE on title alone.** The full solicitation and delivery/registration requirements must be reviewed; do not assume SRI can supply newspaper placement or qualify as a media vendor. Deadline is imminent.
+
+### Signal 3 — Bandhan Bank: translation and proofreading RFP
+
+- Public document copy: [Bandhan Bank RFP document](https://indiatendersregister.com/tender/west-bengal/request-for-proposal-for-translation-and-proofreading-services-know-more-decembe-T614535A3AB43/document/1406450).
+- The RFP described active demand for regional-language translation, proofreading and linguistic QA across banking apps, web, UPI, WhatsApp banking, notifications, FAQs and regulatory/customer communications.
+- The listed submission deadline was 11 Dec 2026; it is **closed** as of this scan. The RFP also asked for at least two years' experience and BFSI references.
+- Evidence grade: **A/B historical buyer procurement evidence**, not an open opportunity.
+- SRI decision: **ARCHIVE AS MARKET EVIDENCE; DO NOT CONTACT AS AN OPEN RFP.** Do not claim BFSI experience or references that SRI cannot evidence.
+
+### Scan conclusion
+
+There is genuine public demand for language services, but the three signals do not establish that SRI is currently eligible or ready to fulfil those contracts. The first two have substantial fit/eligibility issues; the third is closed. **No proposal has been sent, no bid has been submitted, and no income is claimed.** Continue with small, directly deliverable SRI offers and A/B public buyer evidence only after a specific SRI product/service passes its own rights, capability and release gates.
