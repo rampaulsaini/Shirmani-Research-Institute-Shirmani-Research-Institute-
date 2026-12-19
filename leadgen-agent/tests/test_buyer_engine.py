@@ -9,12 +9,12 @@ class BuyerEngineTests(unittest.TestCase):
         e.DB=Path(self.tmp.name)/"test.sqlite3"
         e.init()
         with e.connect() as c:
-            c.execute("""INSERT INTO products VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",(
-              "P1","SRI Ledger","Accounting","Invoice follow-up tracker","READY_FOR_SALE",1,"999",
+            c.execute("""INSERT INTO products VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",(
+              "P1","SRI Ledger","Accounting","invoice_follow_up","Invoice follow-up tracker","READY_FOR_SALE",1,"999",
               "https://sri.example/product","https://sri.example/tests","https://sri.example/delivery",
               "2 days","Not statutory accounting","Email support","1 revision","now"))
-            c.execute("""INSERT INTO buyers VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",(
-              "B1","Acme Ltd","https://acme.example","IN","Accounting","Comparable SaaS",
+            c.execute("""INSERT INTO buyers VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",(
+              "B1","Acme Ltd","https://acme.example","IN","Accounting","invoice_follow_up","Comparable SaaS",
               "OFFICIAL_CUSTOMER_CASE","https://acme.example/case",date.today().isoformat(),
               "PUBLIC_CONTRACT_AWARD","https://procurement.example/award",date.today().isoformat(),
               "https://acme.example/contact","Official contact page",0,"now"))
