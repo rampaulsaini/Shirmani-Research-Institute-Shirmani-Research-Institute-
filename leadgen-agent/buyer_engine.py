@@ -3,6 +3,7 @@
 from __future__ import annotations
 import argparse, csv, json, os, re, sqlite3
 from datetime import date, datetime, timezone
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -10,6 +11,7 @@ ROOT = Path(__file__).resolve().parent
 DB = Path(os.getenv("SRI_BUYER_DB", str(ROOT / "data" / "buyer_engine.sqlite3")))
 USAGE_TYPES = {"OFFICIAL_CUSTOMER_CASE", "OFFICIAL_CUSTOMER_STATEMENT", "PUBLIC_SYSTEM_USE"}
 PURCHASE_TYPES = {"PUBLIC_CONTRACT_AWARD", "OFFICIAL_PURCHASE_DISCLOSURE", "PAID_SUBSCRIPTION_CASE"}
+CONTACT_BASES = {"OFFICIAL_WEBSITE_CONTACT_PAGE", "OFFICIAL_BUSINESS_EMAIL", "OFFICIAL_PROCUREMENT_PORTAL"}
 
 def clean(v): return (v or "").strip()
 def truth(v): return clean(v).lower() in {"1","true","yes","approved"}
@@ -84,9 +86,11 @@ def import_csv(path, table):
     return count
 
 def product_ready(p):
+    try: positive_price=Decimal(clean(p["price_inr"]).replace(",","")) > 0
+    except (InvalidOperation, ValueError): positive_price=False
     required=("problem_solved","price_inr","proof_url","test_report_url","delivery_manifest_url","delivery_sla","limits","support_terms","revision_policy")
     return (p["release_status"]=="READY_FOR_SALE" and p["owner_approved"]==1
-            and all(clean(p[k]) for k in required)
+            and positive_price and all(clean(p[k]) for k in required)
             and all(valid_https(p[k]) for k in ("proof_url","test_report_url","delivery_manifest_url")))
 
 def evaluate(p,b):
@@ -94,7 +98,9 @@ def evaluate(p,b):
     if norm(p["category"])==norm(b["category"]) and norm(p["use_case_key"])==norm(b["use_case_key"]): score+=20; reasons.append("category and use-case exact match")
     if b["usage_evidence_type"] in USAGE_TYPES and valid_https(b["usage_source_url"]) and fresh(b["usage_date"]): score+=25; reasons.append("recent official usage evidence")
     if b["purchase_evidence_type"] in PURCHASE_TYPES and valid_https(b["purchase_source_url"]) and fresh(b["purchase_date"]): score+=35; reasons.append("recent explicit purchase/contract evidence")
-    if valid_https(b["official_contact_url"]) and clean(b["contact_basis"]): score+=10; reasons.append("official contact route and basis recorded")
+    if (valid_https(b["official_contact_url"]) and b["contact_basis"] in CONTACT_BASES
+        and valid_https(b["website"]) and clean(b["comparable_product"])
+        and b["usage_source_url"] != b["purchase_source_url"]): score+=10; reasons.append("official contact, organisation site, comparable product and separate evidence sources recorded")
     if not b["opt_out"]: score+=10; reasons.append("not opted out")
     else: reasons.append("opt-out: suppressed")
     ready=product_ready(p)
