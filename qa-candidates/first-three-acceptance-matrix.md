@@ -33,7 +33,7 @@ Candidate: qa/sp-0002-unicode-counter-v1 / qa-candidates/sp-0002-unicode-counter
 
 | ID | Input/action | Expected |
 |---|---|---|
-| T01 | Empty string | 0 graphemes, 0 words, 0 lines, 0 sentences, 0 reading minutes. |
+| T01 | Empty string | 0 character units (graphemes with Intl.Segmenter; code points in fallback), 0 words, 0 lines, 0 sentences, 0 reading minutes. |
 | T02 | `Hello, world!` | 13 UTF-16 code units; 2 words; 1 sentence; 1 line. |
 | T03 | `😀` | 1 grapheme; UTF-16 code units = 2. |
 | T04 | `क्ष` | Grapheme result follows Intl.Segmenter grapheme segmentation; record exact runtime result and compare against Unicode grapheme behavior. |
@@ -42,10 +42,11 @@ Candidate: qa/sp-0002-unicode-counter-v1 / qa-candidates/sp-0002-unicode-counter
 | T07 | Whitespace-only input | 0 words and 0 sentences; line count follows documented newline rule. |
 | T08 | `First. दूसरा वाक्य।` | Sentence segmentation records both language sentence boundaries where supported; record runtime result. |
 | T09 | Paste emoji ZWJ sequence (family emoji) | One user-perceived grapheme when supported by Intl.Segmenter; no crash. |
-| T10 | Force fallback by disabling/mocking Intl.Segmenter in a test harness | Fallback explicitly reported; results may differ and must not be labeled equivalent. |
+| T10 | Force fallback by disabling/mocking Intl.Segmenter in a test harness | UI explicitly labels the character count as Unicode code points (fallback), not grapheme clusters; results may differ and must not be labeled equivalent. |
 | T11 | Long text (at least 100,000 characters) | No crash; record response time. |
 | T12 | Edit text then analyze | All metrics refresh and match current input. |
 | T13 | Analyze, edit text, then copy report before re-analysis | Old metrics are invalidated; copy is blocked with an instruction to analyze again; no silent re-analysis occurs. |
+| T14 | Force fallback and enter `क्ष`, `é`, and a family emoji sequence | Character-count label states Unicode code points (fallback); output is not described as user-perceived graphemes; word/sentence fallback limitations remain visible. |
 
 ## SP-0001 — Safe Calculator
 Candidate: qa/sp-0001-calculator-v1 / qa-candidates/sp-0001-safe-calculator-v1.html
