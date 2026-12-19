@@ -1,36 +1,132 @@
 {
-  "schema_version": 2,
-  "mode": "INCOME_FIRST_PILOT_CATALOG",
-  "principle": "A pilot enquiry is not an accepted order or completed sale. Price and scope require written agreement.",
-  "offer_count": 1,
+  "schema_version": 1,
+  "mode": "REAL_PRODUCT_CATALOG",
+  "generated_at": "2026-10-05T14:53:34.677Z",
+  "principle": "A product record is not a completed sale; checkout/delivery must remain explicit.",
+  "offer_count": 15,
   "offers": [
     {
-      "id": "SRI-SVC-001",
-      "name": "Hindi/English Writing & Editing Pilot",
-      "price_inr": 999,
-      "price_note": "proposed; final scope, price and delivery date by written agreement",
-      "delivery": "writing-research-service",
-      "asset_evidence": "PUBLIC_OFFER_PAGE_IN_MAIN_SOURCE",
-      "commercial_status": "PILOT_ENQUIRY_ONLY",
-      "public_visibility": "PUBLIC_PILOT_ENQUIRY",
-      "offer_page": "first-paid-pilot-offer.html",
-      "description": "A small Hindi or English writing/editing pilot for up to 500 words in one language per order. Source-aware research summaries are a separate scope and must be agreed in writing.",
-      "scope": {
-        "max_words": 500,
-        "languages": [
-          "Hindi",
-          "English"
-        ],
-        "one_language_per_order": true,
-        "revisions": 1,
-        "delivery_target": "2 working days after complete brief and confirmed payment (proposed)"
-      },
-      "dispatch": "NO_AUTOMATIC_DISPATCH",
-      "income_status": "UNVERIFIED",
-      "sales_verified": false,
-      "payment_verified": false,
-      "lane": "income-first-pilot",
+      "id": "P001",
+      "name": "खुद का साक्षात्कार ही संपूर्ण संतुष्टि",
+      "price_inr": 10000,
+      "delivery": "digital-audio",
+      "store": "https://rampaulsaini.github.io/my-omniverse-store/",
+      "lane": "digital-audio",
       "priority": 1
+    },
+    {
+      "id": "P002",
+      "name": "शिरोमणि अनंत असीम इश्क की क्षमता",
+      "price_inr": 1500,
+      "delivery": "digital-audio",
+      "store": "https://rampaulsaini.github.io/my-omniverse-store/",
+      "lane": "digital-audio",
+      "priority": 1
+    },
+    {
+      "id": "P003",
+      "name": "साहिब तदरूप साक्षात्कार",
+      "price_inr": 10000,
+      "delivery": "digital-audio",
+      "store": "https://rampaulsaini.github.io/my-omniverse-store/",
+      "lane": "digital-audio",
+      "priority": 1
+    },
+    {
+      "id": "P004",
+      "name": "खुद का साक्षात्कार ऑडियो",
+      "price_inr": 6000,
+      "delivery": "digital-audio",
+      "store": "https://rampaulsaini.github.io/my-omniverse-store/",
+      "lane": "digital-audio",
+      "priority": 1
+    },
+    {
+      "id": "P005",
+      "name": "मेरा साहिब मेरा ही तदरूप साक्षात्कार",
+      "price_inr": 5000,
+      "delivery": "digital-audio",
+      "store": "https://rampaulsaini.github.io/my-omniverse-store/",
+      "lane": "digital-audio",
+      "priority": 1
+    },
+    {
+      "id": "P006",
+      "name": "Short Audios Collection",
+      "price_inr": 89,
+      "delivery": "digital-audio",
+      "store": "https://rampaulsaini.github.io/my-omniverse-store/",
+      "lane": "digital-audio",
+      "priority": 1
+    },
+    {
+      "id": "P007",
+      "name": "प्रमाण पत्र",
+      "price_inr": 495,
+      "delivery": "digital-asset",
+      "store": "https://rampaulsaini.github.io/my-omniverse-store/",
+      "lane": "digital-assets",
+      "priority": 2
+    },
+    {
+      "id": "P008",
+      "name": "Short / Creator Assets",
+      "price_inr": 950,
+      "price_note": "from",
+      "delivery": "creator-assets",
+      "store": "https://rampaulsaini.github.io/my-omniverse-store/",
+      "lane": "digital-assets",
+      "priority": 2
+    },
+    {
+      "id": "S001",
+      "name": "AI-assisted music production",
+      "delivery": "creative-service",
+      "destination": "https://rampaulsaini.github.io/yatharth-music-ai/",
+      "lane": "creative-production",
+      "priority": 3
+    },
+    {
+      "id": "S002",
+      "name": "Audio / podcast production",
+      "delivery": "creative-service",
+      "lane": "creative-production",
+      "priority": 3
+    },
+    {
+      "id": "S003",
+      "name": "Voice / narration packaging",
+      "delivery": "creative-service",
+      "lane": "creative-production",
+      "priority": 3
+    },
+    {
+      "id": "S004",
+      "name": "Research & Evidence Support",
+      "delivery": "service",
+      "lane": "research-digital-services",
+      "priority": 4
+    },
+    {
+      "id": "S005",
+      "name": "AI Workflow & Automation",
+      "delivery": "service",
+      "lane": "research-digital-services",
+      "priority": 4
+    },
+    {
+      "id": "S006",
+      "name": "Digital Publishing",
+      "delivery": "service",
+      "lane": "research-digital-services",
+      "priority": 4
+    },
+    {
+      "id": "S007",
+      "name": "AI Marketing Assets",
+      "delivery": "service",
+      "lane": "research-digital-services",
+      "priority": 4
     }
   ]
 }
