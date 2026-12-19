@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SRI SP-0004 JSON Utility — QA Candidate v1</title>
+<style>
+:root{color-scheme:dark}body{margin:0;background:#08111b;color:#edf4fa;font:16px/1.5 system-ui}main{max-width:1000px;margin:auto;padding:24px 16px 60px}section{background:#111e2b;border:1px solid #34485b;border-radius:14px;padding:18px;margin:14px 0}h1,h2{color:#ffd65a}textarea{box-sizing:border-box;width:100%;min-height:250px;background:#07101a;color:#f4f7fa;border:1px solid #52677a;border-radius:8px;padding:12px;font:14px/1.5 ui-monospace,monospace}button{background:#ffd65a;color:#111;padding:10px 14px;border:0;border-radius:8px;font-weight:700;margin:6px 6px 6px 0;cursor:pointer}button.secondary{background:#294258;color:#fff}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#07101a;border-radius:8px;padding:12px;min-height:40px}.status{font-weight:700}.ok{color:#71e6ae}.bad{color:#ff8585}.muted{color:#aab9c8}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.tile{background:#07101a;padding:10px;border-radius:8px}.small{font-size:13px}
+</style>
+</head>
+<body><main>
+<h1>SRI SP-0004 — JSON Utility</h1>
+<p class="muted">Isolated QA candidate v1 · not published · not a sale-ready certification.</p>
+<section>
+<h2>Input JSON</h2>
+<textarea id="source" spellcheck="false" aria-label="JSON input">{
+  "name": "SRI",
+  "active": true,
+  "items": [1, 2, 3]
+}</textarea>
+<div>
+<button id="validate">Validate</button><button id="format">Format</button><button id="minify">Minify</button>
+<button class="secondary" id="copy">Copy output</button><button class="secondary" id="download">Download .json</button>
+</div>
+<p id="status" class="status" aria-live="polite">Ready. Choose an operation.</p>
+</section>
+<section><h2>Output</h2><textarea id="output" spellcheck="false" aria-label="JSON output" readonly></textarea></section>
+<section><h2>JSON summary</h2><div id="summary" class="grid"><div class="tile">No validated data yet.</div></div></section>
+<section><h2>Parsed structure preview</h2><pre id="tree" class="small">No validated data yet.</pre></section>
+<p class="small muted">Privacy: processing runs in this browser tab. No upload or server transmission is implemented.</p>
+</main>
+<script>
+(function(){
+ const $=id=>document.getElementById(id);
+ let lastValid=null;
+ function locateParseError(error,source){
+   const msg=String(error&&error.message||error);
+   let m=msg.match(/position\s+(\d+)/i), index=m?Number(m[1]):null;
+   if(index===null){
+     const lc=msg.match(/line\s+(\d+)\s+column\s+(\d+)/i);
+     if(lc){const lines=source.split("\n");index=0;for(let i=1;i<Number(lc[1]);i++)index+=(lines[i-1]||"").length+1;index+=Number(lc[2])-1;}
+   }
+   if(index===null||!Number.isFinite(index))return {message:msg,location:"Browser did not expose a precise position."};
+   index=Math.max(0,Math.min(source.length,index));
+   const before=source.slice(0,index),line=before.split("\n").length,column=index-(before.lastIndexOf("\n")+1)+1;
+   const excerpt=source.slice(Math.max(0,index-35),Math.min(source.length,index+35)).replace(/\n/g,"↵");
+   return {message:msg,location:"Line "+line+", column "+column+" (character "+(index+1)+")",excerpt:excerpt};
+ }
+ function summarize(value){
+   const counts={objects:0,arrays:0,strings:0,numbers:0,booleans:0,nulls:0};
+   function walk(v){if(v===null){counts.nulls++;return;}if(Array.isArray(v)){counts.arrays++;v.forEach(walk);return;}if(typeof v==="object"){counts.objects++;Object.keys(v).forEach(k=>walk(v[k]));return;}if(typeof v==="string")counts.strings++;else if(typeof v==="number")counts.numbers++;else if(typeof v==="boolean")counts.booleans++;}
+   walk(value);return counts;
+ }
+ function renderSummary(value){
+   const counts=summarize(value);$("summary").replaceChildren();
+   Object.entries(counts).forEach(([k,v])=>{const d=document.createElement("div");d.className="tile";const b=document.createElement("b");b.textContent=String(v);const s=document.createElement("div");s.textContent=k;$("summary").append(d);d.append(b,s);});
+   $("tree").textContent=JSON.stringify(value,null,2);
+ }
+ function parse(){
+   const source=$("source").value;
+   try{const value=JSON.parse(source);lastValid=value;$("status").textContent="Valid JSON."; $("status").className="status ok";renderSummary(value);return {ok:true,value};}
+   catch(e){lastValid=null;$("status").textContent="Invalid JSON — "+JSON.stringify(locateParseError(e,source));$("status").className="status bad";$("summary").textContent="Summary unavailable: input is invalid."; $("tree").textContent="Structure preview unavailable: input is invalid.";return {ok:false,error:e};}
+ }
+ function setOutput(value){$("output").value=value;}
+ $("validate").addEventListener("click",()=>{const r=parse();if(r.ok)setOutput(JSON.stringify(r.value,null,2));});
+ $("format").addEventListener("click",()=>{const r=parse();if(r.ok)setOutput(JSON.stringify(r.value,null,2));});
+ $("minify").addEventListener("click",()=>{const r=parse();if(r.ok)setOutput(JSON.stringify(r.value));});
+ $("copy").addEventListener("click",async()=>{if(!$("output").value){$("status").textContent="Nothing to copy. Format or minify valid JSON first.";$("status").className="status bad";return;}try{await navigator.clipboard.writeText($("output").value);$("status").textContent="Output copied."; $("status").className="status ok";}catch(e){$("status").textContent="Clipboard unavailable in this browser context. Select and copy the output manually.";$("status").className="status bad";}});
+ $("download").addEventListener("click",()=>{if(!$("output").value){$("status").textContent="Nothing to download. Format or minify valid JSON first.";$("status").className="status bad";return;}const blob=new Blob([$("output").value+"\n"],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="sri-json-output.json";a.click();URL.revokeObjectURL(url);});
+ $("source").addEventListener("input",()=>{lastValid=null;$("status").textContent="Input changed. Validate before using output.";$("status").className="status";});
+})();
+</script>
+</body></html>
