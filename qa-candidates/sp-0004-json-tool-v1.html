@@ -45,25 +45,50 @@
    const excerpt=source.slice(Math.max(0,index-35),Math.min(source.length,index+35)).replace(/\n/g,"↵");
    return {message:msg,location:"Line "+line+", column "+column+" (character "+(index+1)+")",excerpt:excerpt};
  }
- function summarize(value){
+ const MAX_INPUT_CHARS=2000000, MAX_DEPTH=100, MAX_NODES=100000;
+ function inspect(value){
    const counts={objects:0,arrays:0,strings:0,numbers:0,booleans:0,nulls:0};
-   function walk(v){if(v===null){counts.nulls++;return;}if(Array.isArray(v)){counts.arrays++;v.forEach(walk);return;}if(typeof v==="object"){counts.objects++;Object.keys(v).forEach(k=>walk(v[k]));return;}if(typeof v==="string")counts.strings++;else if(typeof v==="number")counts.numbers++;else if(typeof v==="boolean")counts.booleans++;}
-   walk(value);return counts;
+   const stack=[{value,depth:0}];let nodes=0,maxDepth=0;
+   while(stack.length){
+     const item=stack.pop(),v=item.value;nodes++;maxDepth=Math.max(maxDepth,item.depth);
+     if(nodes>MAX_NODES)throw new Error("Structure exceeds the safe limit of "+MAX_NODES+" values.");
+     if(item.depth>MAX_DEPTH)throw new Error("Nesting exceeds the safe limit of "+MAX_DEPTH+" levels.");
+     if(v===null){counts.nulls++;continue;}
+     if(Array.isArray(v)){counts.arrays++;for(let i=v.length-1;i>=0;i--)stack.push({value:v[i],depth:item.depth+1});continue;}
+     if(typeof v==="object"){counts.objects++;const values=Object.values(v);for(let i=values.length-1;i>=0;i--)stack.push({value:values[i],depth:item.depth+1});continue;}
+     if(typeof v==="string")counts.strings++;else if(typeof v==="number")counts.numbers++;else if(typeof v==="boolean")counts.booleans++;
+   }
+   return {counts,nodes,maxDepth};
  }
- function renderSummary(value){
-   const counts=summarize(value);$("summary").replaceChildren();
+ function renderSummary(counts,details){
+   $("summary").replaceChildren();
    Object.entries(counts).forEach(([k,v])=>{const d=document.createElement("div");d.className="tile";const b=document.createElement("b");b.textContent=String(v);const s=document.createElement("div");s.textContent=k;$("summary").append(d);d.append(b,s);});
-   $("tree").textContent=JSON.stringify(value,null,2);
+   const note=document.createElement("p");note.className="muted";note.textContent="Values inspected: "+details.nodes+" · Maximum nesting: "+details.maxDepth;$("summary").append(note);
+ }
+ function serialize(value,space){
+   try{return JSON.stringify(value,null,space);}
+   catch(e){throw new Error("This JSON could not be safely serialized in this browser: "+String(e&&e.message||e));}
  }
  function parse(){
    const source=$("source").value;
-   try{const value=JSON.parse(source);lastValid=value;$("status").textContent="Valid JSON."; $("status").className="status ok";renderSummary(value);return {ok:true,value};}
-   catch(e){lastValid=null;$("status").textContent="Invalid JSON — "+JSON.stringify(locateParseError(e,source));$("status").className="status bad";$("summary").textContent="Summary unavailable: input is invalid."; $("tree").textContent="Structure preview unavailable: input is invalid.";return {ok:false,error:e};}
+   try{
+     if(source.length>MAX_INPUT_CHARS)throw new Error("Input exceeds the safe limit of "+MAX_INPUT_CHARS+" characters.");
+     const value=JSON.parse(source),details=inspect(value);
+     const preview=serialize(value,2);
+     lastValid=value;$("status").textContent="Valid JSON. Safe structure limits passed.";$("status").className="status ok";
+     renderSummary(details.counts,details);$("tree").textContent=preview;return {ok:true,value};
+   }catch(e){
+     lastValid=null;$("status").textContent="Cannot process input — "+String(e&&e.message||e);$("status").className="status bad";
+     $("summary").textContent="Summary unavailable: input is invalid or exceeds safe processing limits.";
+     $("tree").textContent="Structure preview unavailable: input is invalid or exceeds safe processing limits.";
+     return {ok:false,error:e};
+   }
  }
  function setOutput(value){$("output").value=value;}
- $("validate").addEventListener("click",()=>{const r=parse();if(r.ok)setOutput(JSON.stringify(r.value,null,2));});
- $("format").addEventListener("click",()=>{const r=parse();if(r.ok)setOutput(JSON.stringify(r.value,null,2));});
- $("minify").addEventListener("click",()=>{const r=parse();if(r.ok)setOutput(JSON.stringify(r.value));});
+ function writeFormatted(value,space){try{setOutput(serialize(value,space));}catch(e){$("status").textContent=String(e.message||e);$("status").className="status bad";}}
+ $("validate").addEventListener("click",()=>{const r=parse();if(r.ok)writeFormatted(r.value,2);});
+ $("format").addEventListener("click",()=>{const r=parse();if(r.ok)writeFormatted(r.value,2);});
+ $("minify").addEventListener("click",()=>{const r=parse();if(r.ok)writeFormatted(r.value,0);});
  $("copy").addEventListener("click",async()=>{if(!$("output").value){$("status").textContent="Nothing to copy. Format or minify valid JSON first.";$("status").className="status bad";return;}try{await navigator.clipboard.writeText($("output").value);$("status").textContent="Output copied."; $("status").className="status ok";}catch(e){$("status").textContent="Clipboard unavailable in this browser context. Select and copy the output manually.";$("status").className="status bad";}});
  $("download").addEventListener("click",()=>{if(!$("output").value){$("status").textContent="Nothing to download. Format or minify valid JSON first.";$("status").className="status bad";return;}const blob=new Blob([$("output").value+"\n"],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="sri-json-output.json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);});
  $("source").addEventListener("input",()=>{lastValid=null;setOutput("");$("summary").textContent="Input changed; validate again."; $("tree").textContent="Input changed; validate again.";$("status").textContent="Input changed. Previous output cleared; validate before using output.";$("status").className="status";});
