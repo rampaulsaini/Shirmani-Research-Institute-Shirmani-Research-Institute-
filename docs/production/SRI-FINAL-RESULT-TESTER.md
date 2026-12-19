@@ -110,7 +110,8 @@ A product cannot be marked technically PASS if any applicable mandatory gate is 
 5. Safety: security, privacy, rights, and safety review appropriate to the product.
 6. Defects: no open critical/high-severity blocker; accepted residual risks are documented.
 7. Reproducibility: another reviewer can understand and repeat the test from the record.
-8. Evidence: outputs, logs, screenshots, and references are available and dated.
+8. Evidence: outputs, logs, screenshots, and references are available and dated. For PASS, the schema requires at least one dated evidence item with a URI or SHA-256 reference.
+9. Human review: PASS requires a recorded review status and a human reviewer classification; `automated_only` or `unknown` cannot satisfy PASS. This does not automatically mean the review is independent; independence remains explicitly classified.
 
 A separate AVAILABLE decision additionally requires every commercial field and owner approval specified in the Product Identity System.
 
