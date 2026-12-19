@@ -4,7 +4,7 @@
 यह स्वचालित प्रारूप उपलब्ध स्रोत-सामग्री को व्यवस्थित करता है।
 
 ## Research question
-Paytm / UPI:** `9622254967@ptyes` - **PayPal:** `sainirampaul60@gmail.com` — Suggested: **₹193** — fully optional and with gratitude.
+deploy: needs: build-and-deploy runs-on: ubuntu-latest steps: - name: Deploy to GitHub Pages uses: actions/deploy-pages@v1
 
 ## Method
 स्रोत-संग्रह, पाठ-सफाई, वाक्य-खंडन और स्रोत-ट्रेसिंग।
@@ -13,4 +13,4 @@ Paytm / UPI:** `9622254967@ptyes` - **PayPal:** `sainirampaul60@gmail.com` — S
 Draft generated automatically. स्वतंत्र peer review, empirical testing और source verification आवश्यक हैं।
 
 ## Source
-rampaulsaini/my-omniverse-store:README.md
+rampaulsaini/Omniverse-Platform-supreme-:gh-pages-deploy.yml

@@ -4,7 +4,7 @@
 यह स्वचालित प्रारूप उपलब्ध स्रोत-सामग्री को व्यवस्थित करता है।
 
 ## Research question
-No login Runs in browser Copy-ready output No source verification claim 1 · Enter the question and draft Question / user request Proposed answer or main claim Source URL or source details (optional) Statement type Factual claim Philosophical / identity statement Practical instruction Opinion / interpretation Evidence notes / limitations Build transparent answer Clear 2 · Answer record Waiting for input Enter a question and proposed answer, then select “Build transparent answer”.
+YouTube Channel Facebook Video Blogspot Multicosmovision Blog & Case Files सृष्टि, प्रकृति और दार्शनिक विषयों पर गहराई से लिखे गए ब्लॉग्स और केस फाइल्स।
 
 ## Method
 स्रोत-संग्रह, पाठ-सफाई, वाक्य-खंडन और स्रोत-ट्रेसिंग।
@@ -13,4 +13,4 @@ No login Runs in browser Copy-ready output No source verification claim 1 · Ent
 Draft generated automatically. स्वतंत्र peer review, empirical testing और source verification आवश्यक हैं।
 
 ## Source
-rampaulsaini/my-omniverse-store:evidence-answer-studio.html
+rampaulsaini/Omniverse:index.html
