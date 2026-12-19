@@ -275,3 +275,44 @@ This is a small evidence test of the buyer-discovery method, not a qualified SRI
 ### Scan conclusion
 
 There is genuine public demand for language services, but the three signals do not establish that SRI is currently eligible or ready to fulfil those contracts. The first two have substantial fit/eligibility issues; the third is closed. **No proposal has been sent, no bid has been submitted, and no income is claimed.** Continue with small, directly deliverable SRI offers and A/B public buyer evidence only after a specific SRI product/service passes its own rights, capability and release gates.
+
+
+## 11. Catalogue audit update — SP-0301 to SP-0350 (19 December 2026)
+
+- Source files fetched and inspected: 50/50.
+- Exact range: SP-0301–SP-0350; no ID gaps.
+- Batch report: [source-audit-sp-0301-0350.md](../../qa/sp-0301-0350-source-audit/qa-candidates/source-audit-sp-0301-0350.md).
+- Batch report blob SHA: `bd4cf12c7838d8175a28eb9a93a93880974ffc49`.
+- Batch conclusion: 0/50 independently certified READY_FOR_SALE; browser/device tests NOT RUN.
+- Cumulative source-level catalogue pages inspected in recorded batches: **350/5,000 (7%)**. This is inspection coverage only, not completion, quality, saleability or independent verification of 7% of the products.
+- Across this batch the same small set of generic handlers recurs: arithmetic, simple text counts, title/description echo, JSON parse, visual brief, basic X/O placement, generic plan, claim/source/evidence echo, generic production package and quantum gate selector with hardware NONE.
+- No customer-facing product release, dispatch, buyer contact, bid, proposal send, sale or income resulted from this audit.
+
+## 12. Additional existing-buyer evidence scan — public procurement (19 December 2026)
+
+### Ministry of Corporate Affairs — translation/transliteration/transcreation/transcription services
+
+- Public award index: [GeM contract GEMC-511687720239250](https://tenderkart.in/tender/b63d93e0-9410-4f96-8779-424abae413a7).
+- Index reports a ₹24,500 direct-purchase award dated 26 Oct 2026 to Lingo Solution Private Limited for translation/transliteration/transcreation/transcription services.
+- Evidence grade: **B — reported contract award, primary GeM contract PDF should be checked before relying on it as verified procurement evidence.**
+- What it proves: an organization in this service category has publicly reported paid procurement.
+- What it does not prove: that the buyer is seeking another supplier, that SRI meets eligibility, or that SRI has comparable experience/quality/security capability.
+- SRI action: record as market demand evidence only; no contact or proposal.
+
+### Indian Space Research Organisation — ISRO Propulsion Complex translation/transcription procurement
+
+- Public GeM bid mirror: [GEM/2026/B/8193535](https://tenders.infralens.in/gem/translation-and-transcription-services-8193535).
+- Published 23 Oct 2026; closed 14 Nov 2026. Reported requirement included 3,000 minutes of translation/transliteration/transcreation/transcription, with an award/contract period described as three years and technical evaluation criteria.
+- Evidence grade: **B — closed procurement notice; buyer's official GeM documents should be retained before relying on detailed terms.**
+- SRI action: archive as evidence of existing institutional demand, not an open lead. Do not claim qualification.
+
+### Digital India Corporation — Bhashini Division language service provider empanelment
+
+- Official eProcurement result: [Tender ID 2026_DIT_928282_1](https://eprocure.gov.in/eprocure/app?component=%24DirectLink&page=FrontEndViewTender&service=direct&session=T&sp=SELRrC7NlLm9CkTuDmPr34A%3D%3D).
+- The official result identifies an EOI for empanelment of language expert service providers; published 30 Sep 2026; bid submission ended 20 Oct 2026.
+- Evidence grade: **B — official procurement/empanelment notice, closed.**
+- SRI action: archive as evidence that language-service vendor empanelment exists; do not apply retrospectively or imply SRI is empanelled.
+
+### Buyer-engine decision
+
+These records strengthen the evidence that institutional buyers already procure language services. They do **not** make SRI eligible or ready. The current catalogue's generic text handlers are not a substitute for a proven translation service, professional linguists, domain review, confidentiality controls, references, and vendor eligibility. Continue rights-cleared product/service readiness first. Do not send proposals or bids until there is a released matching deliverable and independently documented eligibility.
