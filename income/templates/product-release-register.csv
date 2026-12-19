@@ -1,1 +1,1 @@
-product_id,title,category,problem_solved,release_status,owner_approved_to_offer,price_inr,proof_url,test_report_url,delivery_manifest_url,delivery_sla,limits,support_terms,revision_policy
+product_id,title,category,use_case_key,problem_solved,release_status,owner_approved_to_offer,price_inr,proof_url,test_report_url,delivery_manifest_url,delivery_sla,limits,support_terms,revision_policy
