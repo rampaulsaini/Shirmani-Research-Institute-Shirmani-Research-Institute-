@@ -37,7 +37,7 @@ A product can be marked `READY_FOR_SALE` only when all are present and independe
 - license/rights and privacy/security review;
 - customer instructions, support terms, revision policy and failure/refund handling;
 - price, currency, delivery SLA and fulfilment capacity;
-- exact product proof URL, test-report URL and delivery-manifest URL;
+- exact product proof URL, test-report URL and delivery-manifest URL; positive numeric INR price;
 - owner approval to offer this exact version and price.
 
 No item in the current 0/300 audited set meets this release certificate on the evidence reviewed.
@@ -58,12 +58,13 @@ Classification:
 The prototype currently qualifies only explicit A/B-style paired signals. C/D remain research-only. A procurement request is an intent signal, not a completed buyer.
 
 ### Gate 4 — Match, deduplicate and qualify
-Match only exact normalised category in v1; do not use fuzzy AI similarity to claim a fit. A qualified match requires:
+Match only an exact normalised category **and** exact `use_case_key` in v1; do not use fuzzy AI similarity to claim a fit. A qualified match requires:
 - product passes Gate 2 and owner approval;
 - buyer usage evidence type is approved and dated within the last 730 days;
 - buyer purchase evidence type is approved and dated within the last 730 days;
-- both evidence URLs and the official contact URL are HTTPS;
-- contact basis is documented; no opt-out;
+- both evidence URLs are different HTTPS URLs, dated within the last 730 days;
+- official organisation website and official contact URL are HTTPS; contact basis is one of `OFFICIAL_WEBSITE_CONTACT_PAGE`, `OFFICIAL_BUSINESS_EMAIL`, or `OFFICIAL_PROCUREMENT_PORTAL`;
+- comparable product is named; no opt-out;
 - product and comparable product solve the same documented job.
 
 No private-data scraping, paywall/access bypass, bought lists, guessed emails, personal contact details, or bulk extraction. Store only necessary business facts and public evidence.
