@@ -22,10 +22,11 @@ Candidate: qa/sp-0004-json-tool-v1 / qa-candidates/sp-0004-json-tool-v1.html
 | J06 | Empty input | Invalid status; no success status or stale summary. |
 | J07 | String containing spaces/braces: `{"s":"a } b"}` | String remains unchanged after format/minify. |
 | J08 | Copy output | Copies exactly the displayed output when clipboard permission/context permits; otherwise clear fallback message. |
-| J09 | Download output | Downloads a .json file whose contents parse to the same value. |
+| J09 | Download output | Downloads a .json file whose contents parse to the same value; object URL remains valid through the browser download hand-off. |
 | J10 | Edit input after a valid run | UI clearly indicates re-validation is needed; stale output must not be presented as current validated input. |
 | J11 | Large but reasonable JSON (e.g. 1 MB) | No crash or frozen UI; record duration and memory/behavior if measurable. |
 | J12 | Keyboard-only navigation | All controls reachable and operable; focus visible. |
+| J13 | Download valid JSON repeatedly | Each download completes with the expected bytes; temporary object URLs are revoked after the download hand-off, without broken or empty files. |
 
 ## SP-0002 — Unicode Text Counter
 Candidate: qa/sp-0002-unicode-counter-v1 / qa-candidates/sp-0002-unicode-counter-v1.html
