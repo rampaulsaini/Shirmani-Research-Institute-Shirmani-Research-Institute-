@@ -37,10 +37,8 @@
       "name": "SHIRMANI Research Paper — PDF Edition",
       "asset": "research-paper.pdf",
       "type": "digital-document",
-      "qc_code": "QC-FAILED-EMPTY-ASSET",
-      "gate_no": "GATE-BLOCKED",
-      "status": "BLOCKED_INVALID_ASSET",
-      "evidence": "docs/dispatch/dispatch-eligibility-audit.json"
+      "qc_code": "QC-EFA0548F2091",
+      "gate_no": "GATE-001"
     },
     {
       "id": "SHR-005",
