@@ -17,12 +17,17 @@ class BuyerEngineTests(unittest.TestCase):
               "B1","Acme Ltd","https://acme.example","IN","Accounting","invoice_follow_up","Comparable SaaS",
               "OFFICIAL_CUSTOMER_CASE","https://acme.example/case",date.today().isoformat(),
               "PUBLIC_CONTRACT_AWARD","https://procurement.example/award",date.today().isoformat(),
-              "https://acme.example/contact","Official contact page",0,"now"))
+              "https://acme.example/contact","OFFICIAL_WEBSITE_CONTACT_PAGE",0,"now"))
     def tearDown(self): self.tmp.cleanup()
     def test_paired_recent_evidence_qualifies(self):
         with e.connect() as c: p=c.execute("SELECT * FROM products").fetchone(); b=c.execute("SELECT * FROM buyers").fetchone()
         score,status,reasons=e.evaluate(p,b)
         self.assertEqual(score,100); self.assertEqual(status,"QUALIFIED_EXISTING_BUYER")
+    def test_use_case_mismatch_does_not_qualify(self):
+        with e.connect() as c:
+            c.execute("UPDATE buyers SET use_case_key='payroll'")
+            p=c.execute("SELECT * FROM products").fetchone(); b=c.execute("SELECT * FROM buyers").fetchone()
+        self.assertNotEqual(e.evaluate(p,b)[1],"QUALIFIED_EXISTING_BUYER")
     def test_missing_purchase_proof_does_not_qualify(self):
         with e.connect() as c:
             c.execute("UPDATE buyers SET purchase_evidence_type='TENDER_ONLY'")
