@@ -165,13 +165,13 @@ Both pilots remain technically `NOT_TESTED` until their required execution evide
 - Existing Product Identity System remains canonical for product identity and publication metadata.
 - Store each execution as an append-only record conforming to `schema/sri-frt-test-record.schema.json`.
 - The schema validates record shape; it does not prove the truth of the contents.
-- A future CI validator may check JSON/schema integrity and required fields. It must not fabricate execution evidence or auto-promote products to AVAILABLE.
+- A dedicated read-only pull-request CI validator checks JSON Schema integrity and positive/negative fixtures. It must not fabricate execution evidence or auto-promote products to AVAILABLE.
 - Do not repurpose the existing recurring VIP screenshot workflow as a functional test runner. Screenshots are visual evidence only.
 - Any browser/device runner must be separately scoped, least-privilege, non-publishing, and safe for untrusted input.
 
 ## 10. Current implementation boundary
 
-This review-branch change adds the protocol and JSON Schema and modifies the M006 and M008 product source files. It does not modify product status records, the Product Identity Registry, workflows, secrets, databases, hosting, or public pages. It does not run browser/device tests, certify any product, contact customers, publish offers, or enable sales. The M008 source-equivalent checks are limited to the cases documented in Section 8; M006 has source changes but no execution/device test evidence yet.
+This review-branch change adds the protocol and JSON Schema and modifies the M006 and M008 product source files. It does not modify product status records, the Product Identity Registry, existing workflows, secrets, databases, hosting, or public pages. It adds one isolated read-only pull-request workflow for FRT schema/fixture validation. It does not run browser/device tests, certify any product, contact customers, publish offers, or enable sales. The M008 source-equivalent checks are limited to the cases documented in Section 8; M006 has source changes but no execution/device test evidence yet.
 
 ## 11. Definition of done for FRT v1.0
 
