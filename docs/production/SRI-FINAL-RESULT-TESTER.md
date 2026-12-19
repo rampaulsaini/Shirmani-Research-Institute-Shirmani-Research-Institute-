@@ -136,7 +136,18 @@ These are planned tests, not test results.
 - `M006-RESIZE-001`: canvas resize behaviour is documented and tested.
 - Synthetic events are useful but do not replace physical-device tests.
 
-## 8. Evidence record lifecycle
+## 8. Pilot implementation progress (review branch only)
+
+The following source changes are included in the FRT review branch; they are not merged or deployed:
+
+- M008 now escapes ampersand, angle brackets, both quote types, and displays the generated snippet through `textContent`.
+- M008 source-equivalent escaping checks: 5 of 5 cases passed (script-like input, quotes/ampersands, apostrophe/angle brackets, Unicode, and empty input). This is not a browser or end-to-end security test.
+- M006 now tracks the active pointer, requests pointer capture, and cleans up on pointerup, pointercancel, lostpointercapture, and window-level fallback events.
+- M006 still requires real browser, touch, stylus, pointer-outside, cancellation, and resize testing. No device test is claimed.
+
+Both pilots remain technically `NOT_TESTED` until their required execution evidence and review are recorded. No product is certified or commercially released by these source changes.
+
+## 9. Evidence record lifecycle
 
 1. Create a test plan and record expected results.
 2. Identify the exact product version and test environment.
