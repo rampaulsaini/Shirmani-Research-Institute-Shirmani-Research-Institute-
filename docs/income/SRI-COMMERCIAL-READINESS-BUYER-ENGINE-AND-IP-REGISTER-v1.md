@@ -316,3 +316,44 @@ There is genuine public demand for language services, but the three signals do n
 ### Buyer-engine decision
 
 These records strengthen the evidence that institutional buyers already procure language services. They do **not** make SRI eligible or ready. The current catalogue's generic text handlers are not a substitute for a proven translation service, professional linguists, domain review, confidentiality controls, references, and vendor eligibility. Continue rights-cleared product/service readiness first. Do not send proposals or bids until there is a released matching deliverable and independently documented eligibility.
+
+
+## 13. Existing manual service lane inspected — Writing & Research (19 December 2026)
+
+Files inspected on `main`:
+- `services-writing-research.html` — blob SHA `5201d5d1bb5d6bd3b8d4e99abf24277ad7778489`.
+- `writing-research-enquiry.html` — blob SHA `524b1ff4a9e5961821d9745bc97dec6e2506c093`.
+- `writing-research-portfolio.html` — blob SHA `07e56f79f3f96193b2f5ac8b54eccb38f34c86ce`.
+- `editing-proofreading-sample.html` — blob SHA `a08d3c28352765824c53733a18d397ab652124d2`.
+- `writing-research-service-offer.html` — blob SHA `70cc8f75593bd418edcd3034788d3878729ead73`; it explicitly redirects users to the current service page and is marked old/noindex.
+
+### What is concretely present
+
+- A public manual service page with three defined offers: Editing/Proofreading (up to 500 words), Article/Web Copy (up to 1,000 words), and Source-based Research Brief (about 800–1,200 words, up to three agreed public/customer-provided sources).
+- An enquiry form and a manual email/WhatsApp enquiry path; links create an enquiry/draft but do not themselves send a message or establish an order.
+- An illustrative portfolio with bilingual explainer and a source-organized research structure.
+- One Hindi proofreading before/after demonstration sample, clearly labelled as self-created and not customer work/testimonial.
+- Clear scope-first, human-reviewed delivery language and no guaranteed SEO ranking claims.
+
+### Blocking inconsistencies and missing proof
+
+1. **Conflicting price references:** current service page proposes ₹999+ editing, ₹2,999+ article/web copy and ₹1,999+ research brief. The linked editing sample says ₹499+ for up to 700 words. The old/noindex offer page also contains superseded ₹499/₹999/₹1,499 references. These are inconsistent and must be reconciled before any customer quotation or campaign.
+2. **Word-count mismatch:** current service page editing limit is 500 words; sample page says up to 700 words. Standardize.
+3. **Portfolio samples are illustrative:** they are not paid client work, customer references, testimonials or independent quality certification.
+4. **No evidence in these files of completed customer orders, accepted quotes, reconciled payment, delivery acceptance, repeat customers, or independent reviewer sign-off.**
+5. **Rights:** original SRI authorship and third-party source/image/tool rights still need a per-asset provenance record. A source link in a sample is not by itself a complete licence review.
+6. **Service boundary:** these pages describe writing/editing/research briefs, not a qualified institutional translation/transcription vendor, BFSI linguistics provider, newspaper media-placement supplier, or a certified AI product.
+
+### Release decision
+
+**Status: EXISTING MANUAL PILOT SERVICE — READY FOR OWNER REVIEW, NOT INDEPENDENTLY CERTIFIED.**
+
+This is a more credible near-term income candidate than the generic catalogue modules because it defines deliverables and has real enquiry/portfolio pages. It is not labelled READY_FOR_SALE or independently verified. Before any customer approach:
+- choose one canonical rate and word limit for each service;
+- check and correct all conflicting public price references only after owner approval;
+- define actual turnaround, revision, file formats, confidentiality/data deletion, rights transfer/licence, refund/cancellation and acceptance criteria;
+- produce one complete sample deliverable for each paid service type and obtain an independent review;
+- confirm the enquiry path works and where submissions are stored/accessed;
+- prepare buyer qualification evidence for organizations already procuring the same narrowly scoped service.
+
+No public page was modified by this audit. No enquiry was sent and no customer was contacted.
