@@ -59,7 +59,7 @@
  }
  document.getElementById("analyze").addEventListener("click",show);
  document.getElementById("clear").addEventListener("click",()=>{input.value="";show();});
- document.getElementById("copy").addEventListener("click",async()=>{if(!latest)show();const report=Object.entries(latest).map(([k,v])=>k+": "+v).join("\n");try{await navigator.clipboard.writeText(report);status.textContent="रिपोर्ट कॉपी हो गई।";}catch(e){status.textContent="Clipboard उपलब्ध नहीं; आँकड़े स्क्रीन पर देख सकते हैं।";}});
+ document.getElementById("copy").addEventListener("click",async()=>{if(!latest){status.textContent="पहले पाठ का विश्लेषण करें; बदले हुए पाठ की नई रिपोर्ट अपने-आप कॉपी नहीं होगी।";return;}const report=Object.entries(latest).map(([k,v])=>k+": "+v).join("\n");try{await navigator.clipboard.writeText(report);status.textContent="रिपोर्ट कॉपी हो गई।";}catch(e){status.textContent="Clipboard उपलब्ध नहीं; आँकड़े स्क्रीन पर देख सकते हैं।";}});
  input.addEventListener("input",()=>{latest=null;metrics.replaceChildren();status.textContent="पाठ बदला गया है। नई गणना के लिए बटन दबाएँ; पुरानी रिपोर्ट कॉपी नहीं होगी।";});
  show();
 })();
