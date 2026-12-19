@@ -84,7 +84,7 @@ These same handler bodies were observed across the ten-file source fetch batches
 | SP-0397 | Assistant Files & Formats | `6060590e7eb369efa5500c34d0daba473d2ea5ac` |
 | SP-0398 | Monitor Marketing | `fb4130f260dc80fd99b4e20ac1f7a24e1831b13a` |
 | SP-0399 | Archive Creator Tools | `50b1a374c687b5f4c70b785c76368c733df8253d` |
-| SP-400 | Universal Nature & Earth | `7d02fb48ef7e3f60ab359073946921362d3388f5` |
+| SP-0400 | Universal Nature & Earth | `7d02fb48ef7e3f60ab359073946921362d3388f5` |
 
 ## Commercial and release decision
 
