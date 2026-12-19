@@ -108,6 +108,9 @@ const $=id=>document.getElementById(id);
 const val=id=>$(id).value.trim();
 const sources=$('sources');
 let latest=null;
+// Any edit invalidates the generated snapshot so exports cannot silently use stale form data.
+document.addEventListener('input',()=>{latest=null;});
+document.addEventListener('change',()=>{latest=null;});
 function sourceRows(){return Array.from(sources.querySelectorAll('.source')).map(s=>({
 title:s.querySelector('.src-title').value.trim(),
 url:s.querySelector('.src-url').value.trim(),
