@@ -365,3 +365,27 @@ No public page was modified by this audit. No enquiry was sent and no customer w
 - **Maharashtra DGIPR:** GeM bid GEM/2026/B/8165407 is reported as an active magazine-production contract closing 21 Dec 2026, with ₹60 lakh value and ₹2 lakh EMD. Its combined scope includes writing, editing, translation, design, printing and distribution. This is not a service SRI has proven able to deliver. See https://tenderkart.in/tender/cfb86a92-2fa7-417a-a4f4-33807fdf41d0.
 
 **Decision:** record both as evidence that institutions already procure content services. Do not bid or contact: current SRI evidence does not establish the required turnover, experience, language QA, printing/distribution capacity or institutional references. Prioritize a smaller buyer with a narrow, directly deliverable writing/editing/research requirement.
+
+
+## 15. Catalogue source-audit checkpoint — SP-0301 to SP-0350 (19 December 2026)
+
+- Inspected and fetched all 50 production HTML files SP-0301–SP-0350; exact source blob SHAs are recorded in the isolated batch report.
+- Batch report: https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/blob/qa/sp-0301-0350-source-audit/qa-candidates/source-audit-sp-0301-0350.md
+- Report blob SHA: `bd4cf12c7838d8175a28eb9a93a93880974ffc49`.
+- Source-level batch result: `READY_FOR_SALE 0/50`; browser/device testing not run.
+- Observed implementation families: basic arithmetic; simple character/whitespace/line counts; title + 160-character SEO text; JSON.parse-only inspection; visual brief/spec output; basic 3×3 X/O placement; fixed-stage planning; claim/source/evidence echo with downstream verification; generic brief-to-package; quantum gate selection with hardware NONE.
+- Product-specific names, passport/QR/QC fields, prices and demo routes do not establish completed functionality, independent QC, rights clearance or delivery readiness.
+
+### Cumulative reviewed scope
+
+Across SP-0001–SP-0350, **350 production HTML pages have been source-audited** in separate recorded batches. The current evidence supports **0/350 independently certified READY_FOR_SALE**. This is a source-review result, not a claim that 350 browser tests were run or that every catalogue entry is worthless. The remaining SP-0351–SP-5000 pages have not yet been source-audited in this sequence; browser/device acceptance remains pending for the isolated QA candidates.
+
+### Next release and income gate
+
+1. Continue the source audit in the next 50-page block, SP-0351–SP-0400, preserving all source blob SHAs.
+2. In parallel, do not generate a buyer pitch for a catalogue item until a specific deliverable is built/confirmed, tested in a real browser, rights/dependency-cleared, and owner-approved for sale.
+3. For each eligible item, map only public, lawful evidence of existing procurement or current use of the same product/service category. Keep buyer leads graded A (public award/payment), B (official active procurement), C (usage confirmed/payment unknown), or D (inference); do not call D a customer.
+4. Prepare a tailored proposal only after buyer eligibility, scope fit, delivery capacity, pricing and licence terms are evidenced. Sending any proposal/contact remains owner-gated.
+5. Keep the SRI internal copyright registry ID `SRI-COPYRIGHT-2026-0001` as an internal reference only. It is not a government registration or legal certificate. Apply SRI attribution and SRI-issued licence certificates only to rights-cleared SRI-owned deliverables; preserve third-party notices and open-source obligations.
+
+No main-branch change, merge, deployment, public listing, customer contact, proposal sending, bid, or sale was performed in this checkpoint.
