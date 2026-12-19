@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://shirmani-research-institute.example/schema/sri-frt-test-record.schema.json",
+  "$id": "schema/sri-frt-test-record.schema.json",
   "title": "SRI Final Result Tester Evidence Record",
   "description": "Shape validation for one append-only SRI FRT test execution. Schema validity is not proof that evidence is truthful.",
   "type": "object",
@@ -21,7 +21,9 @@
     "evidence",
     "defects",
     "review",
-    "tested_at"
+    "tested_at",
+    "customer_evidence_status",
+    "commercial_readiness"
   ],
   "properties": {
     "record_type": {
