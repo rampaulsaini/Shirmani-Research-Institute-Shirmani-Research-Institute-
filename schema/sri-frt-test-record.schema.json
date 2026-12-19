@@ -338,11 +338,52 @@
       "then": {
         "properties": {
           "evidence": {
-            "minItems": 1
+            "minItems": 1,
+            "contains": {
+              "type": "object",
+              "required": [
+                "captured_at"
+              ],
+              "anyOf": [
+                {
+                  "required": [
+                    "uri"
+                  ]
+                },
+                {
+                  "required": [
+                    "sha256"
+                  ]
+                }
+              ]
+            },
+            "minContains": 1
           },
           "score": {
             "type": "integer",
             "minimum": 90
+          },
+          "review": {
+            "type": "object",
+            "properties": {
+              "independence": {
+                "enum": [
+                  "implementer",
+                  "internal_second_reviewer",
+                  "external_independent"
+                ]
+              },
+              "review_status": {
+                "enum": [
+                  "REVIEWED_WITH_FINDINGS",
+                  "INDEPENDENTLY_VERIFIED"
+                ]
+              }
+            },
+            "required": [
+              "independence",
+              "review_status"
+            ]
           }
         }
       }
