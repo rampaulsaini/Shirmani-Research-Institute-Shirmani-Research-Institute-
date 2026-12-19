@@ -119,7 +119,8 @@
       "minLength": 1
     },
     "actual_result": {
-      "type": "string"
+      "type": "string",
+      "minLength": 1
     },
     "result": {
       "enum": [
@@ -342,6 +343,51 @@
           "score": {
             "type": "integer",
             "minimum": 90
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "result": {
+            "const": "PASS"
+          }
+        },
+        "required": [
+          "result"
+        ]
+      },
+      "then": {
+        "properties": {
+          "actual_result": {
+            "type": "string",
+            "minLength": 1
+          },
+          "defects": {
+            "not": {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "severity": {
+                    "enum": [
+                      "critical",
+                      "high"
+                    ]
+                  },
+                  "status": {
+                    "enum": [
+                      "open",
+                      "accepted_risk"
+                    ]
+                  }
+                },
+                "required": [
+                  "severity",
+                  "status"
+                ]
+              }
+            }
           }
         }
       }
