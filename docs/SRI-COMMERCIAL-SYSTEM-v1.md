@@ -184,7 +184,7 @@ Always show numerator, denominator, period and evidence. No percentage without t
 ## 10. Current truthful status
 
 - This is an internal operating specification, not a deployed software engine.
-- Buyer discovery has not yet produced qualified A/B/C buyers for a verified SRI offer in this document.
+- Public research has recorded 7 preliminary B-grade procurement award signals in related content/language categories; these are not yet qualified SRI leads because primary GeM documents, exact scope/eligibility, current need, and SRI offer readiness still require verification. See `docs/sales/public-buyer-evidence-snapshot-2026-12-19.md`.
 - No proposal has been sent; no customer has been contacted; no sale or settled revenue is claimed.
 - No exclusive licence/certificate has been issued.
 - This branch is not merged or published.
