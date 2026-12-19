@@ -170,7 +170,7 @@ Both pilots remain technically `NOT_TESTED` until their required execution evide
 
 ## 10. Current implementation boundary
 
-This change adds documentation and a JSON Schema only. It does not modify product code, product statuses, registry records, workflows, secrets, databases, hosting, or public pages. It does not run browser/device tests, certify any product, contact customers, publish offers, or enable sales.
+This review-branch change adds the protocol and JSON Schema and modifies the M006 and M008 product source files. It does not modify product status records, the Product Identity Registry, workflows, secrets, databases, hosting, or public pages. It does not run browser/device tests, certify any product, contact customers, publish offers, or enable sales. The M008 source-equivalent checks are limited to the cases documented in Section 8; M006 has source changes but no execution/device test evidence yet.
 
 ## 11. Definition of done for FRT v1.0
 
