@@ -1,0 +1,437 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "schema/sri-frt-test-record.schema.json",
+  "title": "SRI Final Result Tester Evidence Record",
+  "description": "Shape validation for one append-only SRI FRT test execution. Schema validity is not proof that evidence is truthful.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "record_type",
+    "record_id",
+    "product_id",
+    "product_version",
+    "source_ref",
+    "test_id",
+    "test_category",
+    "spec_revision",
+    "test_specification",
+    "expected_result",
+    "actual_result",
+    "result",
+    "evidence",
+    "defects",
+    "review",
+    "tested_at",
+    "customer_evidence_status",
+    "commercial_readiness"
+  ],
+  "properties": {
+    "record_type": {
+      "const": "SRI_FRT_TEST"
+    },
+    "record_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "product_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "product_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "value"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "git_commit",
+            "file_sha256",
+            "release_tag",
+            "external_version"
+          ]
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "test_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "test_category": {
+      "enum": [
+        "functional",
+        "quality",
+        "completeness",
+        "usability",
+        "reliability",
+        "security",
+        "privacy",
+        "safety",
+        "compatibility",
+        "accessibility",
+        "customer_acceptance",
+        "other"
+      ]
+    },
+    "spec_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "test_specification": {
+      "type": "string",
+      "minLength": 1
+    },
+    "preconditions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": {
+        "type": [
+          "string",
+          "number",
+          "boolean",
+          "null"
+        ]
+      }
+    },
+    "input_reference": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "expected_result": {
+      "type": "string",
+      "minLength": 1
+    },
+    "actual_result": {
+      "type": "string",
+      "minLength": 1
+    },
+    "result": {
+      "enum": [
+        "NOT_TESTED",
+        "FAIL",
+        "CONDITIONAL_PASS",
+        "PASS"
+      ]
+    },
+    "score": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 100
+    },
+    "score_rationale": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "evidence_type",
+          "description"
+        ],
+        "properties": {
+          "evidence_type": {
+            "enum": [
+              "log",
+              "screenshot",
+              "output",
+              "fixture",
+              "report",
+              "review",
+              "link",
+              "other"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uri": {
+            "type": "string",
+            "format": "uri"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-fA-F0-9]{64}$"
+          },
+          "captured_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    "defects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "defect_id",
+          "severity",
+          "description",
+          "status"
+        ],
+        "properties": {
+          "defect_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "severity": {
+            "enum": [
+              "critical",
+              "high",
+              "medium",
+              "low",
+              "informational"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "open",
+              "mitigated",
+              "fixed",
+              "accepted_risk",
+              "closed"
+            ]
+          }
+        }
+      }
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reviewer",
+        "independence",
+        "review_status"
+      ],
+      "properties": {
+        "reviewer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "independence": {
+          "enum": [
+            "implementer",
+            "internal_second_reviewer",
+            "external_independent",
+            "automated_only",
+            "unknown"
+          ]
+        },
+        "review_status": {
+          "enum": [
+            "NOT_REVIEWED",
+            "REVIEWED_WITH_FINDINGS",
+            "INDEPENDENTLY_VERIFIED"
+          ]
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "tested_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "retest_of": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "not_tested": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "customer_evidence_status": {
+      "enum": [
+        "NONE",
+        "USAGE_CONFIRMED",
+        "ACCEPTANCE_CONFIRMED",
+        "PAYMENT_RECONCILED"
+      ]
+    },
+    "commercial_readiness": {
+      "enum": [
+        "NOT_FOR_SALE",
+        "SALE_READY_PENDING_OWNER_APPROVAL",
+        "AVAILABLE"
+      ]
+    },
+    "owner_approval_reference": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "result": {
+            "const": "NOT_TESTED"
+          }
+        },
+        "required": [
+          "result"
+        ]
+      },
+      "then": {
+        "properties": {
+          "score": {
+            "const": null
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "result": {
+            "const": "PASS"
+          }
+        },
+        "required": [
+          "result"
+        ]
+      },
+      "then": {
+        "properties": {
+          "evidence": {
+            "minItems": 1,
+            "contains": {
+              "type": "object",
+              "required": [
+                "captured_at"
+              ],
+              "anyOf": [
+                {
+                  "required": [
+                    "uri"
+                  ]
+                },
+                {
+                  "required": [
+                    "sha256"
+                  ]
+                }
+              ]
+            },
+            "minContains": 1
+          },
+          "score": {
+            "type": "integer",
+            "minimum": 90
+          },
+          "review": {
+            "type": "object",
+            "properties": {
+              "independence": {
+                "enum": [
+                  "implementer",
+                  "internal_second_reviewer",
+                  "external_independent"
+                ]
+              },
+              "review_status": {
+                "enum": [
+                  "REVIEWED_WITH_FINDINGS",
+                  "INDEPENDENTLY_VERIFIED"
+                ]
+              }
+            },
+            "required": [
+              "independence",
+              "review_status"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "result": {
+            "const": "PASS"
+          }
+        },
+        "required": [
+          "result"
+        ]
+      },
+      "then": {
+        "properties": {
+          "actual_result": {
+            "type": "string",
+            "minLength": 1
+          },
+          "defects": {
+            "not": {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "severity": {
+                    "enum": [
+                      "critical",
+                      "high"
+                    ]
+                  },
+                  "status": {
+                    "enum": [
+                      "open",
+                      "accepted_risk"
+                    ]
+                  }
+                },
+                "required": [
+                  "severity",
+                  "status"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
