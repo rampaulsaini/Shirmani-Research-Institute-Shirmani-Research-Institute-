@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SRI SP-0001 Safe Calculator — QA Candidate v1</title>
+<style>
+:root{color-scheme:dark}body{margin:0;background:#08111b;color:#edf4fa;font:16px/1.5 system-ui}main{max-width:760px;margin:auto;padding:24px 16px 60px}section{background:#111e2b;border:1px solid #34485b;border-radius:14px;padding:18px;margin:14px 0}h1,h2{color:#ffd65a}input,select{box-sizing:border-box;width:100%;padding:12px;margin:6px 0 12px;background:#07101a;color:#fff;border:1px solid #52677a;border-radius:8px;font-size:16px}button{background:#ffd65a;color:#111;padding:11px 15px;border:0;border-radius:8px;font-weight:700;margin:6px 6px 6px 0;cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#07101a;border-radius:8px;padding:12px;min-height:40px}.muted{color:#aab9c8;font-size:13px}.bad{color:#ff8585}.ok{color:#71e6ae}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.grid label{display:block}
+</style></head><body><main>
+<h1>SRI SP-0001 — Safe Calculator</h1><p class="muted">Isolated QA candidate v1 · no production replacement · not yet sale-ready.</p>
+<section>
+<label for="left">पहली संख्या</label><input id="left" type="number" step="any" inputmode="decimal" value="10">
+<label for="operator">गणितीय क्रिया</label><select id="operator"><option value="add">जोड़ (+)</option><option value="subtract">घटाव (−)</option><option value="multiply">गुणा (×)</option><option value="divide">भाग (÷)</option><option value="modulo">शेषफल (%)</option></select>
+<label for="right">दूसरी संख्या</label><input id="right" type="number" step="any" inputmode="decimal" value="5">
+<button id="calculate">गणना करें</button><button id="reset">रीसेट</button><button id="copy">परिणाम कॉपी करें</button>
+<p id="status" class="muted" aria-live="polite">गणना के लिए तैयार।</p>
+</section>
+<section><h2>परिणाम</h2><pre id="result">अभी कोई परिणाम नहीं।</pre></section>
+<section><h2>गणना नियम</h2><ul><li>दोनों इनपुट आवश्यक और finite numbers होने चाहिए।</li><li>शून्य से भाग और शून्य से modulo निषिद्ध हैं।</li><li>अनंत या गैर-संख्यात्मक परिणाम अस्वीकार होंगे।</li><li>दशमलव precision को चुपचाप round नहीं किया जाएगा।</li></ul></section>
+</main>
+<script>
+(function(){
+ const $=id=>document.getElementById(id);let lastResult=null;
+ function calculate(){
+   const rawA=$("left").value,rawB=$("right").value,op=$("operator").value;
+   if(rawA.trim()===""||rawB.trim()===""){fail("दोनों संख्या भरना आवश्यक है।");return;}
+   const a=Number(rawA),b=Number(rawB);
+   if(!Number.isFinite(a)||!Number.isFinite(b)){fail("केवल finite numbers स्वीकार हैं।");return;}
+   let value;
+   switch(op){
+     case "add":value=a+b;break;
+     case "subtract":value=a-b;break;
+     case "multiply":value=a*b;break;
+     case "divide":if(b===0){fail("शून्य से भाग नहीं किया जा सकता।");return;}value=a/b;break;
+     case "modulo":if(b===0){fail("शून्य से modulo नहीं किया जा सकता।");return;}value=a%b;break;
+     default:fail("अज्ञात गणितीय क्रिया।");return;
+   }
+   if(!Number.isFinite(value)){fail("परिणाम finite नहीं है; गणना रोकी गई।");return;}
+   lastResult={a,b,operation:op,result:value,display:String(value),precision:"JavaScript Number precision; no silent rounding"};
+   $("result").textContent=JSON.stringify(lastResult,null,2);
+   $("status").textContent="गणना सफल। परिणाम को मूल numeric precision में दिखाया गया है।";$("status").className="ok";
+ }
+ function fail(message){lastResult=null;$("result").textContent="कोई वैध परिणाम नहीं।";$("status").textContent=message;$("status").className="bad";}
+ $("calculate").addEventListener("click",calculate);
+ $("reset").addEventListener("click",()=>{$("left").value="";$("right").value="";$("operator").value="add";lastResult=null;$("result").textContent="अभी कोई परिणाम नहीं।";$("status").textContent="रीसेट हो गया।";$("status").className="muted";});
+ $("copy").addEventListener("click",async()=>{if(!lastResult){fail("कॉपी करने के लिए पहले वैध गणना करें।");return;}try{await navigator.clipboard.writeText(String(lastResult.result));$("status").textContent="परिणाम कॉपी हो गया।";$("status").className="ok";}catch(e){$("status").textContent="Clipboard उपलब्ध नहीं; परिणाम चुनकर कॉपी करें।";$("status").className="bad";}});
+})();
+</script></body></html>
