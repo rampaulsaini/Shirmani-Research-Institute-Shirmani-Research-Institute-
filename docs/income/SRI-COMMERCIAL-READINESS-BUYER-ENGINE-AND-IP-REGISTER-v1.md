@@ -357,3 +357,11 @@ This is a more credible near-term income candidate than the generic catalogue mo
 - prepare buyer qualification evidence for organizations already procuring the same narrowly scoped service.
 
 No public page was modified by this audit. No enquiry was sent and no customer was contacted.
+
+
+## 14. Additional public procurement signals (19 December 2026)
+
+- **India Brand Equity Foundation (IBEF), Department of Commerce:** public result for GeM bid GEM/2026/B/8162104 reports website content generation/updation procurement, closed 6 Nov 2026, with an awarded vendor. The result summary reports 3 years' experience and ₹1.84 crore turnover requirement. This is a category-level buyer signal, not a qualified SRI opportunity. See https://tenders.infralens.in/gem/content-generation-and-updation-on-website-8162104.
+- **Maharashtra DGIPR:** GeM bid GEM/2026/B/8165407 is reported as an active magazine-production contract closing 21 Dec 2026, with ₹60 lakh value and ₹2 lakh EMD. Its combined scope includes writing, editing, translation, design, printing and distribution. This is not a service SRI has proven able to deliver. See https://tenderkart.in/tender/cfb86a92-2fa7-417a-a4f4-33807fdf41d0.
+
+**Decision:** record both as evidence that institutions already procure content services. Do not bid or contact: current SRI evidence does not establish the required turnover, experience, language QA, printing/distribution capacity or institutional references. Prioritize a smaller buyer with a narrow, directly deliverable writing/editing/research requirement.
