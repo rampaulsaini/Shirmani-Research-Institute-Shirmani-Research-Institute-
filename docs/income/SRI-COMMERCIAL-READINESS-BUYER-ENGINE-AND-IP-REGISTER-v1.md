@@ -290,9 +290,9 @@ There is genuine public demand for language services, but the three signals do n
 
 ## 12. Additional existing-buyer evidence scan — public procurement (19 December 2026)
 
-### Ministry of Corporate Affairs — translation/transliteration/transcreation/transcription services
+### Serious Fraud Investigation Office (SFIO), under Ministry of Corporate Affairs — translation/transliteration/transcreation/transcription services
 
-- Public award index: [GeM contract GEMC-511687720239250](https://tenderkart.in/tender/b63d93e0-9410-4f96-8779-424abae413a7).
+- Public award index: [GeM contract GEMC-511687720239250](https://tenderkart.in/tender/b63d93e0-9410-4f96-8779-424abae413a7). The indexed buyer is the Serious Fraud Investigation Office (SFIO), under the Ministry of Corporate Affairs.
 - Index reports a ₹24,500 direct-purchase award dated 26 Oct 2026 to Lingo Solution Private Limited for translation/transliteration/transcreation/transcription services.
 - Evidence grade: **B — reported contract award, primary GeM contract PDF should be checked before relying on it as verified procurement evidence.**
 - What it proves: an organization in this service category has publicly reported paid procurement.
