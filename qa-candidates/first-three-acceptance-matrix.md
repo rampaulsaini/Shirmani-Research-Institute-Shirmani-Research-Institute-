@@ -27,6 +27,9 @@ Candidate: qa/sp-0004-json-tool-v1 / qa-candidates/sp-0004-json-tool-v1.html
 | J11 | Large but reasonable JSON (e.g. 1 MB) | No crash or frozen UI; record duration and memory/behavior if measurable. |
 | J12 | Keyboard-only navigation | All controls reachable and operable; focus visible. |
 | J13 | Download valid JSON repeatedly | Each download completes with the expected bytes; temporary object URLs are revoked after the download hand-off, without broken or empty files. |
+| J14 | Input larger than 2,000,000 characters | Tool rejects processing with a clear safe-limit message; no partial/stale output remains. |
+| J15 | JSON nesting deeper than 100 levels | Tool blocks formatting/summary safely with a clear depth-limit message; page remains responsive. |
+| J16 | JSON with more than 100,000 values | Tool blocks summary/formatting with a clear node-limit message; no recursive stack overflow or stale output. |
 
 ## SP-0002 — Unicode Text Counter
 Candidate: qa/sp-0002-unicode-counter-v1 / qa-candidates/sp-0002-unicode-counter-v1.html
