@@ -19,7 +19,7 @@ button.secondary{background:#e7edf3;color:var(--ink);border:1px solid var(--line
 .output{white-space:pre-wrap;overflow-wrap:anywhere;background:#f8fafc;border:1px dashed #8b9bab;border-radius:9px;padding:14px;min-height:140px}
 .checks label{font-weight:450;display:flex;gap:8px;align-items:flex-start}.checks input{width:auto;margin-top:5px}
 footer{text-align:center;padding:18px;color:var(--muted)}
-@media print{body{background:#fff}header,.panel{border:0;break-inside:avoid;padding:8px;margin:4px 0}button,.no-print{display:none!important}main{max-width:none;padding:0}.output{border:0}}
+@media print{body{background:#fff}main{max-width:none;padding:0}main>header,main>footer,main>section:not(:last-of-type){display:none!important}main>section:last-of-type{display:block!important;border:0;padding:0;margin:0}main>section:last-of-type h2,main>section:last-of-type p,main>section:last-of-type button{display:none!important}main>section:last-of-type .output{display:block;border:0;padding:0;min-height:0;white-space:pre-wrap;font-size:10.5pt;color:#000}button,.no-print{display:none!important}}
 </style>
 </head>
 <body><main>
