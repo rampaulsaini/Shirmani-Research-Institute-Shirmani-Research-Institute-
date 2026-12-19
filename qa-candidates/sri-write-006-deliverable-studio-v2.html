@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="SRI-WRITE-006 v2 QA candidate: manually compose an evidence-aware writing and research deliverable.">
+<title>SRI-WRITE-006 v2 — Deliverable Studio QA Candidate</title>
+<style>
+:root{color-scheme:light;--ink:#182433;--muted:#586779;--line:#cbd5df;--panel:#f4f7fa;--accent:#174f76;--warn:#fff5d8}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,"Noto Sans Devanagari",sans-serif;color:var(--ink);background:#eaf0f5}
+main{max-width:1100px;margin:auto;padding:18px}header,.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin:12px 0}
+h1,h2,h3{line-height:1.25}h1{font-size:clamp(1.7rem,4vw,2.6rem);margin:.2em 0}h2{font-size:1.35rem;color:var(--accent)}h3{font-size:1.05rem}
+p,small{color:var(--muted)}.notice{background:var(--warn);border-left:4px solid #b77a00;padding:12px;border-radius:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+label{display:block;font-weight:650;margin:10px 0 4px}input,select,textarea{width:100%;padding:10px;border:1px solid #9eacba;border-radius:7px;font:inherit;color:var(--ink);background:#fff}
+textarea{min-height:90px;resize:vertical}.source{border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0;background:var(--panel)}
+button{border:0;border-radius:8px;padding:10px 14px;margin:5px 5px 5px 0;background:var(--accent);color:#fff;font-weight:700;cursor:pointer}
+button.secondary{background:#e7edf3;color:var(--ink);border:1px solid var(--line)}
+.output{white-space:pre-wrap;overflow-wrap:anywhere;background:#f8fafc;border:1px dashed #8b9bab;border-radius:9px;padding:14px;min-height:140px}
+.checks label{font-weight:450;display:flex;gap:8px;align-items:flex-start}.checks input{width:auto;margin-top:5px}
+footer{text-align:center;padding:18px;color:var(--muted)}
+@media print{body{background:#fff}header,.panel{border:0;break-inside:avoid;padding:8px;margin:4px 0}button,.no-print{display:none!important}main{max-width:none;padding:0}.output{border:0}}
+</style>
+</head>
+<body><main>
+<header>
+<p><strong>SHIRMANI RESEARCH INSTITUTE · QA CANDIDATE</strong></p>
+<h1>SRI-WRITE-006 — Deliverable Studio v2</h1>
+<p>Hindi/English writing और source-aware research deliverable का manual composer.</p>
+<p class="notice"><strong>महत्वपूर्ण:</strong> यह isolated QA candidate है। यह AI research, web browsing, independent fact-checking, customer database, email sending या payment नहीं करता। Sources और findings मनुष्य स्वयं दर्ज और जाँचें। कोई भी output स्वतः verified नहीं है।</p>
+<p><strong>Build state:</strong> Local browser form · manual source ledger · structured report · TXT/JSON export · print-to-PDF</p>
+</header>
+
+<section class="panel">
+<h2>1. Assignment scope</h2>
+<div class="grid">
+<div><label for="client">Client / organisation (optional)</label><input id="client" autocomplete="off"></div>
+<div><label for="job">Engagement ID / internal reference</label><input id="job" placeholder="e.g. SRI-WRITE-006-TEST-001"></div>
+<div><label for="service">Deliverable type</label><select id="service"><option>Research summary</option><option>Hindi/English writing</option><option>Proofreading / editing</option><option>Website / blog content</option><option>Source comparison brief</option></select></div>
+<div><label for="language">Output language</label><select id="language"><option>Hindi</option><option>English</option><option>Hindi + English</option></select></div>
+<div><label for="date">Prepared date</label><input id="date" type="date"></div>
+<div><label for="words">Agreed length / format</label><input id="words" placeholder="e.g. 800–1,000 words; DOCX"></div>
+</div>
+<label for="question">Research question / writing objective *</label><textarea id="question" required placeholder="What decision or communication should this deliverable support?"></textarea>
+<label for="audience">Intended audience</label><input id="audience" placeholder="Who will read or use this?">
+<label for="scope">Included scope and exclusions *</label><textarea id="scope" required placeholder="What is included? What is explicitly not included?"></textarea>
+</section>
+
+<section class="panel">
+<h2>2. Source ledger (manually entered)</h2>
+<p>प्रत्येक source के लिए URL/शीर्षक, तारीख और evidence status दर्ज करें। Source मौजूद होना उसकी विश्वसनीयता या दावे की पुष्टि नहीं है।</p>
+<div id="sources">
+<div class="source">
+<div class="grid">
+<div><label>Source title / publisher</label><input class="src-title"></div>
+<div><label>Public URL / reference</label><input class="src-url" type="url" placeholder="https://..."></div>
+<div><label>Publication / access date</label><input class="src-date" placeholder="YYYY-MM-DD"></div>
+<div><label>Evidence grade</label><select class="src-grade"><option value="Not assessed">Not assessed</option><option value="A — primary/official">A — primary/official</option><option value="B — credible secondary">B — credible secondary</option><option value="C — limited/indirect">C — limited/indirect</option><option value="D — unverified/lead only">D — unverified/lead only</option></select></div>
+</div>
+<label>Relevant claim / note and limitations</label><textarea class="src-note" placeholder="What does this source actually support? What does it not establish?"></textarea>
+</div>
+</div>
+<button type="button" id="addSource" class="secondary">Add another source</button>
+</section>
+
+<section class="panel">
+<h2>3. Findings and deliverable content</h2>
+<label for="summary">Executive summary *</label><textarea id="summary" required placeholder="Summarise only what the reviewed evidence supports."></textarea>
+<label for="findings">Key findings (one per line)</label><textarea id="findings" placeholder="Finding 1&#10;Finding 2"></textarea>
+<label for="uncertainty">Conflicting evidence, uncertainty and limitations</label><textarea id="uncertainty" placeholder="State missing data, disagreements, assumptions and confidence limits."></textarea>
+<label for="recommendations">Recommendations / next steps</label><textarea id="recommendations" placeholder="Separate evidence-backed recommendations from options requiring further validation."></textarea>
+<label for="references">Additional references / attribution / rights notes</label><textarea id="references" placeholder="Copyright, licence, attribution, customer-supplied materials and permissions."></textarea>
+</section>
+
+<section class="panel">
+<h2>4. Human QA and release checklist</h2>
+<p>इन बक्सों को तभी चुनें जब संबंधित जाँच वास्तव में की गई हो। यह checklist खुद प्रमाण नहीं बनाती।</p>
+<div class="checks" id="checks">
+<label><input type="checkbox" value="Scope matches the agreed brief">Scope matches the agreed brief</label>
+<label><input type="checkbox" value="Every factual claim checked against its cited source">Every factual claim checked against its cited source</label>
+<label><input type="checkbox" value="Source dates, links and quotations checked">Source dates, links and quotations checked</label>
+<label><input type="checkbox" value="Uncertainty and limitations disclosed">Uncertainty and limitations disclosed</label>
+<label><input type="checkbox" value="Rights, licence and attribution reviewed">Rights, licence and attribution reviewed</label>
+<label><input type="checkbox" value="Language, spelling and formatting proofread">Language, spelling and formatting proofread</label>
+<label><input type="checkbox" value="Customer acceptance criteria and file format checked">Customer acceptance criteria and file format checked</label>
+<label><input type="checkbox" value="Final output reviewed by an authorised human">Final output reviewed by an authorised human</label>
+</div>
+<p id="checkCount" aria-live="polite">0 of 8 checks marked.</p>
+<label for="reviewer">Human reviewer (name / role)</label><input id="reviewer">
+<label for="reviewNote">Reviewer note / unresolved blocker</label><textarea id="reviewNote"></textarea>
+</section>
+
+<section class="panel">
+<h2>5. Generate and export</h2>
+<p>Generate a structured draft. Review it before sending or delivering. TXT/JSON export and browser print do not certify the work.</p>
+<button type="button" id="generate">Generate deliverable draft</button>
+<button type="button" id="copy" class="secondary">Copy text</button>
+<button type="button" id="txt" class="secondary">Download TXT</button>
+<button type="button" id="json" class="secondary">Download JSON</button>
+<button type="button" id="print" class="secondary">Print / Save PDF</button>
+<div id="output" class="output" aria-live="polite">Complete required fields, then generate the draft.</div>
+</section>
+<footer>SRI-WRITE-006 v2 · isolated QA candidate · not published · not certified · not a live customer system</footer>
+</main>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const val=id=>$(id).value.trim();
+const sources=$('sources');
+let latest=null;
+function sourceRows(){return Array.from(sources.querySelectorAll('.source')).map(s=>({
+title:s.querySelector('.src-title').value.trim(),
+url:s.querySelector('.src-url').value.trim(),
+date:s.querySelector('.src-date').value.trim(),
+grade:s.querySelector('.src-grade').value,
+note:s.querySelector('.src-note').value.trim()
+})).filter(s=>s.title||s.url||s.note);}
+function checks(){return Array.from($('checks').querySelectorAll('input:checked')).map(x=>x.value);}
+function payload(){
+return {product:'SRI-WRITE-006',version:'2.0-qa-candidate',status:'DRAFT — HUMAN REVIEW REQUIRED',
+client:val('client'),engagement_id:val('job'),deliverable_type:val('service'),language:val('language'),prepared_date:val('date'),length_format:val('words'),
+objective:val('question'),audience:val('audience'),scope:val('scope'),sources:sourceRows(),executive_summary:val('summary'),
+key_findings:val('findings').split(/\r?\n/).map(x=>x.trim()).filter(Boolean),uncertainty_limitations:val('uncertainty'),
+recommendations:val('recommendations'),rights_attribution_notes:val('references'),qa_checks_completed:checks(),
+qa_check_count:checks().length,qa_check_total:8,human_reviewer:val('reviewer'),reviewer_note:val('reviewNote'),
+disclaimer:'Manual drafting tool only. No AI research, web verification, independent fact-checking, external transmission, customer storage, payment or certification is performed.'};
+}
+function render(p){
+const lines=['SHIRMANI RESEARCH INSTITUTE — DELIVERABLE DRAFT','Status: '+p.status,'Engagement: '+(p.engagement_id||'Not supplied'),'Client: '+(p.client||'Not supplied'),'Type: '+p.deliverable_type,'Language: '+p.language,'Prepared: '+(p.prepared_date||'Not supplied'),'Length / format: '+(p.length_format||'Not supplied'),'',
+'OBJECTIVE',p.objective,'','AUDIENCE',p.audience||'Not supplied','','SCOPE',p.scope,'','EXECUTIVE SUMMARY',p.executive_summary,'','KEY FINDINGS',p.key_findings.length?p.key_findings.map((x,i)=>(i+1)+'. '+x).join('\n'):'Not supplied','','SOURCE LEDGER',
+p.sources.length?p.sources.map((s,i)=>[(i+1)+'. '+(s.title||'Untitled'), 'URL: '+(s.url||'Not supplied'),'Date: '+(s.date||'Not supplied'),'Grade: '+s.grade,'Note: '+(s.note||'Not supplied')].join('\n')).join('\n\n'):'No sources entered.','','UNCERTAINTY / LIMITATIONS',p.uncertainty_limitations||'Not supplied','','RECOMMENDATIONS',p.recommendations||'Not supplied','','RIGHTS / ATTRIBUTION',p.rights_attribution_notes||'Not supplied','','HUMAN QA',p.qa_check_count+' of '+p.qa_check_total+' checks marked',p.qa_checks_completed.map(x=>'[x] '+x).join('\n')||'No checks marked','Reviewer: '+(p.human_reviewer||'Not supplied'),'Reviewer note: '+(p.reviewer_note||'Not supplied'),'','LIMITATION',p.disclaimer,'','This draft is not a certificate, independent verification or proof of customer acceptance.'];
+return lines.join('\n');
+}
+function download(name,body,type){const blob=new Blob([body],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+$('addSource').addEventListener('click',()=>{
+const node=sources.querySelector('.source').cloneNode(true);
+node.querySelectorAll('input,textarea').forEach(x=>x.value='');
+node.querySelectorAll('select').forEach(x=>x.selectedIndex=0);
+const remove=document.createElement('button');remove.type='button';remove.className='secondary';remove.textContent='Remove source';remove.addEventListener('click',()=>node.remove());node.appendChild(remove);sources.appendChild(node);
+});
+$('checks').addEventListener('change',()=>{$('checkCount').textContent=checks().length+' of 8 checks marked.';});
+$('generate').addEventListener('click',()=>{
+if(!val('question')||!val('scope')||!val('summary')){$('output').textContent='Required fields missing: objective, scope and executive summary.';return;}
+latest=payload();$('output').textContent=render(latest);
+});
+$('copy').addEventListener('click',()=>{
+if(!latest){$('output').textContent='Generate the draft first.';return;}
+const t=render(latest);
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>{$('output').textContent=t+'\n\n[Copied successfully]';}).catch(()=>{$('output').textContent=t+'\n\nClipboard unavailable. Select and copy manually.';});}
+else{$('output').textContent=t+'\n\nClipboard unavailable. Select and copy manually.';}
+});
+$('txt').addEventListener('click',()=>{if(!latest){$('output').textContent='Generate the draft first.';return;}download('sri-write-006-deliverable-draft.txt',render(latest),'text/plain;charset=utf-8');});
+$('json').addEventListener('click',()=>{if(!latest){$('output').textContent='Generate the draft first.';return;}download('sri-write-006-deliverable-draft.json',JSON.stringify(latest,null,2),'application/json;charset=utf-8');});
+$('print').addEventListener('click',()=>{if(!latest){$('output').textContent='Generate the draft first.';return;}window.print();});
+const today=new Date();$('date').value=today.toISOString().slice(0,10);
+})();
+</script>
+</body></html>
