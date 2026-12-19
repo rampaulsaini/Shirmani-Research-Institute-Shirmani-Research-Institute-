@@ -18,12 +18,12 @@
 <section><h2>पाठ के आँकड़े</h2><div id="metrics" class="grid"></div></section>
 <section><h2>गणना की परिभाषाएँ</h2>
 <ul>
-<li>अक्षर: Unicode grapheme clusters यानी सामान्यतः उपयोगकर्ता को दिखने वाले अक्षर/चिह्न।</li>
+<li>अक्षर: Intl.Segmenter उपलब्ध हो तो Unicode grapheme clusters; fallback में Unicode code points गिने जाते हैं, इसलिए संयुक्त चिह्न/emoji अलग-अलग गिने जा सकते हैं।</li>
 <li>शब्द: भाषा-संवेदनशील word segmentation; punctuation और whitespace शब्द नहीं गिने जाते।</li>
 <li>पंक्तियाँ: खाली पाठ = 0; अन्यथा newline-separated पंक्तियाँ।</li>
 <li>वाक्य: भाषा-संवेदनशील sentence segmentation।</li>
 <li>पढ़ने का समय: 200 शब्द प्रति मिनट का अनुमान; वास्तविक समय व्यक्ति और भाषा के अनुसार बदलता है।</li>
-</ul><p class="muted">Intl.Segmenter उपलब्ध न होने पर fallback गणना इस्तेमाल होगी; fallback के परिणाम अलग हो सकते हैं।</p>
+</ul><p class="muted">Intl.Segmenter उपलब्ध न होने पर grapheme clusters के स्थान पर Unicode code points गिने जाएँगे। Word और sentence fallback भी अनुमानित हैं; ऐसे परिणाम भाषा के अनुसार अलग हो सकते हैं।</p>
 </section>
 </main>
 <script>
@@ -42,18 +42,19 @@
  function count(value){
    const trimmed=value.trim();
    const locale="hi";
-   const graphemes=segments(value,"grapheme",locale).length;
+   const characterCount=segments(value,"grapheme",locale).length;
+   const characterCountMethod=typeof Intl!=="undefined"&&typeof Intl.Segmenter==="function"?"grapheme clusters":"Unicode code points (fallback)";
    const wordParts=segments(value,"word",locale);
    const words=wordParts.filter(x=>x.isWordLike===true || (x.isWordLike===undefined&&/[\p{L}\p{N}]/u.test(x.segment))).length;
    const sentenceParts=segments(value,"sentence",locale);
    const sentences=sentenceParts.filter(x=>x.segment.trim().length>0).length;
    const lines=value.length===0?0:value.split(/\r\n|\r|\n/).length;
    const readingMinutes=words===0?0:Math.ceil(words/200);
-   return {graphemes,words,lines,sentences,readingMinutes,charactersIncludingSpaces:value.length,charactersExcludingWhitespace:Array.from(value).filter(c=>! /\s/u.test(c)).length};
+   return {characterCount,characterCountMethod,words,lines,sentences,readingMinutes,charactersIncludingSpaces:value.length,charactersExcludingWhitespace:Array.from(value).filter(c=>! /\s/u.test(c)).length};
  }
  function show(){
    const result=count(input.value);latest=result;metrics.replaceChildren();
-   const labels=[["दिखने वाले अक्षर",result.graphemes],["शब्द",result.words],["पंक्तियाँ",result.lines],["वाक्य",result.sentences],["पढ़ने का अनुमान",result.readingMinutes+" मिनट"],["Whitespace सहित code units",result.charactersIncludingSpaces],["Whitespace छोड़कर code points",result.charactersExcludingWhitespace]];
+   const labels=[[result.characterCountMethod+" की संख्या",result.characterCount],["शब्द",result.words],["पंक्तियाँ",result.lines],["वाक्य",result.sentences],["पढ़ने का अनुमान",result.readingMinutes+" मिनट"],["Whitespace सहित code units",result.charactersIncludingSpaces],["Whitespace छोड़कर code points",result.charactersExcludingWhitespace]];
    labels.forEach(([label,value])=>{const d=document.createElement("div");d.className="tile";const n=document.createElement("div");n.className="num";n.textContent=String(value);const t=document.createElement("div");t.textContent=label;d.append(n,t);metrics.append(d);});
    status.textContent="गणना पूरी। " +(typeof Intl!=="undefined"&&typeof Intl.Segmenter==="function"?"Intl.Segmenter सक्रिय है।":"Fallback गणना सक्रिय है।");
  }
