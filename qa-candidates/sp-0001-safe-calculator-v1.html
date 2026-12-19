@@ -38,6 +38,9 @@
    $("status").textContent="गणना सफल। परिणाम को मूल numeric precision में दिखाया गया है।";$("status").className="ok";
  }
  function fail(message){lastResult=null;$("result").textContent="कोई वैध परिणाम नहीं।";$("status").textContent=message;$("status").className="bad";}
+ $("left").addEventListener("input",()=>fail("इनपुट बदला गया है। नई गणना करें।"));
+ $("right").addEventListener("input",()=>fail("इनपुट बदला गया है। नई गणना करें।"));
+ $("operator").addEventListener("change",()=>fail("क्रिया बदली गई है। नई गणना करें।"));
  $("calculate").addEventListener("click",calculate);
  $("reset").addEventListener("click",()=>{$("left").value="";$("right").value="";$("operator").value="add";lastResult=null;$("result").textContent="अभी कोई परिणाम नहीं।";$("status").textContent="रीसेट हो गया।";$("status").className="muted";});
  $("copy").addEventListener("click",async()=>{if(!lastResult){fail("कॉपी करने के लिए पहले वैध गणना करें।");return;}try{await navigator.clipboard.writeText(String(lastResult.result));$("status").textContent="परिणाम कॉपी हो गया।";$("status").className="ok";}catch(e){$("status").textContent="Clipboard उपलब्ध नहीं; परिणाम चुनकर कॉपी करें।";$("status").className="bad";}});
