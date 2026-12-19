@@ -33,7 +33,7 @@ def init():
     with connect() as c:
         c.executescript("""
         CREATE TABLE IF NOT EXISTS products(
-          product_id TEXT PRIMARY KEY, title TEXT NOT NULL, category TEXT NOT NULL,
+          product_id TEXT PRIMARY KEY, title TEXT NOT NULL, category TEXT NOT NULL, use_case_key TEXT NOT NULL,
           problem_solved TEXT NOT NULL, release_status TEXT NOT NULL,
           owner_approved INTEGER NOT NULL DEFAULT 0, price_inr TEXT NOT NULL DEFAULT '',
           proof_url TEXT NOT NULL DEFAULT '', test_report_url TEXT NOT NULL DEFAULT '',
@@ -42,7 +42,7 @@ def init():
           revision_policy TEXT NOT NULL DEFAULT '', updated_at TEXT NOT NULL);
         CREATE TABLE IF NOT EXISTS buyers(
           buyer_id TEXT PRIMARY KEY, org_name TEXT NOT NULL, website TEXT NOT NULL,
-          country TEXT NOT NULL DEFAULT '', category TEXT NOT NULL,
+          country TEXT NOT NULL DEFAULT '', category TEXT NOT NULL, use_case_key TEXT NOT NULL,
           comparable_product TEXT NOT NULL, usage_evidence_type TEXT NOT NULL,
           usage_source_url TEXT NOT NULL, usage_date TEXT NOT NULL,
           purchase_evidence_type TEXT NOT NULL, purchase_source_url TEXT NOT NULL,
@@ -69,14 +69,14 @@ def import_csv(path, table):
             r={k:clean(v) for k,v in raw.items() if k}
             if table=="products":
                 pid=r.get("product_id","")
-                if not pid or not r.get("title") or not r.get("category"): continue
-                fields=("product_id","title","category","problem_solved","release_status","owner_approved","price_inr","proof_url","test_report_url","delivery_manifest_url","delivery_sla","limits","support_terms","revision_policy")
-                vals=[pid,r.get("title",""),r.get("category",""),r.get("problem_solved",""),r.get("release_status","NOT_READY"),int(truth(r.get("owner_approved_to_offer"))),r.get("price_inr",""),r.get("proof_url",""),r.get("test_report_url",""),r.get("delivery_manifest_url",""),r.get("delivery_sla",""),r.get("limits",""),r.get("support_terms",""),r.get("revision_policy","")]
+                if not pid or not r.get("title") or not r.get("category") or not r.get("use_case_key"): continue
+                fields=("product_id","title","category","use_case_key","problem_solved","release_status","owner_approved","price_inr","proof_url","test_report_url","delivery_manifest_url","delivery_sla","limits","support_terms","revision_policy")
+                vals=[pid,r.get("title",""),r.get("category",""),r.get("use_case_key",""),r.get("problem_solved",""),r.get("release_status","NOT_READY"),int(truth(r.get("owner_approved_to_offer"))),r.get("price_inr",""),r.get("proof_url",""),r.get("test_report_url",""),r.get("delivery_manifest_url",""),r.get("delivery_sla",""),r.get("limits",""),r.get("support_terms",""),r.get("revision_policy","")]
             else:
                 bid=r.get("buyer_id","")
-                if not bid or not r.get("org_name") or not r.get("category"): continue
-                fields=("buyer_id","org_name","website","country","category","comparable_product","usage_evidence_type","usage_source_url","usage_date","purchase_evidence_type","purchase_source_url","purchase_date","official_contact_url","contact_basis","opt_out")
-                vals=[bid,r.get("org_name",""),r.get("website",""),r.get("country",""),r.get("category",""),r.get("comparable_product",""),r.get("usage_evidence_type",""),r.get("usage_source_url",""),r.get("usage_date",""),r.get("purchase_evidence_type",""),r.get("purchase_source_url",""),r.get("purchase_date",""),r.get("official_contact_url",""),r.get("contact_basis",""),int(truth(r.get("opt_out")))]
+                if not bid or not r.get("org_name") or not r.get("category") or not r.get("use_case_key"): continue
+                fields=("buyer_id","org_name","website","country","category","use_case_key","comparable_product","usage_evidence_type","usage_source_url","usage_date","purchase_evidence_type","purchase_source_url","purchase_date","official_contact_url","contact_basis","opt_out")
+                vals=[bid,r.get("org_name",""),r.get("website",""),r.get("country",""),r.get("category",""),r.get("use_case_key",""),r.get("comparable_product",""),r.get("usage_evidence_type",""),r.get("usage_source_url",""),r.get("usage_date",""),r.get("purchase_evidence_type",""),r.get("purchase_source_url",""),r.get("purchase_date",""),r.get("official_contact_url",""),r.get("contact_basis",""),int(truth(r.get("opt_out")))]
             names=",".join(fields); marks=",".join("?" for _ in fields)
             updates=",".join(f"{x}=excluded.{x}" for x in fields[1:])
             c.execute(f"INSERT INTO {table}({names},updated_at) VALUES({marks},?) ON CONFLICT({fields[0]}) DO UPDATE SET {updates},updated_at=excluded.updated_at",vals+[datetime.now(timezone.utc).isoformat()])
@@ -91,7 +91,7 @@ def product_ready(p):
 
 def evaluate(p,b):
     reasons=[]; score=0
-    if norm(p["category"])==norm(b["category"]): score+=20; reasons.append("category exact match")
+    if norm(p["category"])==norm(b["category"]) and norm(p["use_case_key"])==norm(b["use_case_key"]): score+=20; reasons.append("category and use-case exact match")
     if b["usage_evidence_type"] in USAGE_TYPES and valid_https(b["usage_source_url"]) and fresh(b["usage_date"]): score+=25; reasons.append("recent official usage evidence")
     if b["purchase_evidence_type"] in PURCHASE_TYPES and valid_https(b["purchase_source_url"]) and fresh(b["purchase_date"]): score+=35; reasons.append("recent explicit purchase/contract evidence")
     if valid_https(b["official_contact_url"]) and clean(b["contact_basis"]): score+=10; reasons.append("official contact route and basis recorded")
@@ -108,7 +108,7 @@ def match_all():
         ps=c.execute("SELECT * FROM products").fetchall(); bs=c.execute("SELECT * FROM buyers").fetchall()
         for p in ps:
             for b in bs:
-                if norm(p["category"])!=norm(b["category"]): continue
+                if norm(p["category"])!=norm(b["category"]) or norm(p["use_case_key"])!=norm(b["use_case_key"]): continue
                 score,status,reasons=evaluate(p,b)
                 c.execute("""INSERT INTO matches VALUES(?,?,?,?,?,?)
                   ON CONFLICT(product_id,buyer_id) DO UPDATE SET score=excluded.score,status=excluded.status,reasons=excluded.reasons,checked_at=excluded.checked_at""",
