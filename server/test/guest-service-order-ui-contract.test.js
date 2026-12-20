@@ -44,6 +44,9 @@ test("customer acceptance token is posted in the request body, never embedded in
 test("the interface discloses private evidence and owner-attested payment limits", () => {
   assert.ok(page.includes("यह पृष्ठ ग्राहक दस्तावेज़ upload या सुरक्षित storage नहीं करता"));
   assert.ok(page.includes("स्वतंत्र audit या payment-provider verification नहीं"));
+  assert.ok(page.includes("owner_recorded_consent_claim"));
+  assert.ok(page.includes("not customer-authenticated"));
+  assert.ok(page.includes("owner-recorded consent assertion"));
   assert.ok(page.includes("token possession"));
   assert.ok(page.includes("कानूनी पहचान सत्यापित नहीं करता"));
 });
