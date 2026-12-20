@@ -25,11 +25,13 @@ It does not browse, generate research, verify sources, transmit messages, accept
 ## Automated browser QA
 
 Workflow: `.github/workflows/sri-res-006-delivery-workbench-v2-qa.yml`
-- 24 assertions per engine, 72 planned executions total.
+- 25 assertions per engine, 75 planned executions total.
 - Chromium, Firefox and WebKit.
 - Tests required fields and fee validation, output fields, checklist state, draft-only boundaries, TXT/JSON actual contents, stale snapshot invalidation, clipboard failure fallback, print action, mobile overflow, live region and no external requests.
 
-**PENDING** — wait for the GitHub Actions run and inspect all three job logs before recording results.
+**PENDING** — latest run `50596431776` is executing the corrected 25-assertion suite. An earlier run `50596403285` was cancelled when the assertion count was corrected from 24 to 25; it is not counted as a test result. Wait for the latest run and inspect all three job logs before recording results.
+
+Latest run URL: https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/actions/runs/50596431776
 
 ## Remaining release gates
 
