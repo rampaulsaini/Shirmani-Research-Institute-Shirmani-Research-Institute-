@@ -71,7 +71,7 @@ The draft records the following figures attributed to the CEA report:
 - Denominator: 1,829,697.94 MU
 - Draft calculation: 409,127.35 ÷ 1,829,697.94 × 100 ≈ 22.36%
 
-**Status: NOT INDEPENDENTLY RECHECKED IN THE CURRENT DESK REVIEW.** The CEA PDF endpoint could not be opened during the assistant desk recheck. A human reviewer must inspect the original CEA table, confirm both inputs and the stated scope, then recalculate the percentage. Until then, do not describe this arithmetic as independently reproduced or verified.
+**Status: NOT INDEPENDENTLY RECHECKED IN THE CURRENT DESK REVIEW.** The original CEA PDF endpoint cited in the first draft was inaccessible, but the official CEA Annual Report 2024–25 was subsequently retrieved through the CEA website's indexed PDF record. Section 2.9, page 20, explicitly lists 409,127.35 MU as total renewable generation including large hydro and Bhutan imports, 1,829,697.94 MU as total generation, and 22.36% as the resulting share. The same table separately lists 255,009.19 MU for RE excluding large hydro and Bhutan imports, making the scope distinction explicit. Desk recheck: PASS against the official CEA report. The arithmetic was recalculated from the table values and rounds to 22.36%. This remains an assistant desk recheck, not an independent second-person review.
 
 ## Human review checklist — not yet signed off
 
@@ -80,14 +80,14 @@ The draft records the following figures attributed to the CEA report:
 - [x] Source URLs, publishers and access date recorded.
 - [x] Capacity and generation distinguished.
 - [x] Material definition caveat (large hydro and Bhutan imports) recorded.
-- [ ] CEA arithmetic independently recalculated after inspecting the original table.
-- [ ] Second reviewer independently opens both originals and checks every claim.
+- [x] CEA table inputs, scope and arithmetic desk-rechecked against the official CEA Annual Report 2024–25, section 2.9, p. 20.
+- [ ] Independent second reviewer opens both official originals and checks every claim.
 - [ ] Second reviewer checks whether source tables/notes contain further qualifications.
 - [ ] Final formatting, Hindi translation and PDF export inspected.
 - [ ] Owner approves any customer-facing use.
 
 ## Decision
 
-**SAMPLE DRAFT — SOURCE-TABLE AND ARITHMETIC CHECK PENDING; NOT INDEPENDENTLY REVIEWED; NOT CUSTOMER-READY.**
+**SAMPLE DRAFT — CEA SOURCE-TABLE AND ARITHMETIC DESK-RECHECKED; INDEPENDENT SECOND REVIEW PENDING; NOT CUSTOMER-READY.**
 
 This pack demonstrates a bounded manual research workflow using two official sources and explicit limitations. It does not demonstrate a complete commercial service, a second-person quality system, a verified product listing, customer acceptance or settled income.
