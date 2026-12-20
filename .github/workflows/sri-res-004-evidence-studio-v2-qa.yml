@@ -51,13 +51,13 @@ jobs:
             if(!engine) throw new Error('Unsupported browser engine');
             const browser = await engine.launch({headless:true});
             const page = await browser.newPage({viewport:{width:1280,height:900}});
-            const failures=[]; const external=[];
+            const failures=[]; const external=[]; let totalChecks=0;
             page.on('request',r=>{if(!r.url().startsWith('http://127.0.0.1:8765/'))external.push(r.url())});
             await page.goto('http://127.0.0.1:8765/qa-candidates/sri-res-004-evidence-first-research-deliverable-studio-v2.html');
-            const check=(name,ok)=>{if(!ok)failures.push(name)};
+            const check=(name,ok)=>{totalChecks++;if(!ok)failures.push(name)};
             await page.locator('#build').click();
             check('required topic gate',(await page.locator('#error').innerText()).includes('Topic'));
-            await page.locator('#topic').fill('Climate resilience <script>alert(1)</script> & biodiversity');
+            await page.locator('#topic').fill('Climate resilience <script>alert(1)</script> & biodiversity — भारत में नवीकरणीय ऊर्जा');
             await page.locator('#build').click();
             check('required research-question gate',(await page.locator('#error').innerText()).includes('Research question'));
             await page.locator('#goal').fill('What does the supplied evidence say about climate resilience?');
@@ -69,6 +69,8 @@ jobs:
             await page.locator('#build').click();
             const out=await page.locator('#out').innerText();
             check('topic and question in output',out.includes('Climate resilience')&&out.includes('What does the supplied evidence'));
+            check('Hindi Unicode text preserved in output',out.includes('भारत में नवीकरणीय ऊर्जा'));
+            check('script-like payload preserved literally',out.includes('<script>alert(1)</script> & biodiversity'));
             check('source IDs assigned',out.includes('SRC-001')&&out.includes('SRC-002'));
             check('five-field source marked user-entered',out.includes('USER-ENTERED — NOT CHECKED'));
             check('incomplete source flagged',out.includes('INCOMPLETE ENTRY — HUMAN REVIEW REQUIRED'));
@@ -79,7 +81,7 @@ jobs:
             check('draft status retained',out.includes('DRAFT — HUMAN REVIEW REQUIRED'));
             check('optional fields clearly marked not supplied',out.includes('[Not supplied: audience]')&&out.includes('[Not supplied: deadline]'));
             check('script-like input rendered as text',!await page.locator('#out script').count());
-            check('no external API/browser access calls in page runtime',external.length===0);
+            check('no external network requests from candidate',external.length===0);
             const downloadPromise=page.waitForEvent('download');
             await page.locator('#download').click();
             const download=await downloadPromise;
@@ -110,12 +112,14 @@ jobs:
             await page.locator('#print').click();
             check('print action invokes browser print', await page.evaluate(()=>window.__sriPrintCalled===true));
             await page.setViewportSize({width:360,height:800}); await page.reload();
-            check('mobile no horizontal overflow',!(await page.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth)));
+            check('mobile portrait no horizontal overflow',!(await page.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth)));
+            await page.setViewportSize({width:800,height:360});
+            check('mobile landscape no horizontal overflow',!(await page.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth)));
             check('status live region',await page.locator('#status').getAttribute('aria-live')==='polite');
             check('error live region',await page.locator('#error').getAttribute('role')==='alert');
             await page.emulateMedia({media:'print'});
             check('print stylesheet hides form labels and controls and uses white page',await page.evaluate(()=>getComputedStyle(document.querySelector('#build')).display==='none'&&getComputedStyle(document.querySelector('label[for="topic"]')).display==='none'&&getComputedStyle(document.body).backgroundColor==='rgb(255, 255, 255)'));
-            console.log(JSON.stringify({passed:25-failures.length,total:25,failures,externalRequests:external},null,2));
+            console.log(JSON.stringify({passed:totalChecks-failures.length,total:totalChecks,failures,externalRequests:external},null,2));
             await browser.close(); if(failures.length)process.exit(1);
           })().catch(e=>{console.error(e);process.exit(1)});
           JS
