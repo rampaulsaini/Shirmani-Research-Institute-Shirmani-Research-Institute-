@@ -300,10 +300,13 @@ test("guest service order completes the owner-only HTTP lifecycle against Postgr
     assert.equal(Number(incomeExport.data.owner_attested_payment_records),
       Number(after.data.counters.paid_orders || 0) + Number(after.data.counters.guest_paid_orders || 0),
       "owner export must include both legacy and guest-service proof counts");
-    assert.ok(incomeExport.data.records.some(row =>
+    const exportedGuestProof = incomeExport.data.records.find(row =>
       row.source === "guest_service_payment_proofs" && row.service_order_id === orderId &&
       BigInt(row.amount_minor) === 99900n
-    ), "owner export must include the verified guest-service payment with its source");
+    );
+    assert.ok(exportedGuestProof, "owner export must include the verified guest-service payment with its source");
+    assert.equal(exportedGuestProof.owner_recorded_consent_claim, true,
+      "export must classify the legacy consent boolean as an owner-recorded claim, not customer-authenticated consent");
     assert.match(incomeExport.data.verification_basis, /not_independently_audited/);
 
     const csvExport = await fetch(`${baseUrl}/api/export-income?format=csv`, {
@@ -312,6 +315,7 @@ test("guest service order completes the owner-only HTTP lifecycle against Postgr
     assert.equal(csvExport.status, 200);
     const csvText = await csvExport.text();
     assert.match(csvText.split(/\r?\n/)[0], /source/);
+    assert.match(csvText.split(/\r?\n/)[0], /owner_recorded_consent_claim/);
     assert.match(csvText, /guest_service_payment_proofs/);
     assert.equal(csvText.includes(customerEmail), false,
       "income export must not include customer contact details");
