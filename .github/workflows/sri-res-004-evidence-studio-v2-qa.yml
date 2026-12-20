@@ -80,11 +80,24 @@ jobs:
             await page.locator('#topic').fill('Changed after generation');
             await page.locator('#download').click();
             check('input change invalidates snapshot until rebuild', (await page.locator('#out').innerText()).includes('Changed after generation'));
+            await page.addInitScript(() => {
+              Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:()=>Promise.reject(new Error('permission denied'))}});
+              window.print=()=>{window.__sriPrintCalled=true};
+            });
+            await page.reload();
+            await page.locator('#topic').fill('Clipboard fallback test');
+            await page.locator('#goal').fill('Check fallback and print invocation.');
+            await page.locator('#build').click();
+            await page.locator('#copy').click();
+            await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('Clipboard unavailable'));
+            check('clipboard permission-denied fallback', (await page.locator('#status').innerText()).includes('Clipboard unavailable'));
+            await page.locator('#print').click();
+            check('print action invokes browser print', await page.evaluate(()=>window.__sriPrintCalled===true));
             await page.setViewportSize({width:360,height:800}); await page.reload();
             check('mobile no horizontal overflow',!(await page.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth)));
             check('status live region',await page.locator('#status').getAttribute('aria-live')==='polite');
             check('error live region',await page.locator('#error').getAttribute('role')==='alert');
-            console.log(JSON.stringify({passed:18-failures.length,total:18,failures,externalRequests:external},null,2));
+            console.log(JSON.stringify({passed:20-failures.length,total:20,failures,externalRequests:external},null,2));
             await browser.close(); if(failures.length)process.exit(1);
           })().catch(e=>{console.error(e);process.exit(1)});
           JS
