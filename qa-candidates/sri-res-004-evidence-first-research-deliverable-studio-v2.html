@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SRI-RES-004 Evidence-First Research Pack Builder — QA v2</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{font:16px/1.55 system-ui,sans-serif;background:#08111c;color:#f5f7fb;max-width:960px;margin:auto;padding:16px}section{background:#122235;padding:18px;border-radius:14px;margin:14px 0}h1,h2{color:#f4d17c}label{display:block;margin-top:12px;color:#8be4ef}input,textarea,select{width:100%;padding:10px;margin-top:4px;background:#081522;color:white;border:1px solid #567;border-radius:8px;font:inherit}textarea{min-height:82px}button{padding:10px 14px;margin:8px 6px 0 0;background:#f4d17c;color:#14202b;border:0;border-radius:8px;font-weight:700;cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #8be4ef;outline-offset:2px}.note{border-left:4px solid #e7b95d;padding:10px;background:#0b1928}.error{color:#ffb4ab}.muted{color:#b8c5d3}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#07121e;padding:14px;border-radius:8px;min-height:80px}#status{min-height:1.5em}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:640px){.grid{grid-template-columns:1fr}body{padding:10px}}@media print{body{background:#fff;color:#111;max-width:none;padding:0;font-size:11pt}section{background:#fff;color:#111;border:1px solid #aaa;break-inside:avoid}h1,h2,label{color:#111}input,textarea,select,button,.no-print,.note{display:none!important}#out{background:#fff;color:#111;white-space:pre-wrap}#status{color:#111}}
+</style>
+</head>
+<body>
+<main>
+<section>
+<h1>SRI-RES-004 · Evidence-First Research Pack Builder</h1>
+<p>Hindi/English structured research-pack worksheet — QA candidate v2.</p>
+<p class="note"><strong>Honest boundary:</strong> This browser-local tool organises information supplied by the user. It does not browse the web, open URLs, verify sources, fact-check claims, generate research findings, or provide hosted AI. Every source status and content statement remains user-supplied until a human reviewer checks it independently. The output is a DRAFT, never a certificate or verified report.</p>
+</section>
+<section>
+<h2>1 · Research brief</h2>
+<div class="grid">
+<div><label for="topic">Topic / विषय <span aria-hidden="true">*</span></label><input id="topic" maxlength="240" required></div>
+<div><label for="audience">Intended audience</label><input id="audience" maxlength="240"></div>
+<div><label for="lang">Language</label><select id="lang"><option>Hindi + English</option><option>Hindi</option><option>English</option></select></div>
+<div><label for="words">Target words</label><select id="words"><option>500</option><option selected>1000</option><option>1500</option><option>2500</option></select></div>
+</div>
+<label for="goal">Research question / मुख्य प्रश्न <span aria-hidden="true">*</span></label><textarea id="goal" maxlength="3000" required></textarea>
+<div class="grid">
+<div><label for="deadline">Deadline</label><input id="deadline" maxlength="120" placeholder="To be agreed"></div>
+<div><label for="budget">Budget / fee context</label><input id="budget" maxlength="120" placeholder="To be agreed after scope review"></div>
+</div>
+<label for="constraints">Constraints, intended use and exclusions</label><textarea id="constraints" maxlength="3000"></textarea>
+</section>
+<section>
+<h2>2 · Source ledger (user-supplied)</h2>
+<p class="muted">One source per line, exactly five fields separated by | : Title | URL or document reference | date accessed (or not supplied) | claim supported | limitation. This tool does not open or validate URLs. Entries with a missing field are retained but flagged for human completion.</p>
+<label for="sources">Source entries</label><textarea id="sources" maxlength="12000" placeholder="Example: Official annual report | https://example.org/report.pdf | 2026-12-20 | Revenue reported for FY2025 | Does not establish current-year revenue"></textarea>
+<p class="muted">Source quotation or paraphrase must be entered separately from your interpretation. Do not invent missing quotations or source content.</p>
+<label for="sourceNotes">Source quotation / paraphrase (with source ID)</label><textarea id="sourceNotes" maxlength="6000"></textarea>
+</section>
+<section>
+<h2>3 · Analysis boundaries</h2>
+<label for="claims">Claims or questions to examine</label><textarea id="claims" maxlength="6000"></textarea>
+<label for="interpretation">Your interpretation (separate from source content)</label><textarea id="interpretation" maxlength="6000"></textarea>
+<label for="uncertainty">Uncertainty, conflicting evidence and missing information</label><textarea id="uncertainty" maxlength="6000"></textarea>
+<label for="recommendations">Recommendations (identify them as analysis, not source facts)</label><textarea id="recommendations" maxlength="6000"></textarea>
+</section>
+<section class="no-print">
+<h2>4 · Build and export</h2>
+<p class="muted">Topic and research question are required. Optional information remains explicitly marked as not supplied.</p>
+<button type="button" id="build">Build draft pack</button>
+<button type="button" id="copy">Copy TXT draft</button>
+<button type="button" id="download">Download TXT</button>
+<button type="button" id="json">Download JSON</button>
+<button type="button" id="print">Print / Save PDF</button>
+<p id="status" role="status" aria-live="polite">Draft not yet generated.</p>
+<p id="error" class="error" role="alert"></p>
+</section>
+<section>
+<h2>5 · Draft output</h2>
+<pre id="out">Complete the research brief and build a draft pack. No research is performed by this tool.</pre>
+</section>
+<section>
+<h2>6 · Human release checklist</h2>
+<ul>
+<li>Open every source manually and record the actual access date.</li>
+<li>Check whether each source genuinely supports the linked claim.</li>
+<li>Separate direct quotation, paraphrase, interpretation and recommendation.</li>
+<li>Verify figures, names, dates, translations and quotations independently.</li>
+<li>Record conflicting evidence, uncertainty and missing information.</li>
+<li>Check rights, permitted reuse, attribution and client confidentiality.</li>
+<li>Agree scope, fee, deadline, revision count, acceptance and payment terms in writing.</li>
+<li>Do not mark VERIFIED or deliver as final until research and human QC are complete.</li>
+</ul>
+<p>When evidence is inadequate, state: “अभी पर्याप्त प्रमाण उपलब्ध नहीं है।”</p>
+</section>
+</main>
+<script>
+'use strict';
+let latest=null;
+const byId=id=>document.getElementById(id);
+const val=id=>byId(id).value.trim();
+const optional=(id,label)=>val(id)||'[Not supplied: '+label+']';
+function parseSources(raw){
+ return raw.split(/\r?\n/).map(line=>line.trim()).filter(Boolean).map((line,index)=>{
+  const fields=line.split('|').map(x=>x.trim());
+  return {source_id:'SRC-'+String(index+1).padStart(3,'0'),raw_entry:line,title:fields[0]||'',reference:fields[1]||'',date_accessed:fields[2]||'',claim_supported:fields[3]||'',limitation:fields[4]||'',field_count:fields.length,review_flag:fields.length===5&&fields.every(Boolean)?'USER-ENTERED — NOT CHECKED':'INCOMPLETE ENTRY — HUMAN REVIEW REQUIRED',verification:'NOT VERIFIED BY THIS TOOL'};
+ });
+}
+function build(){
+ const topic=val('topic'),goal=val('goal');
+ byId('error').textContent='';
+ if(!topic||!goal){byId('error').textContent='Please enter both Topic and Research question before building the draft.';byId(!topic?'topic':'goal').focus();byId('status').textContent='Draft not built: required fields missing.';return null;}
+ const sources=parseSources(val('sources'));
+ const doc={product_id:'SRI-RES-004',version:'2.0.0-QA',document_status:'DRAFT — HUMAN REVIEW REQUIRED',tool_boundary:'Browser-local organiser only. No browsing, URL fetching, independent source verification, fact-checking, hosted AI, or automatic research.',brief:{topic,audience:optional('audience','audience'),language:val('lang'),target_words:Number(val('words')),research_question:goal,deadline:optional('deadline','deadline'),budget:optional('budget','budget'),constraints:optional('constraints','constraints')},source_ledger:sources,source_quotation_or_paraphrase:optional('sourceNotes','source quotation or paraphrase'),claims_or_questions:optional('claims','claims or questions'),interpretation:optional('interpretation','interpretation'),uncertainty_and_conflicts:optional('uncertainty','uncertainty and conflicting evidence'),recommendations:optional('recommendations','recommendations'),report_structure:['Executive summary — write only after evidence review','Scope and research question','Method and source selection — describe actual method used','Findings — each factual claim linked to a reviewed source ID','Source quotations or paraphrases — distinguish from analysis','Interpretation — identify as analysis','Limitations, uncertainty and conflicting evidence','Recommendations — identify as recommendations, not source facts','References — include verified bibliographic details and access dates'],human_qc:['Every source opened and checked by a human reviewer','Every factual claim linked to a source that supports it','Quotes and paraphrases checked against original source','Figures, names, dates and translations checked','Conflicting evidence and uncertainty disclosed','Rights, attribution and confidentiality checked','Scope, fee, deadline, revisions and acceptance agreed'],release_rule:'Do not mark VERIFIED or issue as final until a qualified human reviewer has completed research and QC.'};
+ latest=doc;
+ byId('out').textContent=renderText(doc);
+ byId('status').textContent='Draft generated locally. '+sources.length+' source record(s); none independently checked.';
+ return doc;
+}
+function renderText(d){
+ const lines=['SHIRMANI RESEARCH INSTITUTE — RESEARCH PACK DRAFT','Product: '+d.product_id+' | Version: '+d.version,'Status: '+d.document_status,'','TOOL LIMITATION',d.tool_boundary,'','1. RESEARCH BRIEF',...Object.entries(d.brief).map(([k,v])=>k.replace(/_/g,' ')+': '+v),'','2. SOURCE LEDGER'];
+ if(!d.source_ledger.length)lines.push('[No source entries supplied]');
+ d.source_ledger.forEach(s=>lines.push(s.source_id+' | '+s.title+' | '+s.reference+' | '+s.date_accessed+' | '+s.claim_supported+' | '+s.limitation+' | '+s.review_flag+' | '+s.verification));
+ lines.push('','3. SOURCE QUOTATION / PARAPHRASE',d.source_quotation_or_paraphrase,'','4. CLAIMS OR QUESTIONS',d.claims_or_questions,'','5. INTERPRETATION (NOT SOURCE FACT)',d.interpretation,'','6. UNCERTAINTY / CONFLICTS',d.uncertainty_and_conflicts,'','7. RECOMMENDATIONS (ANALYSIS)',d.recommendations,'','8. PROPOSED REPORT STRUCTURE',...d.report_structure.map((x,i)=>(i+1)+'. '+x),'','9. HUMAN QC CHECKLIST',...d.human_qc.map(x=>'[ ] '+x),'','RELEASE RULE',d.release_rule);
+ return lines.join('\n');
+}
+function ensureDraft(){return latest||build();}
+async function copyDraft(){
+ const d=ensureDraft();if(!d)return;
+ try{await navigator.clipboard.writeText(renderText(d));byId('status').textContent='Draft copied to clipboard. Review before use.';}
+ catch(e){byId('status').textContent='Clipboard unavailable. Select and copy the draft output manually.';}
+}
+function downloadBlob(name,data,type){
+ const blob=new Blob([data],{type});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function downloadTxt(){const d=ensureDraft();if(!d)return;downloadBlob('SRI-RES-004-research-pack-draft.txt',renderText(d),'text/plain;charset=utf-8');byId('status').textContent='TXT draft prepared locally. It has not been delivered.';}
+function downloadJson(){const d=ensureDraft();if(!d)return;downloadBlob('SRI-RES-004-research-pack-draft.json',JSON.stringify(d,null,2),'application/json;charset=utf-8');byId('status').textContent='JSON draft prepared locally. It has not been delivered.';}
+byId('build').addEventListener('click',build);
+byId('copy').addEventListener('click',copyDraft);
+byId('download').addEventListener('click',downloadTxt);
+byId('json').addEventListener('click',downloadJson);
+byId('print').addEventListener('click',()=>{if(ensureDraft())window.print();});
+document.addEventListener('input',()=>{latest=null;});
+document.addEventListener('change',()=>{latest=null;});
+</script>
+</body>
+</html>
