@@ -172,3 +172,46 @@ The most relevant category to investigate further is a **small, explicitly desk-
 - Qualified SRI buyer-product matches: **0**.
 - SRI READY_FOR_SALE products established by this research: **0**.
 - No revenue, order, empanelment, buyer contact, application, bid or proposal generated.
+
+
+## Three additional live RFPs — original document checks and fit decisions (20 Dec 2026)
+
+### 1. Mobile Creches — governance practices evaluation
+
+- RFP PDF inspected: https://www.samsstc.com/Uploads/Rfp/RfpDocuments/RfpDocuments_849838008c4642528fdb98027deee6d3.pdf
+- Submission deadline in the original PDF: 4 Jan 2027, 17:00 IST (the listing page shows 6 Jan; original RFP controls).
+- Scope: review Indian and international social-sector governance practices; design governance evaluation parameters and self-evaluation tools; review General Body/Governing Council roles; engage stakeholders; interview 4–5 sector leaders; deliver methodology, evaluation process, findings/recommendations and presentation.
+- Eligibility/selection: proven track record minimum 10 years, past work with credible organisations, credible evidence from past assignments, substantial competitive financial proposal.
+- Fit: **NO BID / NOT QUALIFIED**. SRI has not evidenced ten years of relevant governance-evaluation assignments or credible institutional references. Some desk research/benchmarking is present, but the full assignment is an expert board-governance evaluation. No contact or proposal.
+- Evidence: original RFP PDF, pages 1–4.
+
+### 2. Digital Green Trust — AgriNext baseline assessment
+
+- Full 9-page ToR inspected: https://www.samsstc.com/Uploads/Rfp/RfpDocuments/RfpDocuments_8c1dc75d69d649aab63959dcdcada932.pdf
+- Deadline: 28 Dec 2026 EOD.
+- Assignment includes scientific probability-based multi-stage cluster sampling; baseline of agricultural practices and farm economics; design and translation of farmer questionnaires; primary field collection with trained enumerators in agreed districts; digital data capture; supervisor back-checks; weighted/statistical analysis and reproducible scripts; final report and datasets.
+- Lead agency must have at least 3 years' relevant organisational experience in agriculture/rural livelihoods quantitative baselines, fieldwork and enumerator teams, statistical sampling/weighting, and named multidisciplinary specialists. Data protection, informed consent, safeguarding, secure devices and confidentiality obligations are explicit.
+- Fit: **NO BID / NOT QUALIFIED**. SRI has no demonstrated three-year agriculture-baseline track record, probability sampling/statistical team, field enumerator network or documented field data-protection programme. It is not a desk-research-only contract. No proposal or contact.
+- Evidence: original ToR pages 1–9.
+
+### 3. WRI India / India Resources Trust — STAMP sustainable commuting consultancy
+
+- Full 6-page ToR inspected: https://www.samsstc.com/Uploads/Rfp/RfpDocuments/RfpDocuments_afcfb8e5a4a6405e8827d31153ac1961.pdf
+- Listing deadline: 5 Jan 2027. (Original ToR submission date/time should be checked in the submission section before any reliance.)
+- Scope: six-month consultancy across four technology employment hubs; commuter baseline surveys and modal-choice diagnostics; co-design behavioural nudges; corporate workshops; Corporate Commute Action Plans; knowledge material and hub-specific reports.
+- Requires demonstrated corporate engagement, commuter behaviour and urban mobility expertise, and established networks across employers and transit agencies in target hubs.
+- Fit: **NO BID / NOT QUALIFIED**. The subject of sustainable commuting is relevant to SRI's ecological mission, but the work requires domain specialists, surveys, corporate access and multi-city engagement not demonstrated by SRI. No contact or proposal.
+- Evidence: original ToR pages 1–6; detailed submission date/time not yet verified in the extracted lines.
+
+## Market interpretation
+
+These are real active buyers commissioning governance, agricultural baseline and urban-mobility research. However, each bundles desk research with specialist evaluation, fieldwork, long track record or institutional access. None is an honest low-barrier match for the current unreleased SRI-RES-004 browser-local research prototype. Do not dilute eligibility or present SRI as an established evaluation agency.
+
+## Updated counts from this review
+
+- Additional original RFP/ToR documents inspected: 3.
+- Additional named buyers assessed: Mobile Creches, Digital Green Trust, WRI India / India Resources Trust.
+- Qualified SRI buyer-product matches added: **0**.
+- READY_FOR_SALE products added: **0**.
+- No contact, proposal, bid, empanelment, payment or customer commitment made.
+- Next action remains product release evidence for RES-004 and discovery of a genuinely bounded desk-research-only assignment with eligibility SRI can truthfully meet.
