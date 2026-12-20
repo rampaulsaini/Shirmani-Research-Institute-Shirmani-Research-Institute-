@@ -1,0 +1,74 @@
+# Existing-buyer research procurement matches — 20 Dec 2026
+
+Status: PUBLIC PROCUREMENT RESEARCH ONLY. No outreach, bid, registration, payment, or claim of SRI eligibility.
+
+## Finding: real buyers repeatedly procure research, evaluation and report deliverables
+
+The search found multiple named public buyers and disclosed awarded contracts. This validates a paying institutional market for research/evaluation services. It does **not** establish that SRI's current product can perform the full assignments.
+
+### 1. Ministry of MSME — FTA export research (active bid)
+
+- GeM reference: GEM/2026/B/8343304.
+- Title: Leveraging Free Trade Agreements (FTAs) to Promote MSME Exports.
+- Published: 2 Dec 2026; listed close: 23 Dec 2026.
+- Listed scope includes questionnaire preparation, secondary research/desk review, data collection, research analyst and monitoring/evaluation expert manpower, report writing and data analysis.
+- Sample context: 8 FTA markets.
+- Secondary listing: https://tenderkart.in/tender/ac543957-0317-4dd2-b699-77de0221dfaf
+- Additional listing: https://tenderlelo.com/tender/gem-2026-b-8343304/
+- Evidence: B- (tender listing; original RFP/GeM bid package must be inspected before relying on detailed scope or eligibility).
+- Fit: PARTIAL CATEGORY MATCH ONLY. Secondary research/desk review and report writing are relevant to RES-004, but this is a broader mixed survey/data-collection assignment. No bid or contact.
+
+### 2. Department of Telecommunications / TRAI — quantitative and qualitative survey (awarded)
+
+- GeM reference: GEM/2026/B/7557827.
+- Published 1 Jul 2026; award reported 21 Sep 2026.
+- Tender-result listing reports award to Sambodhi Research and Communications Pvt Ltd for ₹2.20 crore; 6 bids; eligibility listed as 7 years' experience and ₹8 crore minimum turnover.
+- Source: https://tenderkart.in/tender/08981fdf-ebeb-46b4-aeaa-d5b7f26eee03
+- Evidence: A- (secondary result page reports award and contract; official signed GeM contract not inspected in this note).
+- Fit: NO MATCH. Full survey research and high turnover/experience criteria beyond SRI's demonstrated capability.
+
+### 3. National Backward Classes Finance and Development Corporation — impact evaluation (awarded)
+
+- GeM reference: GEM/2026/B/7643023.
+- Award reported 27 Oct 2026 to Centre for Market Research and Social Development Pvt Ltd for ₹18.9 lakh; 13 bids; 5 years' experience and ₹95 lakh minimum turnover listed.
+- Source: https://tenderkart.in/tender/b6454b74-4f03-40a9-8302-d545599402cb
+- Evidence: A- (secondary result page; official signed award instrument not inspected).
+- Fit: NO MATCH. Pan-India impact evaluation is not equivalent to SRI's small desk-research sample; eligibility and delivery capacity are not demonstrated.
+
+### 4. Haridwar Natural Gas Pvt Ltd — feedback survey (awarded)
+
+- GeM reference: GEM/2026/B/7894873.
+- Award reported 21 Sep 2026 to Operations Research Guild (India) Pvt Ltd for ₹2.8 lakh; 3 bids. Hansa Research Group reportedly bid ₹3.5 lakh.
+- Source: https://tenderkart.in/tender/322fe5a2-4375-405a-bdbb-af2a46fa1636
+- Evidence: A- (secondary result page; official contract not inspected).
+- Fit: NO MATCH established. A paid research/feedback category is demonstrated, but exact scope, buyer need and eligibility have not been compared to a released SRI deliverable.
+
+### 5. Ministry of New and Renewable Energy — jobs and skill-development survey (awarded)
+
+- GeM reference: GEM/2025/B/6401212.
+- Award reported 11 Aug 2025 to Mazars Advisory LLP for ₹19.66 lakh; 14 bids. Listing reports ₹50 lakh minimum turnover and 5 years' experience.
+- Source: https://tenderkart.in/tender/d4b038a8-d154-4af7-8644-8815e8d70a69
+- Evidence: A- (secondary result page; official contract not inspected).
+- Fit: NO MATCH. Specialized jobs/skills survey; no demonstrated SRI delivery capability.
+
+## Decision and counts
+
+- Additional named public buyers with research/evaluation procurement records: 5.
+- One active tender includes an explicit secondary-research/desk-review component (MSME FTA study).
+- Four disclosed award/result signals in research/survey/evaluation categories.
+- Official signed award contracts independently inspected in this note: 0.
+- Confirmed SRI product-to-buyer matches: 0.
+- READY_FOR_SALE products added: 0.
+- No customer contacted; no bid, registration, proposal, fee, or payment made.
+
+## Commercial interpretation
+
+The market is real, but the larger contracts commonly bundle field surveys, sampling, enumerators, specialized subject experts, past performance, turnover and formal eligibility. SRI should not chase these as a small browser-local/manual research workflow.
+
+The most relevant category to investigate further is a **small, explicitly desk-research-only deliverable**: bounded public-source review, source register, claim/evidence mapping, limitations, concise report and transparent citations. Before any buyer targeting, SRI must complete RES-004 independent review, actual PDF/device acceptance, rights and dependency checks, delivery/support definition, pricing and owner release approval.
+
+## Next validation
+
+1. Inspect the original MSME GeM RFP and determine whether any separable desk-research/report-writing lot exists without field survey or mandatory credentials.
+2. Locate primary GeM contract/award documents for the four completed examples before upgrading award evidence from secondary to primary.
+3. Search only for small desk-research/report-synthesis procurement requirements matching a fully released SRI deliverable.
