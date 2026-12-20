@@ -58,6 +58,8 @@ jobs:
             await page.locator('#build').click();
             check('required topic gate',(await page.locator('#error').innerText()).includes('Topic'));
             await page.locator('#topic').fill('Climate resilience <script>alert(1)</script> & biodiversity');
+            await page.locator('#build').click();
+            check('required research-question gate',(await page.locator('#error').innerText()).includes('Research question'));
             await page.locator('#goal').fill('What does the supplied evidence say about climate resilience?');
             await page.locator('#sources').fill('Official report | https://example.org/report | 2026-12-20 | Supports claim A | Limited to one region\nIncomplete line');
             await page.locator('#sourceNotes').fill('SRC-001: user-entered paraphrase only; source not opened.');
@@ -75,16 +77,22 @@ jobs:
             check('uncertainty separated',out.includes('UNCERTAINTY / CONFLICTS'));
             check('recommendations separated',out.includes('RECOMMENDATIONS (ANALYSIS)'));
             check('draft status retained',out.includes('DRAFT — HUMAN REVIEW REQUIRED'));
+            check('optional fields clearly marked not supplied',out.includes('[Not supplied: audience]')&&out.includes('[Not supplied: deadline]'));
             check('script-like input rendered as text',!await page.locator('#out script').count());
             check('no external API/browser access calls in page runtime',external.length===0);
             const downloadPromise=page.waitForEvent('download');
             await page.locator('#download').click();
             const download=await downloadPromise;
             check('TXT export filename',download.suggestedFilename()==='SRI-RES-004-research-pack-draft.txt');
+            const txtStream=await download.createReadStream();let txtContent='';for await(const chunk of txtStream)txtContent+=chunk.toString();
+            check('TXT export contains current draft',txtContent.includes('Climate resilience')&&txtContent.includes('DRAFT — HUMAN REVIEW REQUIRED'));
             const jsonPromise=page.waitForEvent('download');
             await page.locator('#json').click();
             const jsonDownload=await jsonPromise;
             check('JSON export filename',jsonDownload.suggestedFilename()==='SRI-RES-004-research-pack-draft.json');
+            const jsonStream=await jsonDownload.createReadStream();let jsonContent='';for await(const chunk of jsonStream)jsonContent+=chunk.toString();
+            let parsedJson=null;try{parsedJson=JSON.parse(jsonContent)}catch(e){}
+            check('JSON export contains structured current draft',parsedJson?.product_id==='SRI-RES-004'&&parsedJson?.source_ledger?.length===2);
             await page.locator('#topic').fill('Changed after generation');
             await page.locator('#download').click();
             check('input change invalidates snapshot until rebuild', (await page.locator('#out').innerText()).includes('Changed after generation'));
@@ -105,7 +113,9 @@ jobs:
             check('mobile no horizontal overflow',!(await page.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth)));
             check('status live region',await page.locator('#status').getAttribute('aria-live')==='polite');
             check('error live region',await page.locator('#error').getAttribute('role')==='alert');
-            console.log(JSON.stringify({passed:20-failures.length,total:20,failures,externalRequests:external},null,2));
+            await page.emulateMedia({media:'print'});
+            check('print stylesheet hides controls and uses white page',await page.evaluate(()=>getComputedStyle(document.querySelector('#build')).display==='none'&&getComputedStyle(document.body).backgroundColor==='rgb(255, 255, 255)'));
+            console.log(JSON.stringify({passed:25-failures.length,total:25,failures,externalRequests:external},null,2));
             await browser.close(); if(failures.length)process.exit(1);
           })().catch(e=>{console.error(e);process.exit(1)});
           JS
