@@ -32,14 +32,14 @@ jobs:
           python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/sri-http.log 2>&1 &
           echo $! >/tmp/sri-http.pid
           for i in $(seq 1 20); do
-            curl -fsS http://127.0.0.1:8765/qa-candidates/sp-0001-basic-calculator-v2.html >/dev/null && exit 0
+            if curl -fsS http://127.0.0.1:8765/qa-candidates/sp-0001-basic-calculator-v2.html >/dev/null; then exit 0; fi
             sleep 1
           done
           cat /tmp/sri-http.log
           exit 1
       - name: Run Chromium functional and responsive acceptance
         run: |
-          cat > /tmp/sp0001-acceptance.cjs <<'JS'
+          cat > .sp0001-acceptance.cjs <<'JS'
           const { chromium } = require('playwright');
           (async () => {
             const browser = await chromium.launch({headless:true});
@@ -91,4 +91,4 @@ jobs:
             if(failures.length) process.exit(1);
           })().catch(e=>{console.error(e);process.exit(1)});
           JS
-          node /tmp/sp0001-acceptance.cjs
+          node ./.sp0001-acceptance.cjs
