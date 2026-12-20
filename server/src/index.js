@@ -145,6 +145,22 @@ app.get("/v1/owner/enquiries", dbRequired, auth, ownerOnly, async (req, res) => 
   }
 });
 
+ 
+// Privacy requests contain account-level personal data and are visible only to the configured owner.
+app.get("/v1/owner/privacy-requests", dbRequired, auth, ownerOnly, async (req, res) => {
+  const requestedLimit = Number.parseInt(req.query.limit, 10);
+  const limit = Number.isInteger(requestedLimit) ? Math.min(100, Math.max(1, requestedLimit)) : 50;
+  try {
+    const { rows } = await pool.query(
+      "select id,account_id,request_type,status,details,created_at,completed_at from privacy_requests order by created_at desc limit $1",
+      [limit]
+    );
+    res.json({ items: rows, count: rows.length, access: "owner_only" });
+  } catch {
+    res.status(500).json({ error: "PRIVACY_REQUEST_INBOX_READ_FAILED" });
+  }
+});
+
 app.post("/v1/auth/register", dbRequired, async (req, res) => {
   const { email, password, display_name = "", bio = "", language = "हिंदी" } = req.body || {};
   if (typeof email !== "string" || !/^\S+@\S+\.\S+$/.test(email) || typeof password !== "string" || password.length < 12 || password.length > 200) return res.status(400).json({ error: "INVALID_REGISTRATION" });
