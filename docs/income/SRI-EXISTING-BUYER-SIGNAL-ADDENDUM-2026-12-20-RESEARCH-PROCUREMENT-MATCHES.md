@@ -72,3 +72,40 @@ The most relevant category to investigate further is a **small, explicitly desk-
 1. Inspect the original MSME GeM RFP and determine whether any separable desk-research/report-writing lot exists without field survey or mandatory credentials.
 2. Locate primary GeM contract/award documents for the four completed examples before upgrading award evidence from secondary to primary.
 3. Search only for small desk-research/report-synthesis procurement requirements matching a fully released SRI deliverable.
+
+
+## Further primary-document checks — 20 Dec 2026
+
+### Ministry of MSME — FTA study: original RFP eligibility verified
+
+- Official RFP: https://www.msme.gov.in/static/uploads/2026/12/a9a7bd039d797395cc5779477f743cee.pdf
+- Reference: DATC/MSME/2026/2/01-12-2026; GeM GEM/2026/B/8343304.
+- The RFP explicitly requires demonstrated expertise in export-import/international trade including FTAs; similar assignments for Government/PSUs or comparable large organisations during FY 2023-24, 2024-25 and 2025-26; and adequate manpower/domain experts. It also requires product-market demand assessment across selected FTA partner markets, non-tariff barrier analysis, export opportunity matrix, targets and possible stakeholder consultations.
+- Primary-source evidence: official RFP, pages 3–5 (eligibility and scope).
+- Fit decision: **NO BID / NOT QUALIFIED ON CURRENT EVIDENCE**. SRI has not established the required prior institutional assignments, FTA subject expertise or deployed expert team. The fact that desk review/report writing appears in the broad assignment does not create a separable low-barrier SRI work package. No contact, bid, registration or representation.
+
+### Child in Need Institute (CINI) — data collection and report preparation RFQ
+
+- Public RFQ listing: https://freetender.net/tender/rfq-for-data-collection-and-report-preparation-311771
+- Issuer: Child in Need Institute (CINI), Kolkata; reference devnet-311771; published 18 Dec 2026; listed deadline 23 Dec 2026.
+- Scope: primary data collection from approximately 1,200 respondents in Kolkata slum areas for a maternal and child health intervention assessment, trained enumerators, supervisors and field research coordinator, daily monitoring/back-checks, then concise assessment report. Indicative field period approximately two weeks.
+- Submission requirements listed include institutional profile, similar experience, field plan, HR structure/CVs, and for institution/company legal documents, bank details, registration, three years' ITR/audit reports and three prior related work orders. Data confidentiality and child-safeguarding requirements apply.
+- Evidence grade: **B-** (public RFQ mirror reproduces the notice; original notice is linked to DevNetJobs, but an official buyer-hosted copy/award was not independently inspected).
+- Fit decision: **NO MATCH**. This is primarily a field-survey execution contract, not a desk-research-only assignment; SRI has no verified 1,200-person field team, public-health research track record or the stated institutional work-order evidence. No contact or submission.
+- This is one additional named buyer signal, not a qualified SRI prospect.
+
+### NITI Aayog — mission continuity research RFP
+
+- Publicly accessible copy indicates a five-package study with a 17 Dec 2026 submission deadline and three-month duration. The stated deadline had passed by this review date, and the accessible copy is hosted on Scribd rather than an official NITI page.
+- Source: https://www.scribd.com/document/1107359092/RFP-Critical-Analysis-of-Continuity-of-Mission-under-Govt-of-India-dated-26th-Nov-2026-english-pdf
+- Excluded from active opportunity count: **closed/expired; secondary-hosted copy only**. No application or contact.
+
+## Updated research decision
+
+- Additional named buyer signal assessed in this check: CINI (1).
+- Original MSME RFP eligibility inspected: yes; SRI not qualified on current evidence.
+- CINI RFQ scope inspected: yes; field-survey-led and not a fit.
+- NITI RFP: excluded from active opportunities because its stated deadline (17 Dec 2026) has passed.
+- Qualified SRI product-to-buyer matches remain **0**.
+- READY_FOR_SALE products remain **0** on current evidence.
+- No outreach, bid, registration, paid service, or customer commitment made.
