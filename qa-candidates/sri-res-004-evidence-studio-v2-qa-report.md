@@ -31,11 +31,11 @@ Browser QA workflow commit: `b7c5c1a63ab590a00be3b92c0d4a3842730b93b9`
 
 An isolated Chromium acceptance workflow was added on the QA branch with 18 checks covering required fields, source parsing and incomplete-entry flags, source/interpretation separation, draft status, script-like text handling, TXT/JSON download filenames, stale-snapshot invalidation, external requests, mobile overflow and live regions.
 
-**Those 18 browser checks are not yet evidenced as executed.** The push observed for the candidate commit started the repository's existing `SHIRMANI Automation Completeness Gate` run #518 (run ID `50582000550`), not the new candidate-specific Chromium workflow. The candidate-specific workflow file exists on this QA branch; do not treat its presence as a browser test pass. A Chromium result is still required.
+**PASS — 18/18 Chromium checks completed successfully**, with 0 failures and 0 external requests. GitHub Actions run ID `50582000586`, job ID `156077005255`, run URL `https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/actions/runs/50582000586`. The output log explicitly records `passed: 18`, `total: 18`, `failures: []`, `externalRequests: []`. The checks covered required-field validation, source parsing/flags, separation of source content from interpretation and analysis, draft status, safe text rendering of script-like input, TXT/JSON download event and filenames, invalidation/rebuild after input changes, 360px viewport overflow, and live-region attributes. The run is an isolated Chromium desktop/headless acceptance test; it does not prove Android device behavior, second-browser compatibility, clipboard permission-denied behavior, or actual visual inspection of the printed PDF.
 
 ## Remaining release gates
 
-- Run and retain the 18 Chromium checks; resolve every failure.
+- 18 Chromium checks passed; retain run evidence and rerun after any code change.
 - Test on an actual Android device and a second desktop browser.
 - Manually inspect print/PDF layout and clipboard permission-denied fallback.
 - Human reviewer must open and verify sources, check claim-source traceability, quotations, translations, dates and figures.
