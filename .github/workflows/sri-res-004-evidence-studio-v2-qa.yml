@@ -61,7 +61,7 @@ jobs:
             await page.locator('#build').click();
             check('required research-question gate',(await page.locator('#error').innerText()).includes('Research question'));
             await page.locator('#goal').fill('What does the supplied evidence say about climate resilience?');
-            await page.locator('#sources').fill('Official report | https://example.org/report | 2026-12-20 | Supports claim A | Limited to one region\nIncomplete line');
+            await page.locator('#sources').fill('Official report | https://example.org/report | 2026-12-20 | Supports claim A | Limited to one region\nEscaped pipe test | https://example.org/pipe | 2026-12-20 | Claim contains \\| separator | Limitation contains \\\\ literal backslash\nIncomplete line');
             await page.locator('#sourceNotes').fill('SRC-001: user-entered paraphrase only; source not opened.');
             await page.locator('#interpretation').fill('This is a separate interpretation, not source content.');
             await page.locator('#uncertainty').fill('Coverage is incomplete.');
@@ -71,9 +71,9 @@ jobs:
             check('topic and question in output',out.includes('Climate resilience')&&out.includes('What does the supplied evidence'));
             check('Hindi Unicode text preserved in output',out.includes('भारत में नवीकरणीय ऊर्जा'));
             check('script-like payload preserved literally',out.includes('<script>alert(1)</script> & biodiversity'));
-            check('source IDs assigned',out.includes('SRC-001')&&out.includes('SRC-002'));
+            check('source IDs assigned',out.includes('SRC-001')&&out.includes('SRC-002')&&out.includes('SRC-003'));
             check('five-field source marked user-entered',out.includes('USER-ENTERED — NOT CHECKED'));
-            check('incomplete source flagged',out.includes('INCOMPLETE ENTRY — HUMAN REVIEW REQUIRED'));
+            check('escaped pipe retained inside field',out.includes('Claim contains | separator')&&out.includes('Limitation contains \\ literal backslash'));\n            check('incomplete source flagged',out.includes('INCOMPLETE ENTRY — HUMAN REVIEW REQUIRED'));
             check('verification remains not verified',out.includes('NOT VERIFIED BY THIS TOOL'));
             check('analysis separated from source notes',out.includes('INTERPRETATION (NOT SOURCE FACT)'));
             check('uncertainty separated',out.includes('UNCERTAINTY / CONFLICTS'));
