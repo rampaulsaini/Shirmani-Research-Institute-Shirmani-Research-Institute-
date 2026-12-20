@@ -28,9 +28,18 @@ The candidate was inspected after creation. It uses a single inline script and C
 
 ## Automated browser QA
 
-**PENDING at report creation.** Workflow run `50596150682` is testing 28 functional, safety and responsive assertions independently in Chromium, Firefox and WebKit (84 planned matrix executions). Do not claim any browser checks passed until the run is completed and its job results are inspected.
+**PASSED: 84/84 automated browser assertions.** Chromium 28/28, Firefox 28/28 and WebKit 28/28. Each job log reports `failures: []` and `externalRequests: []`. This includes required-claim validation, safe literal rendering, source fields, user-assessed evidence status, draft/not-verified labels, TXT/JSON content and filenames, stale-snapshot invalidation, clipboard-denied fallback, print action and print styles, mobile overflow, live regions and alert semantics.
 
 Run URL: https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/actions/runs/50596150682
+
+## Completed automated browser QA evidence
+
+- Run ID: `50596150682` — conclusion `success`.
+- Run URL: https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/actions/runs/50596150682
+- Firefox job: `156120528298` — 28/28, success.
+- WebKit job: `156120528447` — 28/28, success.
+- Chromium job: `156120528483` — 28/28, success.
+- All three logs report zero external requests.
 
 ## Remaining release gates
 
