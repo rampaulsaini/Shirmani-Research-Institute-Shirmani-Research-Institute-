@@ -109,3 +109,36 @@ The most relevant category to investigate further is a **small, explicitly desk-
 - Qualified SRI product-to-buyer matches remain **0**.
 - READY_FOR_SALE products remain **0** on current evidence.
 - No outreach, bid, registration, paid service, or customer commitment made.
+
+
+## New active buyer signal — Room to Read India Trust (20 Dec 2026)
+
+- EOI: Empanelment of Agencies for Evaluations, Research Studies, and Small-Scale Learning Studies.
+- Published: 17 Dec 2026. Deadline: 10 Jan 2027, 11:59 pm IST. Clarification call listed: 30 Dec 2026.
+- Submission mode: email; the public notice lists Procurement.India@roomtoread.org. This record is research only; no email or contact was made.
+- Primary listing checked on SAMS-STC: https://www.samsstc.com/rfp-tender/rfp-tender-description/eoi-empanelment-of-agencies-for-evaluations-research-studies-and-smallscale-learning-studies-room-to-read-india/1494
+- Scope includes evaluations, quantitative/qualitative/mixed-methods research and small-scale learning studies, with themes such as foundational literacy/numeracy, classroom practices, programme implementation and stakeholder experience.
+- The EOI evaluates organisational credentials and technical capability, team expertise, relevant experience, quality assurance, safeguarding, data protection and geographic reach. Assignment-specific financial proposals are sought only after empanelment. Empanelment guarantees **no minimum number or value of assignments**.
+- The detailed EOI document and application package are linked from the notice but could not be opened in this review; specific legal-entity, turnover, past-performance and team eligibility clauses therefore remain **NOT VERIFIED**.
+- Evidence grade: **B — named buyer and active procurement/EOI notice confirmed on the SAMS-STC listing; complete eligibility package not inspected**.
+- Fit decision: **POTENTIAL CATEGORY MATCH, NOT YET QUALIFIED**. SRI-RES-004's evidence-led desk research/report workflow is only a partial capability match. It is not a demonstrated education evaluation agency; current candidate remains unreleased and lacks completed independent sample review, actual Android/PDF acceptance, documented research-team credentials, safeguarding/data-protection programme evidence and geographic field capability.
+- Commercial note: EOI is an empanelment pipeline, not a paid order; even successful empanelment does not guarantee work. Do not count it as income or a committed customer.
+- No application, email, contact, representation, payment or submission made.
+
+## Additional active market-intelligence signal — TechnoServe India
+
+- A public RFP listing reports a Market Research & Business Intelligence Consultant assignment for TechnoServe's Millers for Nutrition initiative, published 5/6 Dec 2026 with deadline 2 Jan 2027.
+- Listed scope: profile 15–20 FMCG companies, 100+ workforce canteens, 100+ residential educational institutions, validate at least 250 procurement decision-maker contacts, conduct at least 40 stakeholder interviews, prepare buyer-prioritisation and opportunity pipeline, and final market-intelligence report.
+- Listing: https://tenderzenith.com/tenders/f3340af1-c74d-4864-ab5a-315ed3d64dbf/market-research-business-intelligence-consultant-india-technoserve_rq11361/
+- Evidence grade: **B- — detailed public listing, original TechnoServe RFP package not independently inspected**.
+- Fit decision: **NO BID / NOT QUALIFIED ON CURRENT EVIDENCE**. This is directly about identifying existing institutional buyers (market category highly relevant to SRI's strategy), but requires a specialist FMCG/institutional-procurement research firm, 250 validated decision-maker contacts, 40 interviews and client references. SRI has not demonstrated these capabilities or permissions. It is useful as a model of what institutional buyers pay for, not a suitable current bid.
+- No contact, proposal, bid or buyer-data collection made.
+
+## Updated decision from this review
+
+- One new named active research buyer signal: Room to Read India Trust (EOI; category match, qualification unknown).
+- One additional market-intelligence RFP reviewed: TechnoServe (category strategically relevant; delivery/eligibility gap too large).
+- New qualified SRI buyer-product matches: **0**.
+- New READY_FOR_SALE products: **0**.
+- No income, order, empanelment, buyer contact, proposal or submission generated.
+- Next safe step: retrieve and inspect Room to Read's complete EOI/application package through an accessible official channel before deciding whether any truthful, eligible application can be prepared. Separately, finish RES-004 product release gates before treating its research workflow as a marketable service.
