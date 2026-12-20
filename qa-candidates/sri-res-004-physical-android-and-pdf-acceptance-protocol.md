@@ -3,7 +3,7 @@
 Date: 2026-12-20
 Candidate branch: `qa/sri-res-004-evidence-studio-v2`
 Candidate file: `qa-candidates/sri-res-004-evidence-first-research-deliverable-studio-v2.html`
-Candidate file blob SHA: `1a7bdabc235543483fc5b8a82988cc5610e0ce75`
+Candidate file blob SHA: `0843bb333a36afc2ab6f2a5fa08db86d4ee135b7`
 
 ## Purpose
 
