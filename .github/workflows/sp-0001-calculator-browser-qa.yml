@@ -1,0 +1,94 @@
+name: SP-0001 Calculator v2 — isolated browser acceptance
+on:
+  push:
+    branches:
+      - qa/sp-0001-calculator-v2-candidate
+    paths:
+      - qa-candidates/sp-0001-basic-calculator-v2.html
+      - .github/workflows/sp-0001-calculator-browser-qa.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: sp-0001-calculator-browser-qa
+  cancel-in-progress: true
+jobs:
+  chromium-acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: qa/sp-0001-calculator-v2-candidate
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install isolated browser
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Serve candidate locally
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/sri-http.log 2>&1 &
+          echo $! >/tmp/sri-http.pid
+          for i in $(seq 1 20); do
+            curl -fsS http://127.0.0.1:8765/qa-candidates/sp-0001-basic-calculator-v2.html >/dev/null && exit 0
+            sleep 1
+          done
+          cat /tmp/sri-http.log
+          exit 1
+      - name: Run Chromium functional and responsive acceptance
+        run: |
+          cat > /tmp/sp0001-acceptance.cjs <<'JS'
+          const { chromium } = require('playwright');
+          (async () => {
+            const browser = await chromium.launch({headless:true});
+            const page = await browser.newPage({viewport:{width:1280,height:900}});
+            const failures = [];
+            const external = [];
+            page.on('request', req => { if (!req.url().startsWith('http://127.0.0.1:8765/')) external.push(req.url()); });
+            await page.goto('http://127.0.0.1:8765/qa-candidates/sp-0001-basic-calculator-v2.html');
+            const first=page.locator('#first'), second=page.locator('#second'), op=page.locator('#operation');
+            const result=page.locator('#result'), history=page.locator('#history');
+            async function check(name, condition){ if(!condition) failures.push(name); }
+            async function calc(a, operation, b, expected){
+              await first.fill(String(a)); await second.fill(String(b)); await op.selectOption(operation);
+              await page.locator('#calculate').click();
+              await check(operation+' '+a+','+b, (await result.innerText()).includes(expected));
+            }
+            await calc(10,'add',5,'15');
+            await calc(10,'subtract',5,'5');
+            await calc(10,'multiply',5,'50');
+            await calc(10,'divide',5,'2');
+            await calc(10,'remainder',5,'0');
+            await calc(-8,'add',3,'-5');
+            await calc(0.1,'add',0.2,'0.3');
+            await second.fill('0'); await op.selectOption('divide'); await page.locator('#calculate').click();
+            await check('divide by zero', (await result.innerText()).includes('Cannot divide by zero'));
+            await op.selectOption('remainder'); await page.locator('#calculate').click();
+            await check('remainder by zero', (await result.innerText()).includes('undefined'));
+            await first.fill(''); await second.fill('2'); await page.locator('#calculate').click();
+            await check('empty input', (await result.innerText()).includes('Enter both numbers'));
+            await first.fill('1e308'); await second.fill('1e308'); await op.selectOption('multiply'); await page.locator('#calculate').click();
+            await check('overflow', (await result.innerText()).includes('finite-number range'));
+            await first.fill('1'); await second.fill('1'); await op.selectOption('add');
+            for(let i=0;i<12;i++){ await first.fill(String(i)); await page.locator('#calculate').click(); }
+            await check('history bounded at 10', await history.locator('li').count()===10);
+            await page.locator('#clear').click();
+            await check('clear resets history', (await history.innerText()).includes('No calculations yet'));
+            await check('clear disables copy', await page.locator('#copy').isDisabled());
+            await first.fill('7'); await second.fill('8');
+            await first.press('Enter');
+            await check('Enter key', (await result.innerText()).includes('15'));
+            await check('accessible live status', await result.getAttribute('aria-live')==='polite');
+            await page.setViewportSize({width:360,height:800});
+            await page.reload();
+            const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth);
+            await check('mobile no horizontal overflow', !overflow);
+            await check('no external network requests', external.length===0);
+            console.log(JSON.stringify({passed:17-failures.length,total:17,failures,externalRequests:external},null,2));
+            await browser.close();
+            if(failures.length) process.exit(1);
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+          node /tmp/sp0001-acceptance.cjs
