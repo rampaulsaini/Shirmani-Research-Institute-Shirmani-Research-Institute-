@@ -41,3 +41,24 @@ A buyer becomes a **qualified SRI match** only when all are true:
 - Customer contact, proposals, registration, bids, listing, and publication: **not performed**.
 
 **Next safe step:** complete product asset/path verification and browser acceptance for the most promising SRI candidates. Only then expand this register by searching official procurement and award records for the exact product category.
+
+## 20 December 2026 — additional active SECI procurement signal
+
+### SECI Centralised Renewable Energy Asset Management Centre (CAMC)
+
+- Buyer: Solar Energy Corporation of India Limited (SECI).
+- Official tender ID: SECI000300.
+- GeM reference: GEM/2026/B/8360108.
+- Official tender title: Design, Establishment and Operation of a Centralized Renewable Energy Asset Management Centre (CAMC) for SECI's Portfolio for Five Years.
+- Official SECI listing: https://www.seci.co.in/tenders
+- Listing publication date: 7 December 2026; bid submission date shown as 18 January 2027.
+- Secondary scope detail: central monitoring of solar, wind, hybrid and battery energy storage assets; integration of plant-level SCADA data; AI/ML analytics, performance benchmarking and predictive-maintenance support. Secondary report also states ₹38 lakh EMD and ₹25,000 bid processing fee plus GST. Verify all detailed conditions against the original tender document before any reliance.
+- Secondary report: https://www.saurenergy.com/tender/seci-plans-centralised-monitoring-of-solar-wind-and-bess-assets-invites-bids-for-five-year-contract-12880001
+- Evidence grade: B — official buyer procurement listing confirms named buyer, tender, scope title and deadline; detailed technical/financial conditions sourced from secondary reporting pending original tender-document inspection.
+- Buyer behaviour established: SECI is procuring an integrated enterprise asset-monitoring platform and multi-year operations service. This is a strong public signal of institutional purchase intent in renewable-energy software/analytics.
+- SRI match: **NO MATCH**. The current SRI catalogue evidence does not demonstrate SCADA integration, plant telemetry ingestion, industrial AI/ML predictive maintenance, benchmarking, cybersecurity, uptime/SLA, or five-year managed operations. Do not position a browser-local research/report composer or generic AI tool as equivalent.
+- Action: research only. No contact, bid, registration, payment, proposal or representation made.
+
+### Updated signal counts
+
+This addendum adds one active formal procurement signal (SECI CAMC). It does not alter the earlier baseline of six procurement items across GIC Re and PFC; those counts refer to the earlier register snapshot. The register now contains at least seven recorded procurement items across three named institutions when SECI CAMC is included. Confirmed SRI product-to-buyer matches remain **0**; sale-ready SRI products remain **0** on current evidence.
