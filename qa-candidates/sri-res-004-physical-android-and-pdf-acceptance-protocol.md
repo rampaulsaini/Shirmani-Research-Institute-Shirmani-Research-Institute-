@@ -1,0 +1,80 @@
+# SRI-RES-004 — Physical Android and Print/PDF Acceptance Protocol
+
+Date: 2026-12-20
+Candidate branch: `qa/sri-res-004-evidence-studio-v2`
+Candidate file: `qa-candidates/sri-res-004-evidence-first-research-deliverable-studio-v2.html`
+Candidate SHA: `00025e6dd754eb9815322ecb26aceaf0792c52f2`
+
+## Purpose
+
+Close two release-gate areas not established by the automated Chromium/Firefox/WebKit workflow:
+1. real Android-device behaviour; and
+2. visual and content integrity of an actual browser-generated PDF.
+
+This protocol is a test plan. It does not claim either test has been performed or passed.
+
+## Test setup and evidence
+
+- Use the exact candidate SHA above, not the production route and not a later unrecorded copy.
+- Record Android device model, Android version, browser name/version, date, viewport/orientation and tester.
+- Keep test content synthetic; do not enter confidential client or personal information.
+- Capture screenshots of the form, generated output, validation state and PDF pages.
+- Record any browser console errors, clipped text, missing glyphs, broken downloads or unexpected network activity.
+- Preserve the generated test PDF and its SHA-256 only if the tester can safely retain it; do not publish test data.
+
+## Android acceptance cases
+
+| ID | Action | Pass condition |
+|---|---|---|
+| AND-01 | Open exact candidate on physical Android device | Page loads; title and all sections visible |
+| AND-02 | Use portrait at default zoom | No horizontal page scrolling; controls fit screen |
+| AND-03 | Rotate to landscape and back | Layout remains usable; entered content is retained |
+| AND-04 | Enter Hindi and English text, including मात्रा, संयुक्ताक्षर and punctuation | Text remains legible and unchanged in fields/output |
+| AND-05 | Leave Topic empty and build | Clear error appears; focus moves to Topic |
+| AND-06 | Enter Topic only and build | Clear error appears; focus moves to Research Question |
+| AND-07 | Enter required fields and build | Draft output generated; draft and not-verified warnings remain visible |
+| AND-08 | Add a complete five-field source line and an incomplete line | First marked USER-ENTERED — NOT CHECKED; second marked INCOMPLETE ENTRY |
+| AND-09 | Enter text containing <, >, &, quotes and script-like text | It appears as literal text; no script executes and no markup is created |
+| AND-10 | Edit a field after generating, then export | Export reflects latest values, not stale draft |
+| AND-11 | Download TXT and JSON | Both files download, open, and contain current text; JSON parses |
+| AND-12 | Deny or disable clipboard permission and press Copy | Honest manual-copy fallback is shown; no false success |
+| AND-13 | Use keyboard navigation and Android accessibility controls | Labels, focus and action controls remain understandable and operable |
+| AND-14 | Inspect network activity while loading and using tool | No external request is initiated by candidate |
+
+## Print / PDF acceptance cases
+
+| ID | Action | Pass condition |
+|---|---|---|
+| PDF-01 | Generate a representative Hindi-English draft with 3 sources and long sections | All current content appears in preview |
+| PDF-02 | Use browser Print / Save as PDF | PDF is produced without blank or missing pages |
+| PDF-03 | Inspect first, middle and final pages | Headings, source IDs, text and section order are intact |
+| PDF-04 | Inspect long URLs and long unbroken strings | Text wraps; no content is clipped outside page |
+| PDF-05 | Inspect Hindi glyphs, punctuation and symbols | No missing-glyph boxes, corrupted मात्रा or substitution |
+| PDF-06 | Inspect page breaks | Headings are not stranded; sections remain readable |
+| PDF-07 | Inspect print output for controls | Buttons, form controls and non-print notices are hidden as intended |
+| PDF-08 | Compare PDF against on-screen output | No missing sections, stale values or unintended edits |
+| PDF-09 | Rebuild after editing and print again | PDF contains latest draft only |
+| PDF-10 | Open saved PDF in a second viewer | File opens and text remains selectable/readable |
+
+## Failure handling
+
+- Any failure is recorded with case ID, exact reproduction steps, browser/device version, screenshot and severity.
+- Do not patch the production file. Fix only the isolated QA candidate, create a new commit, and rerun the full automated cross-browser suite against the changed candidate.
+- A failed case blocks the relevant release gate until fixed and retested.
+- If physical Android or PDF testing cannot be performed, record it as NOT TESTED, not PASS.
+
+## Release gate status at protocol creation
+
+| Gate | Status |
+|---|---|
+| Automated desktop browser suite | PASS — 75/75 assertions in Chromium, Firefox and WebKit (run 50583823142) |
+| Physical Android | NOT TESTED |
+| Real PDF visual inspection | NOT TESTED |
+| Human source/claim review of customer sample | OPEN |
+| Rights/provenance review | OPEN |
+| Customer scope, support and fulfilment | OPEN |
+| Owner-approved price and explicit release approval | OPEN |
+
+## Commercial boundary
+
+Even if all device and PDF tests pass, this candidate remains a browser-local research-pack structure/evidence-ledger worksheet. It does not perform research, browse or verify sources, fact-check claims, or deliver a completed research report. Any customer offer must describe only the actual worksheet capability, unless a separately scoped human research service is genuinely performed and reviewed. No sale, listing, customer contact or production release is authorised by this protocol.
