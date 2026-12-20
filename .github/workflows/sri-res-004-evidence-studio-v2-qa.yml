@@ -13,7 +13,12 @@ concurrency:
   group: sri-res-004-evidence-studio-v2-qa
   cancel-in-progress: true
 jobs:
-  chromium-acceptance:
+  cross-browser-acceptance:
+    name: ${{ matrix.browser }} acceptance
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -23,10 +28,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Install isolated Chromium
+      - name: Install isolated browser engine
         run: |
           npm install --no-save playwright
-          npx playwright install --with-deps chromium
+          npx playwright install --with-deps ${{ matrix.browser }}
       - name: Serve candidate locally
         run: |
           python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/sri-res004-http.log 2>&1 &
@@ -39,9 +44,12 @@ jobs:
       - name: Run functional, safety and responsive checks
         run: |
           cat > .sri-res004-qa.cjs <<'JS'
-          const { chromium } = require('playwright');
+          const { chromium, firefox, webkit } = require('playwright');
           (async () => {
-            const browser = await chromium.launch({headless:true});
+            const engines={chromium,firefox,webkit};
+            const engine=engines[process.env.PLAYWRIGHT_BROWSER];
+            if(!engine) throw new Error('Unsupported browser engine');
+            const browser = await engine.launch({headless:true});
             const page = await browser.newPage({viewport:{width:1280,height:900}});
             const failures=[]; const external=[];
             page.on('request',r=>{if(!r.url().startsWith('http://127.0.0.1:8765/'))external.push(r.url())});
@@ -101,4 +109,4 @@ jobs:
             await browser.close(); if(failures.length)process.exit(1);
           })().catch(e=>{console.error(e);process.exit(1)});
           JS
-          node ./.sri-res004-qa.cjs
+          PLAYWRIGHT_BROWSER=${{ matrix.browser }} node ./.sri-res004-qa.cjs
