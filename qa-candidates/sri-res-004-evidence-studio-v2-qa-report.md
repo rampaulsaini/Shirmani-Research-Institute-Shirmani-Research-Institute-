@@ -35,9 +35,9 @@ An isolated Chromium acceptance workflow was added on the QA branch with 18 chec
 
 ## Remaining release gates
 
-- 18 Chromium checks passed; retain run evidence and rerun after any code change.
-- Test on an actual Android device and a second desktop browser.
-- Manually inspect print/PDF layout and clipboard permission-denied fallback.
+- 20 Chromium checks passed; retain run evidence and rerun after any code change.
+- Test on an actual Android device and a second desktop browser engine.
+- Manually inspect print/PDF layout on a real browser and device.
 - Human reviewer must open and verify sources, check claim-source traceability, quotations, translations, dates and figures.
 - Confirm rights/provenance, customer scope, support, owner-approved price, payment and fulfilment process.
 - Obtain explicit owner release approval.
