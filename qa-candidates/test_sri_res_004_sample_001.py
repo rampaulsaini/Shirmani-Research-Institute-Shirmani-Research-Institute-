@@ -62,7 +62,7 @@ def main() -> int:
     check("Installed capacity is a power rating (GW)" in text
           and "generation is energy produced over time (BU)" in text,
           "capacity and generation units are distinguished")
-    check("https://www.cea.nic.in/api/dashboardReports/view-pdf/en/670ce4ca-8683-42b7-86f8-ec15b34a8dea" in text,
+    check("https://www.cea.nic.in/api/dashboardReports/view-pdf/en/b6d7113c-66ed-4f96-bf9d-5249395cbbf7" in text,
           "official CEA report URL is present")
     check("INTERNAL SAMPLE" in text and "NOT CUSTOMER-READY" in text,
           "sample remains explicitly unreleased")
