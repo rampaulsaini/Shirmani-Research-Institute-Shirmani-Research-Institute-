@@ -1,0 +1,47 @@
+# SRI-RES-004 Evidence-First Research Pack Builder v2 — QA report
+
+Date: 2026-12-20  
+Source: `products/concrete/SRI-RES-004-evidence-first-research-deliverable-studio.html` (main SHA `1aa23f84d27417664d7070add45cccda2918a2e5`)  
+Candidate: `qa-candidates/sri-res-004-evidence-first-research-deliverable-studio-v2.html`  
+Candidate branch: `qa/sri-res-004-evidence-studio-v2`  
+Candidate commit: `6406ce12032d12f83c8c24bea8155539ab20d383`  
+Browser QA workflow commit: `b7c5c1a63ab590a00be3b92c0d4a3842730b93b9`
+
+## Changes in the isolated candidate
+
+1. Added mandatory Topic and Research Question validation; missing values block generation and focus the first missing field.
+2. Added length limits to user-entered fields.
+3. Structured source lines into source IDs, title, reference, access date, claim supported, and limitation. Five complete fields are labelled `USER-ENTERED — NOT CHECKED`; incomplete entries are flagged for human review. No URL is opened or validated.
+4. Separated source quotation/paraphrase from claims, interpretation, uncertainty/conflicts, and recommendations.
+5. Added an explicit tool-boundary statement and draft-only status throughout the output.
+6. Added TXT and JSON downloads, clipboard fallback, print stylesheet, and responsive single-column layout for narrow screens.
+7. Output is inserted through `textContent`, not parsed as HTML.
+8. Input/change events invalidate the prior generated snapshot so exports rebuild from current inputs.
+9. No external scripts, network APIs, remote AI, server storage, or customer transmission are used.
+
+## Static acceptance
+
+- Source review confirms all required controls and event handlers are present.
+- No `fetch()`, XMLHttpRequest, WebSocket, `eval()`, `new Function`, localStorage, sessionStorage, or IndexedDB usage in the candidate.
+- Output uses textContent; no user content is inserted as HTML.
+- Source ledger does not claim URL opening or independent verification.
+- Browser QA workflow file added: `.github/workflows/sri-res-004-evidence-studio-v2-qa.yml`.
+
+## Browser QA status
+
+An isolated Chromium acceptance workflow was added on the QA branch with 18 checks covering required fields, source parsing and incomplete-entry flags, source/interpretation separation, draft status, script-like text handling, TXT/JSON download filenames, stale-snapshot invalidation, external requests, mobile overflow and live regions.
+
+**Those 18 browser checks are not yet evidenced as executed.** The push observed for the candidate commit started the repository's existing `SHIRMANI Automation Completeness Gate` run #518 (run ID `50582000550`), not the new candidate-specific Chromium workflow. The candidate-specific workflow file exists on this QA branch; do not treat its presence as a browser test pass. A Chromium result is still required.
+
+## Remaining release gates
+
+- Run and retain the 18 Chromium checks; resolve every failure.
+- Test on an actual Android device and a second desktop browser.
+- Manually inspect print/PDF layout and clipboard permission-denied fallback.
+- Human reviewer must open and verify sources, check claim-source traceability, quotations, translations, dates and figures.
+- Confirm rights/provenance, customer scope, support, owner-approved price, payment and fulfilment process.
+- Obtain explicit owner release approval.
+
+## Decision
+
+**NOT READY FOR SALE — NOT APPROVED FOR PRODUCTION.** This is a structured research-pack worksheet, not automated research, fact-checking, source verification, hosted AI, or a completed research service. No main-branch file changed; no deployment, publication, listing, customer contact, payment, or dispatch occurred.
