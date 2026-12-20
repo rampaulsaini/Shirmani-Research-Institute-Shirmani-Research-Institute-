@@ -67,7 +67,7 @@ This protocol is a test plan. It does not claim either test has been performed o
 
 | Gate | Status |
 |---|---|
-| Automated desktop browser suite | PASS — 75/75 assertions in Chromium, Firefox and WebKit after the print-label fix (run [50601925985](https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/actions/runs/50601925985)); 25/25 per browser; no failures or external requests |
+| Automated desktop browser suite | PASS — latest run [50602913058](https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/actions/runs/50602913058): 84/84 assertions (28/28 each in Chromium, WebKit and Firefox), no failed assertions. Earlier run 50601925985: 75/75. |
 | Physical Android | NOT TESTED — user/device evidence required |
 | Real PDF visual inspection | NOT TESTED — exported PDF and page screenshots required |
 | Human source/claim review of customer sample | OPEN |
