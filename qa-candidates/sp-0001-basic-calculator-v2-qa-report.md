@@ -94,3 +94,19 @@ Workflow commit: `be822240607f72f88dc64f54a62e3daa268e7bf3`.
 Workflow URL: https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/blob/qa/sp-0001-calculator-v2-candidate/.github/workflows/sp-0001-calculator-browser-qa.yml
 
 Execution status at report update: no GitHub Actions run was returned for the workflow commit. Therefore the real Chromium tests are **configured but NOT YET EXECUTED**; no browser pass is claimed.
+
+
+## Superseding browser acceptance update — 2026-12-20
+
+This section supersedes the earlier statements above that Chromium acceptance was not yet executed.
+
+- Corrected workflow commit: `b06aaa00e299b92bc031038906b700a3e8a66a9c`.
+- GitHub Actions workflow run: #3, run ID `50575176637`, conclusion `success`.
+- Job: `chromium-acceptance`, job ID `156055833931`, conclusion `success`.
+- Actual job log output: `passed: 18`, `total: 18`, `failures: []`, `externalRequests: []`.
+- Checks exercised: five arithmetic operations; negative and decimal operands; division/remainder by zero; empty input; overflow; history capped at 10; clear resets history and disables copy; Enter key; aria-live polite status; 360px viewport without horizontal overflow; zero external network requests.
+- Workflow run: https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/actions/runs/50575176637
+
+This is a successful headless Chromium acceptance run for the isolated QA candidate only. It does not establish real Android-device testing, assistive-technology validation, all real clipboard permission states, cross-browser coverage, independent human review, rights clearance, customer acceptance, operational payment/fulfilment readiness, or sale readiness. No production file, main branch, deployment, listing, payment setting or customer contact was changed.
+
+Commercial decision remains: **NOT READY FOR SALE. NOT APPROVED FOR PRODUCTION.**
