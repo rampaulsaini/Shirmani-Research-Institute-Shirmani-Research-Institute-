@@ -67,13 +67,19 @@ This protocol is a test plan. It does not claim either test has been performed o
 
 | Gate | Status |
 |---|---|
-| Automated desktop browser suite | PASS — 75/75 assertions in Chromium, Firefox and WebKit (run 50583823142) |
-| Physical Android | NOT TESTED |
-| Real PDF visual inspection | NOT TESTED |
+| Automated desktop browser suite | PASS — 75/75 assertions in Chromium, Firefox and WebKit after the print-label fix (run [50601925985](https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/actions/runs/50601925985)); 25/25 per browser; no failures or external requests |
+| Physical Android | NOT TESTED — user/device evidence required |
+| Real PDF visual inspection | NOT TESTED — exported PDF and page screenshots required |
 | Human source/claim review of customer sample | OPEN |
 | Rights/provenance review | OPEN |
 | Customer scope, support and fulfilment | OPEN |
 | Owner-approved price and explicit release approval | OPEN |
+
+## Additional automation evidence (2026-12-20)
+
+- Automation Completeness Gate run [50602040094](https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/actions/runs/50602040094) completed successfully.
+- It enumerated and validated 124 GitHub Actions workflow files and emitted `AUTOMATION_COMPLETENESS=PASS`.
+- This is a workflow-file completeness/YAML audit, not proof that all workflows execute, that a persistent worker is continuously running, or that external income sources are connected.
 
 ## Commercial boundary
 
