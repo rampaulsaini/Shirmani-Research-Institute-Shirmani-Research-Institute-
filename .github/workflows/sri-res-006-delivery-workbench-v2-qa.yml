@@ -40,7 +40,7 @@ jobs:
           done
           cat /tmp/sri-res006.log
           exit 1
-      - name: Run 24 functional and safety checks
+      - name: Run 25 functional and safety checks
         run: |
           cat > .sri-res006.cjs <<'JS'
           const {chromium,firefox,webkit}=require('playwright');
@@ -107,7 +107,7 @@ jobs:
             check('mobile no horizontal overflow',await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth));
             check('status live region',await page.locator('#status').getAttribute('aria-live')==='polite');
             await page.emulateMedia({media:'print'});check('print hides controls',await page.evaluate(()=>getComputedStyle(document.querySelector('#build')).display==='none'));
-            console.log(JSON.stringify({passed:24-failures.length,total:24,failures,externalRequests:external},null,2));
+            console.log(JSON.stringify({passed:25-failures.length,total:25,failures,externalRequests:external},null,2));
             await browser.close();if(failures.length)process.exit(1);
           })().catch(e=>{console.error(e);process.exit(1)});
           JS
