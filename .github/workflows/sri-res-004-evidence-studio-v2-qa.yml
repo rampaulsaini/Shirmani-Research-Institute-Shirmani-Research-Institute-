@@ -114,7 +114,7 @@ jobs:
             check('status live region',await page.locator('#status').getAttribute('aria-live')==='polite');
             check('error live region',await page.locator('#error').getAttribute('role')==='alert');
             await page.emulateMedia({media:'print'});
-            check('print stylesheet hides controls and uses white page',await page.evaluate(()=>getComputedStyle(document.querySelector('#build')).display==='none'&&getComputedStyle(document.body).backgroundColor==='rgb(255, 255, 255)'));
+            check('print stylesheet hides form labels and controls and uses white page',await page.evaluate(()=>getComputedStyle(document.querySelector('#build')).display==='none'&&getComputedStyle(document.querySelector('label[for="topic"]')).display==='none'&&getComputedStyle(document.body).backgroundColor==='rgb(255, 255, 255)'));
             console.log(JSON.stringify({passed:25-failures.length,total:25,failures,externalRequests:external},null,2));
             await browser.close(); if(failures.length)process.exit(1);
           })().catch(e=>{console.error(e);process.exit(1)});
