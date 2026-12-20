@@ -867,7 +867,7 @@ app.get("/api/export-income", dbRequired, auth, ownerOnly, async (req, res) => {
         amount_minor::text as amount_minor, currency::text as currency,
         payment_id, upi_ref, null::text as payment_reference,
         screenshot_url, null::text as evidence_reference,
-        customer_consent, verification_status, verification_method, verified_at, created_at
+        customer_consent as owner_recorded_consent_claim, verification_status, verification_method, verified_at, created_at
       from paid_orders
       where verification_status='verified' and verification_method='owner_bank_statement'
         and customer_consent=true and currency='INR'
@@ -877,7 +877,7 @@ app.get("/api/export-income", dbRequired, auth, ownerOnly, async (req, res) => {
         amount_minor::text as amount_minor, currency::text as currency,
         null::text as payment_id, null::text as upi_ref, payment_reference,
         null::text as screenshot_url, evidence_reference,
-        customer_consent, verification_status, verification_method, verified_at, created_at
+        customer_consent as owner_recorded_consent_claim, verification_status, verification_method, verified_at, created_at
       from guest_service_payment_proofs
       where verification_status='verified' and verification_method='owner_bank_statement'
         and customer_consent=true and currency='INR'
