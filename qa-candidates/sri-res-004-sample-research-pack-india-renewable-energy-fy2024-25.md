@@ -61,7 +61,7 @@ The official figures show a substantial national renewable-capacity base and a r
 
 | ID | Publisher / document | Publication date | Accessed | Use | URL |
 |---|---|---:|---:|---|---|
-| SRC-001 | Central Electricity Authority, *Annual Report 2024–25*, sections 2.8–2.9, pp. 20–21 (printed page numbering) | 2025 (report year) | 2026-12-20 | Primary official source for capacity components and generation table | https://www.cea.nic.in/api/dashboardReports/view-pdf/en/670ce4ca-8683-42b7-86f8-ec15b34a8dea#page=25 |
+| SRC-001 | Central Electricity Authority, *Annual Report 2024–25*, sections 2.8–2.9, pp. 20–21 (printed page numbering) | 2025 (report year) | 2026-12-20 | Primary official source for capacity components and generation table | https://www.cea.nic.in/api/dashboardReports/view-pdf/en/b6d7113c-66ed-4f96-bf9d-5249395cbbf7#page=25 |
 | SRC-002 | Ministry of New and Renewable Energy via Press Information Bureau, “India’s Renewable Energy Capacity Achieves Historic Growth in FY 2024-25” | 2025-04-10 | 2026-12-20 | Official MNRE release cross-checking total capacity, additions and mix | https://www.pib.gov.in/PressReleasePage.aspx?PRID=2120729&lang=1&reg=1 |
 
 ## Arithmetic check — official CEA table desk-rechecked
