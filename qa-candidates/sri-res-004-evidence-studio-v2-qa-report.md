@@ -35,7 +35,7 @@ An isolated Chromium acceptance workflow was added on the QA branch with 18 chec
 
 ## Remaining release gates
 
-- 20 checks passed independently in Chromium, Firefox and WebKit (60/60 matrix executions); rerun after any candidate code change.
+- Expanded 25-check suite passed independently in Chromium, Firefox and WebKit (75/75 matrix executions; see final run below). Rerun after any candidate code change.
 - Test on an actual Android device.
 - Manually inspect print/PDF layout on a real browser and device.
 - Human reviewer must open and verify sources, check claim-source traceability, quotations, translations, dates and figures.
@@ -62,3 +62,21 @@ The isolated QA workflow was expanded to Chromium, Firefox and WebKit. The same 
 The matrix includes required-field validation, source parsing/flags, source-versus-analysis separation, draft status, safe text rendering, TXT/JSON downloads, stale-snapshot invalidation, network-request monitoring, clipboard permission-denied fallback, print-action invocation, 360px viewport overflow and live-region checks.
 
 These are isolated automated desktop/headless browser tests. They do **not** prove physical Android behavior, accessibility with assistive technology, real-world print/PDF visual quality, independent research correctness, legal rights, commercial readiness, or customer acceptance.
+
+
+## Expanded cross-browser suite — final result (2026-12-20)
+
+The workflow was expanded from 20 to 25 checks per engine. **All 75/75 executions passed**: Chromium 25/25, Firefox 25/25 and WebKit 25/25. The GitHub Actions run concluded `success` with all three jobs completed successfully.
+
+- Run ID: `50583823142`
+- Run URL: https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/actions/runs/50583823142
+- Chromium job: `156082577450` — success
+- Firefox job: `156082577466` — success
+- WebKit job: `156082577164` — success
+- Expanded checks add required Research Question validation, optional-field disclosure, actual TXT export content, structured JSON export content, and print stylesheet computed-style assertions.
+
+GitHub Actions job summaries confirm the functional/safety/responsive check step succeeded in all three engines. The run produced no downloadable workflow artifacts. Treat 75/75 as successful automated browser assertions, not proof of physical-device behavior or a human review of the printed output.
+
+## Current release decision
+
+Still **NOT READY FOR SALE — NOT APPROVED FOR PRODUCTION**. Physical Android testing, real print/PDF visual inspection, independent source/claim review, rights/provenance review, customer support and fulfilment readiness, owner-approved pricing and explicit owner release approval remain open. No production release or customer-facing activity is authorised by these test results.
