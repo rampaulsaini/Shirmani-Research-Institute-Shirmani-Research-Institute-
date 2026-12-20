@@ -86,7 +86,7 @@ jobs:
             const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth);
             await check('mobile no horizontal overflow', !overflow);
             await check('no external network requests', external.length===0);
-            console.log(JSON.stringify({passed:17-failures.length,total:17,failures,externalRequests:external},null,2));
+            console.log(JSON.stringify({passed:18-failures.length,total:18,failures,externalRequests:external},null,2));
             await browser.close();
             if(failures.length) process.exit(1);
           })().catch(e=>{console.error(e);process.exit(1)});
