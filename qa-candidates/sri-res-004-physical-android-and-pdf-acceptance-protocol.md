@@ -81,6 +81,16 @@ This protocol is a test plan. It does not claim either test has been performed o
 - It enumerated and validated 124 GitHub Actions workflow files and emitted `AUTOMATION_COMPLETENESS=PASS`.
 - This is a workflow-file completeness/YAML audit, not proof that all workflows execute, that a persistent worker is continuously running, or that external income sources are connected.
 
+
+## Expanded cross-browser evidence (2026-12-20)
+
+- Candidate workflow revision: `.github/workflows/sri-res-004-evidence-studio-v2-qa.yml`, blob SHA `a4462ce0b4c51d29342c26d53bfcf49880b5ab90`.
+- Tested candidate commit: `27dce0e814b34546289c037856e70249db1f489a`.
+- GitHub Actions run [50602913058](https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/actions/runs/50602913058) completed with overall conclusion `success`.
+- Job logs independently report Chromium 28/28, WebKit 28/28 and Firefox 28/28; each reports an empty failures array. Total: 84/84 automated assertions across the three browser engines.
+- Added coverage includes Hindi text retention, literal hostile-looking input handling, and mobile landscape overflow. The network assertion is accurately labelled as no external network requests; it does not prove absence of all possible API/browser-access code paths.
+- This automated pass does not replace physical Android testing, PDF visual inspection, human review, rights review, or commercial readiness checks. Those gates remain open/NOT TESTED as above.
+
 ## Commercial boundary
 
 Even if all device and PDF tests pass, this candidate remains a browser-local research-pack structure/evidence-ledger worksheet. It does not perform research, browse or verify sources, fact-check claims, or deliver a completed research report. Any customer offer must describe only the actual worksheet capability, unless a separately scoped human research service is genuinely performed and reviewed. No sale, listing, customer contact or production release is authorised by this protocol.
