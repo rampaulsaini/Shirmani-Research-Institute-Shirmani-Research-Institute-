@@ -20,7 +20,7 @@ These figures match the corresponding MNRE/PIB-attributed capacity values in the
 ## Source 1 — Central Electricity Authority
 
 Official CEA Annual Report 2024–25:
-https://www.cea.nic.in/api/dashboardReports/view-pdf/en/670ce4ca-8683-42b7-86f8-ec15b34a8dea#page=25
+https://www.cea.nic.in/api/dashboardReports/view-pdf/en/b6d7113c-66ed-4f96-bf9d-5249395cbbf7#page=25
 
 The official CEA domain's indexed report text exposes sections 2.8 and 2.9 and the 2024–25 table. It states:
 - Installed RE capacity including large hydro: 220.10 GW.
