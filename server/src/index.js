@@ -1170,7 +1170,7 @@ app.post("/api/owner/service-orders/:orderId/acceptance-invitations", dbRequired
   try {
     await client.query("begin");
     const order = await client.query(
-      "select id,status from guest_service_orders where id=$1 for update",
+      "select id,status,scope,amount_minor,currency,deadline,revision_limit from guest_service_orders where id=$1 for update",
       [req.params.orderId]
     );
     if (!order.rows[0]) { await client.query("rollback"); return res.status(404).json({ error: "SERVICE_ORDER_NOT_FOUND" }); }
@@ -1181,9 +1181,13 @@ app.post("/api/owner/service-orders/:orderId/acceptance-invitations", dbRequired
       "update guest_service_acceptance_tokens set revoked_at=now() where service_order_id=$1 and consumed_at is null and revoked_at is null",
       [req.params.orderId]
     );
+    const termsHash = createHash("sha256").update(JSON.stringify([
+      order.rows[0].scope, String(order.rows[0].amount_minor), order.rows[0].currency,
+      order.rows[0].deadline, Number(order.rows[0].revision_limit)
+    ])).digest("hex");
     const issued = await client.query(
-      "insert into guest_service_acceptance_tokens(service_order_id,token_hash,expires_at,issued_by) values($1,$2,now()+interval '72 hours',$3) returning id,expires_at",
-      [req.params.orderId, tokenHash, req.user.sub]
+      "insert into guest_service_acceptance_tokens(service_order_id,token_hash,terms_hash,expires_at,issued_by) values($1,$2,$3,now()+interval '72 hours',$4) returning id,expires_at",
+      [req.params.orderId, tokenHash, termsHash, req.user.sub]
     );
     await client.query(
       "insert into audit_events(actor_id,event_type,target_type,target_id,metadata) values($1,'guest_service_acceptance_token_issued','guest_service_order',$2,$3)",
@@ -1203,6 +1207,30 @@ app.post("/api/owner/service-orders/:orderId/acceptance-invitations", dbRequired
 });
 
 const guestAcceptanceLimiter = rateLimit({ windowMs: 15 * 60_000, limit: 10, standardHeaders: true, legacyHeaders: false });
+
+// Preview is POST-only: bearer tokens never appear in URLs or referrers.
+app.post("/api/service-order-acceptance/preview", dbRequired, guestAcceptanceLimiter, async (req, res) => {
+  const token = typeof req.body?.token === "string" ? req.body.token : "";
+  if (!/^[A-Za-z0-9_-]{40,60}$/.test(token)) return res.status(400).json({ error: "VALID_ACCEPTANCE_TOKEN_REQUIRED" });
+  const tokenHash = createHash("sha256").update(token).digest("hex");
+  try {
+    const { rows } = await pool.query(
+      "select t.expires_at,t.consumed_at,t.revoked_at,t.terms_hash,o.id,o.status,o.scope,o.amount_minor,o.currency,o.deadline,o.revision_limit from guest_service_acceptance_tokens t join guest_service_orders o on o.id=t.service_order_id where t.token_hash=$1",
+      [tokenHash]
+    );
+    const row = rows[0];
+    if (!row || row.revoked_at) return res.status(404).json({ error: "ACCEPTANCE_TOKEN_NOT_FOUND" });
+    if (row.consumed_at) return res.status(409).json({ error: "ACCEPTANCE_TOKEN_ALREADY_USED" });
+    if (new Date(row.expires_at).getTime() <= Date.now()) return res.status(410).json({ error: "ACCEPTANCE_TOKEN_EXPIRED" });
+    if (row.status !== "delivered") return res.status(409).json({ error: "SERVICE_ORDER_NOT_AWAITING_CUSTOMER_ACCEPTANCE" });
+    const currentHash = createHash("sha256").update(JSON.stringify([
+      row.scope, String(row.amount_minor), row.currency, row.deadline, Number(row.revision_limit)
+    ])).digest("hex");
+    if (currentHash !== row.terms_hash) return res.status(409).json({ error: "ORDER_TERMS_CHANGED_REISSUE_REQUIRED" });
+    return res.json({ id: row.id, scope: row.scope, amount_minor: String(row.amount_minor), currency: row.currency,
+      deadline: row.deadline, revision_limit: row.revision_limit, status: "delivered", terms_integrity: "MATCHED_TO_INVITATION" });
+  } catch { return res.status(503).json({ error: "ACCEPTANCE_PREVIEW_UNAVAILABLE" }); }
+});
 
 // Customer action is a POST so link-preview bots cannot consume the one-time token.
 // The token is a bearer credential: it is not identity proof or an independent audit.
@@ -1232,7 +1260,7 @@ app.post("/api/service-order-acceptance", dbRequired, guestAcceptanceLimiter, as
       await client.query("rollback"); return res.status(404).json({ error: "ACCEPTANCE_TOKEN_NOT_FOUND" });
     }
     const found = await client.query(
-      "select id,service_order_id,expires_at,consumed_at,revoked_at from guest_service_acceptance_tokens where token_hash=$1 and service_order_id=$2 for update",
+      "select id,service_order_id,expires_at,consumed_at,revoked_at,terms_hash from guest_service_acceptance_tokens where token_hash=$1 and service_order_id=$2 for update",
       [tokenHash, lockedOrder.rows[0].id]
     );
     if (!found.rows[0] || found.rows[0].revoked_at) {
@@ -1247,6 +1275,17 @@ app.post("/api/service-order-acceptance", dbRequired, guestAcceptanceLimiter, as
     }
     if (invitation.order_status !== "delivered") {
       await client.query("rollback"); return res.status(409).json({ error: "SERVICE_ORDER_NOT_AWAITING_CUSTOMER_ACCEPTANCE" });
+    }
+    const currentTerms = await client.query(
+      "select scope,amount_minor,currency,deadline,revision_limit from guest_service_orders where id=$1",
+      [invitation.service_order_id]
+    );
+    const currentTermsHash = createHash("sha256").update(JSON.stringify([
+      currentTerms.rows[0].scope, String(currentTerms.rows[0].amount_minor), currentTerms.rows[0].currency,
+      currentTerms.rows[0].deadline, Number(currentTerms.rows[0].revision_limit)
+    ])).digest("hex");
+    if (currentTermsHash !== invitation.terms_hash) {
+      await client.query("rollback"); return res.status(409).json({ error: "ORDER_TERMS_CHANGED_REISSUE_REQUIRED" });
     }
     await client.query(
       "update guest_service_acceptance_tokens set consumed_at=now() where id=$1 and consumed_at is null and revoked_at is null",
