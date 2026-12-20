@@ -35,8 +35,8 @@ An isolated Chromium acceptance workflow was added on the QA branch with 18 chec
 
 ## Remaining release gates
 
-- 20 Chromium checks passed; retain run evidence and rerun after any code change.
-- Test on an actual Android device and additional desktop browser engines.
+- 20 checks passed independently in Chromium, Firefox and WebKit (60/60 matrix executions); rerun after any candidate code change.
+- Test on an actual Android device.
 - Manually inspect print/PDF layout on a real browser and device.
 - Human reviewer must open and verify sources, check claim-source traceability, quotations, translations, dates and figures.
 - Confirm rights/provenance, customer scope, support, owner-approved price, payment and fulfilment process.
@@ -47,6 +47,18 @@ An isolated Chromium acceptance workflow was added on the QA branch with 18 chec
 **NOT READY FOR SALE — NOT APPROVED FOR PRODUCTION.** This is a structured research-pack worksheet, not automated research, fact-checking, source verification, hosted AI, or a completed research service. No main-branch file changed; no deployment, publication, listing, customer contact, payment, or dispatch occurred.
 
 
-## Cross-browser expansion (added 2026-12-20)
+## Cross-browser expansion — final result (2026-12-20)
 
-The QA workflow has now been expanded from Chromium-only to a three-engine matrix: Chromium, Firefox and WebKit. Each engine runs the same 20 functional/safety/responsive checks (60 check executions total when all three matrix jobs complete). The Chromium 20/20 result above remains valid for the earlier workflow revision. **Firefox and WebKit results are pending; the expanded matrix must complete successfully before cross-browser compatibility is claimed.** At the last inspection, all three matrix jobs were still at the GitHub checkout step and no matrix test results had been produced. The matrix is desktop/headless browser testing and does not replace physical Android-device testing or manual PDF visual inspection.
+The isolated QA workflow was expanded to Chromium, Firefox and WebKit. The same 20 functional, safety and responsive checks ran in each engine: **60/60 total checks passed**.
+
+- GitHub Actions run ID: `50582372307`
+- Run URL: https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/actions/runs/50582372307
+- Workflow head commit: `65b4dcbee83db07da34b5cc0d684f9fa30851cb1`
+- Chromium job: `156078142995` — `passed: 20, total: 20, failures: [], externalRequests: []`
+- Firefox job: `156078142959` — `passed: 20, total: 20, failures: [], externalRequests: []`
+- WebKit job: `156078142838` — `passed: 20, total: 20, failures: [], externalRequests: []`
+- Final workflow conclusion: `success`; all three jobs completed successfully.
+
+The matrix includes required-field validation, source parsing/flags, source-versus-analysis separation, draft status, safe text rendering, TXT/JSON downloads, stale-snapshot invalidation, network-request monitoring, clipboard permission-denied fallback, print-action invocation, 360px viewport overflow and live-region checks.
+
+These are isolated automated desktop/headless browser tests. They do **not** prove physical Android behavior, accessibility with assistive technology, real-world print/PDF visual quality, independent research correctness, legal rights, commercial readiness, or customer acceptance.
