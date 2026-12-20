@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A local-only basic arithmetic calculator candidate for isolated quality review.">
+<title>SRI Basic Calculator — QA Candidate</title>
+<style>
+:root{color-scheme:light dark;font:16px system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:#101820;color:#f4f7fa}
+main{max-width:760px;margin:32px auto;padding:20px}
+.panel{background:#1b2a36;border:1px solid #405463;border-radius:16px;padding:22px}
+h1{margin-top:0}.note{color:#c5d0d8;font-size:.92rem}
+label{display:block;font-weight:650;margin:14px 0 5px}
+input,select,button{font:inherit;border-radius:9px;padding:11px;border:1px solid #607482}
+input,select{width:100%;background:#0e1820;color:#fff}
+button{cursor:pointer;background:#f4d35e;color:#14212a;font-weight:750}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.result{margin-top:18px;padding:14px;border-radius:10px;background:#0e1820;min-height:54px;overflow-wrap:anywhere}
+.error{color:#ffb4ab}.history{padding-left:22px}.history li{margin:6px 0}
+:focus-visible{outline:3px solid #8bd5ff;outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<section class="panel" aria-labelledby="title">
+<h1 id="title">SRI Basic Calculator</h1>
+<p class="note">QA candidate only. Performs ordinary two-number arithmetic in this browser. It is not a financial, tax, scientific, or arbitrary-precision calculator.</p>
+<label for="first">First number</label>
+<input id="first" type="number" step="any" inputmode="decimal" value="10">
+<label for="operation">Operation</label>
+<select id="operation">
+<option value="add">Addition (+)</option><option value="subtract">Subtraction (−)</option>
+<option value="multiply">Multiplication (×)</option><option value="divide">Division (÷)</option>
+<option value="remainder">Remainder (%)</option>
+</select>
+<label for="second">Second number</label>
+<input id="second" type="number" step="any" inputmode="decimal" value="5">
+<div class="actions">
+<button id="calculate" type="button">Calculate</button>
+<button id="clear" type="button">Clear</button>
+<button id="copy" type="button" disabled>Copy result</button>
+</div>
+<div id="result" class="result" role="status" aria-live="polite">Enter two numbers and select Calculate.</div>
+<h2>Recent calculations</h2>
+<ol id="history" class="history"><li>No calculations yet.</li></ol>
+<p class="note">Precision note: JavaScript uses IEEE-754 binary floating-point arithmetic. Display is rounded to 12 significant digits; this tool is not suitable for regulated or high-precision work.</p>
+</section>
+</main>
+<script>
+"use strict";
+(function(){
+ const first=document.getElementById("first");
+ const second=document.getElementById("second");
+ const operation=document.getElementById("operation");
+ const result=document.getElementById("result");
+ const history=document.getElementById("history");
+ const copy=document.getElementById("copy");
+ let lastResult=null;
+ const symbols={add:"+",subtract:"−",multiply:"×",divide:"÷",remainder:"%"};
+ function showError(message){
+   result.textContent=message;
+   result.className="result error";
+   lastResult=null;copy.disabled=true;
+ }
+ function format(value){
+   if(Object.is(value,-0)) value=0;
+   return Number(value.toPrecision(12)).toString();
+ }
+ function calculate(){
+   const aText=first.value.trim(), bText=second.value.trim();
+   if(aText===""||bText===""){showError("Enter both numbers.");return;}
+   const a=Number(aText),b=Number(bText);
+   if(!Number.isFinite(a)||!Number.isFinite(b)){showError("Both inputs must be finite numbers.");return;}
+   if((operation.value==="divide"||operation.value==="remainder")&&b===0){
+     showError(operation.value==="divide"?"Cannot divide by zero.":"Remainder by zero is undefined.");return;
+   }
+   let value;
+   switch(operation.value){
+     case "add":value=a+b;break;
+     case "subtract":value=a-b;break;
+     case "multiply":value=a*b;break;
+     case "divide":value=a/b;break;
+     case "remainder":value=a%b;break;
+     default:showError("Choose a supported operation.");return;
+   }
+   if(!Number.isFinite(value)){showError("The result is outside the supported finite-number range.");return;}
+   const shown=format(value);
+   lastResult=shown;
+   result.className="result";
+   result.textContent= aText+" "+symbols[operation.value]+" "+bText+" = "+shown;
+   copy.disabled=false;
+   const empty=history.querySelector("li");
+   if(empty&&empty.textContent==="No calculations yet.") history.replaceChildren();
+   const li=document.createElement("li");
+   li.textContent=result.textContent;
+   history.prepend(li);
+   while(history.children.length>10) history.lastElementChild.remove();
+ }
+ function clearAll(){
+   first.value="";second.value="";operation.value="add";
+   result.className="result";result.textContent="Cleared. Enter two numbers and select Calculate.";
+   history.replaceChildren();const li=document.createElement("li");li.textContent="No calculations yet.";history.append(li);
+   lastResult=null;copy.disabled=true;first.focus();
+ }
+ document.getElementById("calculate").addEventListener("click",calculate);
+ document.getElementById("clear").addEventListener("click",clearAll);
+ document.getElementById("copy").addEventListener("click",async function(){
+   if(lastResult===null)return;
+   try{await navigator.clipboard.writeText(lastResult);result.textContent="Copied result: "+lastResult;}
+   catch(e){result.textContent="Clipboard unavailable. Select and copy the result manually.";}
+ });
+ [first,second].forEach(el=>el.addEventListener("keydown",e=>{if(e.key==="Enter")calculate();}));
+})();
+</script>
+</body>
+</html>
