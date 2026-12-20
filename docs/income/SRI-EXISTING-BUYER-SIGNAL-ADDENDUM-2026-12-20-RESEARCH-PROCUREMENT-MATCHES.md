@@ -142,3 +142,33 @@ The most relevant category to investigate further is a **small, explicitly desk-
 - New READY_FOR_SALE products: **0**.
 - No income, order, empanelment, buyer contact, proposal or submission generated.
 - Next safe step: retrieve and inspect Room to Read's complete EOI/application package through an accessible official channel before deciding whether any truthful, eligible application can be prepared. Separately, finish RES-004 product release gates before treating its research workflow as a marketable service.
+
+
+## Room to Read EOI — public page inspected; application package access blocked (20 Dec 2026)
+
+- Public notice detail page was opened and lines 73–95, 98–115 were inspected.
+- Confirmed: the EOI is for empanelment of research/evaluation/field-implementation agencies. Categories include quantitative outcome evaluations, quantitative/qualitative/mixed-methods research, and small-scale learning studies around foundational literacy/numeracy, classroom practice, implementation fidelity and stakeholder experience.
+- Organisational assessment explicitly covers credentials, technical capacity, relevant experience, team expertise, quality/timely assurance, safeguarding, data protection and geographic reach.
+- Empanelment does not guarantee a minimum number or value of assignments.
+- Clarification call: 30 Dec 2026. Submission deadline: 10 Jan 2027, 11:59 pm IST. Submission by email to Procurement.India@roomtoread.org; English application.
+- Public detail page: https://www.samsstc.com/rfp-tender/rfp-tender-description/eoi-empanelment-of-agencies-for-evaluations-research-studies-and-smallscale-learning-studies-room-to-read-india/1494
+- The full application package SharePoint link and linked DOC attachment were attempted but were inaccessible through the current retrieval channel. Specific application forms, legal entity requirements, turnover, past performance thresholds, mandatory CVs and document checklist therefore remain **NOT VERIFIED**.
+- Decision: **DO NOT SUBMIT YET**. Category is relevant, but SRI's current RES-004 prototype is not an established education evaluation agency and is not released. No verified education research credentials/team, child safeguarding framework or geographic fieldwork capability have been demonstrated. First obtain the complete package and compare every eligibility clause against documentary evidence. Do not claim capabilities or credentials that are not evidenced.
+- No email, clarification query, application, contact, representation or submission was made.
+
+## TechnoServe RQ11361 — official portal date reconciliation
+
+- TechnoServe's own public RFP page directs vendors to its official procurement portal: https://www.technoserve.org/join-the-mission/rfp-consulting-opportunities/
+- Official procurement portal listing for RQ11361: https://buy.tns.org/public-opportunity-portal/published-solicitation/aANB1evr1b
+- The portal's search-indexed listing states publication 12/06/2026 and response due 01/03/2027 (portal date format appears MM/DD/YYYY; treat as 3 Jan 2027, not Jan 2). A third-party tender mirror had shown Jan 2; this is superseded by the buyer portal date.
+- Official page itself was opened but its detailed dynamic content did not render readable lines in the current retrieval. Full original SOW, all requirements and precise closing time are therefore not independently extracted here.
+- Third-party listing describes 15–20 FMCG profiles, 100+ workforce canteens, 100+ residential educational institutions, at least 250 validated procurement decision-maker contacts and 40 interviews. It also reports 10 years' experience and pan-India B2B/FMCG/institutional procurement capability; these detailed requirements remain secondary-source until original SOW is inspected.
+- Decision remains **NO BID / NOT QUALIFIED ON CURRENT EVIDENCE**. The market-intelligence theme is strategically relevant, but the scale, verified contact collection, interviews, specialist experience and organizational credentials are not demonstrated by SRI. Do not collect personal contact data without a lawful, transparent process and do not represent this as a ready SRI service.
+
+## Updated status after primary page inspection
+
+- Room to Read: public EOI scope and high-level eligibility dimensions confirmed; full application package remains inaccessible / NOT VERIFIED.
+- TechnoServe: official procurement portal located and closing date corrected to 3 Jan 2027 based on buyer-portal index; full SOW not yet inspected.
+- Qualified SRI buyer-product matches: **0**.
+- SRI READY_FOR_SALE products established by this research: **0**.
+- No revenue, order, empanelment, buyer contact, application, bid or proposal generated.
