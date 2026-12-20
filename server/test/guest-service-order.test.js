@@ -82,3 +82,11 @@ test("public income reports only owner-attested bank matches until provider veri
   assert.ok(incomeExport.includes("provider_verification_available: false"));
   assert.doesNotMatch(incomeExport, /owner_attested_bank_match_or_provider_verified/);
 });
+
+test("public income total fails closed when either payment ledger is unavailable", () => {
+  const source = read("../src/index.js");
+  const status = source.slice(source.indexOf('app.get("/api/status"'), source.indexOf("const csvCell"));
+  assert.ok(status.includes('tables.paid_orders !== "READY" || tables.guest_service_payment_proofs !== "READY"'));
+  assert.ok(status.includes("counters.owner_attested_bank_match_inr_minor = null"));
+  assert.ok(status.includes("counters.income_inr_minor = null"));
+});
