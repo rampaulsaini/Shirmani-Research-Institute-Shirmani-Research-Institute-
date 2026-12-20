@@ -5,7 +5,7 @@ Main source inspected: `products/concrete/SRI-RES-006-research-delivery-workbenc
 Candidate: `qa-candidates/sri-res-006-research-delivery-workbench-v2.html`
 Branch: `qa/sri-res-006-delivery-workbench-v2`
 Candidate source commit: `f982898691fe3921202531014324cb033a9c8211`
-QA workflow commit: `b6a912c326c58e30555ae56c295d31de1143ac47`
+QA workflow commit: `35dcfbb220b8d24d12f57e583d6dd8a85d553f51`
 
 ## Scope
 
@@ -22,20 +22,26 @@ The v2 candidate is a browser-local proposal and delivery-plan composer. It adds
 
 It does not browse, generate research, verify sources, transmit messages, accept payments, sign agreements, persist data remotely or dispatch work.
 
-## Automated browser QA
+## Automated browser QA — PASSED
 
-Workflow: `.github/workflows/sri-res-006-delivery-workbench-v2-qa.yml`
-- 25 assertions per engine, 75 planned executions total.
-- Chromium, Firefox and WebKit.
-- Tests required fields and fee validation, output fields, checklist state, draft-only boundaries, TXT/JSON actual contents, stale snapshot invalidation, clipboard failure fallback, print action, mobile overflow, live region and no external requests.
+Workflow run: `50596431776`
+URL: https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/actions/runs/50596431776
 
-**PENDING** — latest run `50596431776` is executing the corrected 25-assertion suite. An earlier run `50596403285` was cancelled when the assertion count was corrected from 24 to 25; it is not counted as a test result. Wait for the latest run and inspect all three job logs before recording results.
+All three jobs completed successfully. Each job log was inspected and reported `passed: 25`, `total: 25`, `failures: []`, and `externalRequests: []`.
 
-Latest run URL: https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/actions/runs/50596431776
+| Browser | Job ID | Result |
+|---|---:|---:|
+| Chromium | `156121436288` | 25/25 passed |
+| WebKit | `156121436452` | 25/25 passed |
+| Firefox | `156121436635` | 25/25 passed |
+| **Total** | | **75/75 passed** |
+
+Coverage includes required fields and fee validation, output fields, checklist state, draft-only boundaries, TXT/JSON contents, stale snapshot invalidation, clipboard failure fallback, print action, mobile overflow, live region and absence of external requests.
+
+An earlier run `50596403285` was cancelled when the assertion count was corrected from 24 to 25; it is not counted. The initial server readiness curl retry appeared in the logs before the local server became ready; all browser tests subsequently passed.
 
 ## Remaining release gates
 
-- Successful cross-browser run and log review.
 - Physical Android testing and real print/PDF visual inspection.
 - Human review of source rights, claim/citation accuracy, output quality and customer acceptance.
 - Confirm operational support, fulfilment, privacy, rights and approved price.
