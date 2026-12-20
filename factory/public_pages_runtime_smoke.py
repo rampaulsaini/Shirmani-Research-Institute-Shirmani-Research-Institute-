@@ -237,6 +237,7 @@ if expected_live_sha256 and actual_live_sha256 != expected_live_sha256:
             f"actual_generated_at={actual_live_generated_at or 'MISSING'}, "
             f"expected_sha256={expected_live_sha256}, actual_sha256={actual_live_sha256})"
         )
+target = int(os.environ.get("PRODUCT_TARGET", "5000"))
 overlay = read_json("generated/public-production-asset-overlay.json")
 qc = read_json("generated/product-qc-gate.json")
 manifest = read_json("generated/pages-artifact-manifest.json")
@@ -357,7 +358,6 @@ for route, payload in (
     if age < -300 or age > 7200:
         raise SystemExit(f"PAGES_RUNTIME_SMOKE_FAIL: stale/future deployed file {route}, age_seconds={int(age)}")
 
-target = int(os.environ.get("PRODUCT_TARGET", "5000"))
 produced = overlay.get("produced_count")
 overlay_rows = overlay.get("products")
 if live.get("catalog_identities") != target:
