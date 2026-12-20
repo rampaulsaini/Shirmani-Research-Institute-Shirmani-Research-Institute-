@@ -732,7 +732,7 @@ app.get("/api/ready", async (_req, res) => {
 });
 
 // Aggregate public status is separate from process liveness. It exposes counts only;
-// verified income requires a consented, verified payment-proof row in INR.
+// Report only owner-attested bank matches; the stored consent flag is owner-recorded, not customer-authenticated.
 app.get("/api/status", async (_req, res) => {
   let database = "NOT_CONFIGURED";
   const tables = { client_enquiries: "NOT_CHECKED", paid_orders: "NOT_CHECKED", guest_service_orders: "NOT_CHECKED", guest_service_payment_proofs: "NOT_CHECKED" };
@@ -825,13 +825,13 @@ app.get("/api/status", async (_req, res) => {
     database,
     tables,
     counters,
-    payment: "PENDING_UNLESS_VERIFIED_CONSENTED_PAYMENT_PROOF_EXISTS",
+    payment: "PENDING_UNLESS_OWNER_ATTESTED_BANK_MATCH_EXISTS",
     income,
     income_assurance: {
       owner_attested_bank_match_inr_minor: counters.owner_attested_bank_match_inr_minor,
       provider_verified_payment_inr_minor: null,
       provider_verification_available: false,
-      meaning: "Owner bank-statement matches are owner-attested, not independently audited. Provider-side verification is not implemented, so no provider-verified total is reported."
+      meaning: "Income totals include owner-attested bank-statement matches only. The legacy customer_consent flag is an owner-recorded assertion, not customer-authenticated consent. Provider-side verification is not implemented, so no provider-verified total is reported."
     },
     generated_at: new Date().toISOString()
   });
@@ -898,7 +898,7 @@ app.get("/api/export-income", dbRequired, auth, ownerOnly, async (req, res) => {
       records: rows
     };
     res.setHeader("Cache-Control", "private, no-store, max-age=0");
-    if (req.query.format === "csv") return sendCsv(res, "income.csv", ["source","id","order_id","service_order_id","amount_minor","currency","payment_id","upi_ref","payment_reference","screenshot_url","evidence_reference","customer_consent","verification_status","verification_method","verified_at","created_at"], rows);
+    if (req.query.format === "csv") return sendCsv(res, "income.csv", ["source","id","order_id","service_order_id","amount_minor","currency","payment_id","upi_ref","payment_reference","screenshot_url","evidence_reference","owner_recorded_consent_claim","verification_status","verification_method","verified_at","created_at"], rows);
     return res.status(200).json(report);
   } catch { return res.status(503).json({ status: "UNAVAILABLE", error: "INCOME_EXPORT_UNAVAILABLE", records: [] }); }
 });
