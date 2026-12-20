@@ -3,7 +3,7 @@
 Date: 2026-12-20
 Candidate branch: `qa/sri-res-004-evidence-studio-v2`
 Candidate file: `qa-candidates/sri-res-004-evidence-first-research-deliverable-studio-v2.html`
-Candidate SHA: `00025e6dd754eb9815322ecb26aceaf0792c52f2`
+Candidate file blob SHA: `1a7bdabc235543483fc5b8a82988cc5610e0ce75`
 
 ## Purpose
 
@@ -15,7 +15,7 @@ This protocol is a test plan. It does not claim either test has been performed o
 
 ## Test setup and evidence
 
-- Use the exact candidate SHA above, not the production route and not a later unrecorded copy.
+- Use the exact candidate file blob SHA above, not the production route and not a later unrecorded copy. The SHA is the Git blob identity, not the downloaded file's SHA-256.
 - Record Android device model, Android version, browser name/version, date, viewport/orientation and tester.
 - Keep test content synthetic; do not enter confidential client or personal information.
 - Capture screenshots of the form, generated output, validation state and PDF pages.
