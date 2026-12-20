@@ -1,0 +1,120 @@
+name: SRI-RES-002 Claim Evidence Mapper v2 — isolated browser QA
+on:
+  push:
+    branches:
+      - qa/sri-res-002-claim-evidence-mapper-v2
+    paths:
+      - qa-candidates/sri-res-002-claim-evidence-mapper-v2.html
+      - .github/workflows/sri-res-002-claim-evidence-mapper-v2-qa.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: sri-res-002-claim-evidence-mapper-v2-qa
+  cancel-in-progress: true
+jobs:
+  cross-browser-acceptance:
+    name: ${{ matrix.browser }} acceptance
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: qa/sri-res-002-claim-evidence-mapper-v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install isolated browser engine
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps ${{ matrix.browser }}
+      - name: Serve candidate locally
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/sri-res002-http.log 2>&1 &
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:8765/qa-candidates/sri-res-002-claim-evidence-mapper-v2.html >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/sri-res002-http.log
+          exit 1
+      - name: Run functional, safety and responsive checks
+        run: |
+          cat > .sri-res002-qa.cjs <<'JS'
+          const { chromium, firefox, webkit } = require('playwright');
+          (async () => {
+            const engines={chromium,firefox,webkit};
+            const engine=engines[process.env.PLAYWRIGHT_BROWSER];
+            if(!engine) throw new Error('Unsupported browser engine');
+            const browser=await engine.launch({headless:true});
+            const page=await browser.newPage({viewport:{width:1280,height:900}});
+            const failures=[],external=[];
+            page.on('request',r=>{if(!r.url().startsWith('http://127.0.0.1:8765/'))external.push(r.url())});
+            await page.goto('http://127.0.0.1:8765/qa-candidates/sri-res-002-claim-evidence-mapper-v2.html');
+            const check=(name,ok)=>{if(!ok)failures.push(name)};
+            await page.locator('#build').click();
+            check('required claim gate',(await page.locator('#error').innerText()).includes('Enter a claim'));
+            check('required claim focus',await page.evaluate(()=>document.activeElement.id==='claim'));
+            await page.locator('#project').fill('SRI QA sample');
+            await page.locator('#question').fill('What does the supplied source establish?');
+            await page.locator('#claim').fill('A sample claim <script>alert(1)</script> & comparison');
+            await page.locator('#source').fill('Example publisher report');
+            await page.locator('#reference').fill('https://example.org/report');
+            await page.locator('#date').fill('2026-12-20');
+            await page.locator('#support').fill('User-entered excerpt; not independently checked.');
+            await page.locator('#status').selectOption({label:'PARTIAL SUPPORT — HUMAN REVIEW'});
+            await page.locator('#limits').fill('One sample source; counter-evidence not yet reviewed.');
+            await page.locator('#next').selectOption({label:'Seek counter-evidence'});
+            await page.locator('#build').click();
+            const out=()=>page.locator('#output').innerText();
+            let t=await out();
+            check('claim appears in output',t.includes('A sample claim'));
+            check('project appears in output',t.includes('SRI QA sample'));
+            check('research question appears in output',t.includes('What does the supplied source establish?'));
+            check('source title appears in output',t.includes('Example publisher report'));
+            check('source reference appears in output',t.includes('https://example.org/report'));
+            check('source date appears in output',t.includes('2026-12-20'));
+            check('source support appears in output',t.includes('User-entered excerpt'));
+            check('user status appears in output',t.includes('PARTIAL SUPPORT — HUMAN REVIEW'));
+            check('limitations appear in output',t.includes('counter-evidence not yet reviewed'));
+            check('next action appears in output',t.includes('Seek counter-evidence'));
+            check('explicit not verified label',t.includes('NOT VERIFIED BY THIS TOOL'));
+            check('draft-only status',t.includes('DRAFT — HUMAN REVIEW REQUIRED'));
+            check('script-like text is literal',!await page.locator('#output script').count() && t.includes('<script>'));
+            check('no external requests',external.length===0);
+            const txtP=page.waitForEvent('download');await page.locator('#txt').click();const td=await txtP;
+            check('TXT filename',td.suggestedFilename()==='SRI-RES-002-claim-evidence-draft.txt');
+            let ts='';for await(const chunk of await td.createReadStream())ts+=chunk.toString();
+            check('TXT has current claim and draft marker',ts.includes('A sample claim')&&ts.includes('DRAFT — HUMAN REVIEW REQUIRED'));
+            const jsonP=page.waitForEvent('download');await page.locator('#json').click();const jd=await jsonP;
+            check('JSON filename',jd.suggestedFilename()==='SRI-RES-002-claim-evidence-draft.json');
+            let js='';for await(const chunk of await jd.createReadStream())js+=chunk.toString();
+            let obj=null;try{obj=JSON.parse(js)}catch(e){}
+            check('JSON structured content',obj?.product_id==='SRI-RES-002'&&obj?.claim?.includes('A sample claim')&&obj?.verification==='NOT VERIFIED BY THIS TOOL');
+            await page.locator('#claim').fill('Edited claim after snapshot');
+            await page.locator('#txt').click();
+            check('edited input invalidates and rebuilds latest snapshot',(await out()).includes('Edited claim after snapshot'));
+            await page.addInitScript(()=>{Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:()=>Promise.reject(new Error('denied'))}});window.print=()=>{window.__sriPrintCalled=true};});
+            await page.reload();
+            await page.locator('#claim').fill('Clipboard and print test');
+            await page.locator('#build').click();
+            await page.locator('#copy').click();
+            await page.waitForFunction(()=>document.querySelector('#statusline').textContent.includes('Clipboard unavailable'));
+            check('clipboard denied fallback',(await page.locator('#statusline').innerText()).includes('Clipboard unavailable'));
+            await page.locator('#print').click();
+            check('print invokes browser action',await page.evaluate(()=>window.__sriPrintCalled===true));
+            await page.setViewportSize({width:360,height:800});
+            check('mobile no horizontal overflow',await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth));
+            check('status live region',await page.locator('#statusline').getAttribute('aria-live')==='polite');
+            check('error alert role',await page.locator('#error').getAttribute('role')==='alert');
+            await page.emulateMedia({media:'print'});
+            check('print CSS hides build button',await page.evaluate(()=>getComputedStyle(document.querySelector('#build')).display==='none'));
+            check('print CSS white page',await page.evaluate(()=>getComputedStyle(document.body).backgroundColor==='rgb(255, 255, 255)'));
+            console.log(JSON.stringify({passed:28-failures.length,total:28,failures,externalRequests:external},null,2));
+            await browser.close();if(failures.length)process.exit(1);
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+          PLAYWRIGHT_BROWSER=${{ matrix.browser }} node ./.sri-res002-qa.cjs
