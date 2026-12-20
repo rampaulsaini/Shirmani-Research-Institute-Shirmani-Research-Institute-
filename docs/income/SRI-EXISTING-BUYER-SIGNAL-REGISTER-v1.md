@@ -62,3 +62,16 @@ A buyer becomes a **qualified SRI match** only when all are true:
 ### Updated signal counts
 
 This addendum adds one active formal procurement signal (SECI CAMC). It does not alter the earlier baseline of six procurement items across GIC Re and PFC; those counts refer to the earlier register snapshot. The register now contains at least seven recorded procurement items across three named institutions when SECI CAMC is included. Confirmed SRI product-to-buyer matches remain **0**; sale-ready SRI products remain **0** on current evidence.
+
+
+### Primary-source verification note — SECI CAMC (20 Dec 2026)
+
+The official SECI tender details page and 140-page NIT were opened and inspected. The primary-source assessment is recorded at:
+`docs/income/SRI-SECI-CAMC-TENDER-PRIMARY-SOURCE-ASSESSMENT-2026-12-20.md`
+
+Key corrections/clarifications:
+- SECI portal shows ₹29,500 tender processing fee; the NIT says ₹25,000 plus applicable GST (consistent with 18% GST).
+- EMD is ₹38,00,000; PBG is 10% of contract value for 72 months.
+- Deadline is 18 Jan 2027, 18:00:57 IST on the SECI details page.
+- NIT documents significant prior ₹2 crore similar-work experience categories, audited turnover, ISO/CMMI, technical proof-of-concept and a 70/30 QCBS evaluation.
+- Current SRI evidence does not meet or demonstrate the tender's specialist capability and qualification requirements. This signal is retained as a verified procurement record but marked NOT A QUALIFIED SRI OPPORTUNITY. No bid, registration, contact or payment.
