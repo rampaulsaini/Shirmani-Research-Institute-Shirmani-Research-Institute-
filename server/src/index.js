@@ -145,6 +145,212 @@ app.get("/v1/owner/enquiries", dbRequired, auth, ownerOnly, async (req, res) => 
   }
 });
 
+// Owner-managed CRM lifecycle. These routes record human decisions; they do not send messages,
+ // create marketplace orders, verify payments, or claim independent customer attestation.
+const enquiryTransitions = {
+  new: new Set(["reviewing", "declined", "closed"]),
+  reviewing: new Set(["qualified", "declined", "closed"]),
+  qualified: new Set(["reviewing", "declined", "closed"]),
+  quote_sent: new Set(["declined", "closed"]),
+  accepted: new Set(["closed"]),
+  declined: new Set(["closed"]),
+  closed: new Set()
+};
+
+app.get("/v1/owner/enquiries/:id/events", dbRequired, auth, ownerOnly, async (req, res) => {
+  try {
+    const { rows } = await pool.query(
+      "select id,enquiry_id,actor_id,from_status,to_status,note,created_at from client_enquiry_events where enquiry_id=$1 order by created_at desc limit 200",
+      [req.params.id]
+    );
+    res.json({ items: rows, access: "owner_only" });
+  } catch (error) {
+    if (error?.code === "42P01") return res.status(503).json({ error: "CRM_MIGRATION_007_REQUIRED" });
+    return res.status(500).json({ error: "ENQUIRY_HISTORY_READ_FAILED" });
+  }
+});
+
+app.patch("/v1/owner/enquiries/:id", dbRequired, auth, ownerOnly, async (req, res) => {
+  const { status, note = "" } = req.body || {};
+  if (typeof status !== "string" || !Object.hasOwn(enquiryTransitions, status) ||
+      typeof note !== "string" || note.length > 2000) {
+    return res.status(400).json({ error: "INVALID_ENQUIRY_UPDATE" });
+  }
+  let client;
+  try {
+    client = await pool.connect();
+    await client.query("begin");
+    const current = await client.query("select id,status from client_enquiries where id=$1 for update", [req.params.id]);
+    if (!current.rows[0]) {
+      await client.query("rollback");
+      return res.status(404).json({ error: "ENQUIRY_NOT_FOUND" });
+    }
+    const previous = current.rows[0].status;
+    if (previous === status) {
+      await client.query("commit");
+      return res.json({ id: req.params.id, status, unchanged: true });
+    }
+    if (!enquiryTransitions[previous]?.has(status)) {
+      await client.query("rollback");
+      return res.status(409).json({ error: "INVALID_ENQUIRY_STATUS_TRANSITION", from: previous, to: status });
+    }
+    await client.query("update client_enquiries set status=$1,updated_at=now() where id=$2", [status, req.params.id]);
+    await client.query(
+      "insert into client_enquiry_events(enquiry_id,actor_id,from_status,to_status,note) values($1,$2,$3,$4,$5)",
+      [req.params.id, req.user.sub, previous, status, note.trim()]
+    );
+    await client.query("commit");
+    return res.json({ id: req.params.id, from_status: previous, status, recorded: true });
+  } catch (error) {
+    if (client) { try { await client.query("rollback"); } catch {} }
+    if (error?.code === "42P01") return res.status(503).json({ error: "CRM_MIGRATION_007_REQUIRED" });
+    return res.status(500).json({ error: "ENQUIRY_UPDATE_FAILED" });
+  } finally {
+    client?.release();
+  }
+});
+
+app.get("/v1/owner/enquiries/:id/proposals", dbRequired, auth, ownerOnly, async (req, res) => {
+  try {
+    const { rows } = await pool.query(
+      "select id,enquiry_id,version,status,currency,amount_minor,scope,deliverables,deadline,revision_count,payment_terms,rights_terms,ready_to_share_at,shared_at,accepted_at,shared_evidence_reference,acceptance_evidence_reference,customer_response_note,created_at,updated_at from service_proposals where enquiry_id=$1 order by version desc limit 50",
+      [req.params.id]
+    );
+    res.json({ items: rows, access: "owner_only" });
+  } catch (error) {
+    if (error?.code === "42P01") return res.status(503).json({ error: "CRM_MIGRATION_007_REQUIRED" });
+    return res.status(500).json({ error: "PROPOSAL_LIST_READ_FAILED" });
+  }
+});
+
+app.get("/v1/owner/proposals/:id/events", dbRequired, auth, ownerOnly, async (req, res) => {
+  try {
+    const { rows } = await pool.query(
+      "select id,proposal_id,actor_id,from_status,to_status,evidence_reference,note,created_at from service_proposal_events where proposal_id=$1 order by created_at desc limit 200",
+      [req.params.id]
+    );
+    res.json({ items: rows, access: "owner_only" });
+  } catch (error) {
+    if (error?.code === "42P01") return res.status(503).json({ error: "CRM_MIGRATION_007_REQUIRED" });
+    return res.status(500).json({ error: "PROPOSAL_HISTORY_READ_FAILED" });
+  }
+});
+
+app.post("/v1/owner/enquiries/:id/proposals", dbRequired, auth, ownerOnly, async (req, res) => {
+  const body = req.body || {};
+  const { amount_minor, currency = "INR", scope, deliverables, deadline = "", revision_count = 1, payment_terms, rights_terms = "" } = body;
+  if (!Number.isSafeInteger(amount_minor) || amount_minor < 0 ||
+      typeof currency !== "string" || !/^[A-Z]{3}$/.test(currency) ||
+      typeof scope !== "string" || !scope.trim() || scope.length > 10000 ||
+      typeof deliverables !== "string" || !deliverables.trim() || deliverables.length > 5000 ||
+      typeof deadline !== "string" || deadline.length > 300 ||
+      !Number.isInteger(revision_count) || revision_count < 0 || revision_count > 20 ||
+      typeof payment_terms !== "string" || !payment_terms.trim() || payment_terms.length > 2000 ||
+      typeof rights_terms !== "string" || rights_terms.length > 2000) {
+    return res.status(400).json({ error: "INVALID_PROPOSAL" });
+  }
+  let client;
+  try {
+    client = await pool.connect();
+    await client.query("begin");
+    const enquiry = await client.query("select id,status from client_enquiries where id=$1 for update", [req.params.id]);
+    if (!enquiry.rows[0]) {
+      await client.query("rollback");
+      return res.status(404).json({ error: "ENQUIRY_NOT_FOUND" });
+    }
+    if (!["qualified", "quote_sent"].includes(enquiry.rows[0].status)) {
+      await client.query("rollback");
+      return res.status(409).json({ error: "ENQUIRY_NOT_QUALIFIED" });
+    }
+    const versionResult = await client.query("select coalesce(max(version),0)+1 as version from service_proposals where enquiry_id=$1", [req.params.id]);
+    const { rows } = await client.query(
+      "insert into service_proposals(enquiry_id,version,currency,amount_minor,scope,deliverables,deadline,revision_count,payment_terms,rights_terms,created_by) values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) returning id,enquiry_id,version,status,currency,amount_minor,scope,deliverables,deadline,revision_count,payment_terms,rights_terms,created_at",
+      [req.params.id, versionResult.rows[0].version, currency, amount_minor, scope.trim(), deliverables.trim(), deadline.trim(), revision_count, payment_terms.trim(), rights_terms.trim(), req.user.sub]
+    );
+    await client.query("commit");
+    return res.status(201).json({ proposal: rows[0], message: "Draft saved. No customer message or order was created." });
+  } catch (error) {
+    if (client) { try { await client.query("rollback"); } catch {} }
+    if (error?.code === "42P01") return res.status(503).json({ error: "CRM_MIGRATION_007_REQUIRED" });
+    return res.status(500).json({ error: "PROPOSAL_CREATE_FAILED" });
+  } finally {
+    client?.release();
+  }
+});
+
+app.patch("/v1/owner/proposals/:id", dbRequired, auth, ownerOnly, async (req, res) => {
+  const { status, shared_evidence_reference = "", acceptance_evidence_reference = "", customer_response_note = "" } = req.body || {};
+  if (!["READY_TO_SHARE", "SHARED", "ACCEPTED", "DECLINED", "WITHDRAWN"].includes(status) ||
+      typeof shared_evidence_reference !== "string" || shared_evidence_reference.length > 1000 ||
+      typeof acceptance_evidence_reference !== "string" || acceptance_evidence_reference.length > 1000 ||
+      typeof customer_response_note !== "string" || customer_response_note.length > 2000) {
+    return res.status(400).json({ error: "INVALID_PROPOSAL_UPDATE" });
+  }
+  if (status === "SHARED" && !shared_evidence_reference.trim()) return res.status(400).json({ error: "SHARING_EVIDENCE_REQUIRED" });
+  if (status === "ACCEPTED" && !acceptance_evidence_reference.trim()) return res.status(400).json({ error: "ACCEPTANCE_EVIDENCE_REQUIRED" });
+  if (status === "DECLINED" && !customer_response_note.trim() && !shared_evidence_reference.trim()) return res.status(400).json({ error: "CUSTOMER_RESPONSE_EVIDENCE_REQUIRED" });
+
+  let client;
+  try {
+    client = await pool.connect();
+    await client.query("begin");
+    const found = await client.query("select * from service_proposals where id=$1 for update", [req.params.id]);
+    if (!found.rows[0]) {
+      await client.query("rollback");
+      return res.status(404).json({ error: "PROPOSAL_NOT_FOUND" });
+    }
+    const proposal = found.rows[0];
+    const transitions = {
+      DRAFT: new Set(["READY_TO_SHARE", "WITHDRAWN"]),
+      READY_TO_SHARE: new Set(["SHARED", "WITHDRAWN"]),
+      SHARED: new Set(["ACCEPTED", "DECLINED", "WITHDRAWN"]),
+      ACCEPTED: new Set(),
+      DECLINED: new Set(),
+      WITHDRAWN: new Set()
+    };
+    if (!transitions[proposal.status]?.has(status)) {
+      await client.query("rollback");
+      return res.status(409).json({ error: "INVALID_PROPOSAL_STATUS_TRANSITION", from: proposal.status, to: status });
+    }
+    const updated = await client.query(
+      "update service_proposals set status=$1,ready_to_share_at=case when $1='READY_TO_SHARE' then now() else ready_to_share_at end,shared_at=case when $1='SHARED' then now() else shared_at end,shared_evidence_reference=case when $2<>'' then $2 else shared_evidence_reference end,accepted_at=case when $1='ACCEPTED' then now() else accepted_at end,acceptance_evidence_reference=case when $3<>'' then $3 else acceptance_evidence_reference end,customer_response_note=case when $4<>'' then $4 else customer_response_note end,updated_at=now() where id=$5 returning id,enquiry_id,version,status,currency,amount_minor,ready_to_share_at,shared_at,accepted_at,acceptance_evidence_reference,shared_evidence_reference,customer_response_note,updated_at",
+      [status, shared_evidence_reference.trim(), acceptance_evidence_reference.trim(), customer_response_note.trim(), req.params.id]
+    );
+    const evidenceReference = status === "SHARED" ? shared_evidence_reference.trim()
+      : status === "ACCEPTED" ? acceptance_evidence_reference.trim()
+      : status === "DECLINED" ? shared_evidence_reference.trim() : "";
+    const eventNote = status === "READY_TO_SHARE" ? "Proposal prepared for sharing; not sent."
+      : status === "DECLINED" ? customer_response_note.trim() : "";
+    await client.query(
+      "insert into service_proposal_events(proposal_id,actor_id,from_status,to_status,evidence_reference,note) values($1,$2,$3,$4,$5,$6)",
+      [req.params.id, req.user.sub, proposal.status, status, evidenceReference, eventNote]
+    );
+    if (status === "SHARED" || status === "ACCEPTED" || status === "DECLINED") {
+      const targetStatus = status === "SHARED" ? "quote_sent" : status === "ACCEPTED" ? "accepted" : "declined";
+      const enquiry = await client.query("select status from client_enquiries where id=$1 for update", [proposal.enquiry_id]);
+      const fromStatus = enquiry.rows[0]?.status;
+      if (!fromStatus) throw new Error("ENQUIRY_NOT_FOUND");
+      if (status === "SHARED" && !["qualified", "quote_sent"].includes(fromStatus)) throw new Error("INVALID_ENQUIRY_STATUS_FOR_PROPOSAL");
+      if (status !== "SHARED" && fromStatus !== "quote_sent") throw new Error("ENQUIRY_MUST_HAVE_SHARED_PROPOSAL");
+      await client.query("update client_enquiries set status=$1,updated_at=now() where id=$2", [targetStatus, proposal.enquiry_id]);
+      await client.query(
+        "insert into client_enquiry_events(enquiry_id,actor_id,from_status,to_status,note) values($1,$2,$3,$4,$5)",
+        [proposal.enquiry_id, req.user.sub, fromStatus, targetStatus, "Proposal " + proposal.id + " status recorded as " + status + "; evidence is owner-attested."]
+      );
+    }
+    await client.query("commit");
+    return res.json({ proposal: updated.rows[0], evidence_basis: "owner_attested_record", message: "Recorded only; no message was sent and no payment/order was created." });
+  } catch (error) {
+    if (client) { try { await client.query("rollback"); } catch {} }
+    if (error?.code === "42P01") return res.status(503).json({ error: "CRM_MIGRATION_007_REQUIRED" });
+    if (error?.message === "ENQUIRY_NOT_FOUND") return res.status(404).json({ error: "ENQUIRY_NOT_FOUND" });
+    if (error?.message === "INVALID_ENQUIRY_STATUS_FOR_PROPOSAL" || error?.message === "ENQUIRY_MUST_HAVE_SHARED_PROPOSAL") return res.status(409).json({ error: error.message });
+    return res.status(500).json({ error: "PROPOSAL_UPDATE_FAILED" });
+  } finally {
+    client?.release();
+  }
+});
+
 app.post("/v1/auth/register", dbRequired, async (req, res) => {
   const { email, password, display_name = "", bio = "", language = "हिंदी" } = req.body || {};
   if (typeof email !== "string" || !/^\S+@\S+\.\S+$/.test(email) || typeof password !== "string" || password.length < 12 || password.length > 200) return res.status(400).json({ error: "INVALID_REGISTRATION" });
