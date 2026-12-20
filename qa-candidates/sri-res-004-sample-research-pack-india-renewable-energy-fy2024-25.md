@@ -64,14 +64,14 @@ The official figures show a substantial national renewable-capacity base and a r
 | SRC-001 | Central Electricity Authority, *Annual Report 2024–25*, sections 2.8–2.9, pp. 20–21 (printed page numbering) | 2025 (report year) | 2026-12-20 | Primary official source for capacity components and generation table | https://www.cea.nic.in/api/dashboardReports/view-pdf/en/670ce4ca-8683-42b7-86f8-ec15b34a8dea#page=25 |
 | SRC-002 | Ministry of New and Renewable Energy via Press Information Bureau, “India’s Renewable Energy Capacity Achieves Historic Growth in FY 2024-25” | 2025-04-10 | 2026-12-20 | Official MNRE release cross-checking total capacity, additions and mix | https://www.pib.gov.in/PressReleasePage.aspx?PRID=2120729&lang=1&reg=1 |
 
-## Arithmetic check — pending source-table inspection
+## Arithmetic check — official CEA table desk-rechecked
 
 The draft records the following figures attributed to the CEA report:
 - Numerator: 409,127.35 MU
 - Denominator: 1,829,697.94 MU
 - Draft calculation: 409,127.35 ÷ 1,829,697.94 × 100 ≈ 22.36%
 
-**Status: NOT INDEPENDENTLY RECHECKED IN THE CURRENT DESK REVIEW.** The original CEA PDF endpoint cited in the first draft was inaccessible, but the official CEA Annual Report 2024–25 was subsequently retrieved through the CEA website's indexed PDF record. Section 2.9, page 20, explicitly lists 409,127.35 MU as total renewable generation including large hydro and Bhutan imports, 1,829,697.94 MU as total generation, and 22.36% as the resulting share. The same table separately lists 255,009.19 MU for RE excluding large hydro and Bhutan imports, making the scope distinction explicit. Desk recheck: PASS against the official CEA report. The arithmetic was recalculated from the table values and rounds to 22.36%. This remains an assistant desk recheck, not an independent second-person review.
+**Status: DESK RECHECK PASS; INDEPENDENT SECOND-PERSON REVIEW STILL PENDING.** The original CEA PDF endpoint cited in the first draft was inaccessible, but the official CEA Annual Report 2024–25 was subsequently retrieved through the CEA website's indexed PDF record. Section 2.9, page 20, explicitly lists 409,127.35 MU as total renewable generation including large hydro and Bhutan imports, 1,829,697.94 MU as total generation, and 22.36% as the resulting share. The same table separately lists 255,009.19 MU for RE excluding large hydro and Bhutan imports, making the scope distinction explicit. Desk recheck: PASS against the official CEA report. The arithmetic was recalculated from the table values and rounds to 22.36%. This remains an assistant desk recheck, not an independent second-person review.
 
 ## Human review checklist — not yet signed off
 
