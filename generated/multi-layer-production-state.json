@@ -1,25 +1,25 @@
 {
   "version": 2,
-  "cursor": 222,
-  "cycles": 3615,
+  "cursor": 305,
+  "cycles": 3616,
   "queued_tasks": 500,
-  "generated_at": "2026-12-20T00:21:23.360762+00:00",
+  "generated_at": "2026-12-20T01:58:34.694335+00:00",
   "discovered_modules": 417,
   "cycle_capacity": 500,
   "last_cycle_tasks": 500,
   "last_cycle_new_tasks": 500,
-  "scheduled_work_units": 1807500,
-  "run_number": 3615,
+  "scheduled_work_units": 1808000,
+  "run_number": 3616,
   "lane_counts_last_cycle": {
-    "automation": 244,
-    "security-quality": 32,
-    "ai-ml-nlp": 63,
+    "automation": 245,
+    "security-quality": 23,
+    "economic": 15,
+    "platform": 120,
+    "social-media": 12,
     "research": 18,
-    "platform": 98,
-    "content": 13,
-    "social-media": 10,
-    "economic": 8,
-    "federation": 14
+    "federation": 15,
+    "content": 9,
+    "ai-ml-nlp": 43
   },
   "policy": "production-first; verification is downstream quality evidence, not the production objective"
 }
