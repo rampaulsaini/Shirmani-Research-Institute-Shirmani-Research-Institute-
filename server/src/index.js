@@ -809,6 +809,14 @@ app.get("/api/status", async (_req, res) => {
     }
   }
 
+  // Do not publish a partial total when either payment ledger is unavailable.
+  // The combined income figure is complete only when both source tables were read.
+  if (tables.paid_orders !== "READY" || tables.guest_service_payment_proofs !== "READY") {
+    counters.owner_attested_bank_match_inr_minor = null;
+    counters.provider_verified_payment_inr_minor = null;
+    counters.income_inr_minor = null;
+  }
+
   const income = counters.income_inr_minor === null
     ? "UNAVAILABLE"
     : "₹" + (Number(counters.income_inr_minor) / 100).toFixed(2);
