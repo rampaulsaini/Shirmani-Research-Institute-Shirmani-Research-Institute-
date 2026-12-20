@@ -42,7 +42,7 @@ The two official sources agree on the headline capacity and its main components:
 
 - Evidence: CEA Annual Report 2024–25, section 2.9, table gives total renewable generation (including large hydro and Bhutan imports) of 409,127.35 MU and total generation of 1,829,697.94 MU; the report states the resulting share as 22.36%.
 - Assessment: **Supported by the CEA report**. The table's stated components and reported share are reproduced without reclassifying them.
-- Limitation: The renewable numerator explicitly includes large hydro and Bhutan imports. The report also separately shows RE generation excluding large hydro and Bhutan imports; that narrower figure is not the numerator for the 22.36% share.
+- Limitation: The renewable numerator explicitly includes large hydro and Bhutan imports. The report also separately shows 255,009.19 MU of RE generation excluding large hydro and Bhutan imports, and 154,118.16 MU for large hydro plus Bhutan imports; that narrower RE figure is not the numerator for the 22.36% share.
 
 ## Interpretation — separate from source facts
 
