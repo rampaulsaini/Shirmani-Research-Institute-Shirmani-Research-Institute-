@@ -36,7 +36,7 @@ An isolated Chromium acceptance workflow was added on the QA branch with 18 chec
 ## Remaining release gates
 
 - 20 Chromium checks passed; retain run evidence and rerun after any code change.
-- Test on an actual Android device and a second desktop browser engine.
+- Test on an actual Android device and additional desktop browser engines.
 - Manually inspect print/PDF layout on a real browser and device.
 - Human reviewer must open and verify sources, check claim-source traceability, quotations, translations, dates and figures.
 - Confirm rights/provenance, customer scope, support, owner-approved price, payment and fulfilment process.
@@ -49,4 +49,4 @@ An isolated Chromium acceptance workflow was added on the QA branch with 18 chec
 
 ## Cross-browser expansion (added 2026-12-20)
 
-The QA workflow has now been expanded from Chromium-only to a three-engine matrix: Chromium, Firefox and WebKit. Each engine runs the same 20 functional/safety/responsive checks (60 check executions total when all three matrix jobs complete). The Chromium 20/20 result above remains valid for the earlier workflow revision. **Firefox and WebKit results are pending; the expanded matrix must complete successfully before cross-browser compatibility is claimed.** The matrix is still desktop/headless browser testing and does not replace physical Android-device testing or manual PDF visual inspection.
+The QA workflow has now been expanded from Chromium-only to a three-engine matrix: Chromium, Firefox and WebKit. Each engine runs the same 20 functional/safety/responsive checks (60 check executions total when all three matrix jobs complete). The Chromium 20/20 result above remains valid for the earlier workflow revision. **Firefox and WebKit results are pending; the expanded matrix must complete successfully before cross-browser compatibility is claimed.** At the last inspection, all three matrix jobs were still at the GitHub checkout step and no matrix test results had been produced. The matrix is desktop/headless browser testing and does not replace physical Android-device testing or manual PDF visual inspection.
