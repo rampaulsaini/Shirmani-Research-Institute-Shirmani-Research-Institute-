@@ -61,3 +61,27 @@ Required test cases:
 **NOT READY FOR SALE. NOT APPROVED FOR PRODUCTION.** This is a basic calculator candidate, not an advanced calculator, financial/tax calculator, scientific calculator or spreadsheet product. No buyer match is claimed. No product price is approved by this QA work.
 
 No production file changed. No PR opened/merged, no deployment, listing, payment action, or customer contact.
+
+## Additional executable logic checks (Node.js + DOM mock)
+
+A Node.js harness exercised a local copy of the candidate's inline script with lightweight DOM element mocks. This tests event wiring and state transitions in a simulated DOM; it is **not a real browser engine** and does not validate layout, rendering, browser number-input behavior, accessibility APIs or actual device behavior.
+
+Results: **16/16 passed**:
+1. Addition: 10 + 5 = 15.
+2. Subtraction: 10 − 5 = 5.
+3. Multiplication: 10 × 5 = 50.
+4. Division: 10 ÷ 5 = 2.
+5. Remainder: 10 % 5 = 0.
+6. Negative operand calculation.
+7. Decimal operand calculation.
+8. Division by zero guard.
+9. Remainder by zero guard.
+10. Empty input guard.
+11. Overflow result guard.
+12. History capped at 10.
+13. Clear resets inputs/history/copy state and focuses first input.
+14. Enter-key calculation.
+15. Clipboard success path.
+16. Clipboard-denied fallback path.
+
+A headless Chromium invocation was attempted in this execution environment but did not complete; real Chromium browser/device acceptance therefore remains NOT RUN. The Node harness used a local source copy of the candidate logic and should be rerun against the checked-in file in a proper browser automation environment before commercial qualification.
