@@ -319,6 +319,7 @@ jobs:
           root = Path(".")
           required = (
               "generated/live-production-state.json",
+              "generated/product-qc-gate.json",
               "generated/public-production-asset-overlay.json",
               "generated/public-production-catalog.json",
               "generated/public-production-module-index.json",

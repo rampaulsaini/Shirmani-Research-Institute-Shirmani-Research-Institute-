@@ -33,6 +33,7 @@ ROUTES = (
     "outreach-income-workbench.html",
     "showroom/first-client-deliverable-studio.html",
     "generated/live-production-state.json",
+    "generated/product-qc-gate.json",
     "generated/pages-artifact-manifest.json",
     "generated/public-production-asset-overlay.json",
     "generated/public-production-index.html",
@@ -236,8 +237,73 @@ if expected_live_sha256 and actual_live_sha256 != expected_live_sha256:
             f"actual_generated_at={actual_live_generated_at or 'MISSING'}, "
             f"expected_sha256={expected_live_sha256}, actual_sha256={actual_live_sha256})"
         )
+target = int(os.environ.get("PRODUCT_TARGET", "5000"))
 overlay = read_json("generated/public-production-asset-overlay.json")
+qc = read_json("generated/product-qc-gate.json")
 manifest = read_json("generated/pages-artifact-manifest.json")
+
+# The deployed QC result must describe the same production build as the
+# deployed asset overlay and live status. A successful HTTP deployment alone
+# must never leave a stale or contradictory QC count publicly visible.
+qc_catalog = qc.get("catalog_count")
+qc_produced = qc.get("produced_count")
+qc_passed = qc.get("qc_passed")
+qc_failed = qc.get("qc_failed")
+overlay_produced = overlay.get("produced_count")
+if qc_catalog != target or live.get("catalog_identities") != target:
+    raise SystemExit(
+        "PAGES_RUNTIME_SMOKE_FAIL: deployed QC/live catalog target mismatch "
+        f"(target={target}, qc_catalog={qc_catalog}, live_catalog={live.get('catalog_identities')!r})"
+    )
+if not isinstance(overlay_produced, int) or qc_produced != overlay_produced:
+    raise SystemExit(
+        "PAGES_RUNTIME_SMOKE_FAIL: deployed QC produced_count does not match overlay "
+        f"(qc={qc_produced!r}, overlay={overlay_produced!r})"
+    )
+if not isinstance(qc_passed, int) or not isinstance(qc_failed, int):
+    raise SystemExit("PAGES_RUNTIME_SMOKE_FAIL: deployed QC counters must be integers")
+if qc_passed < 0 or qc_failed < 0 or qc_passed + qc_failed != qc_produced:
+    raise SystemExit(
+        "PAGES_RUNTIME_SMOKE_FAIL: deployed QC pass/fail counters do not reconcile "
+        f"(produced={qc_produced!r}, passed={qc_passed!r}, failed={qc_failed!r})"
+    )
+expected_release = "QC_PASS_READY_FOR_DISPATCH" if qc_failed == 0 else "QC_REVIEW_REQUIRED"
+if qc.get("release_state") != expected_release:
+    raise SystemExit(
+        "PAGES_RUNTIME_SMOKE_FAIL: deployed QC release_state contradicts failure count "
+        f"(expected={expected_release}, actual={qc.get('release_state')!r})"
+    )
+expected_qc_state = (
+    "QC_PASSED" if qc_passed == target and qc_failed == 0
+    else "QC_REVIEW_REQUIRED" if qc_failed > 0
+    else "READY_FOR_QC"
+)
+for key, expected in (
+    ("qc_catalog_count", target),
+    ("qc_produced_count", qc_produced),
+    ("qc_passed", qc_passed),
+    ("qc_failed", qc_failed),
+):
+    if live.get(key) != expected:
+        raise SystemExit(
+            f"PAGES_RUNTIME_SMOKE_FAIL: deployed live {key} does not match QC "
+            f"(live={live.get(key)!r}, qc={expected!r})"
+        )
+if live.get("qc_state") != expected_qc_state:
+    raise SystemExit(
+        "PAGES_RUNTIME_SMOKE_FAIL: deployed live qc_state contradicts QC counters "
+        f"(expected={expected_qc_state}, actual={live.get('qc_state')!r})"
+    )
+print(json.dumps({
+    "gate": "PUBLIC_QC_RUNTIME_CONSISTENCY",
+    "result": "PASS",
+    "catalog_count": qc_catalog,
+    "produced_count": qc_produced,
+    "qc_passed": qc_passed,
+    "qc_failed": qc_failed,
+    "qc_state": expected_qc_state,
+    "truth_boundary": "Deterministic structural QC is not independent verification, customer acceptance, dispatch, sale, or payment."
+}, ensure_ascii=False))
 expected_overlay_sha256 = os.environ.get("EXPECTED_OVERLAY_SHA256", "").strip()
 actual_overlay_sha256 = hashlib.sha256(responses["generated/public-production-asset-overlay.json"]).hexdigest()
 if expected_overlay_sha256 and actual_overlay_sha256 != expected_overlay_sha256:
@@ -292,7 +358,6 @@ for route, payload in (
     if age < -300 or age > 7200:
         raise SystemExit(f"PAGES_RUNTIME_SMOKE_FAIL: stale/future deployed file {route}, age_seconds={int(age)}")
 
-target = int(os.environ.get("PRODUCT_TARGET", "5000"))
 produced = overlay.get("produced_count")
 overlay_rows = overlay.get("products")
 if live.get("catalog_identities") != target:
