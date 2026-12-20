@@ -70,7 +70,7 @@ jobs:
           {
             echo "## Automation Completeness Gate"
             echo
-            echo "- Scope: `.github/workflows/**`"
+            echo '- Scope: `.github/workflows/**`'
             echo "- Trigger: workflow dispatch, workflow changes, hourly schedule"
             echo "- Gate: every workflow must parse as YAML and contain a trigger and at least one job"
             echo "- Result: see the validation step above"
