@@ -73,7 +73,8 @@ jobs:
             check('script-like payload preserved literally',out.includes('<script>alert(1)</script> & biodiversity'));
             check('source IDs assigned',out.includes('SRC-001')&&out.includes('SRC-002')&&out.includes('SRC-003'));
             check('five-field source marked user-entered',out.includes('USER-ENTERED — NOT CHECKED'));
-            check('escaped pipe retained inside field',out.includes('Claim contains | separator')&&out.includes('Limitation contains \\ literal backslash'));\n            check('incomplete source flagged',out.includes('INCOMPLETE ENTRY — HUMAN REVIEW REQUIRED'));
+            check('escaped pipe retained inside field',out.includes('Claim contains | separator')&&out.includes('Limitation contains \\ literal backslash'));
+            check('incomplete source flagged',out.includes('INCOMPLETE ENTRY — HUMAN REVIEW REQUIRED'));
             check('verification remains not verified',out.includes('NOT VERIFIED BY THIS TOOL'));
             check('analysis separated from source notes',out.includes('INTERPRETATION (NOT SOURCE FACT)'));
             check('uncertainty separated',out.includes('UNCERTAINTY / CONFLICTS'));
