@@ -83,12 +83,12 @@ end
 $acceptance_test$;
 
 
-do $
+do $$
 declare missing_count integer;
 begin
   select count(*) into missing_count from guest_service_acceptance_tokens where terms_hash is null;
   if missing_count <> 0 then raise exception 'Expected acceptance invitation terms hash'; end if;
 end
-$;
+$$;
 
 select 'guest service-order migration integration: PASS' as result;
