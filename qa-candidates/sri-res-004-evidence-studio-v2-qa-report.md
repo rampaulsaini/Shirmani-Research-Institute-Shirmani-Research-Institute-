@@ -45,3 +45,8 @@ An isolated Chromium acceptance workflow was added on the QA branch with 18 chec
 ## Decision
 
 **NOT READY FOR SALE — NOT APPROVED FOR PRODUCTION.** This is a structured research-pack worksheet, not automated research, fact-checking, source verification, hosted AI, or a completed research service. No main-branch file changed; no deployment, publication, listing, customer contact, payment, or dispatch occurred.
+
+
+## Cross-browser expansion (added 2026-12-20)
+
+The QA workflow has now been expanded from Chromium-only to a three-engine matrix: Chromium, Firefox and WebKit. Each engine runs the same 20 functional/safety/responsive checks (60 check executions total when all three matrix jobs complete). The Chromium 20/20 result above remains valid for the earlier workflow revision. **Firefox and WebKit results are pending; the expanded matrix must complete successfully before cross-browser compatibility is claimed.** The matrix is still desktop/headless browser testing and does not replace physical Android-device testing or manual PDF visual inspection.
