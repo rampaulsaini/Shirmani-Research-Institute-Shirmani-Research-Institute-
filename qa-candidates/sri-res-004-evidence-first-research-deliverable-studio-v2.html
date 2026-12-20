@@ -32,7 +32,7 @@
 </section>
 <section>
 <h2>2 · Source ledger (user-supplied)</h2>
-<p class="muted">One source per line, exactly five fields separated by | : Title | URL or document reference | date accessed (or not supplied) | claim supported | limitation. This tool does not open or validate URLs. Entries with a missing field are retained but flagged for human completion.</p>
+<p class="muted">One source per line, exactly five fields separated by | : Title | URL or document reference | date accessed (or not supplied) | claim supported | limitation. If a field itself contains a literal | or backslash, escape it as \\| or \\\\. This tool does not open or validate URLs. Entries with a missing field are retained but flagged for human completion.</p>
 <label for="sources">Source entries</label><textarea id="sources" maxlength="12000" placeholder="Example: Official annual report | https://example.org/report.pdf | 2026-12-20 | Revenue reported for FY2025 | Does not establish current-year revenue"></textarea>
 <p class="muted">Source quotation or paraphrase must be entered separately from your interpretation. Do not invent missing quotations or source content.</p>
 <label for="sourceNotes">Source quotation / paraphrase (with source ID)</label><textarea id="sourceNotes" maxlength="6000"></textarea>
@@ -80,9 +80,21 @@ let latest=null;
 const byId=id=>document.getElementById(id);
 const val=id=>byId(id).value.trim();
 const optional=(id,label)=>val(id)||'[Not supplied: '+label+']';
+function splitSourceFields(line){
+ const fields=[];let field='',escaped=false;
+ for(const char of line){
+  if(escaped){field+=char==='|'||char==='\\' ? char : '\\'+char;escaped=false;continue;}
+  if(char==='\\'){escaped=true;continue;}
+  if(char==='|'){fields.push(field.trim());field='';continue;}
+  field+=char;
+ }
+ if(escaped)field+='\\';
+ fields.push(field.trim());
+ return fields;
+}
 function parseSources(raw){
  return raw.split(/\r?\n/).map(line=>line.trim()).filter(Boolean).map((line,index)=>{
-  const fields=line.split('|').map(x=>x.trim());
+  const fields=splitSourceFields(line);
   return {source_id:'SRC-'+String(index+1).padStart(3,'0'),raw_entry:line,title:fields[0]||'',reference:fields[1]||'',date_accessed:fields[2]||'',claim_supported:fields[3]||'',limitation:fields[4]||'',field_count:fields.length,review_flag:fields.length===5&&fields.every(Boolean)?'USER-ENTERED — NOT CHECKED':'INCOMPLETE ENTRY — HUMAN REVIEW REQUIRED',verification:'NOT VERIFIED BY THIS TOOL'};
  });
 }
