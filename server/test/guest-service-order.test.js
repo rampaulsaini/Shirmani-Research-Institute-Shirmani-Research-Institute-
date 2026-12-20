@@ -52,6 +52,8 @@ test("guest delivery precedes single-use bearer-token customer acceptance", () =
   assert.ok(source.includes("single_use_token"));
   assert.ok(source.includes("ACCEPTANCE_TOKEN_ALREADY_USED"));
   assert.ok(source.includes("ACCEPTANCE_TOKEN_EXPIRED"));
+  assert.ok(source.includes("ORDER_TERMS_CHANGED_REISSUE_REQUIRED"));
+  assert.ok(source.includes("terms_hash"));
   assert.ok(source.includes("now()+interval '72 hours'"));
   assert.ok(migration.includes("delivery_reference"));
   assert.ok(migration.includes("customer_acceptance_reference"));
