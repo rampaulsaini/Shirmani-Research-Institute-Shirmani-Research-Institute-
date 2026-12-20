@@ -4,7 +4,7 @@
 **ठीक उसी candidate का परीक्षण करें:**  
 - Branch: `qa/sri-res-004-evidence-studio-v2`
 - File: `qa-candidates/sri-res-004-evidence-first-research-deliverable-studio-v2.html`
-- Expected SHA-256/blob identity: `1a7bdabc235543483fc5b8a82988cc5610e0ce75` (यह वर्तमान Git blob SHA है; डाउनलोड की गई HTML का SHA-256 नहीं)
+- Expected SHA-256/blob identity: `0843bb333a36afc2ab6f2a5fa08db86d4ee135b7` (यह वर्तमान Git blob SHA है; डाउनलोड की गई HTML का SHA-256 नहीं)
 
 ## 1. फोन पर परीक्षण कैसे शुरू करें
 
