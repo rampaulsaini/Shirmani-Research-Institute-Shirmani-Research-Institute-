@@ -85,3 +85,12 @@ Results: **16/16 passed**:
 16. Clipboard-denied fallback path.
 
 A headless Chromium invocation was attempted in this execution environment but did not complete; real Chromium browser/device acceptance therefore remains NOT RUN. The Node harness used a local source copy of the candidate logic and should be rerun against the checked-in file in a proper browser automation environment before commercial qualification.
+
+## Isolated real-browser acceptance workflow
+
+Added `.github/workflows/sp-0001-calculator-browser-qa.yml` on this QA branch. It uses GitHub-hosted Ubuntu + Chromium/Playwright, read-only repository permissions, serves only the candidate from localhost, blocks/records external requests, and checks arithmetic, invalid inputs, history cap, clear, keyboard Enter, live-status semantics and mobile horizontal overflow (18 assertions). It does not publish, deploy, merge, contact customers, or modify production.
+
+Workflow commit: `be822240607f72f88dc64f54a62e3daa268e7bf3`.
+Workflow URL: https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/blob/qa/sp-0001-calculator-v2-candidate/.github/workflows/sp-0001-calculator-browser-qa.yml
+
+Execution status at report update: no GitHub Actions run was returned for the workflow commit. Therefore the real Chromium tests are **configured but NOT YET EXECUTED**; no browser pass is claimed.
