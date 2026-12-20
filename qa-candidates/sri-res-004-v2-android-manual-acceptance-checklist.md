@@ -3,7 +3,7 @@
 Date: 2026-12-20
 Candidate branch: `qa/sri-res-004-evidence-studio-v2`
 Candidate file: `qa-candidates/sri-res-004-evidence-first-research-deliverable-studio-v2.html`
-Automated desktop browser evidence: 60/60 checks passed in Chromium, Firefox and WebKit; run `50582372307`.
+Automated desktop browser evidence: 75/75 checks passed in Chromium, Firefox and WebKit; run `50583823142`.
 
 ## Status
 
