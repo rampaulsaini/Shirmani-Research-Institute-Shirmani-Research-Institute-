@@ -1,0 +1,114 @@
+name: SRI-RES-006 Delivery Workbench v2 — isolated browser QA
+on:
+  push:
+    branches: [qa/sri-res-006-delivery-workbench-v2]
+    paths:
+      - qa-candidates/sri-res-006-research-delivery-workbench-v2.html
+      - .github/workflows/sri-res-006-delivery-workbench-v2-qa.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: sri-res-006-delivery-workbench-v2-qa
+  cancel-in-progress: true
+jobs:
+  browser-acceptance:
+    name: ${{ matrix.browser }} acceptance
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: qa/sri-res-006-delivery-workbench-v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install browser
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps ${{ matrix.browser }}
+      - name: Serve locally
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/sri-res006.log 2>&1 &
+          for i in $(seq 1 20); do
+            curl -fsS http://127.0.0.1:8765/qa-candidates/sri-res-006-research-delivery-workbench-v2.html >/dev/null && exit 0
+            sleep 1
+          done
+          cat /tmp/sri-res006.log
+          exit 1
+      - name: Run 24 functional and safety checks
+        run: |
+          cat > .sri-res006.cjs <<'JS'
+          const {chromium,firefox,webkit}=require('playwright');
+          (async()=>{
+            const engine={chromium,firefox,webkit}[process.env.BROWSER_ENGINE];
+            const browser=await engine.launch({headless:true});
+            const page=await browser.newPage({viewport:{width:1280,height:900}});
+            const failures=[],external=[];
+            page.on('request',r=>{if(!r.url().startsWith('http://127.0.0.1:8765/'))external.push(r.url())});
+            await page.goto('http://127.0.0.1:8765/qa-candidates/sri-res-006-research-delivery-workbench-v2.html');
+            const check=(n,v)=>{if(!v)failures.push(n)};
+            await page.locator('#build').click();
+            check('required field gate',(await page.locator('#error').innerText()).includes('Enter purpose'));
+            await page.locator('#purpose').fill('Prepare a concise evidence-aware briefing');
+            await page.locator('#topic').fill('Sample policy topic');
+            await page.locator('#fee').fill('0');
+            await page.locator('#build').click();
+            check('zero fee rejected',(await page.locator('#error').innerText()).includes('positive whole-number'));
+            await page.locator('#fee').fill('1250');
+            await page.locator('#client').fill('Sample client');
+            await page.locator('#contact').fill('procurement desk');
+            await page.locator('#audience').fill('School administrators');
+            await page.locator('#length').fill('900 words; DOCX');
+            await page.locator('#timeline').fill('3 working days after written approval');
+            await page.locator('#included').fill('One report and reference list');
+            await page.locator('#excluded').fill('No legal advice');
+            await page.locator('#sources').fill('Client supplied source A');
+            await page.locator('#acceptance').fill('900 words and reference list');
+            await page.locator('#notes').fill('Neutral Hindi');
+            await page.locator('#checks input').nth(0).check();
+            await page.locator('#checks input').nth(2).check();
+            await page.locator('#build').click();
+            const out=()=>page.locator('#output').innerText();let t=await out();
+            check('draft marker',t.includes('DRAFT — OWNER AND CUSTOMER REVIEW REQUIRED'));
+            check('client field',t.includes('Sample client'));
+            check('purpose and topic',t.includes('Prepare a concise')&&t.includes('Sample policy topic'));
+            check('audience and length',t.includes('School administrators')&&t.includes('900 words; DOCX'));
+            check('fee exact',t.includes('1,250'));
+            check('timeline',t.includes('3 working days'));
+            check('included and excluded',t.includes('One report')&&t.includes('No legal advice'));
+            check('source reference',t.includes('Client supplied source A'));
+            check('acceptance criteria',t.includes('900 words and reference list'));
+            check('checklist only selected items',t.includes('[x] Scope, exclusions')&&t.includes('[x] Source rights')&&!t.includes('[x] Payment actually'));
+            check('no agreement or payment inferred',t.includes('No agreement, source review, delivery, customer acceptance or payment is inferred'));
+            check('no proposal sent disclosure',t.includes('No proposal was sent'));
+            check('no external requests',external.length===0);
+            const tp=page.waitForEvent('download');await page.locator('#txt').click();const td=await tp;
+            check('TXT filename',td.suggestedFilename()==='SRI-RES-006-proposal-delivery-plan.txt');
+            let tx='';for await(const b of await td.createReadStream())tx+=b.toString();
+            check('TXT actual content',tx.includes('Sample policy topic')&&tx.includes('1,250'));
+            const jp=page.waitForEvent('download');await page.locator('#json').click();const jd=await jp;
+            check('JSON filename',jd.suggestedFilename()==='SRI-RES-006-proposal-delivery-plan.json');
+            let jt='';for await(const b of await jd.createReadStream())jt+=b.toString();let obj;try{obj=JSON.parse(jt)}catch(e){}
+            check('JSON structured fields',obj?.product_id==='SRI-RES-006'&&obj?.proposed_fee_inr===1250&&obj?.human_delivery_checklist?.length===2);
+            await page.locator('#topic').fill('Updated topic');
+            await page.locator('#txt').click();
+            check('input invalidates previous snapshot',(await out()).includes('Updated topic'));
+            await page.addInitScript(()=>{Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:()=>Promise.reject(new Error('denied'))}});window.print=()=>{window.__printed=true}});
+            await page.reload();await page.locator('#purpose').fill('Test purpose');await page.locator('#topic').fill('Test topic');await page.locator('#fee').fill('50');await page.locator('#build').click();await page.locator('#copy').click();
+            await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('Clipboard unavailable'));
+            check('clipboard fallback',(await page.locator('#status').innerText()).includes('Clipboard unavailable'));
+            await page.locator('#print').click();check('print action',await page.evaluate(()=>window.__printed===true));
+            await page.setViewportSize({width:360,height:800});
+            check('mobile no horizontal overflow',await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth));
+            check('status live region',await page.locator('#status').getAttribute('aria-live')==='polite');
+            await page.emulateMedia({media:'print'});check('print hides controls',await page.evaluate(()=>getComputedStyle(document.querySelector('#build')).display==='none'));
+            console.log(JSON.stringify({passed:24-failures.length,total:24,failures,externalRequests:external},null,2));
+            await browser.close();if(failures.length)process.exit(1);
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+          BROWSER_ENGINE=${{ matrix.browser }} node ./.sri-res006.cjs
