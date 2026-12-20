@@ -64,14 +64,14 @@ The official figures show a substantial national renewable-capacity base and a r
 | SRC-001 | Central Electricity Authority, *Annual Report 2024–25*, sections 2.8–2.9, pp. 20–21 (printed page numbering) | 2025 (report year) | 2026-12-20 | Primary official source for capacity components and generation table | https://www.cea.nic.in/api/dashboardReports/view-pdf/en/670ce4ca-8683-42b7-86f8-ec15b34a8dea#page=25 |
 | SRC-002 | Ministry of New and Renewable Energy via Press Information Bureau, “India’s Renewable Energy Capacity Achieves Historic Growth in FY 2024-25” | 2025-04-10 | 2026-12-20 | Official MNRE release cross-checking total capacity, additions and mix | https://www.pib.gov.in/PressReleasePage.aspx?PRID=2120729&lang=1&reg=1 |
 
-## Reproducible arithmetic check
+## Arithmetic check — pending source-table inspection
 
-CEA's published share:
+The draft records the following figures attributed to the CEA report:
 - Numerator: 409,127.35 MU
 - Denominator: 1,829,697.94 MU
-- Calculation: 409,127.35 ÷ 1,829,697.94 × 100 ≈ 22.36%
+- Draft calculation: 409,127.35 ÷ 1,829,697.94 × 100 ≈ 22.36%
 
-The displayed result is rounded to two decimal places, consistent with CEA's stated percentage.
+**Status: NOT INDEPENDENTLY RECHECKED IN THE CURRENT DESK REVIEW.** The CEA PDF endpoint could not be opened during the assistant desk recheck. A human reviewer must inspect the original CEA table, confirm both inputs and the stated scope, then recalculate the percentage. Until then, do not describe this arithmetic as independently reproduced or verified.
 
 ## Human review checklist — not yet signed off
 
@@ -80,7 +80,7 @@ The displayed result is rounded to two decimal places, consistent with CEA's sta
 - [x] Source URLs, publishers and access date recorded.
 - [x] Capacity and generation distinguished.
 - [x] Material definition caveat (large hydro and Bhutan imports) recorded.
-- [x] One arithmetic check reproduced from the CEA table.
+- [ ] CEA arithmetic independently recalculated after inspecting the original table.
 - [ ] Second reviewer independently opens both originals and checks every claim.
 - [ ] Second reviewer checks whether source tables/notes contain further qualifications.
 - [ ] Final formatting, Hindi translation and PDF export inspected.
@@ -88,6 +88,6 @@ The displayed result is rounded to two decimal places, consistent with CEA's sta
 
 ## Decision
 
-**SAMPLE CONTENT COMPLETE FOR FIRST-PASS AUTHORING; NOT INDEPENDENTLY REVIEWED; NOT CUSTOMER-READY.**
+**SAMPLE DRAFT — SOURCE-TABLE AND ARITHMETIC CHECK PENDING; NOT INDEPENDENTLY REVIEWED; NOT CUSTOMER-READY.**
 
 This pack demonstrates a bounded manual research workflow using two official sources and explicit limitations. It does not demonstrate a complete commercial service, a second-person quality system, a verified product listing, customer acceptance or settled income.
