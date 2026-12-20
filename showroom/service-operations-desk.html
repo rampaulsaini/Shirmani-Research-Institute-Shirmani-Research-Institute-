@@ -151,8 +151,8 @@ function renderOrders(items){
   if(item.status==="awaiting_payment"&&!item.payment_proof_id){
    html+="<form class='proof grid' data-id='"+safe(item.id)+"'><div><label>Payment / UPI reference</label><input name='payment' required maxlength='200'></div>"+
     "<div><label>Private payment evidence reference</label><input name='evidence' required placeholder='private://...'></div>"+
-    "<div><label>Private customer-consent reference</label><input name='consentRef' required placeholder='private://...'></div>"+
-    "<div><label><input name='consent' type='checkbox' required style='width:auto'> Customer consent for recording this payment evidence is documented.</label></div>"+
+    "<div><label>Owner-recorded consent-assertion reference (not customer-authenticated)</label><input name='consentRef' required placeholder='private://...'></div>"+
+    "<div><label><input name='consent' type='checkbox' required style='width:auto'> I confirm that I, the owner, have recorded this consent assertion; it is not independently authenticated as customer consent.</label></div>"+
     "<div><button type='submit'>Record pending payment evidence</button></div></form>";
   }else if(item.status==="awaiting_payment"&&item.payment_proof_id&&item.payment_verification_status==="pending"){
    html+="<p class='warn'>Payment proof pending: "+safe(item.payment_proof_id)+"</p><button class='verify' data-id='"+safe(item.payment_proof_id)+"'>Confirm actual bank-credit match</button>";
@@ -167,7 +167,7 @@ function renderOrders(items){
  });
  root.querySelectorAll("form.proof").forEach(form=>form.addEventListener("submit",async e=>{
   e.preventDefault();const d=new FormData(form),evidence=String(d.get("evidence")||"").trim(),consentRef=String(d.get("consentRef")||"").trim();
-  if(!evidenceRef(evidence)||!evidenceRef(consentRef)||!d.get("consent")){show("ownerStatus","Private evidence और customer consent reference आवश्यक हैं।","bad");return;}
+  if(!evidenceRef(evidence)||!evidenceRef(consentRef)||!d.get("consent")){show("ownerStatus","Private evidence और owner-recorded consent-assertion reference आवश्यक हैं।","bad");return;}
   try{const r=await call("/api/owner/service-orders/"+encodeURIComponent(form.dataset.id)+"/payment-proof",{method:"POST",body:JSON.stringify({payment_reference:String(d.get("payment")),evidence_reference:evidence,customer_consent_reference:consentRef,customer_consent:true})});show("ownerStatus","Payment evidence pending verification: "+r.id,"ok");await refreshAll();}
   catch(err){show("ownerStatus","Payment evidence दर्ज नहीं हुआ: "+err.message,"bad");}
  }));
