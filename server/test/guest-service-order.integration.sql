@@ -79,7 +79,7 @@ begin
     raise exception 'Expected invalid token hash to be rejected';
   exception when check_violation then null;
   end;
-end
+end;
 $acceptance_test$;
 
 
