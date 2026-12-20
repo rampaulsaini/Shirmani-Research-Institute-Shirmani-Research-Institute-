@@ -16,7 +16,7 @@ The reviewer must personally open each original government source, inspect the c
 ## Original sources to open
 
 1. Central Electricity Authority, Annual Report 2024–25, section 2.8 and section 2.9, printed page 20:
-   https://www.cea.nic.in/api/dashboardReports/view-pdf/en/670ce4ca-8683-42b7-86f8-ec15b34a8dea#page=25
+   https://www.cea.nic.in/api/dashboardReports/view-pdf/en/b6d7113c-66ed-4f96-bf9d-5249395cbbf7#page=25
 2. MNRE / Press Information Bureau release, 10 April 2025:
    https://www.pib.gov.in/PressReleasePage.aspx?PRID=2120729&lang=1&reg=1
 
