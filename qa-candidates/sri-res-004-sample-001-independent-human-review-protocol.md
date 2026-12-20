@@ -5,6 +5,8 @@ Review target: India's Renewable Energy Capacity and Generation, FY 2024–25
 Candidate pack: `qa-candidates/sri-res-004-sample-research-pack-india-renewable-energy-fy2024-25.md`
 Status: REVIEW REQUEST TEMPLATE — NOT A COMPLETED REVIEW
 
+Correction note (2026-12-20): The CEA URL in this review template was reconciled to the exact CEA document URL cited in the sample pack. The prior URL identifier differed; reviewers must use the corrected URL below and independently confirm the report identity and relevant pages.
+
 ## Purpose
 
 Obtain a genuinely independent second-person check of the sample research pack before any customer-facing use. The reviewer must be a person other than the original author. The author must not fill in or sign the reviewer findings on that person's behalf.
@@ -24,7 +26,7 @@ If the reviewer cannot independently access an original source, mark the relevan
 ### SRC-001 — Central Electricity Authority
 
 Official report URL:
-https://www.cea.nic.in/api/dashboardReports/view-pdf/en/4e5954da-8a25-4515-8fd9-1d3201af6d4f#page=25
+https://www.cea.nic.in/api/dashboardReports/view-pdf/en/670ce4ca-8683-42b7-86f8-ec15b34a8dea#page=25
 
 - [ ] Confirm the document is CEA Annual Report 2024–25.
 - [ ] Independently locate section 2.8 and verify the 220.10 GW total and stated inclusion of large hydro.
