@@ -62,6 +62,9 @@ test("customer receives a separate acceptance page without owner controls or PII
   assert.ok(acceptancePage.includes("पहले order की शर्तें देखें"));
   assert.ok(acceptancePage.includes("terms_integrity"));
   assert.ok(acceptancePage.includes("JSON.stringify({token:token,accepted:true})"));
+  assert.ok(acceptancePage.includes("/api/service-order-acceptance/preview"));
+  assert.ok(acceptancePage.includes("पहले order की शर्तें देखें"));
+  assert.ok(acceptancePage.includes("terms_integrity"));
   assert.ok(!acceptancePage.includes("ownerPassword"));
   assert.ok(!acceptancePage.includes("ownerEmail"));
   assert.ok(!acceptancePage.includes("localStorage"));
