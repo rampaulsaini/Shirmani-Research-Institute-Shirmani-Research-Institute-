@@ -94,3 +94,19 @@ This protocol is a test plan. It does not claim either test has been performed o
 ## Commercial boundary
 
 Even if all device and PDF tests pass, this candidate remains a browser-local research-pack structure/evidence-ledger worksheet. It does not perform research, browse or verify sources, fact-check claims, or deliver a completed research report. Any customer offer must describe only the actual worksheet capability, unless a separately scoped human research service is genuinely performed and reviewed. No sale, listing, customer contact or production release is authorised by this protocol.
+
+## Latest candidate revision — print layout correction (20 Dec 2026)
+
+- Candidate commit: `6888989d8b23d306313f476100f4105e5acdbf61`
+- Candidate Git blob SHA: `62d96bcac9aa5e075a4fa2ca1bf6caa0d2d172f3`
+- Change: print stylesheet now suppresses brief/source/analysis form sections, retains the introductory boundary note, draft output and human release checklist, and allows output to flow across printed pages.
+- GitHub Actions run #10: `50603676781` — completed successfully.
+- Chromium: 28/28 assertions passed; failures 0; external requests 0.
+- Firefox: 28/28 assertions passed; failures 0; external requests 0.
+- WebKit: 28/28 assertions passed; failures 0; external requests 0.
+- Total: 84/84 automated assertions passed across three browser engines.
+- The automated print check verifies print CSS visibility/white background and that the print action invokes the browser print function. It does **not** inspect a physical PDF's pagination, font rendering, Hindi glyphs, page breaks or Android Chrome output.
+- Physical Android Chrome test: NOT TESTED.
+- Actual exported PDF visual inspection: NOT TESTED.
+- Independent human reviewer and rights/licensing review: PENDING.
+- Commercial status: NOT READY FOR SALE; no customer acceptance or settled income evidenced.
