@@ -95,7 +95,7 @@ jobs:
             check('JSON export filename',jsonDownload.suggestedFilename()==='SRI-RES-004-research-pack-draft.json');
             const jsonStream=await jsonDownload.createReadStream();let jsonContent='';for await(const chunk of jsonStream)jsonContent+=chunk.toString();
             let parsedJson=null;try{parsedJson=JSON.parse(jsonContent)}catch(e){}
-            check('JSON export contains structured current draft',parsedJson?.product_id==='SRI-RES-004'&&parsedJson?.source_ledger?.length===2);
+            check('JSON export contains structured current draft',parsedJson?.product_id==='SRI-RES-004'&&parsedJson?.source_ledger?.length===3);
             await page.locator('#topic').fill('Changed after generation');
             await page.locator('#download').click();
             check('input change invalidates snapshot until rebuild', (await page.locator('#out').innerText()).includes('Changed after generation'));
