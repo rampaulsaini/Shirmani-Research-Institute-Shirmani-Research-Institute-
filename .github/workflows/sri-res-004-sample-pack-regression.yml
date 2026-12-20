@@ -1,0 +1,31 @@
+name: SRI-RES-004 Sample Pack — offline regression
+on:
+  push:
+    branches:
+      - research/sri-res-004-sample-pack-renewables-v1
+    paths:
+      - qa-candidates/sri-res-004-sample-research-pack-india-renewable-energy-fy2024-25.md
+      - qa-candidates/test_sri_res_004_sample_001.py
+      - .github/workflows/sri-res-004-sample-pack-regression.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: sri-res-004-sample-pack-regression
+  cancel-in-progress: true
+jobs:
+  offline-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout isolated research branch
+        uses: actions/checkout@v4
+        with:
+          ref: research/sri-res-004-sample-pack-renewables-v1
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run complete sample-pack consistency checks
+        run: |
+          python qa-candidates/test_sri_res_004_sample_001.py qa-candidates/sri-res-004-sample-research-pack-india-renewable-energy-fy2024-25.md
