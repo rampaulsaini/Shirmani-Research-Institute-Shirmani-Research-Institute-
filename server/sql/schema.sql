@@ -23,9 +23,16 @@ create table if not exists posts (
   author_id uuid not null references accounts(id) on delete cascade,
   text text not null,
   type text not null default 'विचार',
+  visibility_status text not null default 'PENDING_REVIEW'
+    check (visibility_status in ('PENDING_REVIEW','PUBLIC_APPROVED','REJECTED','ARCHIVED')),
+  reviewed_by uuid references accounts(id) on delete set null,
+  reviewed_at timestamptz,
+  moderation_note text not null default '',
   created_at timestamptz not null default now()
 );
 create index if not exists posts_created_at_idx on posts(created_at desc);
+create index if not exists posts_public_feed_idx on posts(created_at desc) where visibility_status='PUBLIC_APPROVED';
+create index if not exists posts_pending_review_idx on posts(created_at asc) where visibility_status='PENDING_REVIEW';
 
 -- Public service enquiries are leads only; they never imply an order or payment.
 create table if not exists client_enquiries (
