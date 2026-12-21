@@ -42,6 +42,9 @@ test("guest delivery precedes single-use bearer-token customer acceptance", () =
   assert.ok(source.includes('app.post("/api/owner/service-orders/:orderId/deliver"'));
   assert.ok(source.includes('app.post("/api/owner/service-orders/:orderId/acceptance-invitations"'));
   assert.ok(source.includes('app.post("/api/service-order-acceptance"'));
+  assert.ok(source.includes('app.post("/api/service-order-acceptance/preview"'));
+  assert.ok(source.includes("terms_hash"));
+  assert.ok(source.includes("ORDER_TERMS_CHANGED_REISSUE_REQUIRED"));
   assert.ok(source.includes('app.post("/api/owner/service-orders/:orderId/customer-acceptance"'));
   assert.ok(source.includes("OWNER_RECORDED_CUSTOMER_ACCEPTANCE_DISABLED"));
   assert.ok(source.includes("SERVICE_ORDER_MUST_BE_PAID_BEFORE_DELIVERY"));
@@ -49,6 +52,8 @@ test("guest delivery precedes single-use bearer-token customer acceptance", () =
   assert.ok(source.includes("single_use_token"));
   assert.ok(source.includes("ACCEPTANCE_TOKEN_ALREADY_USED"));
   assert.ok(source.includes("ACCEPTANCE_TOKEN_EXPIRED"));
+  assert.ok(source.includes("ORDER_TERMS_CHANGED_REISSUE_REQUIRED"));
+  assert.ok(source.includes("terms_hash"));
   assert.ok(source.includes("now()+interval '72 hours'"));
   assert.ok(migration.includes("delivery_reference"));
   assert.ok(migration.includes("customer_acceptance_reference"));

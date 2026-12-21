@@ -61,7 +61,13 @@ test("dynamic enquiry and order fields are escaped before HTML rendering", () =>
 test("customer receives a separate acceptance page without owner controls or PII collection", () => {
   assert.ok(page.includes('new URL("../service-order-acceptance.html",location.href)'));
   assert.ok(acceptancePage.includes("/api/service-order-acceptance"));
-  assert.ok(acceptancePage.includes("JSON.stringify({token:token,accepted:true})"));
+  assert.ok(acceptancePage.includes("/api/service-order-acceptance/preview"));
+  assert.ok(acceptancePage.includes("पहले order की शर्तें देखें"));
+  assert.ok(acceptancePage.includes("terms_integrity"));
+  assert.ok(acceptancePage.includes("JSON.stringify({token:previewedToken,accepted:true})"));
+  assert.ok(acceptancePage.includes("/api/service-order-acceptance/preview"));
+  assert.ok(acceptancePage.includes("पहले order की शर्तें देखें"));
+  assert.ok(acceptancePage.includes("terms_integrity"));
   assert.ok(!acceptancePage.includes("ownerPassword"));
   assert.ok(!acceptancePage.includes("ownerEmail"));
   assert.ok(!acceptancePage.includes("localStorage"));

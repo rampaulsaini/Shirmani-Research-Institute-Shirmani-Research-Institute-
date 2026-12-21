@@ -55,8 +55,10 @@ end
 $$;
 
 -- Acceptance token schema: hashes only, one active invitation per order.
-insert into guest_service_acceptance_tokens(service_order_id,token_hash,expires_at,issued_by)
-select o.id,encode(digest('migration-test-acceptance-token','sha256'),'hex'),now()+interval '1 hour',a.id
+insert into guest_service_acceptance_tokens(service_order_id,token_hash,terms_hash,expires_at,issued_by)
+select o.id,encode(digest('migration-test-acceptance-token','sha256'),'hex'),
+       encode(digest('["Test scope","99900","INR","2 working days",1]','sha256'),'hex'),
+       now()+interval '1 hour',a.id
 from guest_service_orders o cross join accounts a
 where a.email='migration-test@example.invalid';
 
@@ -77,7 +79,16 @@ begin
     raise exception 'Expected invalid token hash to be rejected';
   exception when check_violation then null;
   end;
-end
+end;
 $acceptance_test$;
+
+
+do $$
+declare missing_count integer;
+begin
+  select count(*) into missing_count from guest_service_acceptance_tokens where terms_hash is null;
+  if missing_count <> 0 then raise exception 'Expected acceptance invitation terms hash'; end if;
+end
+$$;
 
 select 'guest service-order migration integration: PASS' as result;

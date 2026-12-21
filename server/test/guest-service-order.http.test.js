@@ -228,6 +228,16 @@ test("guest service order completes the owner-only HTTP lifecycle against Postgr
     assert.equal(JSON.stringify(issued.data).includes(createHash("sha256").update(issued.data.token).digest("hex")), false,
       "API response must not expose the stored token hash");
 
+    const preview = await jsonRequest("/api/service-order-acceptance/preview", {
+      method: "POST", body: { token: issued.data.token }
+    });
+    assert.equal(preview.status, 200, JSON.stringify(preview.data));
+    assert.equal(preview.data.scope, orderPayload.scope);
+    assert.equal(preview.data.amount_minor, "99900");
+    assert.equal(preview.data.deadline, orderPayload.deadline);
+    assert.equal(preview.data.revision_limit, orderPayload.revision_limit);
+    assert.equal(preview.data.terms_integrity, "MATCHED_TO_INVITATION");
+
     const invalidToken = await jsonRequest("/api/service-order-acceptance", {
       method: "POST", body: { token: "not-a-real-token", accepted: true }
     });
@@ -256,6 +266,13 @@ test("guest service order completes the owner-only HTTP lifecycle against Postgr
       method: "POST", body: { token: issued.data.token, accepted: true }
     });
     assert.equal(revokedOldToken.status, 404, "reissuing must revoke the previous token");
+
+    await pool.query("update guest_service_orders set deadline=$1 where id=$2", ["3 working days", orderId]);
+    const changedTermsPreview = await jsonRequest("/api/service-order-acceptance/preview", {
+      method: "POST", body: { token: renewed.data.token }
+    });
+    assert.equal(changedTermsPreview.status, 409, "changed order terms must invalidate the outstanding invitation");
+    await pool.query("update guest_service_orders set deadline=$1 where id=$2", [orderPayload.deadline, orderId]);
 
     const concurrentAcceptances = await Promise.all([
       jsonRequest("/api/service-order-acceptance", {

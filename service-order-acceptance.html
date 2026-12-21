@@ -20,10 +20,14 @@ input[type=checkbox]{width:auto;margin-right:8px}button{padding:12px 18px;border
 <h1>Customer Delivery Acceptance</h1>
 <p>यदि आपने SRI से सेवा प्राप्त कर ली है और SRI ने आपको निजी रूप से एक one-time acceptance token दिया है, तो token यहाँ दर्ज करें।</p>
 <div id="readiness" class="status">सेवा की उपलब्धता जाँची जा रही है…</div>
-<form id="acceptForm">
+<form id="previewForm">
 <label for="token">One-time acceptance token</label>
 <input id="token" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" minlength="40" maxlength="60" required placeholder="Token यहाँ paste करें">
-<label><input id="accepted" type="checkbox" required> मैं पुष्टि करता/करती हूँ कि सहमत deliverable मुझे प्राप्त हुआ है और मैं उसे स्वीकार करता/करती हूँ।</label>
+<button id="preview" type="submit">पहले order की शर्तें देखें</button>
+</form>
+<div id="terms" class="status" hidden aria-live="polite"></div>
+<form id="acceptForm" hidden>
+<label><input id="accepted" type="checkbox" required> मैंने ऊपर दिखाई गई scope, कीमत, deadline और revision limit पढ़ी है; डिलीवरी प्राप्त की है और उसे स्वीकार करता/करती हूँ।</label>
 <button id="submit" type="submit">Confirm delivery acceptance</button>
 </form>
 <div id="result" class="status" aria-live="polite">Token 72 घंटे में समाप्त हो सकता है और केवल एक बार उपयोग किया जा सकता है।</div>
@@ -33,39 +37,34 @@ input[type=checkbox]{width:auto;margin-right:8px}button{padding:12px 18px;border
 (function(){
 "use strict";
 const API=(document.querySelector('meta[name="shirmani-api-base"]')||{}).content||"";
-const $=id=>document.getElementById(id);
-let ready=false;
+const $=id=>document.getElementById(id);let ready=false,previewedToken="";
 function show(id,text,kind){const el=$(id);el.textContent=text;el.className="status "+(kind||"");}
-async function check(){
- try{
-  const [rResponse,sResponse]=await Promise.all([
-   fetch(API+"/api/ready",{cache:"no-store"}),
-   fetch(API+"/api/status",{cache:"no-store"})
-  ]);
-  const r=await rResponse.json().catch(()=>({}));
-  const s=await sResponse.json().catch(()=>({}));
-  const tables=s.tables||{};
-  ready=Boolean(rResponse.ok&&sResponse.ok&&r.ready===true&&tables.guest_service_orders==="READY"&&tables.guest_service_payment_proofs==="READY");
-  show("readiness",ready?"SRI acceptance service is ready.":"SRI acceptance service is not currently available. Do not submit a token until SRI confirms readiness.",ready?"ok":"warn");
- }catch(error){ready=false;show("readiness","Service availability could not be verified: "+error.message,"bad");}
-}
-$("acceptForm").addEventListener("submit",async event=>{
- event.preventDefault();
- if(!ready){await check();if(!ready){show("result","अभी acceptance दर्ज नहीं की जा सकती। कृपया SRI से पुष्टि करें।","warn");return;}}
- const token=$("token").value.trim();
- if(!/^[A-Za-z0-9_-]{40,60}$/.test(token)||!$("accepted").checked){show("result","Valid token और स्पष्ट acceptance आवश्यक हैं।","bad");return;}
- $("submit").disabled=true;
- try{
-  const response=await fetch(API+"/api/service-order-acceptance",{
-   method:"POST",headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({token:token,accepted:true})
-  });
-  const data=await response.json().catch(()=>({}));
-  if(!response.ok)throw new Error(data.error||"HTTP "+response.status);
-  $("token").value="";$("accepted").checked=false;
-  show("result","आपकी delivery acceptance दर्ज हो गई। Order: "+data.id+" · Status: "+data.status+"\nयह one-time token possession की पुष्टि है, कानूनी पहचान की नहीं।","ok");
- }catch(error){show("result","Acceptance दर्ज नहीं हुई: "+error.message,"bad");}
- finally{$("submit").disabled=false;}
+async function check(){try{
+ const [rr,sr]=await Promise.all([fetch(API+"/api/ready",{cache:"no-store"}),fetch(API+"/api/status",{cache:"no-store"})]);
+ const r=await rr.json().catch(()=>({})),s=await sr.json().catch(()=>({})),t=s.tables||{};
+ ready=Boolean(rr.ok&&sr.ok&&r.ready===true&&t.guest_service_orders==="READY"&&t.guest_service_payment_proofs==="READY");
+ show("readiness",ready?"SRI acceptance service is ready.":"SRI acceptance service is not currently available. Do not submit a token until SRI confirms readiness.",ready?"ok":"warn");
+}catch(e){ready=false;show("readiness","Service availability could not be verified: "+e.message,"bad");}}
+function money(minor,currency){return currency==="INR"?"₹"+(Number(minor)/100).toFixed(2):String(minor)+" "+currency;}
+$("previewForm").addEventListener("submit",async e=>{e.preventDefault();
+ if(!ready){await check();if(!ready){show("result","अभी order terms प्राप्त नहीं की जा सकतीं।","warn");return;}}
+ const token=$("token").value.trim();if(!/^[A-Za-z0-9_-]{40,60}$/.test(token)){show("result","Valid token आवश्यक है।","bad");return;}
+ $("preview").disabled=true;$("acceptForm").hidden=true;$("terms").hidden=true;previewedToken="";
+ try{const response=await fetch(API+"/api/service-order-acceptance/preview",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token})});
+ const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||"HTTP "+response.status);
+ if(data.terms_integrity!=="MATCHED_TO_INVITATION")throw new Error("ORDER_TERMS_INTEGRITY_NOT_CONFIRMED");
+ $("terms").textContent="Order ID: "+data.id+"\nकाम का दायरा: "+data.scope+"\nकुल कीमत: "+money(data.amount_minor,data.currency)+"\nसमय-सीमा: "+data.deadline+"\nसंशोधन सीमा: "+data.revision_limit+"\nशर्तों की जाँच: "+data.terms_integrity+"\n\nToken possession कानूनी पहचान सत्यापित नहीं करता।";
+ $("terms").hidden=false;$("acceptForm").hidden=false;previewedToken=token;show("result","ऊपर की शर्तें पढ़ें। शर्तें बदलने पर नया token आवश्यक होगा।","ok");
+ }catch(err){show("result","Order terms नहीं दिखीं: "+err.message,"bad");}finally{$("preview").disabled=false;}
+});
+$("token").addEventListener("input",()=>{previewedToken="";$("terms").hidden=true;$("acceptForm").hidden=true;});
+$("acceptForm").addEventListener("submit",async e=>{e.preventDefault();
+ if(!ready||!previewedToken||previewedToken!==$("token").value.trim()||!$("accepted").checked){show("result","पहले इसी token से order terms देखें और फिर स्पष्ट acceptance दें।","warn");return;}
+ $("submit").disabled=true;try{const response=await fetch(API+"/api/service-order-acceptance",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token:previewedToken,accepted:true})});
+ const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||"HTTP "+response.status);
+ $("token").value="";$("accepted").checked=false;$("acceptForm").hidden=true;$("terms").hidden=true;previewedToken="";
+ show("result","आपकी delivery acceptance दर्ज हो गई। Order: "+data.id+" · Status: "+data.status+"\nयह token possession की पुष्टि है, कानूनी पहचान की नहीं।","ok");
+ }catch(err){show("result","Acceptance दर्ज नहीं हुई: "+err.message,"bad");}finally{$("submit").disabled=false;}
 });
 check();
 })();
