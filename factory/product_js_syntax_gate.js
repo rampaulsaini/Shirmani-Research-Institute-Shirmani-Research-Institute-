@@ -6,19 +6,19 @@ const vm = require("node:vm");
 const root = path.resolve(process.cwd(), "products/production");
 const expected = Number(process.env.PRODUCT_TARGET || "5000");
 if (!fs.existsSync(root)) throw new Error("Missing products/production directory");
-const files = fs.readdirSync(root).filter((name) => /^sp-\\d+\\.html$/i.test(name)).sort();
+const files = fs.readdirSync(root).filter((name) => /^sp-\d+\.html$/i.test(name)).sort();
 if (files.length !== expected) {
-  throw new Error(`Product page count mismatch: ${files.length}/${expected}`);
+  throw new Error("Product page count mismatch: " + files.length + "/" + expected);
 }
 
 let checked = 0;
 const failures = [];
 for (const file of files) {
   const html = fs.readFileSync(path.join(root, file), "utf8");
-  const scripts = [...html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi)];
+  const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
   let inlineScripts = 0;
   for (const match of scripts) {
-    if (/\\bsrc\\s*=/.test(match[1] || "")) continue;
+    if (/\bsrc\s*=/.test(match[1] || "")) continue;
     const source = match[2] || "";
     if (!source.trim()) continue;
     inlineScripts += 1;
