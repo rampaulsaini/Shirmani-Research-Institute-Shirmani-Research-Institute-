@@ -8,6 +8,9 @@ on:
       - "tests/public_pages_cadence_test.py"
       - ".github/workflows/public-production-automission.yml"
       - ".github/workflows/public-production-pages-regression-tests.yml"
+      - "factory/materialize_all_product_assets.py"
+      - "factory/product_js_syntax_gate.js"
+      - "products/production/**"
   push:
     branches: [main]
     paths:
@@ -35,6 +38,14 @@ jobs:
         uses: actions/setup-python@v7
         with:
           python-version: "3.12"
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Regenerate all concrete product pages from the PR generator
+        run: python3 factory/materialize_all_product_assets.py
+      - name: Validate all generated product JavaScript syntax
+        run: node factory/product_js_syntax_gate.js
       - name: Test public production status contract
         run: python3 -m unittest discover -s tests -p 'public_production_status_test.py' -v
       - name: Test public Pages route diagnostics

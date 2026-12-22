@@ -98,6 +98,9 @@ jobs:
       - name: Materialize expanded concrete product assets
         run: python3 factory/materialize_all_product_assets.py
 
+      - name: Validate all generated product JavaScript syntax
+        run: node factory/product_js_syntax_gate.js
+
       - name: Build complete public 4K product visual layer
         env:
           VISUAL_BATCH: "5000"
