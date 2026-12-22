@@ -12,14 +12,14 @@ const esc=s=>String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>
 function hash(s){return crypto.createHash("sha256").update(String(s)).digest("hex");}
 function hue(hex,offset){return (parseInt(hex.slice(offset,offset+6),16)%360+360)%360;}
 function pickMeta(html,id){
-  const title=(html.match(/<h1[^>]*>([\\s\\S]*?)<\\/h1>/i)?.[1]||html.match(/<title[^>]*>([\\s\\S]*?)<\\/title>/i)?.[1]||("SHIRMANI Digital Product "+id))
+  const title=(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i)?.[1]||html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1]||("SHIRMANI Digital Product "+id))
     .replace(/<[^>]+>/g,"").replace(/&amp;/g,"&").replace(/&#x27;/g,"'").trim();
-  const category=(html.match(/Category<\\/?(?:br|b)?[^>]*>\\s*<b>([\\s\\S]*?)<\\/b>/i)?.[1]||
-    html.match(/Category[^<]*<b>([\\s\\S]*?)<\\/b>/i)?.[1]||"Digital Product").replace(/<[^>]+>/g,"").trim();
-  const engine=(html.match(/Engine[^<]*<b>([\\s\\S]*?)<\\/b>/i)?.[1]||"supreme").replace(/<[^>]+>/g,"").trim();
+  const category=(html.match(/Category<\/?(?:br|b)?[^>]*>\s*<b>([\s\S]*?)<\/b>/i)?.[1]||
+    html.match(/Category[^<]*<b>([\s\S]*?)<\/b>/i)?.[1]||"Digital Product").replace(/<[^>]+>/g,"").trim();
+  const engine=(html.match(/Engine[^<]*<b>([\s\S]*?)<\/b>/i)?.[1]||"supreme").replace(/<[^>]+>/g,"").trim();
   const price=(html.match(/(?:Offer price|Price)[^<]*<b>₹?([0-9,]+)/i)?.[1]||"0").replace(/,/g,"");
-  const qc=(html.match(/QC[^<]*<b>([^<]+)<\\/b>/i)?.[1]||"QC-PROD-"+id).trim();
-  const gate=(html.match(/Gate[^<]*<b>([^<]+)<\\/b>/i)?.[1]||"GATE-PRODUCTION").trim();
+  const qc=(html.match(/QC[^<]*<b>([^<]+)<\/b>/i)?.[1]||"QC-PROD-"+id).trim();
+  const gate=(html.match(/Gate[^<]*<b>([^<]+)<\/b>/i)?.[1]||"GATE-PRODUCTION").trim();
   const key=hash(id+"|"+title+"|"+category+"|"+engine), a=hue(key,0), b=hue(key,6), c=hue(key,12);
   return {id,title,category,engine,price,qc,gate,a,b,c,key};
 }
@@ -51,7 +51,7 @@ function svg(m){
 <text x="520" y="1660" fill="#fff" opacity=".62" font-family="system-ui,sans-serif" font-size="34">QC ${esc(m.qc)} · GATE ${esc(m.gate)} · PRODUCT IDENTITY FINGERPRINT ${m.key.slice(0,16)}</text>
 <rect x="155" y="155" width="3530" height="1850" rx="95" fill="none" stroke="#e8c85c" stroke-opacity=".72" stroke-width="9"/></svg>`;
 }
-const files=fs.readdirSync(SRC).filter(f=>/^SP-\\d+\\.html$/i.test(f)).sort();
+const files=fs.readdirSync(SRC).filter(f=>/^SP-\d+\.html$/i.test(f)).sort();
 let written=0,skipped=0;
 for(const file of files){
  const id=path.basename(file,".html").toUpperCase(), out=path.join(OUT,id.toLowerCase()+".svg");
