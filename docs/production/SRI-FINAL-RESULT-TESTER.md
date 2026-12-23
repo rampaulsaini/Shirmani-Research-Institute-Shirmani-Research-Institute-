@@ -1,6 +1,6 @@
 # SRI Final Result Tester (FRT) v1.0
 
-Status: **Specification committed to a review branch; not yet merged, deployed, or executed.**
+Status: **Review-branch implementation and automated pilot browser tests completed; not merged, deployed, independently reviewed, or commercially released.**
 
 ## 1. Purpose
 
@@ -142,11 +142,14 @@ These are planned tests, not test results.
 The following source changes are included in the FRT review branch; they are not merged or deployed:
 
 - M008 now escapes ampersand, angle brackets, both quote types, and displays the generated snippet through `textContent`.
-- M008 source-equivalent escaping checks: 5 of 5 cases passed (script-like input, quotes/ampersands, apostrophe/angle brackets, Unicode, and empty input). This is not a browser or end-to-end security test.
-- M006 now tracks the active pointer, requests pointer capture, and cleans up on pointerup, pointercancel, lostpointercapture, and window-level fallback events.
-- M006 still requires real browser, touch, stylus, pointer-outside, cancellation, and resize testing. No device test is claimed.
+- M008 escapes ampersand, angle brackets, both quote types, and displays generated HTML through `textContent`.
+- M008 automated Chromium tests passed 2/2 in GitHub Actions run `51250506828`: hostile markup remained inert when displayed and reparsed; empty, whitespace-only, and Unicode input cases behaved as asserted.
+- M006 tracks the active pointer, requests pointer capture, and cleans up on pointerup, pointercancel, lostpointercapture, and window-level fallback events.
+- M006 automated Chromium tests passed 4/4 in the same run: mouse stroke rendering, release outside canvas followed by a new stroke, pointer-cancel recovery, and coordinate mapping after viewport resize.
+- The browser job ran `python -m unittest discover -s tests/browser -v`; log reports `Ran 6 tests` and `OK`. Chromium installation and the test step both completed successfully.
+- These are automated desktop Chromium tests only. The pointer-cancel case dispatches a synthetic `PointerEvent`; it is not a physical device test. Real touch/stylus testing, additional browser/OS compatibility, accessibility review, and independent review remain outstanding.
 
-Both pilots remain technically `NOT_TESTED` until their required execution evidence and review are recorded. No product is certified or commercially released by these source changes.
+The six automated tests establish only the tested behaviours for the reviewed branch version. They do not establish full product readiness, independent verification, customer acceptance, or commercial release. Product technical status must remain `NOT_TESTED` in the canonical evidence register until the mandatory human-review and evidence-record requirements in this specification are met.
 
 ## 9. Evidence record lifecycle
 
@@ -171,14 +174,14 @@ Both pilots remain technically `NOT_TESTED` until their required execution evide
 
 ## 10. Current implementation boundary
 
-This review-branch change adds the protocol and JSON Schema and modifies the M006 and M008 product source files. It does not modify product status records, the Product Identity Registry, existing workflows, secrets, databases, hosting, or public pages. It adds one isolated read-only pull-request workflow for FRT schema/fixture validation. It does not run browser/device tests, certify any product, contact customers, publish offers, or enable sales. The M008 source-equivalent checks are limited to the cases documented in Section 8; M006 has source changes but no execution/device test evidence yet.
+This review-branch change adds the protocol and JSON Schema, modifies the M006 and M008 product source files, and adds isolated pull-request workflows for schema/fixture validation and browser tests. The browser workflow ran six automated Chromium tests successfully (four M006, two M008; run `51250506828`); the schema workflow and its positive/negative fixtures passed (run `51250506514`). It does not modify product status records, the Product Identity Registry, secrets, databases, hosting, or public pages. No physical touch/stylus device test, independent review, product certification, customer contact, public offer, or sales enablement is claimed.
 
 ## 11. Definition of done for FRT v1.0
 
 - [x] Protocol and status separation documented.
 - [x] Machine-readable evidence-record schema added.
 - [x] Schema validated with positive and negative fixtures (GitHub Actions run 50490264345: success; 9 positive/negative unittest cases; Draft 2020-12 schema check included).
-- [ ] M008 security fix implemented and browser-tested.
-- [ ] M006 pointer/touch fixes implemented and device-tested.
-- [ ] Independent review of the pilot evidence.
+- [x] M008 security fix implemented and the two defined automated Chromium browser tests passed (run `51250506828`); physical-device and broader compatibility testing remain outstanding.
+- [x] M006 pointer handling implemented and four defined automated Chromium browser tests passed (run `51250506828`); real touch/stylus device testing remains outstanding.
+- [ ] Independent human review of the pilot evidence.
 - [ ] Owner approval for any subsequent product release.
