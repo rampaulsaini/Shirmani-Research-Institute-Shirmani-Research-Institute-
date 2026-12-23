@@ -42,11 +42,11 @@ A technical PASS is not a sale, customer acceptance, independent verification, o
 - `SALE_READY_PENDING_OWNER_APPROVAL`
 - `AVAILABLE`
 
-Only an explicit owner-approved release may move a product to AVAILABLE. Required commercial evidence includes price/currency, scope, licence/terms, refund or cancellation terms where applicable, tested enquiry/order route, support contact, fulfilment procedure, and an accurate product passport.
+Only an explicit owner-approved release may move a product to AVAILABLE. The FRT record must carry a non-empty `owner_approval_reference` when `commercial_readiness` is `AVAILABLE`; the referenced approval and commercial evidence remain in the canonical Product Identity System. Required commercial evidence includes price/currency, scope, licence/terms, refund or cancellation terms where applicable, tested enquiry/order route, support contact, fulfilment procedure, and an accurate product passport.
 
 ### Customer evidence (separate field)
 
-Use `NONE`, `USAGE_CONFIRMED`, `ACCEPTANCE_CONFIRMED`, or `PAYMENT_RECONCILED`. Each state requires its own dated, permissioned evidence. Payment status means reconciled funds, not an invoice, promise, screenshot alone, or enquiry.
+Use `NONE`, `USAGE_CONFIRMED`, `ACCEPTANCE_CONFIRMED`, or `PAYMENT_RECONCILED`. Any non-`NONE` state requires a separate `customer_evidence_reference` with a matching evidence type (`usage`, `acceptance`, or `payment_reconciliation`), a date, a URI or SHA-256 reference, and `permissioned: true`. For payment reconciliation, store only a redacted evidence reference; never place payment credentials, account details, or unnecessary personal data in the record. Payment status means reconciled funds, not an invoice, promise, screenshot alone, or enquiry.
 
 ### Independent review (separate field)
 
@@ -113,7 +113,7 @@ A product cannot be marked technically PASS if any applicable mandatory gate is 
 8. Evidence: outputs, logs, screenshots, and references are available and dated. For PASS, the schema requires at least one dated evidence item with a URI or SHA-256 reference.
 9. Human review: PASS requires a recorded review status and a human reviewer classification; `automated_only` or `unknown` cannot satisfy PASS. This does not automatically mean the review is independent; independence remains explicitly classified.
 
-A separate AVAILABLE decision additionally requires every commercial field and owner approval specified in the Product Identity System.
+A separate AVAILABLE decision additionally requires every commercial field and owner approval specified in the Product Identity System. The schema now rejects `AVAILABLE` without `owner_approval_reference`, and rejects non-`NONE` customer-evidence states without the matching permissioned evidence reference.
 
 ## 7. Initial pilot test plans
 
@@ -182,5 +182,6 @@ This review-branch change adds the protocol and JSON Schema, modifies the M006 a
 - [x] Schema validated with positive and negative fixtures on source-tested head `9eabb74b866edc9f71fadec50048f9967e248b44` (GitHub Actions run `51259888860`: success; 10 unittest cases; Draft 2020-12 schema check included). Subsequent schema hardening adds explicit PASS score/rationale requirements and format checking; its new CI run must pass before this item is considered validated.
 - [x] M008 security fix implemented and the two defined automated Chromium browser tests passed (run `51259889325`); physical-device and broader compatibility testing remain outstanding.
 - [x] M006 pointer handling implemented and four defined automated Chromium browser tests passed (run `51259889325`); real touch/stylus device testing remains outstanding.
+- [x] Schema requires owner-approval reference for `AVAILABLE` and dated, permissioned customer evidence for usage, acceptance, and reconciled-payment states; positive and negative fixtures cover these gates.
 - [ ] Independent human review of the pilot evidence.
 - [ ] Owner approval for any subsequent product release.
