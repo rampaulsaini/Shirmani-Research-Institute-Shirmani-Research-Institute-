@@ -87,6 +87,11 @@ class FRTSchemaTests(unittest.TestCase):
         }]
         self.assert_invalid(record)
 
+    def test_independently_verified_rejects_implementer_as_reviewer(self):
+        record = valid_record()
+        record["review"]["independence"] = "implementer"
+        self.assert_invalid(record)
+
     def test_pass_rejects_automated_only_review(self):
         record = valid_record()
         record["review"]["independence"] = "automated_only"
