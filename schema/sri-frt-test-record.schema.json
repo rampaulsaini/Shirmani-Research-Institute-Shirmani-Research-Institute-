@@ -432,6 +432,42 @@
           }
         }
       }
+    },
+    {
+      "if": {
+        "properties": {
+          "review": {
+            "properties": {
+              "review_status": {
+                "const": "INDEPENDENTLY_VERIFIED"
+              }
+            },
+            "required": [
+              "review_status"
+            ]
+          }
+        },
+        "required": [
+          "review"
+        ]
+      },
+      "then": {
+        "properties": {
+          "review": {
+            "properties": {
+              "independence": {
+                "enum": [
+                  "internal_second_reviewer",
+                  "external_independent"
+                ]
+              }
+            },
+            "required": [
+              "independence"
+            ]
+          }
+        }
+      }
     }
   ]
 }
