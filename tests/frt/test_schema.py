@@ -1,4 +1,3 @@
-import copy
 import json
 import unittest
 from pathlib import Path
@@ -141,6 +140,53 @@ class FRTSchemaTests(unittest.TestCase):
             "description": "Expected negative fixture.", "status": "open"
         }]
         self.assert_valid(record)
+
+
+    def test_available_requires_owner_approval_reference(self):
+        record = valid_record()
+        record["commercial_readiness"] = "AVAILABLE"
+        self.assert_invalid(record)
+
+        record["owner_approval_reference"] = "SRI-OWNER-APPROVAL-2026-001"
+        self.assert_valid(record)
+
+    def test_payment_reconciled_requires_permissioned_payment_evidence(self):
+        record = valid_record()
+        record["customer_evidence_status"] = "PAYMENT_RECONCILED"
+        self.assert_invalid(record)
+
+        record["customer_evidence_reference"] = {
+            "evidence_type": "payment_reconciliation",
+            "description": "Redacted reconciliation reference; no payment credentials or personal data.",
+            "uri": "https://example.test/frt/redacted-reconciliation/1",
+            "captured_at": "2026-12-19T12:00:00Z",
+            "permissioned": True
+        }
+        self.assert_valid(record)
+
+    def test_payment_reconciled_rejects_nonpayment_evidence_type(self):
+        record = valid_record()
+        record["customer_evidence_status"] = "PAYMENT_RECONCILED"
+        record["customer_evidence_reference"] = {
+            "evidence_type": "acceptance",
+            "description": "Wrong evidence class.",
+            "sha256": "b" * 64,
+            "captured_at": "2026-12-19T12:00:00Z",
+            "permissioned": True
+        }
+        self.assert_invalid(record)
+
+    def test_customer_evidence_reference_must_be_permissioned(self):
+        record = valid_record()
+        record["customer_evidence_status"] = "USAGE_CONFIRMED"
+        record["customer_evidence_reference"] = {
+            "evidence_type": "usage",
+            "description": "Usage evidence fixture.",
+            "sha256": "c" * 64,
+            "captured_at": "2026-12-19T12:00:00Z",
+            "permissioned": False
+        }
+        self.assert_invalid(record)
 
 
 if __name__ == "__main__":
