@@ -384,8 +384,16 @@
               "independence",
               "review_status"
             ]
+          },
+          "score_rationale": {
+            "type": "string",
+            "minLength": 1
           }
-        }
+        },
+        "required": [
+          "score",
+          "score_rationale"
+        ]
       }
     },
     {
