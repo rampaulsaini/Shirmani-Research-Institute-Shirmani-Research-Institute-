@@ -3,7 +3,7 @@ import json
 import unittest
 from pathlib import Path
 
-from jsonschema import Draft202012Validator
+from jsonschema import Draft202012Validator, FormatChecker
 
 ROOT = Path(__file__).resolve().parents[2]
 SCHEMA_PATH = ROOT / "schema" / "sri-frt-test-record.schema.json"
@@ -47,7 +47,7 @@ class FRTSchemaTests(unittest.TestCase):
     def setUpClass(cls):
         cls.schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
         Draft202012Validator.check_schema(cls.schema)
-        cls.validator = Draft202012Validator(cls.schema)
+        cls.validator = Draft202012Validator(cls.schema, format_checker=FormatChecker())
 
     def assert_valid(self, record):
         self.assertEqual(list(self.validator.iter_errors(record)), [])
@@ -110,6 +110,26 @@ class FRTSchemaTests(unittest.TestCase):
         record["review"]["independence"] = "unknown"
         record["review"]["review_status"] = "NOT_REVIEWED"
         self.assert_valid(record)
+
+
+    def test_pass_requires_score_and_rationale(self):
+        record = valid_record()
+        del record["score"]
+        self.assert_invalid(record)
+
+        record = valid_record()
+        del record["score_rationale"]
+        self.assert_invalid(record)
+
+    def test_invalid_datetime_is_rejected(self):
+        record = valid_record()
+        record["tested_at"] = "not-a-date"
+        self.assert_invalid(record)
+
+    def test_invalid_evidence_uri_is_rejected(self):
+        record = valid_record()
+        record["evidence"][0]["uri"] = "not a URI"
+        self.assert_invalid(record)
 
     def test_fail_record_can_preserve_failure_evidence(self):
         record = valid_record()
