@@ -24,6 +24,7 @@ def valid_record():
         "actual_result": "The fixture output was inspected and remained inert.",
         "result": "PASS",
         "score": 95,
+        "score_rationale": "Fixture score rationale for schema validation only.",
         "evidence": [{
             "evidence_type": "fixture",
             "description": "Synthetic schema-test evidence reference.",
