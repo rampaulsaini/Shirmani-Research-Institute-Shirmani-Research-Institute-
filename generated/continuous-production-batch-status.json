@@ -1,9 +1,8 @@
 {
-  "generated_at": "2026-12-23T17:53:11.475828+00:00",
-  "batch": "BATCH-20261223T175311Z",
+  "generated_at": "2026-12-23T19:22:52.575063+00:00",
   "catalog_products": 5000,
   "produced_total": 5000,
-  "produced_this_cycle": 184,
+  "produced_this_cycle": 5000,
   "remaining": 0,
   "dispatch_released": 0,
   "verification": "DOWNSTREAM"
