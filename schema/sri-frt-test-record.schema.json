@@ -302,6 +302,56 @@
         "string",
         "null"
       ]
+    },
+    "customer_evidence_reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidence_type",
+        "description",
+        "captured_at",
+        "permissioned"
+      ],
+      "properties": {
+        "evidence_type": {
+          "enum": [
+            "usage",
+            "acceptance",
+            "payment_reconciliation"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uri": {
+          "type": "string",
+          "format": "uri"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{64}$"
+        },
+        "captured_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "permissioned": {
+          "const": true
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "uri"
+          ]
+        },
+        {
+          "required": [
+            "sha256"
+          ]
+        }
+      ]
     }
   },
   "allOf": [
@@ -475,6 +525,119 @@
             ]
           }
         }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "commercial_readiness": {
+            "const": "AVAILABLE"
+          }
+        },
+        "required": [
+          "commercial_readiness"
+        ]
+      },
+      "then": {
+        "properties": {
+          "owner_approval_reference": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "owner_approval_reference"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "customer_evidence_status": {
+            "const": "USAGE_CONFIRMED"
+          }
+        },
+        "required": [
+          "customer_evidence_status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "customer_evidence_reference": {
+            "type": "object",
+            "properties": {
+              "evidence_type": {
+                "const": "usage"
+              }
+            },
+            "required": [
+              "evidence_type"
+            ]
+          }
+        },
+        "required": [
+          "customer_evidence_reference"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "customer_evidence_status": {
+            "const": "ACCEPTANCE_CONFIRMED"
+          }
+        },
+        "required": [
+          "customer_evidence_status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "customer_evidence_reference": {
+            "type": "object",
+            "properties": {
+              "evidence_type": {
+                "const": "acceptance"
+              }
+            },
+            "required": [
+              "evidence_type"
+            ]
+          }
+        },
+        "required": [
+          "customer_evidence_reference"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "customer_evidence_status": {
+            "const": "PAYMENT_RECONCILED"
+          }
+        },
+        "required": [
+          "customer_evidence_status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "customer_evidence_reference": {
+            "type": "object",
+            "properties": {
+              "evidence_type": {
+                "const": "payment_reconciliation"
+              }
+            },
+            "required": [
+              "evidence_type"
+            ]
+          }
+        },
+        "required": [
+          "customer_evidence_reference"
+        ]
       }
     }
   ]
