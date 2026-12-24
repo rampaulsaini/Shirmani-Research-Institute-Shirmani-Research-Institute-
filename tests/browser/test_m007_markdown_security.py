@@ -30,6 +30,7 @@ def main():
         for payload in payloads:
             page.locator("#t").fill(payload)
             assert page.locator("#r img, #r svg, #r script, #r iframe").count() == 0, payload
+            assert payload in page.locator("#r").inner_text(), f"Payload was not preserved as inert text: {payload}"
             assert not dialogs, f"Unexpected dialog for payload: {payload}"
 
         # Special characters must be preserved as visible text.
