@@ -29,7 +29,7 @@ Use one row per actual receipt, not one row per order:
 
 ## API changes required together
 
-The current `POST /api/owner/orders/:orderId/payment-proof`, verification endpoint, `/api/export-income`, `/api/status`, and their tests all read/write `paid_orders.payment_id/upi_ref/screenshot_url`. A schema-only change would break the application. Update the schema, owner input validation, insert/query paths, exports, public status aggregation, audit events, and tests as one reviewed change set. Keep `/v1/payments/webhook` returning 503 until a real provider adapter is implemented and verified.
+The current `POST /api/owner/orders/:orderId/payment-proof`, verification endpoint, `/api/export-income`, `/api/status`, and their tests all read/write `paid_orders.payment_id/upi_ref/screenshot_url`. A schema-only change would break the application. The owner submission route currently copies the entire order total into a payment row rather than recording an amount actually received. `/api/status` filters verified income to INR, while `/api/export-income` currently sums all verified currencies and labels the total INR; a separate draft fix is tracked in PR #4027 and is not live. The export's `verification_basis` string also groups owner-attested bank matching with provider verification, although the webhook is deliberately fail-closed; these evidence classes must be reported separately. Update the schema, owner input validation, insert/query paths, exports, public status aggregation, audit events, and tests as one reviewed change set. Keep `/v1/payments/webhook` returning 503 until a real provider adapter is implemented and verified.
 
 ## Migration order and deployment gate
 
