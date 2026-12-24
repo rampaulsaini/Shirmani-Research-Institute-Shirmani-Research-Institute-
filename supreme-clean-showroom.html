@@ -42,7 +42,7 @@ a{color:var(--cyan)}a:focus-visible,button:focus-visible,input:focus-visible,sel
   <p>एक सीमित शुरुआती सेवा: ग्राहक द्वारा दिए गए brief पर अधिकतम 500 शब्दों की Hindi या English writing polish / research-writing सहायता। वास्तविक research scope और source requirements enquiry देखने के बाद लिखित रूप में तय होंगे।</p>
   <div class="specs">
     <div class="spec"><b>Scope</b>अधिकतम 500 शब्द</div>
-    <div class="spec"><b>Deadline</b>2 working days प्रस्तावित</div>
+    <div class="spec"><b>Deadline</b>scope review के बाद लिखित रूप में तय</div>
     <div class="spec"><b>Revisions</b>1 consolidated revision</div>
   </div>
   <div class="notice small">₹999 प्रस्तावित pilot मूल्य है, स्वतः देय राशि या स्वीकार किया गया quote नहीं। काम शुरू होने से पहले deliverables, स्रोत, अंतिम मूल्य, समय-सीमा, revision और payment terms पर दोनों पक्षों की लिखित सहमति आवश्यक है।</div>
@@ -58,7 +58,7 @@ a{color:var(--cyan)}a:focus-visible,button:focus-visible,input:focus-visible,sel
           <div><label for="language">भाषा</label><select id="language" name="language"><option>Hindi</option><option>English</option><option>Hindi + English</option></select></div>
         </div>
         <label for="topic">काम / विषय का विवरण</label><textarea id="topic" name="topic" maxlength="180" required placeholder="अधिकतम 180 अक्षरों में काम / विषय लिखें।"></textarea>
-        <div class="formgrid"><div><label for="deadline">पसंदीदा समय-सीमा</label><input id="deadline" name="deadline" maxlength="120" placeholder="2 working days प्रस्तावित"></div><div><label for="notes">अतिरिक्त जानकारी (optional)</label><input id="notes" name="notes" maxlength="1000"></div></div>
+        <div class="formgrid"><div><label for="deadline">पसंदीदा समय-सीमा</label><input id="deadline" name="deadline" maxlength="120" placeholder="scope review के बाद लिखित रूप में तय"></div><div><label for="notes">अतिरिक्त जानकारी (optional)</label><input id="notes" name="notes" maxlength="1000"></div></div>
         <div style="position:absolute;left:-10000px" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
         <label class="consent"><input type="checkbox" id="consent" name="consent" required><span>मैं इस enquiry को समीक्षा के लिए भेजने और मेरे दिए गए contact माध्यम पर इस enquiry के संबंध में उत्तर पाने की स्पष्ट सहमति देता/देती हूँ।</span></label>
         <button class="submit" id="submitEnquiry" type="submit">सहमति के साथ Enquiry भेजें →</button>
@@ -114,7 +114,7 @@ $("enquiryForm").addEventListener("submit",async e=>{
  const email=$("email").value.trim(),phone=$("phone").value.trim();
  if(!email&&!phone){$("enquiryStatus").textContent="कृपया email या phone में से कम-से-कम एक दें।";return;}
  if(!$("consent").checked){$("enquiryStatus").textContent="Enquiry भेजने से पहले consent आवश्यक है।";return;}
- const payload={name:$("name").value.trim(),email,phone,service:"SRI-SVC-001 Hindi/English Writing & Research",language:$("language").value,topic:$("topic").value.trim(),goal:"₹999 proposed first pilot; final scope and quote require written agreement.",word_count:"Up to 500 words",deadline:$("deadline").value.trim()||"2 working days proposed; confirm in writing",budget:"INR 999 proposed; not an accepted quote",notes:$("notes").value.trim(),website:$("website").value,consent:true};
+ const payload={name:$("name").value.trim(),email,phone,service:"SRI-SVC-001 Hindi/English Writing & Research",language:$("language").value,topic:$("topic").value.trim(),goal:"₹999 proposed first pilot; final scope and quote require written agreement.",word_count:"Up to 500 words",deadline:$("deadline").value.trim()||"confirm in writing after scope review",budget:"INR 999 proposed; not an accepted quote",notes:$("notes").value.trim(),website:$("website").value,consent:true};
  const button=$("submitEnquiry");button.disabled=true;$("enquiryStatus").textContent="Enquiry सुरक्षित रूप से भेजी जा रही है…";
  try{const response=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});const result=await response.json().catch(()=>({}));if(!response.ok)throw new Error(result.error||"API request failed ("+response.status+")");$("enquiryStatus").textContent="Enquiry दर्ज हुई। Reference: "+result.id+" · अभी कोई order या payment नहीं बना है।";$("enquiryForm").reset();}
  catch(error){$("enquiryStatus").textContent="Enquiry दर्ज नहीं हुई: "+error.message+" · अभी भुगतान न करें।";}
