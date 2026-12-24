@@ -1,8 +1,9 @@
 "use strict";
-const CACHE_NAME = "sri-public-app-v2";
+const CACHE_NAME = "sri-public-app-v3";
 const APP_SHELL = [
   "./sri-public-app.html",
   "./manifest.webmanifest",
+  "./privacy-policy.html",
   "./icons/sri-app.svg"
 ];
 self.addEventListener("install", event => {
