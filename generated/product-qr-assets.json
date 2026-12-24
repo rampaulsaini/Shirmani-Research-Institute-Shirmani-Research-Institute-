@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "generated_at": "2026-12-24T16:55:46.244394+00:00",
+  "generated_at": "2026-12-24T19:29:40.879420+00:00",
   "target": 5000,
   "qr_assets": 5000,
   "created_this_cycle": 0,
   "remaining": 0,
-  "batch_size": 1000,
+  "batch_size": 5000,
   "state": "READY",
   "purpose": "Per-product QR for long description / product details",
   "products": [
