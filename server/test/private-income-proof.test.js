@@ -28,6 +28,9 @@ test("payment proof schema requires all evidence fields and verification trail",
     assert.ok(migration.includes(field), "missing proof field: " + field);
   }
   assert.match(migration, /customer_consent boolean not null check \(customer_consent = true\)/);
+  assert.ok(migration.includes("screenshot_url like 'private://%'"), "database must require a private locator prefix");
+  assert.ok(migration.includes("substring(screenshot_url from 11) !~ '[^A-Za-z0-9/_-]'"), "database must reject unsafe locator characters");
+  assert.ok(migration.includes("length(screenshot_url) between 11 and 1000"), "database must enforce locator length");
   assert.match(migration, /verification_status = 'verified'.*verification_method is not null/s);
 });
 

@@ -8,7 +8,12 @@ create table if not exists paid_orders (
   currency char(3) not null,
   payment_id text not null unique check (length(trim(payment_id)) between 1 and 200),
   upi_ref text not null unique check (length(trim(upi_ref)) between 1 and 200),
-  screenshot_url text not null check (length(trim(screenshot_url)) between 1 and 1000),
+  screenshot_url text not null check (
+    screenshot_url like 'private://%'
+    and substring(screenshot_url from 11) <> ''
+    and substring(screenshot_url from 11) !~ '[^A-Za-z0-9/_-]'
+    and length(screenshot_url) between 11 and 1000
+  ),
   customer_consent boolean not null check (customer_consent = true),
   verification_status text not null default 'pending'
     check (verification_status in ('pending','verified','rejected')),
