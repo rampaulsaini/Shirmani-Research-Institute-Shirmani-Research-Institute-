@@ -29,3 +29,18 @@ test("container and deployment runbook exist", () => {
   assert.match(runbook, /Production LIVE/i);
   assert.match(runbook, /Independent verification/i);
 });
+
+
+test("PostgreSQL baseline has unique complete table declarations", () => {
+  const schema = fs.readFileSync(new URL("../sql/schema.sql", import.meta.url), "utf8");
+  const tableNames = [...schema.matchAll(/create\\s+table(?:\\s+if\\s+not\\s+exists)?\\s+([a-z_][a-z0-9_]*)/gi)]
+    .map((match) => match[1].toLowerCase());
+  assert.equal(tableNames.length, 24, "baseline table count must match the reviewed schema");
+  assert.equal(new Set(tableNames).size, tableNames.length, "baseline table declarations must not be duplicated");
+  for (const name of ["accounts", "client_enquiries", "orders", "media_assets", "verification_reviews"]) {
+    assert.ok(tableNames.includes(name), `baseline must include ${name}`);
+  }
+  assert.doesNotMatch(schema, /\\)\\s*,\\s*payment_id\\s+text/i, "orphaned payment fragment must not return");
+  assert.doesNotMatch(schema, /\\)\\s*,\\s*customer_consent\\b/i, "orphaned consent fragment must not return");
+  assert.ok(schema.trimEnd().endsWith(");"), "baseline must end at a complete SQL statement");
+});
