@@ -80,12 +80,22 @@ def test_regex_tester_runs_simple_pattern_and_reports_invalid_pattern(browser_pa
     page.get_by_text("Regex error:", exact=False).wait_for(timeout=2000)
 
 
-def test_regex_tester_times_out_catastrophic_pattern(browser_page):
-    page = open_tool(browser_page, "products/micro/regex-tester.html")
-    page.locator("#P").fill(r"(a+)+$")
-    page.locator("#T").fill("a" * 10000 + "!")
+def test_regex_tester_terminates_worker_after_timeout(browser_page):
+    page = browser_page
+    page.add_init_script("""
+        window.__workerTerminated = false;
+        window.Worker = class {
+            constructor() {}
+            postMessage() {}
+            terminate() { window.__workerTerminated = true; }
+        };
+    """)
+    open_tool(page, "products/micro/regex-tester.html")
+    page.locator("#P").fill("a+")
+    page.locator("#T").fill("aaaa")
     page.get_by_role("button", name="Run Tool").click()
     page.get_by_text("Timed out:", exact=False).wait_for(timeout=3000)
+    assert page.evaluate("window.__workerTerminated") is True
 
 
 def test_regex_tester_enforces_input_limits(browser_page):
