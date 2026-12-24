@@ -69,7 +69,7 @@ def main() -> int:
         "showroom-public-interface.html",
         "income-action-center.html",
     ):
-        if route not in [urlsplit(link).path for link in index.links]:
+        if route not in [urlsplit(link).path.removeprefix("./") for link in index.links]:
             errors.append(f"index.html is missing canonical route: {route}")
 
     offer_text = " ".join(offer.text)
