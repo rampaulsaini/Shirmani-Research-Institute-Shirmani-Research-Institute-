@@ -53,6 +53,7 @@ Documented project areas include:
 **Enterprise registration/incorporation date stated on certificate:** 5 March 2020  
 **Certificate detail record:** [public-safe Udyam registration summary](docs/legal/SRI-UDYAM-REGISTRATION-SUMMARY.md)
 
+- **GeM registration ID (owner-supplied):** `1LSV260015264615` — current seller profile/KYC status not independently verified.
 - Udyam official portal: https://udyamregistration.gov.in/
 - Government e-Marketplace (GeM): https://gem.gov.in/
 - Razorpay: https://razorpay.com/
