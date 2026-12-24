@@ -54,6 +54,12 @@ A successful GitHub workflow is not proof of device installability, a valid AAB,
 
 **No release is authorized by this checklist.** Publishing, account registration, public disclosure of legal address/contact details, signing, production deployment and Play Console submission require the relevant explicit owner approval.
 
+## Additional public-contact and enquiry checks
+
+- The writing/research enquiry page currently contains fixed email and WhatsApp destinations in its email-draft and WhatsApp-draft actions. Before merge or public release, the owner must confirm that both are approved SHIRMANI business contact channels and intended for public display. This checklist intentionally does not reproduce those contact details.
+- The enquiry form posts submitted name, email, phone, service and brief fields to the configured Render API endpoint only after the consent checkbox is selected. The API response is displayed as received only when the endpoint returns success; an enquiry is not an order, payment or settled income.
+- Before release, verify the live endpoint, authenticated inbox access, retention/deletion handling, and that the privacy notice matches the deployed API behavior. A code-level endpoint reference alone is not proof that the live service is operational or correctly secured.
+
 ## Current blockers
 
 1. App PR is draft/unmerged/unreleased.
