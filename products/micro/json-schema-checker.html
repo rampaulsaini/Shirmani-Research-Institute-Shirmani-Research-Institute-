@@ -8,6 +8,6 @@ function run(){
    return;
   }
   const missing=keys.filter(key=>!Object.prototype.hasOwnProperty.call(value,key));
-  O.textContent='Valid JSON\\nMissing keys: '+(missing.join(', ')||'none');
+  O.textContent='Valid JSON\nMissing keys: '+(missing.join(', ')||'none');
  }catch(error){O.textContent='Invalid JSON: '+error.message}
 }</script></html>
