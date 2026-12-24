@@ -50,7 +50,7 @@ def main() -> int:
     errors: list[str] = []
 
     try:
-        index_source, index = load("index.html")
+        index_source, index = load("sri-public-app.html")
         offer_source, offer = load("first-paid-pilot-offer.html")
         sales_desk_source, sales_desk = load("showroom/global-product-sales-desk.html")
         enquiry_source, enquiry = load("writing-research-enquiry.html")
@@ -63,7 +63,7 @@ def main() -> int:
         print(f"INCOME FUNNEL SMOKE CHECK: FAILED\n- {exc}")
         return 1
 
-    # One canonical entry page must point to the live offer, showroom and income workspace.
+    # The public app is the canonical entry; it must retain the live offer, legacy showroom and income workspace routes.
     for route in (
         "first-paid-pilot-offer.html",
         "showroom-public-interface.html",
