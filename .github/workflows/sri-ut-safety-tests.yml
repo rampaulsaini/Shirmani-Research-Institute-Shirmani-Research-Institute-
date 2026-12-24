@@ -7,6 +7,9 @@ on:
       - "products/micro/regex-tester.html"
       - "products/micro/json-schema-checker.html"
       - "tests/browser/test_ut_safety_regressions.py"
+      - "showroom/product-demo-test-drive-hub.html"
+      - "showroom/unique-tool-passports.html"
+      - "showroom/micro-product-passports.html"
       - ".github/workflows/sri-ut-safety-tests.yml"
   workflow_dispatch:
 
