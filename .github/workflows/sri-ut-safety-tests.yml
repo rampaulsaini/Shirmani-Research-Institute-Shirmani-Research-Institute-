@@ -6,6 +6,7 @@ on:
       - "products/micro/utm-builder.html"
       - "products/micro/regex-tester.html"
       - "products/micro/json-schema-checker.html"
+      - "products/micro/reading-time-calculator.html"
       - "tests/browser/test_ut_safety_regressions.py"
       - "showroom/product-demo-test-drive-hub.html"
       - "showroom/unique-tool-passports.html"
