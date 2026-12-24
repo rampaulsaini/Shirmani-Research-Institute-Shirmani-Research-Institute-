@@ -8,8 +8,8 @@
 ## Verified repository facts
 
 - The proposed app entry is `sri-public-app.html`; the root page redirects to it.
-- `manifest.webmanifest` declares a standalone PWA and references one scalable SVG icon with `sizes: any`. The 192×192 and 512×512 PNG variants have been generated and visually checked as local working files, but are not committed to this branch and are not yet referenced by the manifest.
-- `sw.js` currently caches the app shell, manifest, privacy page and SVG icon; PNG precache entries remain pending.
+- `manifest.webmanifest` declares a standalone PWA and references raster PNG icons at 192×192 and 512×512, plus the scalable SVG icon.
+- Both PNG icon files are committed in this branch at `icons/sri-app-192.png` and `icons/sri-app-512.png`; `sw.js` includes both in the app-shell precache list. This verifies repository presence and references, not installability or final artwork quality on a device.
 - The app does not claim customer accounts, in-app checkout, order tracking or automated fulfilment.
 - The enquiry form has a separate API submission path and consent checkbox. The privacy notice describes enquiry fields, API/database processing and technical logs.
 - PR #4020 remains a draft and is not merged or deployed.
@@ -25,7 +25,7 @@
 - [ ] Confirm the privacy notice matches actual API/database access, retention, deletion handling, processors and contact route.
 
 ### 2. Prepare install and store artwork
-- [ ] Add the locally generated 192×192 and 512×512 PNG app icons to the repository and reference them in the manifest; do not rely on the SVG alone for Android raster artwork.
+- [x] Add 192×192 and 512×512 PNG app icons to the repository and reference them in the manifest and service-worker precache. Device rendering still requires testing.
 - [ ] Create the Play Store 512×512 high-resolution icon and required feature graphic/screenshots to current Play Console specifications.
 - [ ] Validate manifest installability and Lighthouse/PWA diagnostics on the deployed HTTPS origin.
 
@@ -64,7 +64,7 @@ A successful GitHub workflow is not proof of device installability, a valid AAB,
 
 1. App PR is draft/unmerged/unreleased.
 2. Android device installation/offline tests are not evidenced.
-3. PNG icons exist only as local working files and are not yet committed/referenced; Play Store listing artwork is not evidenced.
+3. PWA PNG icons are committed and referenced; Play Store listing artwork (high-resolution store icon, feature graphic and screenshots) is not evidenced.
 4. No signed AAB is evidenced.
 5. Play Console organization account and D-U-N-S verification are not evidenced.
 6. Public legal address/contact disclosure decision is pending.
