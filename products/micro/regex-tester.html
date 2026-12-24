@@ -32,7 +32,7 @@ function run(){
  try{
   url=URL.createObjectURL(new Blob([workerSource],{type:'text/javascript'}));
   worker=new Worker(url);
-  timer=setTimeout(()=>finish('Timed out: pattern took too long. Try a simpler expression.'),250);
+  timer=setTimeout(()=>finish('Timed out: pattern took too long. Try a simpler expression.'),1000);
   worker.onmessage=(event)=>{
    const data=event.data||{};
    finish(data.ok?(data.match?'MATCH':'NO MATCH'):'Regex error: '+data.error);
