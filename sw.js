@@ -4,7 +4,9 @@ const APP_SHELL = [
   "./sri-public-app.html",
   "./manifest.webmanifest",
   "./privacy-policy.html",
-  "./icons/sri-app.svg"
+  "./icons/sri-app.svg",
+  "./icons/sri-app-192.png",
+  "./icons/sri-app-512.png"
 ];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
