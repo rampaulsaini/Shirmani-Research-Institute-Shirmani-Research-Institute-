@@ -8,7 +8,7 @@
 ## Verified repository facts
 
 - The proposed app entry is `sri-public-app.html`; the root page redirects to it.
-- `manifest.webmanifest` declares a standalone PWA and currently references `icons/sri-app.svg` for both 192×192 and 512×512 sizes.
+- `manifest.webmanifest` declares a standalone PWA and references one scalable SVG icon with `sizes: any`. It does not yet contain Android-sized PNG icons.
 - `sw.js` caches the app shell, manifest, privacy page and SVG icon.
 - The app does not claim customer accounts, in-app checkout, order tracking or automated fulfilment.
 - The enquiry form has a separate API submission path and consent checkbox. The privacy notice describes enquiry fields, API/database processing and technical logs.
@@ -25,7 +25,7 @@
 - [ ] Confirm the privacy notice matches actual API/database access, retention, deletion handling, processors and contact route.
 
 ### 2. Prepare install and store artwork
-- [ ] Create PNG app icons at 192×192 and 512×512; do not rely on SVG declarations as a substitute for Android/Play Store raster artwork.
+- [ ] Create PNG app icons at 192×192 and 512×512; do not rely on the SVG as a substitute for Android/Play Store raster artwork.
 - [ ] Create the Play Store 512×512 high-resolution icon and required feature graphic/screenshots to current Play Console specifications.
 - [ ] Validate manifest installability and Lighthouse/PWA diagnostics on the deployed HTTPS origin.
 
