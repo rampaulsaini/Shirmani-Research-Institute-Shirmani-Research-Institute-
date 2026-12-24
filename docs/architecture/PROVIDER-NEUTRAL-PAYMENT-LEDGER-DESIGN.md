@@ -35,11 +35,12 @@ The current `POST /api/owner/orders/:orderId/payment-proof`, verification endpoi
 
 The repository currently has two files numbered `004`: delivery/acceptance evidence and Yatharth Genesis registry. There is also a `005_yatharth_public_verification.sql`. No authoritative migration runner or applied-migration ledger has been established. Before production use:
 1. Define one canonical ordered migration manifest with unique IDs, dependencies, checksums, and applied status.
-2. Resolve duplicate numbering without silently changing any applied migration. Confirm no migration has been applied to any real database first.
-3. Reconcile baseline schema, 002, 003, delivery/acceptance, and Yatharth migrations in a disposable PostgreSQL database.
-4. Run upgrade-from-empty and repeat/idempotency tests; verify rollback/recovery strategy.
-5. Update API and all dependent tests in the same reviewed branch.
-6. Do not apply to production until the exact Render database target, backup/restore, migration ownership, and deployment plan are confirmed.
+2. Preserve `004_delivery_acceptance_evidence.sql` at its current path for now: existing lifecycle tests read that exact path, and the file explicitly depends on migration 003. It currently has no explicit `BEGIN`/`COMMIT` wrapper, so test failure/partial-application behavior must be assessed before production use.
+3. The other `004` file, `004_yatharth_genesis_account_registry.sql`, is a separate transactional identity registry. `005_yatharth_public_verification.sql` creates another table (`yatharth_accounts`) and does not reference the registry table or declare a dependency. These are not payment prerequisites and should be isolated from the first-income schema rollout until their overlapping Genesis identity purpose is reviewed.
+4. Before renaming or re-numbering either Yatharth migration, prove from every target database's migration history that neither was applied; update all references/tests/runbooks atomically. Do not infer applied status from the currently empty Neon branch because Render's actual database target remains unknown.
+5. Reconcile baseline schema, 002, 003, delivery/acceptance, and any intentionally retained Yatharth migrations in a disposable PostgreSQL database using an explicit manifest with unique IDs, dependencies, checksums, and applied status.
+6. Run upgrade-from-empty and repeat/idempotency tests; verify rollback/recovery strategy. Update API and all dependent tests in the same reviewed branch.
+7. Do not apply to production until the exact Render database target, backup/restore, migration ownership, and deployment plan are confirmed.
 
 ## Explicit non-goals
 
