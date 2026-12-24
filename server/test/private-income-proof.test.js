@@ -28,6 +28,16 @@ test("payment proof schema requires all evidence fields and verification trail",
     assert.ok(migration.includes(field), "missing proof field: " + field);
   }
   assert.match(migration, /customer_consent boolean not null check \(customer_consent = true\)/);
+  assert.ok(migration.includes("screenshot_url text not null check (screenshot_url ~ '^private://[A-Za-z0-9/_-]{1,960}
+  assert.match(migration, /verification_status = 'verified'.*verification_method is not null/s);
+});
+
+test("CSV serialization protects against spreadsheet formula injection", () => {
+  const source = fs.readFileSync(new URL("../src/index.js", import.meta.url), "utf8");
+  assert.ok(source.includes('/^[\\s]*[=+\\-@]/'));
+  assert.ok(source.includes('text.replace(/"/g, \'""\')'));
+});
+)"), "database must reject public payment-evidence URLs");
   assert.match(migration, /verification_status = 'verified'.*verification_method is not null/s);
 });
 
