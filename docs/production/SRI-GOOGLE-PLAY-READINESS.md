@@ -57,6 +57,9 @@ A successful GitHub workflow is not proof of device installability, a valid AAB,
 ## Additional public-contact and enquiry checks
 
 - The writing/research enquiry page currently contains fixed email and WhatsApp destinations in its email-draft and WhatsApp-draft actions. Before merge or public release, the owner must confirm that both are approved SHIRMANI business contact channels and intended for public display. This checklist intentionally does not reproduce those contact details.
+
+- The linked first-client pilot page contains fixed external contact and payment instructions, including UPI, PayPal and a hosted payment link. These are external destinations, not an in-app checkout. Before merge or release, the owner must verify control/ownership, recipient identity, amount and terms, and explicitly approve public display of each destination. A link opening or a processor page is not proof of payment, order acceptance or settled income.
+
 - The enquiry form posts submitted name, email, phone, service and brief fields to the configured Render API endpoint only after the consent checkbox is selected. The API response is displayed as received only when the endpoint returns success; an enquiry is not an order, payment or settled income.
 - Before release, verify the live endpoint, authenticated inbox access, retention/deletion handling, and that the privacy notice matches the deployed API behavior. A code-level endpoint reference alone is not proof that the live service is operational or correctly secured.
 
@@ -68,3 +71,4 @@ A successful GitHub workflow is not proof of device installability, a valid AAB,
 4. No signed AAB is evidenced.
 5. Play Console organization account and D-U-N-S verification are not evidenced.
 6. Public legal address/contact disclosure decision is pending.
+7. Fixed contact and external payment destinations on the linked pilot page need owner verification and explicit public-display approval; no payment settlement or receipt verification is evidenced.
