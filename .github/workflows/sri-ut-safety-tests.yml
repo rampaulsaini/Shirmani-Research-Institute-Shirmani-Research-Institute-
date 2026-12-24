@@ -1,0 +1,35 @@
+name: SRI UT001-UT006 Safety Regression Tests
+
+on:
+  pull_request:
+    paths:
+      - "products/micro/utm-builder.html"
+      - "products/micro/regex-tester.html"
+      - "products/micro/json-schema-checker.html"
+      - "products/micro/reading-time-calculator.html"
+      - "tests/browser/test_ut_safety_regressions.py"
+      - "showroom/product-demo-test-drive-hub.html"
+      - "showroom/unique-tool-passports.html"
+      - "showroom/micro-product-passports.html"
+      - ".github/workflows/sri-ut-safety-tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  browser-regressions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pytest playwright
+          python -m playwright install --with-deps chromium
+      - name: Run UT safety regression tests
+        run: python -m pytest -q tests/browser/test_ut_safety_regressions.py
