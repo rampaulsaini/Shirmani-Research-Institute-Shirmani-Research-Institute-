@@ -1,1 +1,108 @@
-<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Simple Digital Drawing Board — SHIRMANI Micro Product</title><style>body{margin:0;background:#0b0d14;color:#f4f6f8;font-family:system-ui,sans-serif;line-height:1.6}main{max-width:900px;margin:auto;padding:24px 16px 70px}h1,h2{color:#e7c45f}.card{background:#121722;border:1px solid #334155;border-radius:16px;padding:18px;margin:14px 0}input,textarea,select,button{font:inherit;padding:10px;border-radius:9px;border:1px solid #475569;background:#0b1220;color:#fff;width:100%;box-sizing:border-box;margin:5px 0}button{background:#e7c45f;color:#111;font-weight:800;cursor:pointer}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.result{font-size:1.3rem;font-weight:800;color:#67e8f9}.back{color:#e7c45f}</style></head><body><main><p><a class="back" href="../micro-digital-products.html">← Micro Digital Products</a></p><h1>Simple Digital Drawing Board</h1><div class="card"><canvas id="cv" width="820" height="480" style="width:100%;background:#fff;touch-action:none"></canvas><button onclick="clearCanvas()">Clear</button></div><script>const x=cv.getContext('2d');let down=false;function pos(e){const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*cv.width/r.width,y:(e.clientY-r.top)*cv.height/r.height}}cv.addEventListener('pointerdown',e=>{down=true;const p=pos(e);x.beginPath();x.moveTo(p.x,p.y)});cv.addEventListener('pointerup',()=>down=false);cv.addEventListener('pointermove',e=>{if(!down)return;const p=pos(e);x.lineWidth=4;x.lineTo(p.x,p.y);x.stroke()});function clearCanvas(){x.clearRect(0,0,cv.width,cv.height)}</script><footer><p>SHIRMANI Research Institute · Self-contained browser product · No server required.</p></footer></main></body></html>
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simple Digital Drawing Board — SHIRMANI Micro Product</title>
+<style>
+body{margin:0;background:#0b0d14;color:#f4f6f8;font-family:system-ui,sans-serif;line-height:1.6}
+main{max-width:900px;margin:auto;padding:24px 16px 70px}
+h1,h2{color:#e7c45f}
+.card{background:#121722;border:1px solid #334155;border-radius:16px;padding:18px;margin:14px 0}
+button{font:inherit;padding:10px;border-radius:9px;border:1px solid #475569;background:#e7c45f;color:#111;width:100%;box-sizing:border-box;margin:10px 0;font-weight:800;cursor:pointer}
+canvas{display:block;width:100%;height:auto;background:#fff;border-radius:8px;touch-action:none;cursor:crosshair}
+.back{color:#e7c45f}
+</style>
+</head>
+<body>
+<main>
+<p><a class="back" href="../micro-digital-products.html">← Micro Digital Products</a></p>
+<h1>Simple Digital Drawing Board</h1>
+<div class="card">
+<p id="help">Draw with a mouse, touch, or supported stylus. Select Clear to erase the canvas.</p>
+<canvas id="drawingCanvas" width="820" height="480" aria-label="Drawing canvas"></canvas>
+<button id="clearCanvas" type="button">Clear</button>
+</div>
+<script>
+"use strict";
+
+const canvas = document.getElementById("drawingCanvas");
+const context = canvas.getContext("2d");
+const clearButton = document.getElementById("clearCanvas");
+let activePointerId = null;
+
+context.lineWidth = 4;
+context.lineCap = "round";
+context.lineJoin = "round";
+context.strokeStyle = "#111827";
+
+function canvasPoint(event) {
+  const rect = canvas.getBoundingClientRect();
+  return {
+    x: (event.clientX - rect.left) * (canvas.width / rect.width),
+    y: (event.clientY - rect.top) * (canvas.height / rect.height)
+  };
+}
+
+function finishStroke(pointerId) {
+  if (activePointerId !== pointerId) return;
+  activePointerId = null;
+  context.closePath();
+}
+
+canvas.addEventListener("pointerdown", event => {
+  if (activePointerId !== null) return;
+  if (event.pointerType === "mouse" && event.button !== 0) return;
+
+  activePointerId = event.pointerId;
+  try {
+    canvas.setPointerCapture(event.pointerId);
+  } catch (_) {
+    // The stroke still works while events target the canvas; cleanup also listens on window.
+  }
+
+  const point = canvasPoint(event);
+  context.beginPath();
+  context.moveTo(point.x, point.y);
+  event.preventDefault();
+});
+
+canvas.addEventListener("pointermove", event => {
+  if (activePointerId !== event.pointerId) return;
+  const point = canvasPoint(event);
+  context.lineTo(point.x, point.y);
+  context.stroke();
+  event.preventDefault();
+});
+
+canvas.addEventListener("pointerup", event => {
+  finishStroke(event.pointerId);
+});
+
+canvas.addEventListener("pointercancel", event => {
+  finishStroke(event.pointerId);
+});
+
+canvas.addEventListener("lostpointercapture", event => {
+  finishStroke(event.pointerId);
+});
+
+// Fallback cleanup if pointer capture is unavailable in a browser.
+window.addEventListener("pointerup", event => {
+  finishStroke(event.pointerId);
+});
+window.addEventListener("pointercancel", event => {
+  finishStroke(event.pointerId);
+});
+
+clearButton.addEventListener("click", () => {
+  context.clearRect(0, 0, canvas.width, canvas.height);
+  context.beginPath();
+  activePointerId = null;
+});
+
+</script>
+<footer><p>SHIRMANI Research Institute · Self-contained browser product · No server required.</p></footer>
+</main>
+</body>
+</html>

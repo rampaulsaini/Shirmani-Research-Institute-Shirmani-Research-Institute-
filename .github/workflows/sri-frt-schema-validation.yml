@@ -1,0 +1,26 @@
+name: SRI FRT Schema Validation
+
+on:
+  pull_request:
+    paths:
+      - "schema/sri-frt-test-record.schema.json"
+      - "tests/frt/**"
+      - ".github/workflows/sri-frt-schema-validation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-frt-schema:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out pull request
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pinned validator
+        run: python -m pip install "jsonschema[format]==4.23.0"
+      - name: Validate schema and positive/negative fixtures
+        run: python -m unittest discover -s tests/frt -v
