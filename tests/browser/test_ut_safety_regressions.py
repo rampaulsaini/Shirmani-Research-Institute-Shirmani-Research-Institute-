@@ -126,3 +126,27 @@ def test_json_shape_checker_reports_missing_and_present_keys(browser_page):
     page.locator("#K").fill("name,price,sku")
     page.get_by_role("button", name="Check Shape").click()
     assert "Missing keys: sku" in page.locator("#O").inner_text()
+
+
+def test_reading_time_calculator_empty_text_is_zero(browser_page):
+    page = open_tool(browser_page, "products/micro/reading-time-calculator.html")
+    page.locator("#T").fill("   ")
+    page.get_by_role("button", name="Run Tool").click()
+    assert page.locator("#O").inner_text() == "0 words · 0 min (estimate)"
+
+
+@pytest.mark.parametrize("speed", ["0", "-50"])
+def test_reading_time_calculator_rejects_nonpositive_speed(browser_page, speed):
+    page = open_tool(browser_page, "products/micro/reading-time-calculator.html")
+    page.locator("#T").fill("one two three")
+    page.locator("#W").fill(speed)
+    page.get_by_role("button", name="Run Tool").click()
+    assert "greater than 0" in page.locator("#O").inner_text()
+
+
+def test_reading_time_calculator_uses_positive_speed(browser_page):
+    page = open_tool(browser_page, "products/micro/reading-time-calculator.html")
+    page.locator("#T").fill("one two three four five")
+    page.locator("#W").fill("2")
+    page.get_by_role("button", name="Run Tool").click()
+    assert page.locator("#O").inner_text() == "5 words · 3 min (estimate)"
