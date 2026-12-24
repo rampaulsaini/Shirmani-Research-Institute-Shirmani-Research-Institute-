@@ -1,0 +1,32 @@
+name: M007 Markdown Preview Security Tests
+
+on:
+  pull_request:
+    paths:
+      - "products/micro/markdown-preview.html"
+      - "tests/browser/test_m007_markdown_security.py"
+      - ".github/workflows/m007-markdown-security.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  chromium-security-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Playwright and Chromium
+        run: |
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install --with-deps chromium
+      - name: Start local static server
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/m007-http.log 2>&1 &
+          echo $! > /tmp/m007-http.pid
+      - name: Run M007 browser security smoke tests
+        run: python tests/browser/test_m007_markdown_security.py
