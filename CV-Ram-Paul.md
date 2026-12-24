@@ -44,13 +44,21 @@ Documented project areas include:
 
 ## 3. Business Registration & Marketplace References
 
-**Udyam Registration Number (owner-provided):** `UDYAM-JK-07-0100250`
+**Udyam Registration Number (owner-supplied certificate details):** `UDYAM-JK-07-0100250`  
+**Enterprise name:** SHIRMANI RESEARCH INSTITUTE  
+**Udyam classification:** Micro (2026–27; classification date 29 November 2026)  
+**Major activity:** Services  
+**Registered NIC activity:** 82192 — Document preparation, typing, word processing and desktop publishing services  
+**Udyam registration date:** 29 November 2026  
+**Enterprise registration/incorporation date stated on certificate:** 5 March 2020  
+**Certificate detail record:** [public-safe Udyam registration summary](docs/legal/SRI-UDYAM-REGISTRATION-SUMMARY.md)
 
+- **GeM registration ID (owner-supplied):** `1LSV260015264615` — current seller profile/KYC status not independently verified.
 - Udyam official portal: https://udyamregistration.gov.in/
 - Government e-Marketplace (GeM): https://gem.gov.in/
 - Razorpay: https://razorpay.com/
 
-These are important business identity and operating-platform references supplied for inclusion by the owner. The Udyam number has not been independently validated in this repository update. Current GeM seller profile status, Razorpay account status, KYC, settlement readiness, and payment functionality have not been independently verified. No passwords, API keys, bank details, or private account links belong in this public CV.
+These are important business identity and operating-platform references supplied for inclusion by the owner. The Udyam details above are transcribed from certificate text supplied by the owner on 24 December 2026; the original PDF and official portal record have not been independently checked. Current GeM seller profile status, Razorpay account status, KYC, settlement readiness, and payment functionality have not been independently verified. No passwords, API keys, bank details, or private account links belong in this public CV.
 
 ## 4. Target Work Areas
 

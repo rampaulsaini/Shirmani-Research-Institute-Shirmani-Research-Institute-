@@ -27,6 +27,7 @@
 # Professional CV & Business Credentials
 
 - **Ram Paul — Professional CV:** [open the evidence-based CV](CV-Ram-Paul.md) — includes the completed Electrical Engineering Diploma (First Division), documented SRI project work, and owner-provided Udyam/GeM/Razorpay references. Qualification and account-status boundaries are stated explicitly; no private credentials are published.
+- **SRI Business Registration Record:** [open the public-safe Udyam and GeM registration summary](docs/legal/SRI-UDYAM-REGISTRATION-SUMMARY.md) — records owner-supplied Udyam number, Micro classification, NIC 82192 activity and GeM registration ID; original certificate and live portal verification remain pending.
 
 # Shirmani Research Institute
 
