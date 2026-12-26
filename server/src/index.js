@@ -812,7 +812,7 @@ app.get("/api/export-enquiries", dbRequired, auth, ownerOnly, async (_req, res) 
 
 app.get("/api/export-income", dbRequired, auth, ownerOnly, async (req, res) => {
   try {
-    const { rows } = await pool.query("select id,order_id,amount_minor,currency,payment_id,upi_ref,screenshot_url,customer_consent,verification_status,verification_method,verified_at,created_at from paid_orders where verification_status='verified' and customer_consent=true order by verified_at asc");
+    const { rows } = await pool.query("select id,order_id,amount_minor,currency,payment_id,upi_ref,screenshot_url,customer_consent,verification_status,verification_method,verified_at,created_at from paid_orders where verification_status='verified' and customer_consent=true and currency='INR' order by verified_at asc");
     const totalMinor = rows.reduce((sum, row) => sum + BigInt(row.amount_minor), 0n);
     const totalInr = (totalMinor / 100n).toString() + "." + (totalMinor % 100n).toString().padStart(2, "0");
     const report = { status: rows.length ? "AVAILABLE" : "UNAVAILABLE", currency: "INR", verified_paid_orders: rows.length, total_minor_units: totalMinor.toString(), total_inr: totalInr, verification_basis: "owner_attested_bank_match_or_provider_verified", generated_at: new Date().toISOString(), records: rows };
