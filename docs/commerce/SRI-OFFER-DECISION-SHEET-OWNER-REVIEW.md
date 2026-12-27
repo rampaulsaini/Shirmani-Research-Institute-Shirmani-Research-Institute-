@@ -1,6 +1,6 @@
 # SRI Offer Decision Sheet — Owner Review Required
 
-**Status:** INTERNAL OWNER DECISION RECORD — PARTIAL OFFER DECISION RECORDED; NOT APPROVED FOR PUBLICATION, ORDER ACCEPTANCE, OR SALE  
+**Status:** INTERNAL OWNER DECISION RECORD — EDITING PRICE AND WORD CAP APPROVED; FULL OFFER AND RELEASE NOT APPROVED  
 **Prepared:** 2026-12-27  
 **Owner decision recorded:** 2026-12-27 — Editing offer price and word cap only  
 **Purpose:** Resolve conflicting public and internal service terms before any customer quote is issued.
@@ -27,7 +27,7 @@ The following values were read directly from the repository's `main` branch on 2
 
 ## 3. Owner decisions required
 
-The owner has selected the Editing price and word cap above. The remaining items below must still be confirmed before a complete customer-facing offer, quote, or order acceptance:
+The owner has explicitly selected the Editing price and word cap above on 2026-12-27. The following remaining items must still be confirmed before a complete customer-facing offer, quote, or order acceptance:
 
 - Which services are actually open for the first pilot: Editing only, or all three?
 - [x] Editing price: ₹999 (selected 2026-12-27). Other services remain unselected and unavailable for quoting.
@@ -43,7 +43,7 @@ The owner has selected the Editing price and word cap above. The remaining items
 
 Until the owner decisions above are recorded and all affected public/internal files are aligned:
 
-- Do not quote or confirm a price.
+- Do not issue a customer quote or accept an order until the remaining service terms, capacity, payment/refund handling, and release gates are confirmed. The internally selected price is ₹999 for up to 500 words.
 - Do not accept an order, payment, deposit, or delivery deadline.
 - Do not change public pages, Take App listings, payment settings, or customer messages.
 - If an enquiry arrives, acknowledge receipt only and explain that scope and price are being confirmed; do not imply an order is accepted.
@@ -58,6 +58,6 @@ Until the owner decisions above are recorded and all affected public/internal fi
 - [ ] QA gate G1 rechecked against every affected source.
 - [ ] Separate explicit approval received before publication, merge, deployment, or customer quoting.
 
-**Current decision:** PARTIAL — Editing price and 500-word cap selected; remaining offer terms and release approvals required.  
+**Current decision:** PARTIAL — Editing price ₹999 and 500-word cap approved by owner; remaining offer terms and release approvals required.  
 **Commercial status:** NOT READY — do not accept orders or issue delivery commitments.  
 **Income status:** NOT VERIFIED.
