@@ -57,7 +57,7 @@ A gate is PASS only when evidence is recorded. A plan or a proposed checklist is
 | G5 Delivery process | Brief → written quote/acceptance → source receipt → edit → QC → delivery record tested using dummy material | PARTIAL — intake/scope/edit/QC/local file record simulated; quote and acceptance blocked by conflicting unapproved terms; no live backend |
 | G6 Capacity/time | A timed dry run demonstrates the promised turnaround is feasible | NOT TESTED |
 | G7 Privacy/rights | Intake, retention, deletion, and sample-permission rules documented | PARTIAL — internal draft created; owner approval, transfer/storage controls and dummy deletion test pending |
-| G8 Enquiry route | Contact links and form behaviour tested without sending a message or creating a paid order | PARTIAL — API-backed route and source-level safeguards reviewed; live health, CORS, persistence, owner inbox and deletion NOT VERIFIED |
+| G8 Enquiry route | Contact links and form behaviour tested without sending a message or creating a paid order | PARTIAL — source route/safeguards reviewed; Render shows last live deploy 2026-11-09, later deploy attempts failed; no health evidence captured; live health, CORS, persistence, owner inbox and deletion NOT VERIFIED |
 | G9 Payment/settlement | Payment instructions and actual settlement verification reviewed; no payment claimed without transaction evidence | NOT TESTED |
 | G10 Owner release | Explicit owner approval of offer and publication/release | NOT APPROVED |
 
