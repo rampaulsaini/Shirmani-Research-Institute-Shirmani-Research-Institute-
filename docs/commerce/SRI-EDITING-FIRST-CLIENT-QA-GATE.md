@@ -56,7 +56,7 @@ A gate is PASS only when evidence is recorded. A plan or a proposed checklist is
 | G4 File handoff | Editable DOCX and readable PDF or agreed output format produced and opened successfully | PARTIAL — bilingual DOCX created, reopened, and text-checked; one-page English PDF created and text-extracted. Hindi PDF rendering and mobile-reader test NOT TESTED |
 | G5 Delivery process | Brief → written quote/acceptance → source receipt → edit → QC → delivery record tested using dummy material | PARTIAL — intake/scope/edit/QC/local file record simulated; quote and acceptance blocked by conflicting unapproved terms; no live backend |
 | G6 Capacity/time | A timed dry run demonstrates the promised turnaround is feasible | NOT TESTED |
-| G7 Privacy/rights | Intake, retention, deletion, and sample-permission rules documented | NOT TESTED |
+| G7 Privacy/rights | Intake, retention, deletion, and sample-permission rules documented | PARTIAL — internal draft created; owner approval, transfer/storage controls and dummy deletion test pending |
 | G8 Enquiry route | Contact links and form behaviour tested without sending a message or creating a paid order | NOT TESTED |
 | G9 Payment/settlement | Payment instructions and actual settlement verification reviewed; no payment claimed without transaction evidence | NOT TESTED |
 | G10 Owner release | Explicit owner approval of offer and publication/release | NOT APPROVED |
@@ -72,7 +72,7 @@ A first synthetic content fixture has been added at `docs/commerce/SRI-EDITING-S
 5. Simulate the intake and delivery record with dummy details only. Do not submit the live form, contact a prospect, send email/WhatsApp, collect payment, or publish changes.
 6. Record PASS / FAIL / NOT TESTED with date and evidence link. Do not turn a missing test into PASS.
 
-### G5 test record — 2026-12-27
+### G7 draft record — 2026-12-27\n\nAn internal privacy/rights handling draft was added at `SRI-EDITING-CLIENT-PRIVACY-RIGHTS-DRAFT.md`. It defines minimum-data intake, sensitive-material exclusions, purpose limitation, rights checks, and proposed deletion handling. This is a draft control design only: storage, access permissions, transfer channel, retention period and deletion have not been operationally tested; owner approval is pending. G7 is PARTIAL, not PASS.\n\n### G5 test record — 2026-12-27
 
 A fictional intake and local dummy delivery workflow was walked through. Intake fields, a draft scope, synthetic editing, limited self-QC, and a local DOCX record were documented. The quote was deliberately placed on HOLD and acceptance was not requested or received because the repository contains conflicting proposed prices and no owner-approved canonical offer. No message was sent and no customer order, payment, delivery or acceptance is claimed. The workflow test is PARTIAL, not PASS. Full record: `SRI-EDITING-G5-DUMMY-WORKFLOW-TEST.md`. SRI-WRITE-006 has no server persistence, messaging, invoicing, checkout or payment processing.
 
