@@ -1,12 +1,12 @@
 # SRI Editing / Proofreading — First-Client QA Gate
 
-**Status:** INTERNAL REVIEW DRAFT — NOT APPROVED FOR PUBLICATION OR SALE  
+**Status:** INTERNAL REVIEW DRAFT — OWNER APPROVED PRICE/CAP; NOT APPROVED FOR PUBLICATION OR SALE  
 **Prepared:** 2026-12-27  
 **Scope:** First-stage, human-delivered Hindi/English editing and proofreading for micro and small-business buyers.
 
 ## 1. Decision
 
-The existing Hindi demonstration shows a plausible small editing improvement, but it does not establish end-to-end service readiness. The service remains **NOT READY** until every release gate in this document is evidenced and the owner approves the final offer.
+The existing Hindi demonstration shows a plausible small editing improvement, but it does not establish end-to-end service readiness. The owner has selected ₹999 for a maximum of 500 words on 2026-12-27. This resolves the price/word-cap decision only. The service remains **NOT READY** until remaining offer terms and every release gate in this document are evidenced and approved.
 
 Do not describe SRI-WRITE-006 as a connected AI writing product or automated research service. The browser tool is a drafting/enquiry aid; the proposed editing service is human-delivered.
 
@@ -30,13 +30,13 @@ Current documents conflict on editing price and scope:
 | `income-outreach-kit.md` | ₹499 from | 700 |
 | `writing-research-services.html` | ₹999 | 500 |
 
-No price is treated as approved by this draft. Owner must choose the price, maximum word count, turnaround target, revision rule, language handling, file formats, and payment terms before any public offer is changed or any quote is issued. All public pages and internal templates must then match exactly.
+Owner approved ₹999 for a maximum of 500 words on 2026-12-27. Turnaround target, revision rule, language handling, file formats, payment/refund/tax terms, capacity, and release remain unconfirmed. Public/internal source alignment and all remaining gates are still required before any quote is issued. All public pages and internal templates must then match exactly.
 
 ## 4. Proposed narrow service boundary (for review only)
 
 - Human editing/proofreading of customer-supplied text only.
 - One language per order: Hindi or English.
-- Maximum word count: **OWNER DECISION REQUIRED**.
+- Maximum word count: **500 words (owner-approved 2026-12-27)**.
 - Work: spelling, grammar, sentence clarity, readability, and basic formatting.
 - Preserve the customer's meaning; do not add unsupported claims or facts.
 - One edited version and one revision limited to the originally agreed brief.
@@ -50,7 +50,7 @@ A gate is PASS only when evidence is recorded. A plan or a proposed checklist is
 
 | Gate | Required evidence | Current state |
 |---|---|---|
-| G1 Offer consistency | Owner-approved scope and price; every page/template matches | BLOCKED — conflicting price/scope |
+| G1 Offer consistency | Owner-approved scope and price; every page/template matches | PARTIAL — ₹999 / 500-word cap approved; language and remaining terms pending; public/internal files still conflict |
 | G2 Hindi quality | Before/after sample reviewed for grammar, meaning preservation, no invented facts | PARTIAL — existing self-authored demonstration re-reviewed; no independent reviewer |
 | G3 English quality | Equivalent English before/after sample reviewed | PARTIAL — one synthetic self-review fixture; no independent reviewer |
 | G4 File handoff | Editable DOCX and readable PDF or agreed output format produced and opened successfully | PARTIAL — bilingual DOCX created, reopened, and text-checked; one-page English PDF created and text-extracted. Hindi PDF rendering and mobile-reader test NOT TESTED |
