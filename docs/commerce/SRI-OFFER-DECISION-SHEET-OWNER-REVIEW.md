@@ -1,7 +1,8 @@
 # SRI Offer Decision Sheet — Owner Review Required
 
-**Status:** INTERNAL DECISION RECORD — NOT APPROVED FOR PUBLICATION, QUOTING, OR SALE  
+**Status:** INTERNAL OWNER DECISION RECORD — PARTIAL OFFER DECISION RECORDED; NOT APPROVED FOR PUBLICATION, ORDER ACCEPTANCE, OR SALE  
 **Prepared:** 2026-12-27  
+**Owner decision recorded:** 2026-12-27 — Editing offer price and word cap only  
 **Purpose:** Resolve conflicting public and internal service terms before any customer quote is issued.
 
 ## 1. Current source comparison
@@ -22,15 +23,15 @@ The following values were read directly from the repository's `main` branch on 2
 2. The editing demonstration and two internal revenue documents conflict with the landing pages: Editing ₹499 / 700 words.
 3. The internal revenue documents also conflict with the landing pages on Article / Web Copy (₹999 vs ₹2,999) and Research Brief (₹1,499 vs ₹1,999 and 3–5 sources vs up to 3 sources).
 4. A page being public or described as canonical in an old internal note does not prove owner approval, delivery capacity, payment readiness, or commercial readiness.
-5. No price is selected or approved by this record.
+5. Owner selected the first Editing offer as **₹999 for a maximum of 500 words** on 2026-12-27. This records only the price and word cap; it does not approve turnaround, revision scope, formats, payment/refund/tax terms, capacity, publication, order acceptance, or delivery commitments.
 
 ## 3. Owner decisions required
 
-Before quoting any service, the owner must approve each item below in one consistent offer schedule:
+The owner has selected the Editing price and word cap above. The remaining items below must still be confirmed before a complete customer-facing offer, quote, or order acceptance:
 
 - Which services are actually open for the first pilot: Editing only, or all three?
-- Exact price for each selected service (INR).
-- Maximum word count and language handling.
+- [x] Editing price: ₹999 (selected 2026-12-27). Other services remain unselected and unavailable for quoting.
+- [x] Editing maximum: 500 words (selected 2026-12-27). Language handling still requires confirmation.
 - Source limit and source-quality expectations for research.
 - Turnaround target and the event that starts the clock.
 - Number and permitted scope of revisions.
@@ -50,13 +51,13 @@ Until the owner decisions above are recorded and all affected public/internal fi
 
 ## 5. Release checklist after owner decision
 
-- [ ] Owner's exact approved service schedule recorded with date.
+- [x] Owner's Editing price and word cap recorded with date. Remaining offer terms still pending.
 - [ ] All public landing pages and demonstration pages match the approved schedule.
 - [ ] Revenue README, outreach kit, and quote templates match the same schedule.
 - [ ] Any Take App product description matches the approved schedule, or is clearly marked unavailable until corrected.
 - [ ] QA gate G1 rechecked against every affected source.
 - [ ] Separate explicit approval received before publication, merge, deployment, or customer quoting.
 
-**Current decision:** BLOCKED — OWNER DECISION REQUIRED.  
-**Commercial status:** NOT READY.  
+**Current decision:** PARTIAL — Editing price and 500-word cap selected; remaining offer terms and release approvals required.  
+**Commercial status:** NOT READY — do not accept orders or issue delivery commitments.  
 **Income status:** NOT VERIFIED.
