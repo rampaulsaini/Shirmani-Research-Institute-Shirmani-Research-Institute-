@@ -57,7 +57,7 @@ A gate is PASS only when evidence is recorded. A plan or a proposed checklist is
 | G5 Delivery process | Brief → written quote/acceptance → source receipt → edit → QC → delivery record tested using dummy material | PARTIAL — intake/scope/edit/QC/local file record simulated; quote and acceptance blocked by conflicting unapproved terms; no live backend |
 | G6 Capacity/time | A timed dry run demonstrates the promised turnaround is feasible | NOT TESTED |
 | G7 Privacy/rights | Intake, retention, deletion, and sample-permission rules documented | PARTIAL — internal draft created; owner approval, transfer/storage controls and dummy deletion test pending |
-| G8 Enquiry route | Contact links and form behaviour tested without sending a message or creating a paid order | NOT TESTED |
+| G8 Enquiry route | Contact links and form behaviour tested without sending a message or creating a paid order | PARTIAL — API-backed route and source-level safeguards reviewed; live health, CORS, persistence, owner inbox and deletion NOT VERIFIED |
 | G9 Payment/settlement | Payment instructions and actual settlement verification reviewed; no payment claimed without transaction evidence | NOT TESTED |
 | G10 Owner release | Explicit owner approval of offer and publication/release | NOT APPROVED |
 
@@ -71,6 +71,10 @@ A first synthetic content fixture has been added at `docs/commerce/SRI-EDITING-S
 4. Produce the agreed output file and open it on a desktop-class reader and a mobile reader if available.
 5. Simulate the intake and delivery record with dummy details only. Do not submit the live form, contact a prospect, send email/WhatsApp, collect payment, or publish changes.
 6. Record PASS / FAIL / NOT TESTED with date and evidence link. Do not turn a missing test into PASS.
+
+### G8 static review record — 2026-12-27
+
+The separate `writing-research-enquiry.html` API-backed form was distinguished from the offline email/WhatsApp draft form and the browser-local SRI-WRITE-006 studio. Source review confirmed the `POST /v1/enquiries` route, consent/contact validation, 8-per-15-minute rate limit, database requirement, lead-only response and owner-only inbox guard. No live POST was made. Production CORS, API health, database persistence, owner inbox access and deletion remain NOT VERIFIED / NOT TESTED. Full record: `SRI-EDITING-G8-ENQUIRY-ROUTE-STATIC-REVIEW.md`.
 
 ### G7 draft record — 2026-12-27
 
