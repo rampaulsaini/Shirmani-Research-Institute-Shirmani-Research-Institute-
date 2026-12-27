@@ -60,6 +60,19 @@ A runner that wraps every file in one outer transaction cannot blindly execute t
 
 Before implementation, the migration manifest must state a normalized transaction policy per migration. Prefer removing embedded transaction control from runner-managed copies only after source review, or use an explicitly documented per-file execution mode. Do not mutate the canonical migration files as part of this audit.
 
+
+## 3A. Baseline/migration overlap and prerequisites
+
+A direct table-declaration comparison against the 24-table review candidate found:
+
+- The baseline candidate already declares all five tables that migration 002 also declares: `media_assets`, `ai_agents`, `ai_task_events`, `privacy_requests`, and `verification_evidence`. Migration 002 uses `CREATE TABLE IF NOT EXISTS`, so these declarations do not add those tables when the candidate has already created them. Its remaining effects include indexes, idempotent agent seed rows, comments, and making `audit_events.actor_id` nullable.
+- Migration 003 depends on baseline `orders` and `accounts`, and creates `paid_orders`.
+- Migration 004 delivery depends on baseline `orders`; the candidate already includes the four delivery/acceptance columns, while this migration adds/re-adds the private-reference and paired-timestamp checks.
+- Migration 004 Yatharth creates a separate registry, event log, sequence, functions, triggers, and view. It is not the same object as `yatharth_accounts`.
+- Migration 005 creates the separate `yatharth_accounts` public marker table.
+
+Thus, the proposed order must preserve both differently named 004 migrations and distinguish the Yatharth registry/event ledger from the public marker. The candidate-plus-migrations set is not equivalent to a clean install until this exact order and the final constraints/indexes have been executed on a fresh PostgreSQL database.
+
 ## 4. Runtime and workflow boundaries
 
 - The validation branch is inherited from production and is not a clean empty database.
