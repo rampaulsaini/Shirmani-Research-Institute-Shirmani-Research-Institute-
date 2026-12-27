@@ -53,7 +53,7 @@ A gate is PASS only when evidence is recorded. A plan or a proposed checklist is
 | G1 Offer consistency | Owner-approved scope and price; every page/template matches | BLOCKED — conflicting price/scope |
 | G2 Hindi quality | Before/after sample reviewed for grammar, meaning preservation, no invented facts | PARTIAL — existing self-authored demonstration re-reviewed; no independent reviewer |
 | G3 English quality | Equivalent English before/after sample reviewed | PARTIAL — one synthetic self-review fixture; no independent reviewer |
-| G4 File handoff | Editable DOCX and readable PDF or agreed output format produced and opened successfully | NOT TESTED |
+| G4 File handoff | Editable DOCX and readable PDF or agreed output format produced and opened successfully | PARTIAL — bilingual DOCX created, reopened, and text-checked; one-page English PDF created and text-extracted. Hindi PDF rendering and mobile-reader test NOT TESTED |
 | G5 Delivery process | Brief → written quote/acceptance → source receipt → edit → QC → delivery record tested using dummy material | NOT TESTED |
 | G6 Capacity/time | A timed dry run demonstrates the promised turnaround is feasible | NOT TESTED |
 | G7 Privacy/rights | Intake, retention, deletion, and sample-permission rules documented | NOT TESTED |
@@ -71,6 +71,17 @@ A first synthetic content fixture has been added at `docs/commerce/SRI-EDITING-S
 4. Produce the agreed output file and open it on a desktop-class reader and a mobile reader if available.
 5. Simulate the intake and delivery record with dummy details only. Do not submit the live form, contact a prospect, send email/WhatsApp, collect payment, or publish changes.
 6. Record PASS / FAIL / NOT TESTED with date and evidence link. Do not turn a missing test into PASS.
+
+### G4 test record — 2026-12-27
+
+A local dummy-file test was run using only the synthetic examples in `SRI-EDITING-SYNTHETIC-QA-SAMPLES.md`:
+
+- DOCX: created, reopened with a DOCX reader, OOXML document structure parsed, Hindi and English sample text recovered. **PASS for basic DOCX creation/read-back only.**
+- PDF: one-page English-only PDF created and text extracted successfully. **PASS for basic English PDF creation/read-back only.**
+- Hindi PDF: **NOT TESTED**; no Devanagari-capable PDF font/rendering check was performed.
+- Mobile-reader display, layout fidelity across office suites, tracked changes/comments, attachments, and actual customer delivery: **NOT TESTED**.
+
+These were local synthetic QA files, not customer deliverables and not a test of the public SRI website or SRI-WRITE-006 application. The files were not uploaded, sent, or published.
 
 ## 7. Buyer-fit rule
 
