@@ -107,3 +107,10 @@ No outreach is authorized by this document.
 ## 8. Release rule
 
 The offer remains **NOT READY** until G1–G10 pass and the owner gives explicit approval. Creating this internal draft does not change the public website, price, payment setup, or customer communications. No merge, deployment, publication, or outreach is authorized here.
+
+
+### Take App live-listing audit — 2026-12-27
+
+Read-only inspection of the live SRI storefront found SRI-SVC-001 marked Visible / published / Active at ₹999. The product page publishes maximum 500 words, Hindi or English, one consolidated revision, proposed delivery in 2 working days after complete requirements and payment confirmation, and a broad service description covering writing, editing, translation and research support. Only the ₹999 price and 500-word cap have been approved by the owner. Remaining public terms and broad service scope are NOT CONFIRMED. This is a live publication inconsistency; it is not evidence of a sale. The linked invoice #2 page is dated 02 Nov 2026 and identifies the owner as customer, so it is not evidence of an external customer transaction or settled income.
+
+No Take App change or customer action was taken. Owner approval is required before editing or unpublishing the live listing. G1 remains PARTIAL / release BLOCKED.
