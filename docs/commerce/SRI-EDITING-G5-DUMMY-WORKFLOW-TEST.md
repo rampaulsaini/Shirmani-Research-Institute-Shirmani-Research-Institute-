@@ -15,7 +15,7 @@
 | Material | Three-sentence fictional product description |
 | Intended use | Product page |
 | Language | English |
-| Word count | 31 words |
+| Word count | 29 words |
 | Requested output | Editable DOCX |
 | Deadline | Not supplied |
 | Special constraints | Preserve meaning; do not add product claims |
