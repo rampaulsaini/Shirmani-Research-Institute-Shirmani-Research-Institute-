@@ -51,8 +51,8 @@ A gate is PASS only when evidence is recorded. A plan or a proposed checklist is
 | Gate | Required evidence | Current state |
 |---|---|---|
 | G1 Offer consistency | Owner-approved scope and price; every page/template matches | BLOCKED — conflicting price/scope |
-| G2 Hindi quality | Before/after sample reviewed for grammar, meaning preservation, no invented facts | PARTIAL — one self-authored demonstration only |
-| G3 English quality | Equivalent English before/after sample reviewed | NOT TESTED |
+| G2 Hindi quality | Before/after sample reviewed for grammar, meaning preservation, no invented facts | PARTIAL — existing self-authored demonstration re-reviewed; no independent reviewer |
+| G3 English quality | Equivalent English before/after sample reviewed | PARTIAL — one synthetic self-review fixture; no independent reviewer |
 | G4 File handoff | Editable DOCX and readable PDF or agreed output format produced and opened successfully | NOT TESTED |
 | G5 Delivery process | Brief → written quote/acceptance → source receipt → edit → QC → delivery record tested using dummy material | NOT TESTED |
 | G6 Capacity/time | A timed dry run demonstrates the promised turnaround is feasible | NOT TESTED |
@@ -62,6 +62,8 @@ A gate is PASS only when evidence is recorded. A plan or a proposed checklist is
 | G10 Owner release | Explicit owner approval of offer and publication/release | NOT APPROVED |
 
 ## 6. Safe test protocol
+
+A first synthetic content fixture has been added at `docs/commerce/SRI-EDITING-SYNTHETIC-QA-SAMPLES.md`. It contains one short Hindi demonstration re-review and one fictional English editing example. Both are self-reviewed only; neither establishes independent quality, turnaround, file handoff, or sale readiness.
 
 1. Use only invented dummy text or material for which SRI has permission.
 2. Create one Hindi and one English editing sample; label both as demonstrations, not customer work.
