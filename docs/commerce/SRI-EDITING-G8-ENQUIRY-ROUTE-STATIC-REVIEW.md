@@ -41,7 +41,24 @@ The public service pages do not all use the same route:
 4. The page collects contact details and may transmit topic, goal, word count, deadline, budget, sources and notes. The client-facing privacy/retention wording and operational data-handling controls still need owner review.
 5. The backend source includes an 8-per-15-minute rate limiter, consent validation, contact validation, database requirement and owner-only inbox. These are source-level findings, not production security certification.
 
-## 4. Release requirements before a live smoke test
+
+## 5. Render deployment inspection — read-only
+
+Read-only Render account inspection identified the configured API service:
+
+- Service: `shirmani-social-api-node`
+- URL: `https://shirmani-social-api-node.onrender.com`
+- Service is not suspended; plan is Free; configured branch is `main`.
+- `autoDeploy=no`; Render service health-check path is blank.
+- The latest deploy marked `live` is dated 2026-11-09 and runs commit `f61d5ea06f8bf69a6d96d0743f9cd045aff56d32`.
+- Later listed deploy attempts through 2026-11-21 are marked `build_failed`; the latest is commit `badb8d4418cd87cd031a10679fe7e4988ea7a760`.
+- No Render service events were returned for the last seven days. No GET `/health` request logs or app warning/error logs were returned for the last seven days.
+
+The deployed-live source snapshot at `f61d5ea` contains `POST /v1/enquiries`, so the route existed in that source version. This does **not** prove the current API is reachable or that the database, CORS, owner inbox, or enquiry persistence works today. Absence of health logs is not proof of outage; it is simply no captured health evidence.
+
+The latest failed build's deployment metadata does not expose a failure reason. The relevant build is older than Render's 30-day log-query window, so its build log could not be retrieved in this inspection. Do not trigger a deploy or change environment variables as part of this QA step.
+
+## 6. Release requirements before a live smoke test
 
 - Confirm the deployed API service and database are healthy using authorized read-only status checks.
 - Verify the exact GitHub Pages origin is configured in `CORS_ORIGIN`.
