@@ -61,3 +61,12 @@ Until the owner decisions above are recorded and all affected public/internal fi
 **Current decision:** PARTIAL — Editing price ₹999 and 500-word cap approved by owner; remaining offer terms and release approvals required.  
 **Commercial status:** NOT READY — do not accept orders or issue delivery commitments.  
 **Income status:** NOT VERIFIED.
+
+
+## 6. Public Take App audit — 2026-12-27
+
+A live read-only inspection of the SRI Take App storefront found product SRI-SVC-001, “Hindi & English Writing and Research Support”, marked Visible / published / Active at ₹999. The listing states: maximum 500 words; Hindi or English; one consolidated revision; proposed delivery in 2 working days after complete requirements and payment confirmation; written scope confirmation; and a broad service description including writing, editing, translation and research support.
+
+The owner approved only ₹999 and a maximum of 500 words on 2026-12-27. The other live listing terms are therefore NOT CONFIRMED as owner-approved. The live listing is a publication-state discrepancy, not proof that any customer order or payment was received. A separate order URL shows invoice #2 dated 02 Nov 2026 and names the owner as customer; it is not evidence of an external customer sale or settled income.
+
+**Action taken:** read-only inspection only. No listing edit, unpublish, order acceptance, payment request, or customer message was made. Explicit owner authorization is required before changing the live Take App listing.
