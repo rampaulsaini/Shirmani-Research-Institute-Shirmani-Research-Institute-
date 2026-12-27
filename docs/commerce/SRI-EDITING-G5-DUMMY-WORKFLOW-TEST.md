@@ -24,7 +24,7 @@
 
 ## 2. Scope and quote gate
 
-**Draft scope:** Correct grammar, punctuation and readability in the supplied 31-word English text; preserve all product facts; return one edited DOCX; no translation, research, SEO guarantee or independent fact verification.
+**Draft scope:** Correct grammar, punctuation and readability in the supplied 29-word English text; preserve all product facts; return one edited DOCX; no translation, research, SEO guarantee or independent fact verification.
 
 **Quote status: HOLD — NOT ISSUED.** The repository contains conflicting proposed editing terms (₹499 / 700 words in some assets versus ₹999 / 500 words on a public service page). No owner-approved price or canonical terms were found. A final quote cannot be responsibly created from conflicting, unapproved terms.
 
@@ -46,7 +46,7 @@
 | Grammar and punctuation reviewed | PARTIAL PASS | Short synthetic sample; self-review only |
 | Meaning preservation | SELF-REVIEW PASS | No independent reviewer |
 | Unsupported claims added | NONE OBSERVED | Limited to three fictional sentences |
-| Word count recorded | PASS | 31 words in intake fixture |
+| Word count recorded | PASS | 29 words in intake fixture |
 | File opens and text reads back | PASS — BASIC ONLY | Local DOCX read-back recorded in G4 |
 | Mobile/Office-suite layout | NOT TESTED | No device/app matrix |
 
