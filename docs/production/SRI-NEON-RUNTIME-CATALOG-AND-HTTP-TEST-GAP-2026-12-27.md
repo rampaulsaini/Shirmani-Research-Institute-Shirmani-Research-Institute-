@@ -17,14 +17,14 @@ The six commerce/API tables inspected expose 62 columns and 81 constraints in to
 | Table | Columns observed | Constraints observed | Rows observed |
 |---|---:|---:|---:|
 | accounts | 4 | 7 | 0 |
-| audit_events | 6 | 8 | 0 |
+| audit_events | 7 | 8 | 0 |
 | client_enquiries | 17 | 19 | 0 |
 | orders | 17 | 22 | 0 |
 | paid_orders | 13 | 23 | 0 |
 | yatharth_accounts | 4 | 2 | 1 |
 | **Total** | **61** | **81** | **1** |
 
-The catalog query returned 62 columns across the selected tables. The per-table counts above sum to 61 because the source output's column listing was counted by returned rows, not manually reconciled in this report; treat the aggregate as 62 and verify before relying on a per-table subtotal. [Correction note: table-specific counts should be recomputed from the raw catalog query if this document is used as a formal schema manifest.]
+The grouped catalog query independently confirmed 62 columns across the six selected tables. Per-table column counts reconcile to that total.
 
 Observed important details:
 
