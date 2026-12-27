@@ -1,13 +1,13 @@
 {
   "version": 2,
-  "generated_at": "2026-12-27T06:50:23.758910+00:00",
+  "generated_at": "2026-12-27T14:13:19.621446+00:00",
   "generated_from": {
     "queue": "generated/independent-verification-queue.jsonl.gz",
     "registry": "generated/independent-verification-registry.jsonl.gz"
   },
   "queue_total": 100200,
   "registry_total": 100200,
-  "prepared_review_records": 69950,
+  "prepared_review_records": 70950,
   "verified_records": 0,
   "review_records": 0,
   "unverified_records": 100200,
@@ -444,6 +444,10 @@
     [
       68951,
       69950
+    ],
+    [
+      69951,
+      70950
     ]
   ],
   "integrity": {
@@ -452,7 +456,7 @@
     "registry_sha256": "5f2e085ca168d276f0ba32cc647d0b41101b0a4e546a231e7ce04962769043db",
     "verified_requires_reviewed_and_independent_true": true
   },
-  "prepared_percent": 69.81,
+  "prepared_percent": 70.81,
   "verified_percent_of_queue": 0.0,
   "state": "READY_FOR_REVIEW"
 }
