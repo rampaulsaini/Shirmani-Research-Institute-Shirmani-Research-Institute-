@@ -1,0 +1,84 @@
+# SRI Editing / Proofreading — First-Client QA Gate
+
+**Status:** INTERNAL REVIEW DRAFT — NOT APPROVED FOR PUBLICATION OR SALE  
+**Prepared:** 2026-12-27  
+**Scope:** First-stage, human-delivered Hindi/English editing and proofreading for micro and small-business buyers.
+
+## 1. Decision
+
+The existing Hindi demonstration shows a plausible small editing improvement, but it does not establish end-to-end service readiness. The service remains **NOT READY** until every release gate in this document is evidenced and the owner approves the final offer.
+
+Do not describe SRI-WRITE-006 as a connected AI writing product or automated research service. The browser tool is a drafting/enquiry aid; the proposed editing service is human-delivered.
+
+## 2. Existing evidence reviewed
+
+- `editing-proofreading-sample.html`: one self-authored Hindi before/after demonstration. It states that it is not customer work or a testimonial. Its page proposes ₹499 from, up to 700 words.
+- `writing-research-services.html`: public service page proposes Editing / Proofreading at ₹999, up to 500 words, one revision, target two working days. It also lists other service prices.
+- `services-writing-research.html`: separate service page lists editing, source-based research, and workflow details; prices differ from the other page.
+- `revenue/README.md`: internal revenue menu lists editing at ₹499, up to 700 words.
+- `income-outreach-kit.md`: says the public service page is canonical, but repeats ₹499 / 700 words and conflicts with the public page's ₹999 / 500 words.
+- `SRI-WRITE-006`: prototype / drafting workflow; not proof of a connected AI engine, automated fact-checking, server-backed final delivery, invoicing, or checkout.
+
+## 3. Commercial consistency blocker
+
+Current documents conflict on editing price and scope:
+
+| Source | Proposed price | Word limit |
+|---|---:|---:|
+| `editing-proofreading-sample.html` | ₹499 from | 700 |
+| `revenue/README.md` | ₹499 | 700 |
+| `income-outreach-kit.md` | ₹499 from | 700 |
+| `writing-research-services.html` | ₹999 | 500 |
+
+No price is treated as approved by this draft. Owner must choose the price, maximum word count, turnaround target, revision rule, language handling, file formats, and payment terms before any public offer is changed or any quote is issued. All public pages and internal templates must then match exactly.
+
+## 4. Proposed narrow service boundary (for review only)
+
+- Human editing/proofreading of customer-supplied text only.
+- One language per order: Hindi or English.
+- Maximum word count: **OWNER DECISION REQUIRED**.
+- Work: spelling, grammar, sentence clarity, readability, and basic formatting.
+- Preserve the customer's meaning; do not add unsupported claims or facts.
+- One edited version and one revision limited to the originally agreed brief.
+- Delivery target begins only after written scope confirmation and receipt of the complete source material.
+- Excludes translation, original article writing, SEO ranking promises, legal/medical/financial advice, academic cheating, fabricated citations, and independent fact verification unless separately scoped and accepted.
+- Customer content must be handled privately; do not place confidential material into public samples or unapproved third-party tools.
+
+## 5. Required release gates
+
+A gate is PASS only when evidence is recorded. A plan or a proposed checklist is not a test result.
+
+| Gate | Required evidence | Current state |
+|---|---|---|
+| G1 Offer consistency | Owner-approved scope and price; every page/template matches | BLOCKED — conflicting price/scope |
+| G2 Hindi quality | Before/after sample reviewed for grammar, meaning preservation, no invented facts | PARTIAL — one self-authored demonstration only |
+| G3 English quality | Equivalent English before/after sample reviewed | NOT TESTED |
+| G4 File handoff | Editable DOCX and readable PDF or agreed output format produced and opened successfully | NOT TESTED |
+| G5 Delivery process | Brief → written quote/acceptance → source receipt → edit → QC → delivery record tested using dummy material | NOT TESTED |
+| G6 Capacity/time | A timed dry run demonstrates the promised turnaround is feasible | NOT TESTED |
+| G7 Privacy/rights | Intake, retention, deletion, and sample-permission rules documented | NOT TESTED |
+| G8 Enquiry route | Contact links and form behaviour tested without sending a message or creating a paid order | NOT TESTED |
+| G9 Payment/settlement | Payment instructions and actual settlement verification reviewed; no payment claimed without transaction evidence | NOT TESTED |
+| G10 Owner release | Explicit owner approval of offer and publication/release | NOT APPROVED |
+
+## 6. Safe test protocol
+
+1. Use only invented dummy text or material for which SRI has permission.
+2. Create one Hindi and one English editing sample; label both as demonstrations, not customer work.
+3. Record original text, edited text, change rationale, word count, time spent, and reviewer checklist.
+4. Produce the agreed output file and open it on a desktop-class reader and a mobile reader if available.
+5. Simulate the intake and delivery record with dummy details only. Do not submit the live form, contact a prospect, send email/WhatsApp, collect payment, or publish changes.
+6. Record PASS / FAIL / NOT TESTED with date and evidence link. Do not turn a missing test into PASS.
+
+## 7. Buyer-fit rule
+
+Only consider microbusinesses, sole traders, and small businesses with public evidence of a relevant writing/editing need. Evidence that a business uses email marketing, ecommerce, or AI tools is not by itself evidence that it wants to buy editing. Record separately:
+- observed public signal;
+- plausible need (inference);
+- verified buying intent (only after the business expresses it).
+
+No outreach is authorized by this document.
+
+## 8. Release rule
+
+The offer remains **NOT READY** until G1–G10 pass and the owner gives explicit approval. Creating this internal draft does not change the public website, price, payment setup, or customer communications. No merge, deployment, publication, or outreach is authorized here.
