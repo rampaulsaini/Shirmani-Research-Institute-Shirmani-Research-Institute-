@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Real Chromium smoke tests for SRI-WEB-001; not full accessibility or customer QA."""
+"""Cross-browser smoke tests plus Chromium Pixel-profile emulation; not real-device QA."""
 import os
 from pathlib import Path
 import os
@@ -99,6 +99,23 @@ def main() -> int:
             assert generated.locator("body").evaluate("(el) => el.scrollWidth <= window.innerWidth")
             print("PASS: downloaded HTML opens in Chromium and fits mobile viewport")
             generated.close()
+
+        if browser_name == "chromium":
+            pixel = browser.new_page(**p.devices["Pixel 7"])
+            pixel.goto(SOURCE.as_uri())
+            pixel.locator("#biz").fill("Pixel Demo Business")
+            pixel.locator("#services").fill("Repair\\nConsultation")
+            assert pixel.locator("#preview h2").inner_text() == "Pixel Demo Business"
+            assert pixel.locator("#preview .service").count() == 2
+            assert pixel.locator("body").evaluate("(el) => el.scrollWidth <= window.innerWidth")
+            with pixel.expect_download() as pixel_download_info:
+                pixel.locator("#download").click()
+            with TemporaryDirectory() as tmp:
+                pixel_output = Path(tmp) / pixel_download_info.value.suggested_filename
+                pixel_download_info.value.save_as(pixel_output)
+                assert "Pixel Demo Business" in pixel_output.read_text(encoding="utf-8")
+            print("PASS: Pixel 7 Android-profile emulation supports editing, preview, layout, and download")
+            pixel.close()
 
         browser.close()
     print(f"{browser_name.title()} browser regression summary: 11 checks passed.")
