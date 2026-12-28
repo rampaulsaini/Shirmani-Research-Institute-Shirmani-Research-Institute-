@@ -97,3 +97,24 @@ A further repository search found the old proposed-price set repeated in `docs/c
 **Safe conclusion:** The inconsistency is broader than the two original price documents. No repository-wide replacement was made. No public file, Take App listing, customer message, or payment setting was changed. A controlled reconciliation must wait for the remaining owner decisions and separate publication approval.
 
 **Current state remains:** owner-approved Editing price/cap = ₹999 / maximum 500 words only; all other service terms and public release remain unapproved; no customer quote or order acceptance.
+
+
+## 8. Extended read-only offer search — 2026-12-28
+
+A second targeted search of the default branch (search-index snapshot at commit `2355335752f0bb626dbab8f4bafad15574102b2b`) identified further writing/editing assets that should be treated as legacy or unapproved until reconciled. The files below were individually opened on `main` to confirm the relevant excerpts.
+
+| File | Legacy / proposed terms found | Handling |
+|---|---|---|
+| `docs/revenue-first-outreach-playbook.md` | Editing ₹499; article ₹999; research ₹1,499; also contains ready-to-personalise outreach templates | Historical sales playbook; do not use prices or send templates |
+| `docs/sales/INCOME-FIRST-FIRST-CUSTOMER-OUTREACH-KIT-2026-10-26.md` | Editing ₹499 / up to 700 words; includes follow-up message | Superseded; do not quote or send/follow up |
+| `docs/revenue-first-launch-plan.md` | Editing ₹499 / 500 words; research ₹999; website/blog ₹1,499 | Historical planning reference; not an approved offer |
+| `revenue/first-client-revenue-execution-pack.md` | Writing polish ₹499 / 800 words; research ₹1,499; website/blog ₹999; draft outreach and follow-up workflow | Superseded; do not quote or use its contact instructions |
+| `supreme-clean-showroom.html` | ₹999 proposed, up to 500 words, Hindi or English; 2 working days and one consolidated revision proposed | Public-facing terms beyond price/cap remain unapproved; no edit or unpublish action taken |
+| `cloudflare-site/README.md` | ₹999 described as a proposed pilot price | Internal deployment/readme note; not authority for release or quoting |
+| `production-execution-board.html` | Separate proposed offers include writing/editing ₹399 / 500 words, research ₹999, Hindi-English adaptation ₹699 | Different prototype/menu; do not assume these are the selected first-client offer |
+
+The search also returned many `generated/book-*.md` records containing ₹499 for unrelated catalogue experiences, and other general product prices. These are not automatically classified as writing/editing offer conflicts and must not be mass-edited based only on a currency search.
+
+**Coverage limitation:** GitHub code search indexes the default branch and may omit unindexed, generated, archived, or dynamically assembled content. This is a broader targeted audit, not a guarantee of exhaustive repository coverage. The branch under this PR was not mass-replaced; no public or production file was changed.
+
+**Operational conclusion:** The current controlling owner decision remains only ₹999 / maximum 500 words for Editing. Language, turnaround, revision count, formats, payment/refund/tax terms, capacity and release are unresolved. No customer contact, quote, order acceptance, payment request, merge, deployment or publication was performed.
