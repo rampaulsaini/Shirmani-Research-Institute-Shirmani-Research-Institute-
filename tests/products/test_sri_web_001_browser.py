@@ -104,7 +104,7 @@ def main() -> int:
             pixel = browser.new_page(**p.devices["Pixel 7"])
             pixel.goto(SOURCE.as_uri())
             pixel.locator("#biz").fill("Pixel Demo Business")
-            pixel.locator("#services").fill("Repair\\nConsultation")
+            pixel.locator("#services").fill("Repair\nConsultation")
             assert pixel.locator("#preview h2").inner_text() == "Pixel Demo Business"
             assert pixel.locator("#preview .service").count() == 2
             assert pixel.locator("body").evaluate("(el) => el.scrollWidth <= window.innerWidth")
