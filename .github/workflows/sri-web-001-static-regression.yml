@@ -14,9 +14,15 @@ permissions:
 jobs:
   static-regression:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
       - name: Run SRI-WEB-001 source regression checks
         run: python3 tests/products/test_sri_web_001_static.py
+      - name: Install Chromium browser test dependencies
+        run: |
+          python3 -m pip install --disable-pip-version-check "playwright>=1.50,<2"
+          python3 -m playwright install --with-deps chromium
+      - name: Run SRI-WEB-001 browser regression checks
+        run: python3 tests/products/test_sri_web_001_browser.py
