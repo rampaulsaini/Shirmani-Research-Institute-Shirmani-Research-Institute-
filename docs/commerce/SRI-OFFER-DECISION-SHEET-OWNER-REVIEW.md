@@ -32,12 +32,18 @@ The owner has explicitly selected the Editing price and word cap above on 2026-1
 - Which services are actually open for the first pilot: Editing only, or all three?
 - [x] Editing price: ₹999 (selected 2026-12-27). Other services remain unselected and unavailable for quoting.
 - [x] Editing maximum: 500 words (selected 2026-12-27). Language handling still requires confirmation.
+- [ ] Language scope: NOT DECIDED. A proposed rule—one language per order (Hindi OR English), with translation excluded—was asked for on 2026-12-28; no owner approval is recorded. Do not treat it as an approved service boundary.
+
 - Source limit and source-quality expectations for research.
 - Turnaround target and the event that starts the clock.
 - Number and permitted scope of revisions.
 - Accepted file formats and delivery channel.
 - Payment timing, refund/cancellation terms, and any applicable tax handling.
 - Maximum concurrent workload / weekly capacity.
+
+## 4A. Language scope — explicit unresolved decision
+
+The owner has not yet approved whether one order may contain Hindi, English, both languages, or translation. The proposed restriction of one language per order with translation excluded remains a proposal only. Until explicitly decided, do not promise bilingual handling or translation, and do not infer approval from silence.
 
 ## 4. Safe interim operating rule
 
