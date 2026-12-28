@@ -41,3 +41,36 @@ Existing repository sources conflict on editing, article and research prices/lim
 - Settled income: NOT VERIFIED
 
 This is a research shortlist, not a claim of endorsement, customer relationship, or verified demand.
+
+
+## 2. Fresh public-signal qualification — 2026-12-28
+
+A focused public-web check was performed for explicit content-writing, catalogue, and supplier signals. This is public research only; no organization was contacted.
+
+| Organization / signal | What the public evidence actually says | Classification for SRI |
+|---|---|---|
+| Bharat Sanskriti Bazaar | Its current About page explicitly values clear product descriptions/specifications and accepts bulk/customized institutional enquiries. It does not advertise a current content-services tender, external-writer requirement, or budget. | **Plausible need only — not a qualified buyer.** A specific catalogue error/gap and external buying process still need evidence. |
+| Vikri Srijan / Vikri | Vikri's current site solicits custom corporate-gifting requirements. A company update surfaced a request for an Amazon marketplace growth partner, with SEO/listing optimization and performance-based terms. This is a marketplace-management role, not a clear request to buy standalone editing. | **Not a direct editing buyer signal.** Possible channel/partner only if a documented copy-editing subcontract need is later found. |
+| BiZhar Heritage | A public part-time remote Artist & Artisan Coordinator listing describes Hindi/English communication and collecting product details/images/prices. It is not a content-writer or editing procurement notice. | **Not a buyer signal for SRI editing.** It indicates internal coordination activity, not an outsourced content budget. |
+| Gaatha | Its public join page shows a Researcher & Writer internship dated 15 Dec 2025 and invites guest writers. The page is old/stale and frames an internship/contributor route, not a paid external editing purchase. | **Not a paid-service lead on current evidence.** Do not treat the internship or guest-writer invitation as a customer order. |
+| NEXORA Global | Its current site explicitly offers sellers cataloguing, product photography and marketing support as part of its seller services. It does not state that it buys freelance editing from third parties. | **Potential channel, not a qualified buyer.** Ask no one; first require a public vendor/partner route or documented outsourcing signal. |
+| Heritage Art Bazaar | The surfaced public terms describe a marketplace and commissioned artwork/collaboration activity, but no explicit external writing/editing procurement was found in this search. | **Unqualified.** Product category alone is insufficient evidence. |
+
+### Qualification result
+
+- New prospects with explicit public evidence of buying standalone editing/proofreading from an outside provider: **0 verified**.
+- Plausible content/catalogue need: present for some organizations, but still an inference.
+- Confirmed budget, decision-maker, active content gap, procurement route, and purchase timing: **NOT VERIFIED**.
+- Outreach or follow-up: **0 from this research; none authorized or sent**.
+
+### Evidence links checked
+
+- Bharat Sanskriti Bazaar About: https://www.bazaarsanskriti.com/about-us
+- Vikri sustainable gifting: https://www.vikrisrijan.co.in/
+- Vikri Srijan LinkedIn company page / public marketplace-partner update: https://in.linkedin.com/company/vikrisrijan
+- BiZhar Heritage Artist & Artisan Coordinator listing: https://in.linkedin.com/jobs/view/artist-artisan-coordinator-at-bizhar-heritage-4461805791
+- Gaatha join / Researcher & Writer page: https://gaatha.com/join-handicraft-business-in-india/
+- NEXORA Global seller-partner page: https://nexoraglobalindia.com/
+- Heritage Art Bazaar terms: https://www.heritageartbazaar.com/terms
+
+**Decision:** Do not advance any of these six organizations to a priced sales prospect based only on this evidence. Keep them as research-only. The immediate commercial blocker remains the incomplete owner-approved Editing offer and unresolved live listing inconsistency.
