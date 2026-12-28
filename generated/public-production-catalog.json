@@ -1,21 +1,21 @@
 {
-  "generated_at": "2026-12-28T21:50:50.975163+00:00",
-  "source_produced_at": "2026-12-28T21:50:49.556169+00:00",
-  "source_latest_produced_at": "2026-12-28T21:50:49.827762+00:00",
-  "source_cycle": 3805,
+  "generated_at": "2026-12-28T22:10:23.519542+00:00",
+  "source_produced_at": "2026-12-28T22:10:23.002273+00:00",
+  "source_latest_produced_at": "2026-12-28T22:10:23.222820+00:00",
+  "source_cycle": 3806,
   "principle": "Production first; verification downstream.",
-  "cycle": 3805,
+  "cycle": 3806,
   "cycle_results": 500,
   "lanes": {
-    "ai-ml-nlp": 45,
-    "automation": 249,
-    "content": 9,
+    "ai-ml-nlp": 62,
+    "automation": 247,
+    "content": 13,
     "economic": 8,
-    "federation": 17,
-    "platform": 109,
-    "research": 19,
+    "federation": 14,
+    "platform": 98,
+    "research": 18,
     "security-quality": 30,
-    "social-media": 14
+    "social-media": 10
   },
   "artifacts": [
     "generated/public-production/ai-ml-nlp.jsonl",
