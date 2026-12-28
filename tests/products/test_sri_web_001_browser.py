@@ -2,7 +2,6 @@
 """Cross-browser smoke tests plus Chromium Pixel-profile emulation; not real-device QA."""
 import os
 from pathlib import Path
-import os
 from tempfile import TemporaryDirectory
 from playwright.sync_api import sync_playwright
 
@@ -118,7 +117,8 @@ def main() -> int:
             pixel.close()
 
         browser.close()
-    print(f"{browser_name.title()} browser regression summary: 11 checks passed.")
+    check_count = 12 if browser_name == "chromium" else 11
+    print(f"{browser_name.title()} browser regression summary: {check_count} checks passed.")
     print("This is automated smoke testing, not full accessibility, cross-browser, hosting, or customer-acceptance QA.")
     return 0
 
