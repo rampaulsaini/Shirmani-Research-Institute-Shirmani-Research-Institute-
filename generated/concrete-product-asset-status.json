@@ -5,7 +5,7 @@
   "state": "QC_PASSED_AWAITING_DISPATCH",
   "dispatch": "NO",
   "principle": "Concrete assets and matching deterministic QC are separate evidence; dispatch, sales, payment and independent verification remain downstream.",
-  "generated_at": "2026-12-28T11:27:27.077453+00:00",
+  "generated_at": "2026-12-28T11:36:00.564003+00:00",
   "concrete_product_assets": 5000,
   "catalog_products": 5000,
   "materialization_percent": 100.0,
