@@ -26,7 +26,7 @@
 
 **Draft scope:** Correct grammar, punctuation and readability in the supplied 29-word English text; preserve all product facts; return one edited DOCX; no translation, research, SEO guarantee or independent fact verification.
 
-**Quote status: HOLD — NOT ISSUED.** The repository contains conflicting proposed editing terms (₹499 / 700 words in some assets versus ₹999 / 500 words on a public service page). No owner-approved price or canonical terms were found. A final quote cannot be responsibly created from conflicting, unapproved terms.
+**Quote status: HOLD — NOT ISSUED.** On 2026-12-27, the owner selected **₹999 for a maximum of 500 words** for the Editing service. This approves only the price and word cap. Other public/internal files still conflict, and language handling, turnaround, revision scope, output formats, payment/refund/tax terms, capacity, privacy operations and release remain unapproved or unverified. Therefore no complete quote can be issued.
 
 **Acceptance status: NOT REQUESTED / NOT RECEIVED.** No work may be treated as a paid customer order.
 
@@ -68,14 +68,15 @@ The local DOCX is a general bilingual QA fixture, not a bespoke deliverable for 
 
 ## 6. End-to-end result
 
-**G5 = PARTIAL — NOT PASS.** Intake fields, draft scope, synthetic editing/QC and a local file record were walked through. The workflow stops before quote/acceptance because the offer and price are inconsistent and unapproved. No live customer workflow can be completed because SRI-WRITE-006 has no server persistence, email/WhatsApp sending, CRM, invoice, checkout or payment processing.
+**G5 = PARTIAL — NOT PASS.** Intake fields, draft scope, synthetic editing/QC and a local file record were walked through. The workflow stops before quote/acceptance because only the ₹999 / 500-word price-and-cap decision is approved; remaining terms, source alignment, privacy operations and release are incomplete. No live customer workflow can be completed because SRI-WRITE-006 has no server persistence, email/WhatsApp sending, CRM, invoice, checkout or payment processing.
 
 ## 7. Required next evidence
 
-1. Owner approves one canonical price, word limit, turnaround, revision rule, format and payment terms.
-2. Public and internal offer assets are reconciled to those approved terms.
-3. A controlled, non-customer test validates the actual enquiry route without sending a message or placing an order.
-4. A timed larger synthetic editing run and independent bilingual review are completed.
-5. Only after explicit owner release approval may any real enquiry or customer work begin.
+1. Confirm the remaining offer terms: language handling, turnaround and start condition, revision scope, output format, payment/refund/tax handling, and capacity. The ₹999 / 500-word price and cap are already owner-selected.
+2. Reconcile public and internal offer assets to the fully approved terms; do not edit Take App or public pages without separate release approval.
+3. Owner approves privacy wording, transfer/storage channel, retention, access and deletion controls.
+4. A controlled, non-customer test validates the actual enquiry route without sending a message or placing an order.
+5. Complete a timed larger synthetic editing run and independent bilingual review.
+6. Only after explicit owner release approval may any real enquiry or customer work begin.
 
 **Safety boundary:** This test authorizes no outreach, price change, publication, payment collection, merge or deployment.
