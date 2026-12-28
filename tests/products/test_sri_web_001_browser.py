@@ -15,6 +15,17 @@ def main() -> int:
         browser = p.chromium.launch()
         page = browser.new_page(viewport={"width": 1365, "height": 900})
         page.goto(SOURCE.as_uri())
+        missing_contact = "संपर्क जानकारी नहीं जोड़ी गई है। वेबसाइट प्रकाशित करने से पहले फोन या WhatsApp जोड़ें।"
+        assert missing_contact in page.locator("#preview").inner_text()
+        print("PASS: preview warns when no contact method is provided")
+        with TemporaryDirectory() as tmp:
+            with page.expect_download() as download_info:
+                page.locator("#download").click()
+            output = Path(tmp) / download_info.value.suggested_filename
+            download_info.value.save_as(output)
+            assert missing_contact in output.read_text(encoding="utf-8")
+        print("PASS: downloaded HTML warns when no contact method is provided")
+
         page.locator("#biz").fill("SRI Demo Shop")
         page.locator("#tagline").fill("Local service")
         page.locator("#about").fill("Safe description")
@@ -68,7 +79,7 @@ def main() -> int:
             generated.close()
 
         browser.close()
-    print("Browser regression summary: 8 checks passed.")
+    print("Browser regression summary: 10 checks passed.")
     print("This is automated smoke testing, not full accessibility, cross-browser, hosting, or customer-acceptance QA.")
     return 0
 
