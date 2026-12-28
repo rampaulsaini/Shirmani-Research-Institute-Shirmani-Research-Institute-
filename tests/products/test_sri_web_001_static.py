@@ -16,6 +16,7 @@ def main() -> int:
         "empty services have a useful fallback": "अभी सेवाएँ नहीं जोड़ी गई हैं। कृपया विवरण के लिए व्यवसाय से संपर्क करें।" in html,
         "new-tab WhatsApp link uses noopener and noreferrer": 'target="_blank" rel="noopener noreferrer"' in html,
         "download object URL is revoked after a delay": "setTimeout(()=>URL.revokeObjectURL(url),1000)" in html,
+        "generated contact guidance does not promise unavailable follow-up": "हम आपसे संपर्क करेंगे" not in html and "const contactIntro=wa?" in html,
     }
     for label, passed in checks.items():
         print(f"{'PASS' if passed else 'FAIL'}: {label}")
