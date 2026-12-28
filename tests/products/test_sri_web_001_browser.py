@@ -28,7 +28,7 @@ def main() -> int:
 
         page.locator("#wa").fill("919876543210")
         assert page.locator("#preview a[href^='https://wa.me/']").count() == 1
-        assert "rel=\"noopener noreferrer\"" in page.locator("#preview a[href^='https://wa.me/']").get_attribute("outerHTML")
+        assert page.locator("#preview a[href^='https://wa.me/']").get_attribute("rel") == "noopener noreferrer"
         print("PASS: valid WhatsApp number creates a protected external link")
 
         payload = '<img src=x onerror=alert(1)>'
