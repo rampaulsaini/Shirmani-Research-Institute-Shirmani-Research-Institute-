@@ -54,7 +54,7 @@ const el=id=>document.getElementById(id);
 const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function data(){const d={};ids.forEach(id=>d[id]=el(id).value.trim());d.services=d.services.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);d.wa=d.wa.replace(/\D/g,"");return d}
 function generated(d){
-const services=d.services.length?d.services.map(s=>'<div class="service"><strong>'+esc(s)+'</strong></div>').join(""):'<p>No services have been added yet. Please contact the business for details.</p>';
+const services=d.services.length?d.services.map(s=>'<div class="service"><strong>'+esc(s)+'</strong></div>').join(""):'<p>अभी सेवाएँ नहीं जोड़ी गई हैं। कृपया विवरण के लिए व्यवसाय से संपर्क करें।</p>';
 const wa=/^\d{10,15}$/.test(d.wa)?'<a class="cta" href="https://wa.me/'+esc(d.wa)+'?text='+encodeURIComponent("नमस्ते, मुझे "+d.biz+" की सेवाओं के बारे में जानकारी चाहिए।")+'">WhatsApp पर पूछें</a>':"";
 const phone=d.phone?'<p>फोन: '+esc(d.phone)+'</p>':"";
 const city=d.city?'<p>सेवा क्षेत्र: '+esc(d.city)+'</p>':"";
