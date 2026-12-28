@@ -90,8 +90,8 @@ A local dummy-file test was run using only the synthetic examples in `SRI-EDITIN
 
 - DOCX: created, reopened with a DOCX reader, OOXML document structure parsed, Hindi and English sample text recovered. **PASS for basic DOCX creation/read-back only.**
 - PDF: one-page English-only PDF created and text extracted successfully. **PASS for basic English PDF creation/read-back only.**
-- Hindi PDF: **NOT TESTED**; no Devanagari-capable PDF font/rendering check was performed.
-- Mobile-reader display, layout fidelity across office suites, tracked changes/comments, attachments, and actual customer delivery: **NOT TESTED**.
+- Hindi PDF: **PASS for desktop rendering only (2026-12-28)**; LibreOffice 25.2.3.2 exported a one-page PDF using the test host's Devanagari-capable font, and the rendered page image was visually inspected. Hindi text was recovered by `pdftotext`, with a spacing artifact before one danda punctuation mark. Android/mobile reader, other office suites/printers, and customer delivery remain **NOT TESTED**. Full record: `SRI-EDITING-G4-HINDI-PDF-RENDER-TEST-2026-12-28.md`.
+- Mobile-reader display, layout fidelity across office suites, tracked changes/comments, attachments, and actual customer delivery: **NOT TESTED**. Hindi PDF desktop rendering is now separately evidenced as PASS; this does not close G4.
 
 These were local synthetic QA files, not customer deliverables and not a test of the public SRI website or SRI-WRITE-006 application. The files were not uploaded, sent, or published.
 
