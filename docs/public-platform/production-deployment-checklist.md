@@ -50,9 +50,12 @@ This checklist is a deployment gate, not a claim that the repository is currentl
 A successful CI run means the tested code passed its CI checks. It does not by itself establish LIVE, AUTOMATED, financially operational, legally compliant, or INDEPENDENTLY_VERIFIED status.
 
 ## Schema source of truth
-- [ ] Apply `server/sql/schema.sql` as the canonical baseline.
+- [ ] Apply `server/sql/schema.sql` as the canonical baseline in a disposable PostgreSQL 18 environment first.
 - [ ] Do not deploy the deprecated `server/schema.sql` reduced schema.
-- [ ] Apply migrations in order and record the deployed migration state.
+- [ ] Apply migrations in this exact order: `002_platform_hardening`, `003_private_income_proof`, `004_delivery_acceptance_evidence`, `004_yatharth_genesis_account_registry`, `005_yatharth_public_verification`, `006_yatharth_identity_canonicalization`.
+- [ ] Confirm `yatharth_accounts` is the read-only compatibility view and `yatharth_accounts_legacy` preserves the old marker table.
+- [ ] Deploy the matching API only after migration 006 passes; verify the public route reports database registry/event-log scope only.
+- [ ] Record the deployed migration state; do not run against production until a restorable backup and restore rehearsal are verified.
 
 ## Payment webhook gate
 - [ ] Configure an external payment provider and a secret in the deployment secret manager.

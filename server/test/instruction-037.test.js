@@ -27,7 +27,10 @@ test("Production startup does not invent credentials or terminate before diagnos
 test("Both documented public Yatharth verification paths use the same database-backed verifier", () => {
   assert.match(source, /app\.get\("\/api\/yatharth\/verify\/:accountId", dbRequired, verifyYatharthAccount\)/);
   assert.match(source, /app\.get\("\/verify\/:accountId", dbRequired, verifyYatharthAccount\)/);
-  assert.match(source, /verification_scope: "database_reservation_record_only"/);
+  assert.match(source, /verification_scope: "canonical_database_registry_and_event_log_record_only"/);
+  assert.match(source, /reservation_recorded: true/);
+  assert.match(source, /verified: false/);
+  assert.doesNotMatch(source, /verified,\\s*verification_scope/);
 });
 
 test("Docker healthcheck uses liveness, not dependency readiness", () => {

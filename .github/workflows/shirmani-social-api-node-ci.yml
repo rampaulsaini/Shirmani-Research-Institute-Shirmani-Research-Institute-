@@ -39,3 +39,62 @@ jobs:
       - name: Check server entrypoint syntax
         working-directory: server
         run: npm run check
+
+  postgres-migrations:
+    name: PostgreSQL 18 baseline and migration integration
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_DB: sri_test
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d sri_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/sri_test
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes postgresql-client
+      - name: Apply canonical baseline and ordered migrations
+        run: |
+          set -euo pipefail
+          psql "$DATABASE_URL" --set ON_ERROR_STOP=1 --file server/sql/schema.sql
+          for migration in \
+            server/sql/migrations/002_platform_hardening.sql \
+            server/sql/migrations/003_private_income_proof.sql \
+            server/sql/migrations/004_delivery_acceptance_evidence.sql \
+            server/sql/migrations/004_yatharth_genesis_account_registry.sql \
+            server/sql/migrations/005_yatharth_public_verification.sql \
+            server/sql/migrations/006_yatharth_identity_canonicalization.sql
+          do
+            psql "$DATABASE_URL" --set ON_ERROR_STOP=1 --file "$migration"
+          done
+          psql "$DATABASE_URL" --set ON_ERROR_STOP=1 --file server/sql/tests/assert-schema.sql
+      - name: Verify baseline and migrations can be safely replayed
+        run: |
+          set -euo pipefail
+          psql "$DATABASE_URL" --set ON_ERROR_STOP=1 --file server/sql/schema.sql
+          for migration in \
+            server/sql/migrations/002_platform_hardening.sql \
+            server/sql/migrations/003_private_income_proof.sql \
+            server/sql/migrations/004_delivery_acceptance_evidence.sql \
+            server/sql/migrations/004_yatharth_genesis_account_registry.sql
+          do
+            psql "$DATABASE_URL" --set ON_ERROR_STOP=1 --file "$migration"
+          done
+          # Migration 005 seeds the legacy table; after 006 it is intentionally a view.
+          # Replay 006 itself to verify its compatibility conversion is idempotent.
+          psql "$DATABASE_URL" --set ON_ERROR_STOP=1 --file server/sql/migrations/006_yatharth_identity_canonicalization.sql
+          psql "$DATABASE_URL" --set ON_ERROR_STOP=1 --file server/sql/tests/assert-schema.sql
