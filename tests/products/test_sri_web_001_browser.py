@@ -24,8 +24,9 @@ def main() -> int:
             output = Path(tmp) / download_info.value.suggested_filename
             download_info.value.save_as(output)
             generated_html = output.read_text(encoding="utf-8")
-            assert missing_contact in generated_html
-            assert "संपर्क जानकारी उपलब्ध नहीं है। व्यवसाय से संपर्क विवरण जोड़कर ही वेबसाइट प्रकाशित करें।" in generated_html
+            assert missing_contact not in generated_html
+            generated_contact_warning = "संपर्क जानकारी उपलब्ध नहीं है। व्यवसाय से संपर्क विवरण जोड़कर ही वेबसाइट प्रकाशित करें。"
+            assert generated_html.count(generated_contact_warning) == 1
             assert "हम आपसे संपर्क करेंगे" not in generated_html
         print("PASS: downloaded HTML warns without falsely promising contact")
 
