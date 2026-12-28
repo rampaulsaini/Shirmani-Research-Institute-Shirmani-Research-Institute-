@@ -57,7 +57,7 @@ function data(){const d={};ids.forEach(id=>d[id]=el(id).value.trim());d.services
 function validate(d){const errors=[];if(!d.biz||d.biz==="आपका व्यवसाय")errors.push("व्यवसाय का सही नाम भरें");if(!d.tagline)errors.push("व्यवसाय का संक्षिप्त परिचय भरें");if(!d.about)errors.push("व्यवसाय का परिचय भरें");if(!d.services.length)errors.push("कम-से-कम एक सेवा जोड़ें");const phoneDigits=d.phone.replace(/\D/g,"");if(d.phone&&(!/^\+?[0-9][0-9\s().-]*$/.test(d.phone)||phoneDigits.length<7||phoneDigits.length>15))errors.push("फोन नंबर अंक से शुरू हो; + केवल शुरुआत में हो; कुल 7 से 15 अंक हों");if(d.wa&&(!/^\d+$/.test(el("wa").value.trim())||d.wa.length<10||d.wa.length>15))errors.push("WhatsApp नंबर में केवल अंक हों और देश कोड सहित 10 से 15 अंक हों");if(d.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email))errors.push("ईमेल पता सही प्रारूप में भरें");if(!phoneDigits&&!d.email&&!d.wa)errors.push("कम-से-कम एक संपर्क माध्यम दें: फोन, ईमेल या WhatsApp");return errors}
 function generated(d){
 const services=d.services.map(s=>'<div class="service"><strong>'+esc(s)+'</strong></div>').join("");
-const wa=d.wa.length>=10?'<a class="cta" href="https://wa.me/'+esc(d.wa)+'?text='+encodeURIComponent("नमस्ते, मुझे "+d.biz+" की सेवाओं के बारे में जानकारी चाहिए।")+'">WhatsApp पर पूछें</a>':"";
+const wa=d.wa.length>=10?'<a class="cta" target="_blank" rel="noopener" href="https://wa.me/'+esc(d.wa)+'?text='+encodeURIComponent("नमस्ते, मुझे "+d.biz+" की सेवाओं के बारे में जानकारी चाहिए।")+'">WhatsApp पर पूछें</a>':"";
 const phone=d.phone?'<p>फोन: <a href="tel:'+esc(d.phone.replace(/[^\d+]/g,""))+'">'+esc(d.phone)+'</a></p>':"";
 const email=d.email?'<p>ईमेल: <a href="mailto:'+esc(d.email)+'">'+esc(d.email)+'</a></p>':"";
 const city=d.city?'<p>सेवा क्षेत्र: '+esc(d.city)+'</p>':"";
