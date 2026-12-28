@@ -44,6 +44,8 @@ def main() -> int:
 
         page.locator("#services").fill("")
         page.locator("#biz").fill("SRI Demo Shop")
+        page.locator("#about").fill(payload)
+        assert payload in page.locator("#preview").inner_text()
         with TemporaryDirectory() as tmp:
             with page.expect_download() as download_info:
                 page.locator("#download").click()
@@ -54,6 +56,8 @@ def main() -> int:
             assert "अभी सेवाएँ नहीं जोड़ी गई हैं। कृपया विवरण के लिए व्यवसाय से संपर्क करें।" in html
             assert "919876543210" in html
             assert payload not in html
+            assert "&lt;img src=x onerror=alert(1)&gt;" in html
+            print("PASS: downloaded standalone HTML escapes HTML-like user input")
             print("PASS: downloaded standalone HTML contains empty-services fallback and valid WhatsApp")
             generated = browser.new_page(viewport={"width": 390, "height": 844})
             generated.goto(output.as_uri())
@@ -64,7 +68,7 @@ def main() -> int:
             generated.close()
 
         browser.close()
-    print("Browser regression summary: 7 checks passed.")
+    print("Browser regression summary: 8 checks passed.")
     print("This is automated smoke testing, not full accessibility, cross-browser, hosting, or customer-acceptance QA.")
     return 0
 
