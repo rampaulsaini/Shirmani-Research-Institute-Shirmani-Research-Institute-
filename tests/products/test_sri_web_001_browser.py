@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Real Chromium smoke tests for SRI-WEB-001; not full accessibility or customer QA."""
+import os
 from pathlib import Path
 import os
 from tempfile import TemporaryDirectory
