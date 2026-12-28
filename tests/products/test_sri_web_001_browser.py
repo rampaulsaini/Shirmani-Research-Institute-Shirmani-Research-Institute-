@@ -35,7 +35,9 @@ def main() -> int:
         with TemporaryDirectory() as tmp:
             output = Path(tmp) / download_info.value.suggested_filename
             download_info.value.save_as(output)
-            assert "दिए गए फोन नंबर पर संपर्क करें।" in output.read_text(encoding="utf-8")
+            generated_phone_html = output.read_text(encoding="utf-8")
+            assert "दिए गए फोन नंबर पर संपर्क करें।" in generated_phone_html
+            assert generated_phone_html.count("फोन: +91 9876543210") == 1
         print("PASS: generated contact guidance uses the supplied phone number")
 
         page.locator("#phone").fill("")
