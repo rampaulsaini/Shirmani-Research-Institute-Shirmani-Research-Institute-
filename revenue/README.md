@@ -1,84 +1,32 @@
 # SHIRMANI RESEARCH INSTITUTE — Writing & Research Desk
 
-**Status: Pilot offer / enquiries open.** This page describes a service offer; it does not claim that any sale, payment, institutional contact, or delivery has already occurred.
+**Status: Internal planning only. Editing price and word cap approved by owner; full offer is not released. Do not quote, accept orders, or request payment until remaining terms and release gates are approved.**
 
-## Canonical public offer
+## Owner-approved Editing decision
 
-Use the public service page as the single source of truth for current pilot pricing:
-https://rampaulsaini.github.io/Shirmani-Research-Institute-Shirmani-Research-Institute-/services-writing-research.html
-
-| Package | Scope | Proposed starting price | Delivery target |
+| Package | Approved scope | Price | Other terms |
 |---|---|---:|---|
-| Editing / Proofreading | Up to 700 words; one edited version; one revision within the original brief | ₹499 | 2 working days after scope confirmation |
-| Website / Blog Content | One page/post up to 1,000 words; title/headings; one revision | ₹999 | 3 working days after scope confirmation |
-| Source-based Research Brief | About 800–1,200 words; 3–5 credible sources where available; source links and limitations | ₹1,499 | 3 working days after scope confirmation |
+| Editing / Proofreading | Maximum 500 words | ₹999 | Language, turnaround, revision scope, formats, payment/refund/tax terms, and capacity remain pending; not yet quoteable |
 
-These are proposed introductory rates, not market-validated prices or guaranteed final quotes. Confirm scope, deliverables, deadline, revision count, source expectations, any applicable taxes, and payment terms in writing before starting. Custom, urgent, technical, or source-intensive work requires a separate written quote. Do not publish competing price lists as the current standard offer.
+The owner approved only ₹999 for up to 500 words on 2026-12-27. This does not approve publication, quoting, order acceptance, payment collection, or delivery commitments.
 
-## Enquiry fields
+## Other services — not approved for quoting
 
-Collect these details through the official contact channel:
+Article / Website Copy and Source-based Research Brief remain unselected. Their previous prices and scopes in older materials are not current approved offers. Do not quote them until separately reviewed and approved.
 
-- **Service:** Editing / Research Summary / Website or Blog Content
-- **Customer goal:**
-- **Topic:**
-- **Language:** Hindi / English / Both
-- **Word limit:**
-- **Deadline and time zone:**
-- **Source links / supplied documents:**
-- **Budget:**
-- **Required format:**
-- **Revision needs:**
+## Enquiry handling while offer is on hold
 
-## Scope, payment and delivery rules
+- An enquiry may be acknowledged without quoting or accepting an order.
+- Explain that the service scope and terms are being finalised.
+- Do not promise a deadline, revision count, file format, or payment arrangement.
+- Do not request confidential source material or payment before an approved intake and privacy process exists.
 
-1. Confirm deliverables, word count, source expectations, price, deadline, revision count, and payment terms in writing before work starts.
-2. Do not promise legal, medical, financial, academic, or scientific certainty beyond the sources and expertise available.
-3. Never fabricate citations, credentials, customer reviews, institutional endorsements, or results.
-4. For research work, distinguish source-supported findings, interpretation, and what is not established.
-5. Share a short sample outline or scoping note before accepting a larger project. Do not provide the entire paid deliverable as a free sample.
-6. Track each enquiry through these stages: new → scope confirmed → quote sent → accepted → in progress → delivered → feedback requested.
-7. Ask permission before publishing a client name, logo, work sample, testimonial, or review.
-8. Refunds, deposits, and milestone payments must be agreed in writing before payment is requested.
-9. Count revenue only after payment has actually been received and reconciled; a quote, draft, workflow run, or payment link is not revenue.
+## Evidence rules
 
-## Customer outreach workflow (manual approval before sending)
+1. Confirm deliverables, word count, language, deadline, revision count, file format, payment/refund terms, and capacity in writing before any future order.
+2. Never fabricate citations, credentials, reviews, endorsements, or results.
+3. For research work, distinguish source-supported findings, interpretation, and what is not established.
+4. Ask permission before publishing a client name, logo, work sample, testimonial, or review.
+5. Count revenue only after payment has actually been received and reconciled; a quote, draft, workflow run, or payment link is not revenue.
 
-1. Identify a relevant organisation and a public, official contact page or role-based business email.
-2. Record the organisation, public source URL, reason the offer is relevant, date checked, and opt-out status.
-3. Draft a short, personalised message offering one relevant service and linking only to a working public page.
-4. Review the message and recipient before sending. Do not scrape private addresses, impersonate anyone, or send bulk unsolicited messages.
-5. Record an outreach attempt only after a real email or message is sent through an authorised channel. A prepared draft is not a sent message.
-6. Respect opt-outs and applicable privacy, anti-spam, and platform rules.
-
-## Outreach email draft
-
-**Subject:** Hindi/English writing and research support — Shirmani Research Institute
-
-Hello,
-
-Shirmani Research Institute is opening a small pilot service for Hindi/English editing, research summaries with source links, and website/blog content.
-
-If your team needs a concise research brief, a clearly structured article, or bilingual content based on supplied materials, we can first confirm the scope, deliverables, schedule, and price in writing. Proposed pilot prices start at ₹499, depending on the service and scope.
-
-If this is relevant, please reply with the topic, language, word limit, deadline, and budget. If not relevant, no further follow-up is needed.
-
-Regards,  
-Shirmani Research Institute  
-Writing & Research Desk
-
-## Weekly evidence dashboard
-
-Track real counts only:
-
-- Qualified enquiries received
-- Quotes sent
-- Accepted projects
-- Deliverables completed on time
-- Payments actually received
-- Revisions requested
-- Customer feedback received
-- Outreach messages actually sent
-- Opt-outs / complaints
-
-**Do not report projected income as earned income.** Revenue is counted only when payment is actually received and recorded.
+**Current commercial status: NOT READY. Income status: NOT VERIFIED.**
