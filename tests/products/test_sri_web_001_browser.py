@@ -87,13 +87,21 @@ def main() -> int:
             output = Path(tmp) / download.suggested_filename
             download.save_as(output)
             html = output.read_text(encoding="utf-8")
-            assert "अभी सेवाएँ नहीं जोड़ी गई हैं। कृपया विवरण के लिए व्यवसाय से संपर्क करें।" in html
+            assert "अभी सेवाएँ नहीं जोड़ी गई हैं। कृपया विवरण के लिए व्यवसाय से संपर्क करें।" not in html
             assert "919876543210" in html
             assert payload not in html
             assert "&lt;img src=x onerror=alert(1)&gt;" in html
             assert "<strong>&lt;img src=x onerror=alert(1)&gt;</strong>" in html
             print("PASS: downloaded standalone HTML escapes HTML-like user input, including service text")
-            print("PASS: downloaded standalone HTML contains empty-services fallback and valid WhatsApp")
+            print("PASS: downloaded standalone HTML contains escaped service text and valid WhatsApp")
+            page.locator("#services").fill("")
+            with page.expect_download() as empty_download_info:
+                page.locator("#download").click()
+            empty_output = Path(tmp) / ("empty-" + empty_download_info.value.suggested_filename)
+            empty_download_info.value.save_as(empty_output)
+            empty_html = empty_output.read_text(encoding="utf-8")
+            assert "अभी सेवाएँ नहीं जोड़ी गई हैं। कृपया विवरण के लिए व्यवसाय से संपर्क करें।" in empty_html
+            print("PASS: downloaded standalone HTML includes empty-services fallback")
             generated = browser.new_page(viewport={"width": 390, "height": 844})
             generated.goto(output.as_uri())
             assert generated.title() == "SRI Demo Shop"
@@ -120,7 +128,7 @@ def main() -> int:
             pixel.close()
 
         browser.close()
-    check_count = 12 if browser_name == "chromium" else 11
+    check_count = 13 if browser_name == "chromium" else 12
     print(f"{browser_name.title()} browser regression summary: {check_count} checks passed.")
     print("This is automated smoke testing, not full accessibility, cross-browser, hosting, or customer-acceptance QA.")
     return 0
