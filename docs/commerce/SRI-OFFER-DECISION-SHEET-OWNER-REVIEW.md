@@ -76,3 +76,24 @@ A live read-only inspection of the SRI Take App storefront found product SRI-SVC
 The owner approved only ₹999 and a maximum of 500 words on 2026-12-27. The other live listing terms are therefore NOT CONFIRMED as owner-approved. The live listing is a publication-state discrepancy, not proof that any customer order or payment was received. A separate order URL shows invoice #2 dated 02 Nov 2026 and names the owner as customer; it is not evidence of an external customer sale or settled income.
 
 **Action taken:** read-only inspection only. No listing edit, unpublish, order acceptance, payment request, or customer message was made. Explicit owner authorization is required before changing the live Take App listing.
+
+
+## 7. Repository-wide offer inconsistency scan — 2026-12-28
+
+A read-only GitHub code search of the default branch (search-index snapshot referencing commit `2355335752f0bb626dbab8f4bafad15574102b2b`) found additional public/internal assets that still carry incompatible proposed terms. This is a targeted search, not a guarantee that every occurrence in the repository has been found.
+
+| File | Conflicting text found | Why it matters |
+|---|---|---|
+| `income-studio.html` | Editing ₹499 / 700 words; Article/Blog ₹999 / 1,000 words; Research Summary ₹1,499 / 800–1,200 words | Conflicts with the owner's selected Editing price/cap and other published service pages |
+| `showroom/prospect-pipeline-desk.html` | Outreach draft still quotes Editing ₹499 / 700 words, Article ₹999, Research ₹1,499 | Must not be used to prepare a customer quote |
+| `income-opportunity-pipeline.html` | Service menu still shows Editing ₹499 / 700 words, Article ₹999, Research ₹1,499 | Public-facing price mismatch |
+| `nishpaksh-writing-research-studio.html` | Editing ₹499 / 700 words; other services ₹999 and ₹1,499 | Public-facing price and scope mismatch |
+| `products/concrete/SRI-WRITE-006-first-client-deliverable-studio.html` | Editing ₹499; other service package terms differ from the current owner decision | Browser prototype is not a reliable approved offer source |
+| `showroom-public-interface.html` | Editing ₹999 / 500 words, but also publishes one revision and WhatsApp enquiry wording | Price/cap align; additional terms and customer-facing action still require release approval |
+| `cloudflare-site/index.html` | SRI-SVC-001 ₹999 / 500 words, with a proposed two-working-day delivery reference | Price/cap align; delivery and other terms remain unapproved |
+
+A further repository search found the old proposed-price set repeated in `docs/commerce/FIRST-CLIENT-OFFER-OUTREACH-PACK.md` and `docs/REVENUE-SPRINT-AND-HUMAN-PRESENTATION-SPEC-2026-10-09.md`. These are historical/internal sources and must not be used as current customer quote authority.
+
+**Safe conclusion:** The inconsistency is broader than the two original price documents. No repository-wide replacement was made. No public file, Take App listing, customer message, or payment setting was changed. A controlled reconciliation must wait for the remaining owner decisions and separate publication approval.
+
+**Current state remains:** owner-approved Editing price/cap = ₹999 / maximum 500 words only; all other service terms and public release remain unapproved; no customer quote or order acceptance.
