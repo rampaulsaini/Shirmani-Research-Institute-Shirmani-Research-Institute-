@@ -1,0 +1,22 @@
+name: SRI-WEB-001 static regression
+
+on:
+  pull_request:
+    paths:
+      - "products/concrete/SRI-WEB-001-local-business-website-builder.html"
+      - "tests/products/test_sri_web_001_static.py"
+      - ".github/workflows/sri-web-001-static-regression.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  static-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Run SRI-WEB-001 source regression checks
+        run: python3 tests/products/test_sri_web_001_static.py
