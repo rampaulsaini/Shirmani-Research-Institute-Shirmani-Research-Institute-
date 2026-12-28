@@ -118,3 +118,17 @@ The search also returned many `generated/book-*.md` records containing ₹499 fo
 **Coverage limitation:** GitHub code search indexes the default branch and may omit unindexed, generated, archived, or dynamically assembled content. This is a broader targeted audit, not a guarantee of exhaustive repository coverage. The branch under this PR was not mass-replaced; no public or production file was changed.
 
 **Operational conclusion:** The current controlling owner decision remains only ₹999 / maximum 500 words for Editing. Language, turnaround, revision count, formats, payment/refund/tax terms, capacity and release are unresolved. No customer contact, quote, order acceptance, payment request, merge, deployment or publication was performed.
+
+
+## 9. PR base-drift inspection — 2026-12-28
+
+The four commits currently present on `main` after this PR's merge base were inspected through GitHub's compare endpoint. They are:
+
+- `70d3a74` — automated Heart-View review packet preparation 69951–70950 (#4051)
+- `c6b24c3` — automated Heart-View review packet preparation 70951–71950 (#4054)
+- `125f667` — automated Heart-View review packet preparation 71951–72950 (#4056)
+- `2355335` — automated four-stage showroom production update (#4057)
+
+The 12 files changed by those four commits are generated production/verification state and Heart-View packet artifacts. The compare result shows no overlap with this PR's ten changed commerce/revenue files. This is a path-level observation only; it is not a full semantic conflict test and does not prove a rebase is risk-free.
+
+**Handling:** do not rewrite the PR branch, rebase, merge, or deploy without separate authorization. No change to main or production was made during this inspection. The PR remains open and Draft; its current base drift is four commits.
