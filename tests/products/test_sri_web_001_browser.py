@@ -74,10 +74,12 @@ def main() -> int:
         assert page.locator("body").evaluate("(el) => el.scrollWidth <= window.innerWidth")
         print("PASS: mobile viewport has no horizontal page overflow")
 
-        page.locator("#services").fill("")
+        page.locator("#services").fill(payload)
         page.locator("#biz").fill("SRI Demo Shop")
         page.locator("#about").fill(payload)
         assert payload in page.locator("#preview").inner_text()
+        assert page.locator("#preview img").count() == 0
+        print("PASS: HTML-like service text is rendered as text, not executable markup")
         with TemporaryDirectory() as tmp:
             with page.expect_download() as download_info:
                 page.locator("#download").click()
@@ -89,7 +91,8 @@ def main() -> int:
             assert "919876543210" in html
             assert payload not in html
             assert "&lt;img src=x onerror=alert(1)&gt;" in html
-            print("PASS: downloaded standalone HTML escapes HTML-like user input")
+            assert "<strong>&lt;img src=x onerror=alert(1)&gt;</strong>" in html
+            print("PASS: downloaded standalone HTML escapes HTML-like user input, including service text")
             print("PASS: downloaded standalone HTML contains empty-services fallback and valid WhatsApp")
             generated = browser.new_page(viewport={"width": 390, "height": 844})
             generated.goto(output.as_uri())
