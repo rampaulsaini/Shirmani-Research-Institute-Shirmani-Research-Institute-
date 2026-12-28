@@ -23,9 +23,22 @@ def main() -> int:
                 page.locator("#download").click()
             output = Path(tmp) / download_info.value.suggested_filename
             download_info.value.save_as(output)
-            assert missing_contact in output.read_text(encoding="utf-8")
-        print("PASS: downloaded HTML warns when no contact method is provided")
+            generated_html = output.read_text(encoding="utf-8")
+            assert missing_contact in generated_html
+            assert "संपर्क जानकारी उपलब्ध नहीं है। व्यवसाय से संपर्क विवरण जोड़कर ही वेबसाइट प्रकाशित करें।" in generated_html
+            assert "हम आपसे संपर्क करेंगे" not in generated_html
+        print("PASS: downloaded HTML warns without falsely promising contact")
 
+        page.locator("#phone").fill("+91 9876543210")
+        with page.expect_download() as download_info:
+            page.locator("#download").click()
+        with TemporaryDirectory() as tmp:
+            output = Path(tmp) / download_info.value.suggested_filename
+            download_info.value.save_as(output)
+            assert "दिए गए फोन नंबर पर संपर्क करें।" in output.read_text(encoding="utf-8")
+        print("PASS: generated contact guidance uses the supplied phone number")
+
+        page.locator("#phone").fill("")
         page.locator("#biz").fill("SRI Demo Shop")
         page.locator("#tagline").fill("Local service")
         page.locator("#about").fill("Safe description")
@@ -79,7 +92,7 @@ def main() -> int:
             generated.close()
 
         browser.close()
-    print("Browser regression summary: 10 checks passed.")
+    print("Browser regression summary: 11 checks passed.")
     print("This is automated smoke testing, not full accessibility, cross-browser, hosting, or customer-acceptance QA.")
     return 0
 
