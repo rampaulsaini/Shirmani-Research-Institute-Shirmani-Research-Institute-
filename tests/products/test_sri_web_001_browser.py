@@ -1,0 +1,72 @@
+#!/usr/bin/env python3
+"""Real Chromium smoke tests for SRI-WEB-001; not full accessibility or customer QA."""
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parents[2]
+SOURCE = ROOT / "products/concrete/SRI-WEB-001-local-business-website-builder.html"
+
+def main() -> int:
+    if not SOURCE.is_file():
+        raise SystemExit(f"FAIL: source file missing: {SOURCE}")
+
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        page = browser.new_page(viewport={"width": 1365, "height": 900})
+        page.goto(SOURCE.as_uri())
+        page.locator("#biz").fill("SRI Demo Shop")
+        page.locator("#tagline").fill("Local service")
+        page.locator("#about").fill("Safe description")
+        page.locator("#services").fill("Repair\nConsultation")
+        page.locator("#wa").fill("123456789")
+        assert page.locator("#preview h2").inner_text() == "SRI Demo Shop"
+        assert page.locator("#preview .service").count() == 2
+        assert page.locator("#preview a[href^='https://wa.me/']").count() == 0
+        print("PASS: desktop preview renders business details and services")
+        print("PASS: invalid short WhatsApp number does not create a link")
+
+        page.locator("#wa").fill("919876543210")
+        assert page.locator("#preview a[href^='https://wa.me/']").count() == 1
+        assert "rel=\"noopener noreferrer\"" in page.locator("#preview a[href^='https://wa.me/']").get_attribute("outerHTML")
+        print("PASS: valid WhatsApp number creates a protected external link")
+
+        payload = '<img src=x onerror=alert(1)>'
+        page.locator("#biz").fill(payload)
+        assert page.locator("#preview img").count() == 0
+        assert payload in page.locator("#preview").inner_text()
+        print("PASS: HTML-like user input is rendered as text, not executable markup")
+
+        page.set_viewport_size({"width": 390, "height": 844})
+        assert page.locator("#preview").is_visible()
+        assert page.locator("body").evaluate("(el) => el.scrollWidth <= window.innerWidth")
+        print("PASS: mobile viewport has no horizontal page overflow")
+
+        page.locator("#services").fill("")
+        page.locator("#biz").fill("SRI Demo Shop")
+        with TemporaryDirectory() as tmp:
+            with page.expect_download() as download_info:
+                page.locator("#download").click()
+            download = download_info.value
+            output = Path(tmp) / download.suggested_filename
+            download.save_as(output)
+            html = output.read_text(encoding="utf-8")
+            assert "अभी सेवाएँ नहीं जोड़ी गई हैं। कृपया विवरण के लिए व्यवसाय से संपर्क करें।" in html
+            assert "919876543210" in html
+            assert payload not in html
+            print("PASS: downloaded standalone HTML contains empty-services fallback and valid WhatsApp")
+            generated = browser.new_page(viewport={"width": 390, "height": 844})
+            generated.goto(output.as_uri())
+            assert generated.title() == "SRI Demo Shop"
+            assert generated.locator("h1").inner_text() == "SRI Demo Shop"
+            assert generated.locator("body").evaluate("(el) => el.scrollWidth <= window.innerWidth")
+            print("PASS: downloaded HTML opens in Chromium and fits mobile viewport")
+            generated.close()
+
+        browser.close()
+    print("Browser regression summary: 7 checks passed.")
+    print("This is automated smoke testing, not full accessibility, cross-browser, hosting, or customer-acceptance QA.")
+    return 0
+
+if __name__ == "__main__":
+    raise SystemExit(main())
