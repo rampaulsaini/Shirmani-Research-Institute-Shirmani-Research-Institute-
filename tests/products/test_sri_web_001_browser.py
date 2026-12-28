@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Real Chromium smoke tests for SRI-WEB-001; not full accessibility or customer QA."""
 from pathlib import Path
+import os
 from tempfile import TemporaryDirectory
 from playwright.sync_api import sync_playwright
 
@@ -11,8 +12,12 @@ def main() -> int:
     if not SOURCE.is_file():
         raise SystemExit(f"FAIL: source file missing: {SOURCE}")
 
+    browser_name = os.environ.get("SRI_BROWSER", "chromium").lower()
+    if browser_name not in {"chromium", "firefox", "webkit"}:
+        raise SystemExit(f"FAIL: unsupported browser: {browser_name}")
+
     with sync_playwright() as p:
-        browser = p.chromium.launch()
+        browser = getattr(p, browser_name).launch()
         page = browser.new_page(viewport={"width": 1365, "height": 900})
         page.goto(SOURCE.as_uri())
         missing_contact = "संपर्क जानकारी नहीं जोड़ी गई है। वेबसाइट प्रकाशित करने से पहले फोन या WhatsApp जोड़ें।"
@@ -95,7 +100,7 @@ def main() -> int:
             generated.close()
 
         browser.close()
-    print("Browser regression summary: 11 checks passed.")
+    print(f"{browser_name.title()} browser regression summary: 11 checks passed.")
     print("This is automated smoke testing, not full accessibility, cross-browser, hosting, or customer-acceptance QA.")
     return 0
 
