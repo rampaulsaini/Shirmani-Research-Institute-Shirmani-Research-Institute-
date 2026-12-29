@@ -1,0 +1,77 @@
+# SRI-WEB-001 Release Readiness Review
+
+**Review date:** 2026-12-29  
+**Product source:** `products/concrete/SRI-WEB-001-local-business-website-builder.html`  
+**Review branch:** `review/sri-web-001-qa-fixes-2026-12-28`  
+**Status:** `QC_AUTOMATION_PASS / HUMAN_RELEASE_REVIEW_PENDING / COMMERCIAL_READINESS_NOT_VERIFIED`
+
+## 1. Verified product boundary
+
+The current artifact is a browser-local one-page website HTML generator. A user enters business details, previews the generated page, and can download the HTML file or copy its code.
+
+The current artifact does **not** provide:
+- domain registration, hosting, deployment, or ongoing website maintenance;
+- server-side enquiry capture, lead storage, CRM, analytics, or visitor tracking;
+- login, accounts, cloud storage, payment collection, or subscription billing;
+- automatic WhatsApp message sending or confirmation that a recipient received a message;
+- guaranteed SEO ranking, traffic, sales, or business outcomes.
+
+The downloaded HTML must be separately hosted by the customer or another provider. The WhatsApp button is a link that opens the WhatsApp destination; it is not an integrated messaging service.
+
+## 2. Automated evidence
+
+Latest review-branch head recorded for the product PR: `2a0cdb9221f3b85c842be022dcb2f23389d67b6a`.
+
+Latest recorded CI run: [52351256520](https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/actions/runs/52351256520).
+- Static regression: 6/6 passed.
+- Chromium: 13/13 passed.
+- Firefox: 12/12 passed.
+- WebKit: 12/12 passed.
+- Total: 43 automated checks passed.
+
+Chromium includes Pixel 7 Android-profile emulation. This is not a physical Android-device test.
+
+## 3. Source-level review observations
+
+Observed in the reviewed source:
+- User-entered business, tagline, about, service, city, phone and WhatsApp text is escaped before being inserted into generated HTML.
+- WhatsApp link generation requires 10–15 digits after non-digit characters are removed.
+- The generated page uses a responsive viewport and fluid heading sizing.
+- Form controls have associated visible labels.
+- The builder status line uses `aria-live="polite"`.
+- The preview region itself does not currently announce every preview update to assistive technology.
+- No complete keyboard-only, screen-reader, contrast, or WCAG conformance audit has been performed.
+
+These observations are code-review notes, not a formal security or accessibility certification.
+
+## 4. Required human release checks
+
+Do not change this status to RELEASED until the following evidence is recorded:
+1. Physical Android phone test: edit every field, preview, copy, download, open the downloaded file, and verify layout and links.
+2. Keyboard-only test: logical focus order, visible focus indicator, all controls operable, no keyboard trap.
+3. Screen-reader and accessibility review: labels, headings, status feedback, preview changes, contrast and zoom.
+4. Human content review: Hindi wording, sample content, generated page, contact instructions, and no misleading claims.
+5. File handoff test: downloaded HTML opens in supported browsers and remains usable without the builder page.
+6. Rights review: customer confirms authority to use supplied business name, logo, photos, testimonials, copy and other assets. SRI-owned code/assets must have documented provenance and a defined license.
+7. Delivery/support definition: who edits the page, what file(s) are delivered, what is excluded, revision count, support period/channel, and how defects are handled.
+8. Commercial terms approval: final price, currency, taxes if applicable, payment timing, cancellation/refund terms and quote validity. These must be approved before any public price or quote is issued.
+9. Hosting boundary: explicitly state that hosting/domain setup and ongoing maintenance are excluded unless separately agreed and tested.
+10. Customer acceptance: record only after a real customer reviews and accepts the agreed deliverable.
+
+## 5. Buyer-facing offer — scope draft only
+
+**Working description:** “A downloadable, mobile-responsive one-page HTML website draft for a small business, created from the business information and assets supplied by the customer.”
+
+**Potential included deliverable, subject to final approval:** one standalone HTML file containing the agreed business name, introduction, services, service area, and supplied contact details, plus a handover note explaining that separate hosting is required.
+
+**Explicit exclusions:** hosting/domain, custom backend, online enquiry database, CRM, analytics, payment processing, account system, copywriting beyond the agreed input/editing scope, photography, logo design, search ranking guarantees, and unlimited changes.
+
+No price, license grant, refund promise, support duration, delivery deadline, or revision allowance is set by this review. Those terms require owner approval and must not be inferred from this draft.
+
+## 6. Release decision
+
+**Decision: HOLD — NOT YET COMMERCIALLY READY.**
+
+Reason: automated browser and static tests pass, but physical-device testing, accessibility review, human content review, rights/license terms, support/delivery terms, final commercial terms, and customer acceptance are not evidenced.
+
+This document is an internal review record on the review branch. It does not publish an offer, set a price, contact prospects, accept orders, or authorize deployment/merge.
