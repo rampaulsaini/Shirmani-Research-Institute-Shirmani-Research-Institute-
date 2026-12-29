@@ -3,6 +3,7 @@
 **Review date:** 2026-12-29  
 **Product source:** `products/concrete/SRI-WEB-001-local-business-website-builder.html`  
 **Review branch:** `review/sri-web-001-qa-fixes-2026-12-28`  
+**Verified review-branch head:** `b0d510114d952f5bce0e4ef03160a33080e69c65`  
 **Status:** `QC_AUTOMATION_PASS / HUMAN_RELEASE_REVIEW_PENDING / COMMERCIAL_READINESS_NOT_VERIFIED`
 
 ## 1. Verified product boundary
@@ -20,18 +21,18 @@ The downloaded HTML must be separately hosted by the customer or another provide
 
 ## 2. Automated evidence
 
-Latest review-branch head recorded for the product PR: `2a0cdb9221f3b85c842be022dcb2f23389d67b6a`.
+Latest review-branch head: `b0d510114d952f5bce0e4ef03160a33080e69c65`.
 
-Follow-up fix and regression-test commits: `6629034671333df8957d9e44eb6b7456112bb88e`, `257b5fda0869157779e587c3c39a73fdcfaddc66`, and `43282000d7be7a35d93ef2d1ff992122694d461c`. These commits are newer than the CI run listed below; their CI result must be checked before treating the follow-up fix as verified.
+Latest product-specific GitHub Actions run on that exact head: [run 52434714165](https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/actions/runs/52434714165).
+- Static regression job: **success**.
+- Chromium browser regression job: **success**.
+- Firefox browser regression job: **success**.
+- WebKit browser regression job: **success**.
+- All four jobs completed successfully. The job response did not provide per-test assertion totals, so no new numerical test count is claimed here.
 
-Latest recorded CI run: [52351256520](https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/actions/runs/52351256520).
-- Static regression: 6/6 passed.
-- Chromium: 13/13 passed.
-- Firefox: 12/12 passed.
-- WebKit: 12/12 passed.
-- Total: 43 automated checks passed.
+The corrected empty-services fallback assertion was included in the latest head and its static regression job completed successfully. Chromium includes Android-profile emulation in the test suite; this is not a physical Android-device test.
 
-Chromium includes Pixel 7 Android-profile emulation. This is not a physical Android-device test.
+Other repository-wide workflows triggered for the same commit were still pending or in progress when checked. They are separate from the four product-specific jobs above and are not represented as passed by this product QA result.
 
 ## 3. Source-level review observations
 
@@ -42,7 +43,7 @@ Observed in the reviewed source:
 - Form controls have associated visible labels.
 - The builder status line uses `aria-live="polite"`.
 - The preview region itself does not currently announce every preview update to assistive technology.
-- Follow-up review found an empty-services wording contradiction when no phone or valid WhatsApp contact is supplied. The generator and regression tests were updated so that this state asks the business owner to add service and contact details rather than telling visitors to contact a business with no contact route. CI for this follow-up commit is pending.
+- The empty-services fallback now asks the business owner to add service and contact details rather than directing visitors to a contact route that may not exist.
 - No complete keyboard-only, screen-reader, contrast, or WCAG conformance audit has been performed.
 
 These observations are code-review notes, not a formal security or accessibility certification.
@@ -75,6 +76,6 @@ No price, license grant, refund promise, support duration, delivery deadline, or
 
 **Decision: HOLD — NOT YET COMMERCIALLY READY.**
 
-Reason: automated browser and static tests pass, but physical-device testing, accessibility review, human content review, rights/license terms, support/delivery terms, final commercial terms, and customer acceptance are not evidenced.
+Reason: product-specific static and cross-browser automation passes, but physical-device testing, accessibility review, human content review, rights/license terms, support/delivery terms, final commercial terms, and customer acceptance are not evidenced.
 
 This document is an internal review record on the review branch. It does not publish an offer, set a price, contact prospects, accept orders, or authorize deployment/merge.
