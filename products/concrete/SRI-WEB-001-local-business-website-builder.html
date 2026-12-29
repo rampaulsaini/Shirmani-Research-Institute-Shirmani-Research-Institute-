@@ -19,12 +19,10 @@
 <div class="layout">
 <section class="panel sticky">
 <h2>व्यवसाय की जानकारी</h2>
-<div class="field"><label for="biz">व्यवसाय / ब्रांड का नाम</label><input id="biz" value="आपका व्यवसाय" maxlength="70"></div>
-<div class="field"><label for="tagline">एक पंक्ति में आपका काम</label><input id="tagline" value="विश्वसनीय सेवा, सरल अनुभव" maxlength="120"></div>
-<div class="field"><label for="about">व्यवसाय का परिचय</label><textarea id="about">हम अपने ग्राहकों को उपयोगी और भरोसेमंद सेवाएँ प्रदान करते हैं।</textarea></div>
-<div class="field"><label for="services">सेवाएँ (हर पंक्ति में एक)</label><textarea id="services">मुख्य सेवा
-कस्टम ऑर्डर
-परामर्श और सहायता</textarea></div>
+<div class="field"><label for="biz">व्यवसाय / ब्रांड का नाम</label><input id="biz" value="" maxlength="70" placeholder="जैसे: शर्मा इलेक्ट्रिकल्स" required></div>
+<div class="field"><label for="tagline">एक पंक्ति में आपका काम</label><input id="tagline" value="" maxlength="120" placeholder="आप कौन-सी सेवा देते हैं?"></div>
+<div class="field"><label for="about">व्यवसाय का परिचय</label><textarea id="about" placeholder="केवल अपने व्यवसाय के बारे में सत्यापित जानकारी लिखें।"></textarea></div>
+<div class="field"><label for="services">सेवाएँ (हर पंक्ति में एक)</label><textarea id="services" placeholder="हर पंक्ति में एक वास्तविक सेवा लिखें।"></textarea></div>
 <div class="field"><label for="city">शहर / सेवा क्षेत्र</label><input id="city" placeholder="जैसे: जम्मू"></div>
 <div class="field"><label for="phone">संपर्क फोन (वैकल्पिक)</label><input id="phone" inputmode="tel" placeholder="+91 9876543210"></div>
 <div class="field"><label for="wa">WhatsApp नंबर (देश कोड सहित, केवल अंक)</label><input id="wa" inputmode="numeric" placeholder="919876543210"></div>
@@ -66,8 +64,8 @@ return '<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="v
 function render(){const d=data();el("preview").style.setProperty("--accent",d.accent);el("preview").innerHTML='<div class="sitebar"><div class="tag">BUSINESS WEBSITE PREVIEW</div><h2>'+esc(d.biz)+'</h2><p>'+esc(d.tagline)+'</p></div><div class="sitebody"><h3>हमारे बारे में</h3><p>'+esc(d.about).replace(/\r?\n/g,"<br>")+'</p>'+(d.city?'<p>सेवा क्षेत्र: '+esc(d.city)+'</p>':"")+'<h3>हमारी सेवाएँ</h3>'+(d.services.map(s=>'<div class="service">'+esc(s)+'</div>').join("")||'<p>सेवाएँ यहाँ दिखाई देंगी।</p>')+'<h3>संपर्क</h3>'+(d.phone?'<p>फोन: '+esc(d.phone)+'</p>':"")+(/^(?:\d{10,15})$/.test(d.wa)?'<a class="cta" target="_blank" rel="noopener noreferrer" href="https://wa.me/'+esc(d.wa)+'">WhatsApp पर पूछें</a>':(d.phone?'<p>WhatsApp बटन के लिए देश कोड सहित 10–15 अंकों का नंबर भरें।</p>':'<p>संपर्क जानकारी नहीं जोड़ी गई है। वेबसाइट प्रकाशित करने से पहले फोन या WhatsApp जोड़ें।</p>'))+'</div>';}
 ids.forEach(id=>el(id).addEventListener("input",render));
 el("refresh").addEventListener("click",()=>{render();el("status").textContent="Preview अपडेट हो गया।"});
-el("download").addEventListener("click",()=>{const blob=new Blob([generated(data())],{type:"text/html;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="business-website.html";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);el("status").textContent="HTML फ़ाइल डाउनलोड शुरू हुई।"});
-el("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(generated(data()));el("status").textContent="वेबसाइट कोड कॉपी हो गया।"}catch(e){el("status").textContent="Clipboard अनुमति उपलब्ध नहीं; HTML डाउनलोड बटन इस्तेमाल करें।"}});
+el("download").addEventListener("click",()=>{if(!data().biz){el("status").textContent="पहले व्यवसाय का नाम भरें; खाली नाम वाली वेबसाइट डाउनलोड नहीं होगी।";el("biz").focus();return;}const blob=new Blob([generated(data())],{type:"text/html;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="business-website.html";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);el("status").textContent="HTML फ़ाइल डाउनलोड शुरू हुई।"});
+el("copy").addEventListener("click",async()=>{if(!data().biz){el("status").textContent="पहले व्यवसाय का नाम भरें; खाली नाम वाला कोड कॉपी नहीं होगा।";el("biz").focus();return;}try{await navigator.clipboard.writeText(generated(data()));el("status").textContent="वेबसाइट कोड कॉपी हो गया।"}catch(e){el("status").textContent="Clipboard अनुमति उपलब्ध नहीं; HTML डाउनलोड बटन इस्तेमाल करें।"}});
 render();
 })();
 </script>
