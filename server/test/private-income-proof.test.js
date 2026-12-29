@@ -36,3 +36,13 @@ test("CSV serialization protects against spreadsheet formula injection", () => {
   assert.ok(source.includes('/^[\\s]*[=+\\-@]/'));
   assert.ok(source.includes('text.replace(/"/g, \'""\')'));
 });
+
+test("INR income export excludes verified records in other currencies", () => {
+  const source = fs.readFileSync(new URL("../src/index.js", import.meta.url), "utf8");
+  const start = source.indexOf('app.get("/api/export-income"');
+  const end = source.indexOf('app.post("/api/owner/orders/:orderId/payment-proof"', start);
+  assert.ok(start >= 0 && end > start, "income export route must exist");
+  const route = source.slice(start, end);
+  assert.match(route, /from paid_orders where verification_status='verified' and customer_consent=true and currency='INR'/);
+  assert.ok(route.includes('currency: "INR"'), "report currency must match the filtered ledger rows");
+});
