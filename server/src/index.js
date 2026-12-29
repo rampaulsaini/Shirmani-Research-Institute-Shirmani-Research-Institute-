@@ -228,15 +228,45 @@ app.get("/v1/self-interviews", dbRequired, auth, async (req, res) => {
 });
 
 app.get("/v1/feed", dbRequired, async (_req, res) => {
-  const { rows } = await pool.query("select p.id,p.author_id,pr.display_name,p.text,p.type,p.created_at from posts p join profiles pr on pr.id=p.author_id order by p.created_at desc limit 50");
-  res.json({ items: rows });
+  const { rows } = await pool.query("select p.id,p.author_id,pr.display_name,p.text,p.type,p.created_at from posts p join profiles pr on pr.id=p.author_id where p.visibility_status='PUBLIC_APPROVED' order by p.created_at desc limit 50");
+  res.json({ items: rows, visibility: "PUBLIC_APPROVED_ONLY" });
 });
 
 app.post("/v1/posts", dbRequired, auth, async (req, res) => {
   const { text, type = "विचार" } = req.body || {};
   if (typeof text !== "string" || !text.trim() || text.length > 5000) return res.status(400).json({ error: "INVALID_POST" });
-  const { rows } = await pool.query("insert into posts(author_id,text,type) values($1,$2,$3) returning id,author_id,text,type,created_at", [req.user.sub, text.trim(), String(type).slice(0,32)]);
-  res.status(201).json(rows[0]);
+  const { rows } = await pool.query("insert into posts(author_id,text,type,visibility_status) values($1,$2,$3,'PENDING_REVIEW') returning id,author_id,text,type,visibility_status,created_at", [req.user.sub, text.trim(), String(type).slice(0,32)]);
+  res.status(202).json({ ...rows[0], public: false, message: "Post submitted for review; it is not public until approved." });
+});
+
+app.get("/v1/owner/posts/pending", dbRequired, auth, ownerOnly, async (_req, res) => {
+  const { rows } = await pool.query("select p.id,p.author_id,pr.display_name,p.text,p.type,p.created_at from posts p join profiles pr on pr.id=p.author_id where p.visibility_status='PENDING_REVIEW' order by p.created_at asc limit 100");
+  res.json({ items: rows, access: "owner_only", visibility: "PENDING_REVIEW" });
+});
+
+app.patch("/v1/owner/posts/:id/review", dbRequired, auth, ownerOnly, async (req, res) => {
+  const { decision, note = "" } = req.body || {};
+  if (!["PUBLIC_APPROVED","REJECTED","ARCHIVED"].includes(decision) || typeof note !== "string" || note.length > 1000) {
+    return res.status(400).json({ error: "INVALID_MODERATION_DECISION" });
+  }
+  const client = await pool.connect();
+  try {
+    await client.query("begin");
+    const { rows } = await client.query(
+      "update posts set visibility_status=$1,reviewed_by=$2,reviewed_at=now(),moderation_note=$3 where id=$4 and visibility_status='PENDING_REVIEW' returning id,visibility_status,reviewed_at",
+      [decision, req.user.sub, note.trim(), req.params.id]
+    );
+    if (!rows[0]) { await client.query("rollback"); return res.status(404).json({ error: "PENDING_POST_NOT_FOUND" }); }
+    await client.query(
+      "insert into audit_events(actor_id,event_type,target_type,target_id,metadata) values($1,'social_post_moderated','post',$2,$3)",
+      [req.user.sub, req.params.id, { decision, note: note.trim() }]
+    );
+    await client.query("commit");
+    res.json({ ...rows[0], public: decision === "PUBLIC_APPROVED" });
+  } catch {
+    await client.query("rollback");
+    res.status(500).json({ error: "POST_MODERATION_FAILED" });
+  } finally { client.release(); }
 });
 
 app.post("/v1/self-interviews", dbRequired, auth, async (req, res) => {
@@ -354,19 +384,21 @@ app.get("/v1/users/:id/following", dbRequired, async (req,res)=>{
 });
 
 app.get("/v1/posts/:id/comments", dbRequired, async (req,res)=>{
-  const {rows}=await pool.query("select c.id,c.author_id,p.display_name,c.text,c.created_at from comments c join profiles p on p.id=c.author_id where c.post_id=$1 order by c.created_at asc limit 200",[req.params.id]);
+  const {rows}=await pool.query("select c.id,c.author_id,pr.display_name,c.text,c.created_at from comments c join profiles pr on pr.id=c.author_id join posts p on p.id=c.post_id where c.post_id=$1 and p.visibility_status='PUBLIC_APPROVED' order by c.created_at asc limit 200",[req.params.id]);
   res.json({items:rows});
 });
 app.post("/v1/posts/:id/comments", dbRequired, auth, async (req,res)=>{
   const {text}=req.body||{};
   if(typeof text!=="string"||!text.trim()||text.length>2000) return res.status(400).json({error:"INVALID_COMMENT"});
-  const {rows}=await pool.query("insert into comments(post_id,author_id,text) values($1,$2,$3) returning id,post_id,author_id,text,created_at",[req.params.id,req.user.sub,text.trim()]);
+  const {rows}=await pool.query("insert into comments(post_id,author_id,text) select p.id,$2,$3 from posts p where p.id=$1 and p.visibility_status='PUBLIC_APPROVED' returning id,post_id,author_id,text,created_at",[req.params.id,req.user.sub,text.trim()]);
+  if(!rows[0]) return res.status(404).json({error:"PUBLIC_POST_NOT_FOUND"});
   res.status(201).json(rows[0]);
 });
 app.put("/v1/posts/:id/reaction", dbRequired, auth, async (req,res)=>{
   const {reaction="like"}=req.body||{};
   if(typeof reaction!=="string"||!/^[a-z0-9_-]{1,32}$/i.test(reaction)) return res.status(400).json({error:"INVALID_REACTION"});
-  const {rows}=await pool.query("insert into reactions(post_id,user_id,reaction) values($1,$2,$3) on conflict(post_id,user_id) do update set reaction=excluded.reaction returning post_id,user_id,reaction,created_at",[req.params.id,req.user.sub,reaction]);
+  const {rows}=await pool.query("insert into reactions(post_id,user_id,reaction) select p.id,$2,$3 from posts p where p.id=$1 and p.visibility_status='PUBLIC_APPROVED' on conflict(post_id,user_id) do update set reaction=excluded.reaction returning post_id,user_id,reaction,created_at",[req.params.id,req.user.sub,reaction]);
+  if(!rows[0]) return res.status(404).json({error:"PUBLIC_POST_NOT_FOUND"});
   res.json(rows[0]);
 });
 app.delete("/v1/posts/:id/reaction", dbRequired, auth, async (req,res)=>{
