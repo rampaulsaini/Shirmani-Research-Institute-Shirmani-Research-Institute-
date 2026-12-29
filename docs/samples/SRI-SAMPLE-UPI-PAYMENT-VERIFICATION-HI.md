@@ -1,8 +1,9 @@
 # नमूना रिसर्च एक्सप्लेनर: UPI भुगतान मिला है या नहीं—छोटे व्यवसाय की सुरक्षित जाँच
 
-**दस्तावेज़ प्रकार:** SRI का स्पष्ट रूप से चिह्नित नमूना (किसी ग्राहक का काम नहीं)  
+**दस्तावेज़ प्रकार:** AI-सहायित आंतरिक प्रारूप; किसी ग्राहक का काम नहीं; मानव-लेखन की शर्त वाले खरीदार को नमूने के रूप में न भेजें  
 **भाषा:** सरल हिन्दी  
 **तैयारी/स्रोत-जाँच तिथि:** 29 दिसम्बर 2026  
+**लेखन प्रकटीकरण:** यह ChatGPT-सहायित प्रारूप है। इसे मानव द्वारा स्वतंत्र रूप से लिखा गया बताना गलत होगा। किसी मानव-लेखन वाले काम/पोर्टफोलियो में उपयोग से पहले मानव लेखक को इसे स्वतंत्र रूप से पुनर्लेखित, सत्यापित और अनुमोदित करना होगा।  
 **उद्देश्य:** छोटे दुकानदारों और सेवा-प्रदाताओं को ग्राहक के UPI भुगतान की स्थिति जाँचने के लिए एक व्यावहारिक, गैर-तकनीकी प्रक्रिया देना।  
 **सीमा:** यह बैंकिंग/कानूनी सलाह नहीं है। बैंक और UPI ऐप के वास्तविक निर्देश प्राथमिक हैं।
 
@@ -61,10 +62,10 @@ NPCI के दिशानिर्देश UPI PIN साझा न करन
 [1] National Payments Corporation of India (NPCI), **UPI Help FAQs / UPI Help Guidelines**, आधिकारिक दिशानिर्देश PDF: https://www.npci.org.in/uploads/UPI_Help_Brand_Guidelines_86c8c28922.pdf  
 स्रोत successful, pending और failed transaction की परिभाषा, UPI PIN साझा न करने की चेतावनी और transaction history से सहायता/शिकायत शुरू करने की प्रक्रिया देता है।
 
-[2] Reserve Bank of India (RBI), **Reserve Bank sensitises members of public on safe use of digital transactions**, 22 जून 2020: https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=49986  
-स्रोत में PIN, OTP, CVV और अन्य गोपनीय भुगतान विवरण साझा न करने की चेतावनी है। यह सामान्य डिजिटल भुगतान सुरक्षा संदेश है, किसी विशेष UPI ऐप का step-by-step manual नहीं।
+[2] Reserve Bank of India (RBI), **Financial Awareness Messages (FAME), Fourth Edition – February 2024**, Message 13–14: https://rbi.org.in/commonperson/images/FAME202426022024.pdf  
+UPI सुरक्षा भाग PIN साझा न करने और recipient/amount की पुष्टि करने की सलाह देता है; electronic banking भाग PIN, password और OTP साझा न करने को कहता है।
 
-[3] RBI, **Increasing Instances of Payment Frauds – Enhancing Public Awareness Campaigns Through Multiple Channels**, दिसम्बर 2026 में प्रकाशित अधिसूचना: https://rbi.org.in/Scripts/NotificationUser.aspx/www.mastercirculars.rbi.org.in/Scripts/www.sebi.gov.in/NotificationUser.aspx?Id=13807&Mode=0  
-स्रोत डिजिटल भुगतान धोखाधड़ी के संदर्भ में PIN/OTP/password साझा करने, संदिग्ध लिंक और अनधिकृत ऐप/डिवाइस पहुँच से सावधान रहने की आवश्यकता बताता है।
+[3] RBI, **Office of RBI Ombudsman – BE(A)WARE**, OTP-based fraud precautions: https://www.rbi.org.in/commonman/Upload/english/Content/PDFs/English%20BEAWARE.pdf  
+यह PIN/OTP/व्यक्तिगत विवरण साझा न करने और बैंक/सेवा प्रदाता के आधिकारिक माध्यम से जानकारी लेने की सलाह देता है।
 
-**संपादकीय नोट:** यह स्रोत-आधारित नमूना है, ग्राहक-कार्य, स्वतंत्र बैंकिंग सत्यापन, कानूनी समीक्षा या SRI की भुगतान सेवा का प्रमाण नहीं। प्रकाशित करने से पहले लिंक, तिथि, भाषा और स्थानीय बैंक/ऐप निर्देश दोबारा जाँचे जाने चाहिए।
+**संपादकीय नोट:** यह AI-सहायित आंतरिक प्रारूप है, ग्राहक-कार्य, मानव-लेखन नमूना, स्वतंत्र बैंकिंग सत्यापन, कानूनी समीक्षा या SRI की भुगतान सेवा का प्रमाण नहीं। प्रकाशित करने से पहले मानव संपादक को प्रत्येक तथ्य, लिंक, तिथि, भाषा और स्थानीय बैंक/ऐप निर्देश दोबारा जाँचने होंगे।
