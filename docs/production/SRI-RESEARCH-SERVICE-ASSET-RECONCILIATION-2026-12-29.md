@@ -29,6 +29,13 @@ A live Freelancer listing titled **Hindi/Hinglish Research Content Writer** was 
 
 These are public listings, not verified buyers for SRI. Availability, requirements and competition can change; re-open the listing before any owner-approved decision.
 
+
+| Upwork — AI-Assisted Facebook Content Creation VA | Buyer permits AI tools, gives training and workflow; asks for research/fact-checking, English writing, organisation and deadlines. Public page shows $250 fixed, 13 hires, and client last viewed 4 weeks ago. https://www.upwork.com/freelance-jobs/apply/Virtual-Assistant-Assisted-Facebook-Content-Creation_~022118648908684828404/ | AI policy is compatible in principle, but listing appears heavily staffed/stale; requires exact video transcription task in proposal and written English. Do not prioritize without confirming it is still open and verifying ability to complete the requested task. |
+| Upwork — AI-Assisted Content Builder / WordPress | Buyer explicitly wants prompt-driven AI content, light polish and WordPress upload; 12 long-form posts and template Canva images; WordPress formatting experience requested. https://www.upwork.com/freelance-jobs/apply/Assisted-Content-Builder-Execute-Format-and-Upload-Creative-Rewriting_~022134065407451253182/ | AI policy fits, but high-volume workload and WordPress execution/sample are not verified for SRI. Not a current fit on available evidence. |
+| Upwork — Hindi AI Automation course production | Posted 25 Dec 2026; asks for experienced AI automation specialist, n8n/business workflows, 4–6 hours of professionally recorded Hindi video, five practical projects and demonstrable automation portfolio. https://www.upwork.com/freelance-jobs/apply/Hiring-Automation-Expert-Create-Complete-Hindi-Video-Course_~022136465160976853033/ | High value but clearly outside verified current capability; do not claim automation-specialist or course-production credentials. |
+
+The AI-assisted VA listing is evidence that some buyers explicitly allow AI-assisted workflows, but its 13 hires and last-viewed status mean it is not treated as a fresh actionable lead. The more recent Hindi automation course is not suitable absent a demonstrable automation portfolio and video production capacity.
+
 ## 2. Existing SRI asset inventory
 
 | Existing asset | Observed function | What it does not prove / blocker |
