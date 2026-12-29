@@ -109,3 +109,33 @@ The current SRI-WEB-001 artifact creates one browser-local HTML page only. It do
 **Do not position SRI-WEB-001 as a complete business-website service or as a market-matched standalone commercial product yet.** Its honest current role is an internal/local one-page HTML drafting tool. It may support a narrowly scoped one-page static-file service only after the owner approves the delivery, rights, support and commercial terms and the human release checks are completed.
 
 The public listings demonstrate that website work is being requested and bought, but they do not prove that those buyers will accept SRI's narrower deliverable. No SRI prospect has been qualified, no buyer has been contacted, and no income is verified. The next product-selection step should compare other existing SRI assets against actual buyer-request scope before committing further build effort to this category.
+
+## 8. Cross-catalog buyer-fit comparison (2026-12-29)
+
+A second market scan compared the existing writing/research assets with public buyer requests. The evidence below is demand evidence only; it is not a qualified SRI lead and does not authorize proposals or outreach.
+
+### Relevant buyer requests
+
+- An Upwork client posted a Hindi-language professional document review project covering business/finance/legal/regulatory documents. The listing showed 7 hires, 20–50 proposals and substantial client spend, but its domain-expert track requires at least five years of relevant professional experience and credentials. SRI must not claim that qualification without evidence. The separate native-language-review track also asks for 3+ years of professional editing/proofreading/localization experience: https://www.upwork.com/freelance-jobs/apply/CB2026_074-Hindi-Language-Experts-Needed-Domain-Specialists-Native-Language-Reviewers-Remote_~022131255237866111407/
+- A current Freelancer India buyer request seeks original Hindi/Hinglish research reports and data explainers based on academic studies, industry reports and official data; it asks for samples and rates: https://www.freelancer.in/jobs/custom-project-for-samples
+- A current Upwork request seeks a native Hindi proofreader for a private healthcare website and shows a fixed-price budget of $150: https://www.upwork.com/freelance-jobs/editing-and-proofreading/
+- A current Upwork request seeks an experienced Hindi book editor and asks for a publication-ready manuscript plus Track Changes; the stated budget is $200–$300 and the buyer requests relevant samples: https://www.upwork.com/freelance-jobs/apply/Native-Hindi-Book-Editor_~022136875409769887678/
+
+### Existing SRI assets compared with these requests
+
+| Existing SRI asset | Actual current function | Buyer-fit finding |
+|---|---|---|
+| SRI-WR-01 Writing & Research Brief Builder | Captures a writing/research enquiry and exports a brief; it does not itself deliver the commissioned research or writing. | **Potential service intake asset**, not a sale-ready standalone product. |
+| SRI-SALES-001 Client Scope & Quote Desk | Drafts a proposal/quote for writing and research; sending, agreement and payment remain manual. | **Useful internal sales tool**, not the paid deliverable. |
+| SR-SHOW-004 Research Brief & Quote Studio | Creates a research scope and quote draft; source verification remains manual. | **Supporting workflow**, not an independently verified research service. |
+| SRI-WEB-001 Website Builder | Creates one static HTML page only. | **Lower fit** for buyer requests that commonly include multi-page sites, working enquiry forms, SEO and maintenance. |
+
+### Provisional first-income candidate
+
+The strongest near-term candidate among the reviewed assets is a narrowly scoped **Hindi/Hinglish source-backed research brief or explainer service**, supported by SRI-WR-01 and SRI-SALES-001, rather than selling those enquiry/quote tools as if they were the completed service.
+
+This is only a candidate, not a release decision. Before an offer can be made, SRI still needs: (a) one clearly labelled sample created as a sample, not represented as client work; (b) a repeatable source-verification and citation checklist; (c) a defined boundary excluding specialist legal, tax, accounting, medical or regulatory advice unless a qualified reviewer is engaged; (d) a single owner-approved scope, price, delivery time and revision policy; and (e) an owner-approved portfolio/qualification statement. The conflicting historic writing-service prices must not be reused as an approved price.
+
+### Decision and next gate
+
+Prioritise validation of the existing writing/research service assets before extending SRI-WEB-001. Do not apply for specialist roles whose stated credentials are not evidenced. Do not send proposals, contact buyers, or publish an offer until the service sample, capability boundary and commercial terms are approved. No SRI customer, order, payment or settled income is established by this research.
