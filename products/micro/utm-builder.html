@@ -1,1 +1,133 @@
-<!doctype html><html lang="hi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UTM Link Builder</title><style>body{font-family:system-ui;background:#081018;color:#eef;margin:0}main{max-width:900px;margin:auto;padding:24px}textarea,input{width:100%;box-sizing:border-box;margin:7px 0;padding:12px;border-radius:9px;background:#111b25;color:#fff;border:1px solid #456}textarea{height:210px}button{padding:11px 17px;border:0;border-radius:9px;background:#e8c15b;font-weight:800;margin:7px 4px 7px 0}.out{white-space:pre-wrap;background:#111b25;padding:15px;border-radius:10px;margin-top:12px}</style><main><h1>꙰ UTM Link Builder</h1><p>Build campaign tracking URLs without a server.</p><input id="U" placeholder="https://example.com"><input id="S" placeholder="source"><input id="M" placeholder="medium"><input id="C" placeholder="campaign"><button onclick="run()">Run Tool</button><div id="O" class="out">—</div></main><script>function run(){try{let u=new URL(U.value);[['utm_source',S],['utm_medium',M],['utm_campaign',C]].forEach(([k,e])=>e.value&&u.searchParams.set(k,e.value));O.textContent=u.href}catch(e){O.textContent='Enter a valid URL.'}}</script></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Build campaign URLs with Google Analytics UTM parameters locally in your browser. No account or server required.">
+<title>SRI UTM Link Builder</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#081018;color:#eef3f8}
+*{box-sizing:border-box}body{margin:0;padding:24px}main{max-width:760px;margin:auto}h1{line-height:1.2}p,.hint{color:#b9c6d3;line-height:1.5}
+form,section{background:#111c27;border:1px solid #34495c;border-radius:14px;padding:18px;margin:16px 0}
+label{display:block;font-weight:650;margin:13px 0 5px}input{width:100%;padding:12px;border:1px solid #52677b;border-radius:8px;background:#08121b;color:#fff;font:inherit}
+button{padding:11px 16px;border:0;border-radius:8px;background:#e8c15b;color:#17130a;font-weight:750;cursor:pointer;margin:12px 8px 0 0}
+button.secondary{background:#34495c;color:#fff}button:focus-visible,input:focus-visible{outline:3px solid #83c5ff;outline-offset:2px}
+#status{min-height:1.5em;color:#b9c6d3}#result{overflow-wrap:anywhere}#output{margin-top:8px}
+footer{font-size:.9rem;color:#aab8c6;margin-top:22px}
+</style>
+</head>
+<body>
+<main>
+<h1>SRI UTM Link Builder</h1>
+<p>Create campaign-tracking links by adding UTM parameters to a destination URL. Everything runs locally in this browser; no URL or campaign data is sent to an SRI server.</p>
+<form id="builder" novalidate>
+<label for="destination">Destination URL <span aria-hidden="true">*</span></label>
+<input id="destination" type="url" inputmode="url" placeholder="https://example.com/page" autocomplete="url" required>
+<p class="hint">Use a complete http:// or https:// address.</p>
+<label for="source">Campaign source <span aria-hidden="true">*</span></label>
+<input id="source" placeholder="newsletter, google, partner" required maxlength="200">
+<label for="medium">Campaign medium <span aria-hidden="true">*</span></label>
+<input id="medium" placeholder="email, cpc, social" required maxlength="200">
+<label for="campaign">Campaign name <span aria-hidden="true">*</span></label>
+<input id="campaign" placeholder="spring_launch" required maxlength="200">
+<label for="term">Campaign term (optional)</label>
+<input id="term" placeholder="keyword or audience" maxlength="200">
+<label for="content">Campaign content (optional)</label>
+<input id="content" placeholder="header_link, image_ad" maxlength="200">
+<div>
+<button type="submit">Build tracking link</button>
+<button class="secondary" type="reset">Clear fields</button>
+</div>
+</form>
+<section aria-labelledby="result-heading">
+<h2 id="result-heading">Your tracking link</h2>
+<p id="status" role="status" aria-live="polite">Enter the required fields and build your link.</p>
+<div id="result" hidden>
+<input id="output" type="text" readonly aria-label="Generated tracking URL">
+<button id="copy" type="button">Copy link</button>
+</div>
+</section>
+<footer>UTM parameters identify campaign source, medium and name. This tool does not shorten links, send campaigns, collect analytics or verify that your analytics platform is configured. Check the final destination before sharing.</footer>
+</main>
+<script>
+(function(){
+  "use strict";
+  const form=document.getElementById("builder");
+  const fields={
+    destination:document.getElementById("destination"),
+    source:document.getElementById("source"),
+    medium:document.getElementById("medium"),
+    campaign:document.getElementById("campaign"),
+    term:document.getElementById("term"),
+    content:document.getElementById("content")
+  };
+  const status=document.getElementById("status");
+  const result=document.getElementById("result");
+  const output=document.getElementById("output");
+  const copy=document.getElementById("copy");
+
+  function buildUrl(){
+    const raw=fields.destination.value.trim();
+    let url;
+    try{url=new URL(raw);}catch(_){throw new Error("Enter a valid complete URL.");}
+    if(url.protocol!=="https:"&&url.protocol!=="http:"){
+      throw new Error("Only http:// and https:// destination URLs are supported.");
+    }
+    if(!url.hostname||url.username||url.password){
+      throw new Error("Enter a public URL without embedded username or password.");
+    }
+    const required=["source","medium","campaign"];
+    for(const key of required){
+      if(!fields[key].value.trim()) throw new Error("Please fill in campaign "+key+".");
+    }
+    const params={
+      utm_source:fields.source.value.trim(),
+      utm_medium:fields.medium.value.trim(),
+      utm_campaign:fields.campaign.value.trim(),
+      utm_term:fields.term.value.trim(),
+      utm_content:fields.content.value.trim()
+    };
+    Object.entries(params).forEach(([key,value])=>{
+      if(value) url.searchParams.set(key,value);
+      else if(key==="utm_term"||key==="utm_content") url.searchParams.delete(key);
+    });
+    return url.href;
+  }
+
+  form.addEventListener("submit",function(event){
+    event.preventDefault();
+    try{
+      const url=buildUrl();
+      output.value=url;
+      result.hidden=false;
+      status.textContent="Tracking link created. Review it before sharing.";
+    }catch(error){
+      result.hidden=true;
+      status.textContent=error.message;
+    }
+  });
+  form.addEventListener("reset",function(){
+    result.hidden=true;
+    output.value="";
+    status.textContent="Enter the required fields and build your link.";
+  });
+  copy.addEventListener("click",async function(){
+    if(!output.value)return;
+    try{
+      if(navigator.clipboard&&window.isSecureContext){
+        await navigator.clipboard.writeText(output.value);
+      }else{
+        output.focus();output.select();
+        const copied=document.execCommand("copy");
+        if(!copied)throw new Error("Copy is unavailable. Select and copy the link manually.");
+      }
+      status.textContent="Link copied.";
+    }catch(_){
+      output.focus();output.select();
+      status.textContent="Automatic copy unavailable. The link is selected; copy it manually.";
+    }
+  });
+})();
+</script>
+</body>
+</html>
