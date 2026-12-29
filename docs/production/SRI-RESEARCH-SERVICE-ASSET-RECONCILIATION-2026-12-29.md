@@ -1,0 +1,80 @@
+# SRI Research Service — Existing Asset Reconciliation & Release Blockers
+
+**Review date:** 29 December 2026  
+**Branch:** `review/sri-research-sample-2026-12-29`  
+**Purpose:** Reconcile existing SRI writing/research assets against one current buyer request and the new production SOP. This is an internal review, not a public offer or authorization to contact buyers.
+
+## 1. Current external demand signal
+
+A live Freelancer listing titled **Hindi/Hinglish Research Content Writer** was visible on 29 December 2026:
+- Budget shown: ₹400–₹750 per hour.
+- Deliverables requested: original Hindi/Hinglish research reports and data explainers in PPT/PDF-ready structure, based on academic studies, industry reports and official data.
+- Buyer asks for 2–3 relevant samples, rates and usual turnaround.
+- Critical condition: final content must be manually written and not AI-generated; AI may be used only for research support.
+- Listing URL: https://www.freelancer.in/projects/research-writing/hindi-hinglish-research-content-writer
+- Project ID shown: 40886770.
+- Listing displayed one proposal at time of capture.
+
+**Interpretation:** This is one observed demand signal, not a qualified SRI prospect, customer, order, or evidence of SRI capability. Its manual-writing condition is a hard constraint. SRI must not submit AI-generated text as manually written. No bid/proposal has been sent.
+
+## 2. Existing SRI asset inventory
+
+| Existing asset | Observed function | What it does not prove / blocker |
+|---|---|---|
+| `products/writing-research-brief-builder.html` (SRI-WR-01) | Local browser intake; collects topic, purpose, language, scope, deadline, sources and budget; copies/downloads brief. | Does not write the research, verify sources, store leads centrally, send email, accept an order or take payment. |
+| `products/client-scope-quote-desk.html` (SRI-SALES-001) | Creates a local proposal/quote draft with editable scope, fee, urgency, revisions and payment terms. | No approval workflow, sending, payment, order storage or customer acceptance evidence. It includes a default ₹799 fee and selectable proposal assumptions; those are not owner-approved commercial terms. |
+| `products/passports/SR-SHOW-004-research-brief-quote-studio.md` | Describes a browser-only scope/quote demo. | Explicitly says no persistence, authentication, payment, messaging, CRM or source verification. It is an internal support tool, not the paid research deliverable. |
+| `docs/income/FIRST-CLIENT-SAMPLE-PACK.md` | Existing illustrative writing and research examples, QC checklist, manual outreach draft and a sample service menu. | Its own scope note says the research links are starting points and not all pages/programme details were independently audited. Its indicative menu (₹499/₹999/₹1,499) is not approved pricing. |
+| `writing-research-portfolio.html` | Public-facing illustrative samples and enquiry routes. | Samples are not client work. Public route, contact details, rights, AI disclosure and live behaviour require current review before promoting. |
+| New Hindi UPI sample in this branch | AI-assisted internal explainer with official-source references and explicit disclosure. | Not a manual-writing sample; not independently human-reviewed; not eligible for a buyer who forbids AI-generated final text. |
+| New production SOP in this branch | Defines brief, source ledger, AI disclosure, QC, delivery and income evidence. | A written procedure is not proof that a human author/reviewer is available or that an order can be delivered. |
+
+## 3. Commercial contradictions — block customer-facing use
+
+The existing repository contains multiple different proposed fees:
+- Quote Desk default base fee: ₹799.
+- Quote Desk service selector has historical proposed amounts including ₹999, ₹2,999 and ₹1,999.
+- First Client Sample Pack table: ₹499, ₹999 and ₹1,499.
+- Older service records elsewhere have also used other pilot references.
+
+These values conflict and none is confirmed as an owner-approved current price. **Do not quote, publish, or send any of them as SRI's approved price.** Keep fee status as `NOT APPROVED` until a single owner-approved scope and fee schedule is recorded.
+
+The Quote Desk's preset revision and payment selections are also draft assumptions, not agreed terms. Do not imply they are SRI's standing policy.
+
+## 4. Authorship and capability decision
+
+For the currently observed buyer listing:
+- Buyer permits AI for research support only.
+- Buyer requires final writing to be manual and not AI-generated.
+- SRI's available sample in this branch is AI-assisted.
+- The available evidence does not establish a named human writer/reviewer, relevant writing portfolio authored manually, or capacity to meet the buyer's turnaround.
+
+**Decision: NOT ELIGIBLE TO PROPOSE on the current evidence.** Do not send a proposal or claim manual authorship. Reassess only if a human writer independently authors the sample, verifies all facts and citations, and confirms availability/qualifications truthfully.
+
+This is not a judgment that the service cannot ever be delivered. It is a statement that current evidence does not meet this specific buyer's requirement.
+
+## 5. Minimum evidence needed to unlock a compliant offer
+
+1. Named human writer and reviewer, with consent to identify their role and accurate experience statement.
+2. A sample independently written by that human without AI-generated final prose; sources and fact checks logged.
+3. One approved deliverable specification (e.g., research brief/report), with length, format, source depth, exclusions and citation style.
+4. One owner-approved fee, deadline, revision limit, payment terms and refund/cancellation rule.
+5. Confirmed ability to create PPT/PDF-ready layout, not just plain text, if the buyer expects it.
+6. A completed trial deliverable reviewed against the new SOP.
+7. Only then, owner-approved buyer contact or platform proposal; record the actual sent evidence.
+
+If no qualified human writer is available, do not disguise the limitation. Seek a different buyer segment whose terms explicitly permit transparent AI-assisted delivery, or choose another existing SRI service with a verified deliverable.
+
+## 6. Current state
+
+| Measure | Evidence-backed state |
+|---|---|
+| Current market demand | 1 live relevant listing observed |
+| Qualified SRI lead | 0 verified |
+| SRI proposal sent | 0 |
+| Human-authored sample meeting this buyer's condition | NOT VERIFIED |
+| Approved current price | NOT APPROVED |
+| Customer order / delivery / acceptance | 0 verified |
+| Settled income | NOT VERIFIED |
+
+**Release decision:** HOLD for the manual-writing buyer segment. Continue non-destructive product and service readiness work; do not send outreach, proposals or public pricing without explicit authorization and the evidence gates above.
