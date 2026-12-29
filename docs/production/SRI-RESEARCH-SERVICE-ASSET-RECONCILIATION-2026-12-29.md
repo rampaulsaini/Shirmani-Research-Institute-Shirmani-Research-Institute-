@@ -17,6 +17,18 @@ A live Freelancer listing titled **Hindi/Hinglish Research Content Writer** was 
 
 **Interpretation:** This is one observed demand signal, not a qualified SRI prospect, customer, order, or evidence of SRI capability. Its manual-writing condition is a hard constraint. SRI must not submit AI-generated text as manually written. No bid/proposal has been sent.
 
+
+## 1A. Additional current buyer requests checked
+
+| Listing | Publicly visible request | SRI fit on present evidence |
+|---|---|---|
+| Upwork — Native Hindi proofreader for private healthcare website | About 6,300 words; fixed price $150; Expert level. Listing: https://www.upwork.com/freelance-jobs/editing-and-proofreading/ | Do not pursue without verified professional Hindi proofreading portfolio and domain-sensitive healthcare review ability. |
+| Upwork — Hindi Language Experts / Native-Language Reviewers | Native/equivalent Hindi plus at least 3 years professional editing, proofreading, localization or relevant domain work; separate domain-expert route requires 5+ years and credentials. Listing: https://www.upwork.com/freelance-jobs/apply/CB2026_074-Hindi-Language-Experts-Needed-Domain-Specialists-Native-Language-Reviewers-Remote_~022131255237866111407/ | Not eligible on current evidence; do not claim years, credentials or specialist expertise not verified. |
+| Upwork — audio/video transcription and writing | Requests clean transcription or summaries/articles, Hindi/English listening ability, prior transcription/writing experience and deadlines. Listing: https://www.upwork.com/freelance-jobs/apply/What_~022136880670491904751/ | Potentially adjacent, but no verified transcription sample, listening test or relevant work record yet. |
+| Freelancer — Hindi/Hinglish research writer | ₹400–₹750/hour; source-backed reports; final prose must be manually written, not AI-generated. Listing: https://www.freelancer.in/projects/research-writing/hindi-hinglish-research-content-writer | Not eligible until a human author independently produces a compliant sample and confirms capacity. |
+
+These are public listings, not verified buyers for SRI. Availability, requirements and competition can change; re-open the listing before any owner-approved decision.
+
 ## 2. Existing SRI asset inventory
 
 | Existing asset | Observed function | What it does not prove / blocker |
