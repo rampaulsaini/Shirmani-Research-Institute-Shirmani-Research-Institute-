@@ -8,7 +8,7 @@
 
 ## मुख्य निष्कर्ष
 
-ग्राहक द्वारा दिखाया गया भुगतान स्क्रीनशॉट अपने-आप में इस बात का स्वतंत्र प्रमाण नहीं है कि पैसा व्यवसाय के खाते में जमा हो गया है। सामान सौंपने या सेवा को “भुगतान प्राप्त” दर्ज करने से पहले व्यवसाय को अपने अधिकृत बैंक/merchant app के transaction history या account statement में संबंधित जमा प्रविष्टि देखनी चाहिए। यदि स्थिति pending, failed या अस्पष्ट हो, तो उसी transaction को ऐप/बैंक के आधिकारिक सहायता माध्यम से जाँचें; केवल स्क्रीनशॉट के आधार पर भुगतान सफल घोषित न करें।
+NPCI के UPI दिशानिर्देश में transaction को successful तब बताया गया है जब भेजने वाले खाते से राशि debit हो और पाने वाले खाते में credit भी हो। इसलिए छोटे व्यवसाय के लिए व्यावहारिक जाँच यह है कि अपने अधिकृत बैंक/merchant app या खाते के विवरण में संबंधित जमा प्रविष्टि की पुष्टि करे। ग्राहक का स्क्रीनशॉट या मौखिक दावा अकेले यह साबित नहीं करता कि व्यवसाय के खाते में राशि credit हो गई है। यदि स्थिति pending, failed या अस्पष्ट हो, तो उसी transaction को ऐप/बैंक के आधिकारिक सहायता माध्यम से जाँचें।
 
 यह प्रक्रिया सावधानी-आधारित व्यवसायिक नियंत्रण है; इसे NPCI या RBI का शब्दशः नियम न समझें।
 
@@ -20,7 +20,7 @@
 4. अपने खाते में जमा प्रविष्टि स्पष्ट दिखे तभी अपने रिकॉर्ड में “प्राप्त” लिखें।
 5. प्रविष्टि न मिले, या ऐप में pending/failed दिखे, तो ग्राहक से दोबारा भुगतान तुरंत न माँगें। पहले मूल transaction का status अपने बैंक/UPI ऐप के आधिकारिक सहायता माध्यम से जाँचें।
 
-NPCI के UPI FAQ के अनुसार, BHIM में सफल transaction का status ऐप पर दिखना चाहिए और बैंक SMS भी मिल सकता है; transaction history में पुराने और pending transactions देखे जा सकते हैं। FAQ यह भी कहता है कि पुष्टि में देरी हो सकती है और एक घंटे तक पुष्टि न मिले तो अपने बैंक के customer support से संपर्क करें। अलग-अलग ऐप/बैंक का interface और सहायता प्रक्रिया भिन्न हो सकती है। [1]
+NPCI के UPI Help दिशानिर्देश successful transaction को payer account से debit और receiver account में credit—दोनों से परिभाषित करते हैं। वे pending स्थिति को ऐसी स्थिति बताते हैं जिसमें भुगतान की पुष्टि नहीं मिली है। ऐप में उपलब्ध transaction history और शिकायत/सहायता विकल्प का उपयोग किया जा सकता है; अलग-अलग ऐप में स्क्रीन और प्रक्रिया अलग हो सकती है। [1]
 
 ## 2. सुरक्षा के अनिवार्य नियम
 
@@ -30,7 +30,7 @@ NPCI के UPI FAQ के अनुसार, BHIM में सफल transact
 - ग्राहक का स्क्रीनशॉट, SMS या मौखिक दावा अपने बैंक रिकॉर्ड का विकल्प न मानें।
 - विवाद होने पर transaction details सुरक्षित रखें और अपने बैंक/UPI ऐप के आधिकारिक grievance route का उपयोग करें।
 
-NPCI स्पष्ट करता है कि UPI PIN बैंक transaction को authorize करने के लिए है और इसे किसी से साझा नहीं करना चाहिए। RBI भी PIN, OTP, password और अन्य गोपनीय भुगतान विवरण साझा न करने की चेतावनी देता है। [1][2]
+NPCI के दिशानिर्देश UPI PIN साझा न करने की चेतावनी देते हैं। RBI भी PIN, OTP, password और अन्य गोपनीय भुगतान विवरण साझा न करने की चेतावनी देता है। [1][2]
 
 ## 3. दुकान के लिए छोटा रिकॉर्ड प्रारूप
 
@@ -58,8 +58,8 @@ NPCI स्पष्ट करता है कि UPI PIN बैंक transact
 
 ## स्रोत और सत्यापन
 
-[1] National Payments Corporation of India (NPCI), **UPI – Frequently Asked Questions**: https://www.npci.org.in/what-we-do/upi/faqs  
-स्रोत में UPI PIN का उद्देश्य, PIN साझा न करने की चेतावनी, BHIM success status/SMS, transaction history और बैंक सहायता से संपर्क की जानकारी दी गई है। FAQ का ऐप-विशिष्ट उदाहरण BHIM है; अन्य ऐपों पर वही स्क्रीन/प्रक्रिया मानकर न चलें।
+[1] National Payments Corporation of India (NPCI), **UPI Help FAQs / UPI Help Guidelines**, आधिकारिक दिशानिर्देश PDF: https://www.npci.org.in/uploads/UPI_Help_Brand_Guidelines_86c8c28922.pdf  
+स्रोत successful, pending और failed transaction की परिभाषा, UPI PIN साझा न करने की चेतावनी और transaction history से सहायता/शिकायत शुरू करने की प्रक्रिया देता है।
 
 [2] Reserve Bank of India (RBI), **Reserve Bank sensitises members of public on safe use of digital transactions**, 22 जून 2020: https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=49986  
 स्रोत में PIN, OTP, CVV और अन्य गोपनीय भुगतान विवरण साझा न करने की चेतावनी है। यह सामान्य डिजिटल भुगतान सुरक्षा संदेश है, किसी विशेष UPI ऐप का step-by-step manual नहीं।
