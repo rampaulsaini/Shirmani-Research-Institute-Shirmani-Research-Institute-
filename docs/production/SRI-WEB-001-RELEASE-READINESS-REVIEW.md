@@ -3,7 +3,7 @@
 **Review date:** 2026-12-29  
 **Product source:** `products/concrete/SRI-WEB-001-local-business-website-builder.html`  
 **Review branch:** `review/sri-web-001-qa-fixes-2026-12-28`  
-**Verified review-branch head:** `b0d510114d952f5bce0e4ef03160a33080e69c65`  
+**Product source/test head:** `b0d510114d952f5bce0e4ef03160a33080e69c65`  
 **Status:** `QC_AUTOMATION_PASS / HUMAN_RELEASE_REVIEW_PENDING / COMMERCIAL_READINESS_NOT_VERIFIED`
 
 ## 1. Verified product boundary
@@ -18,6 +18,13 @@ The current artifact does **not** provide:
 - guaranteed SEO ranking, traffic, sales, or business outcomes.
 
 The downloaded HTML must be separately hosted by the customer or another provider. The WhatsApp button is a link that opens the WhatsApp destination; it is not an integrated messaging service.
+
+## 1A. Catalog identity correction (review branch only)
+
+- Added the existing Local Business Website Builder once to `products/catalog.json` as `SRI-WEB-001`, with its actual browser-local scope and release blockers.
+- Corrected the two showroom labels for the separate Website / Blog Content writing service to `SRI-WRITE-001`, resolving the previous duplicate use of `SRI-WEB-001` for two different offerings.
+- Parsed the updated catalog JSON and confirmed exactly one `SRI-WEB-001` entry and no duplicate product IDs.
+- These are review-branch changes only; the public main branch is unchanged until an authorized merge.
 
 ## 2. Automated evidence
 
