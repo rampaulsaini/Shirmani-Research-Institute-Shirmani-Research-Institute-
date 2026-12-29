@@ -13,7 +13,7 @@ def main() -> int:
     checks = {
         "user-provided text is HTML-escaped": 'const esc=s=>String(s||"").replace(/[&<>"\']/g,c=>' in html,
         "WhatsApp number is limited to 10–15 digits": r"/^\d{10,15}$/" in html,
-        "empty services have a useful fallback": "अभी सेवाएँ नहीं जोड़ी गई हैं। कृपया विवरण के लिए व्यवसाय से संपर्क करें।" in html,
+        "empty services have a useful fallback": "अभी सेवाएँ नहीं जोड़ी गई हैं। व्यवसाय की सेवाएँ और संपर्क विवरण जोड़ें।" in html,
         "empty services without contact details do not direct users to unavailable contact": "अभी सेवाएँ नहीं जोड़ी गई हैं। व्यवसाय की सेवाएँ और संपर्क विवरण जोड़ें।" in html,
         "new-tab WhatsApp link uses noopener and noreferrer": 'target="_blank" rel="noopener noreferrer"' in html,
         "download object URL is revoked after a delay": "setTimeout(()=>URL.revokeObjectURL(url),1000)" in html,
