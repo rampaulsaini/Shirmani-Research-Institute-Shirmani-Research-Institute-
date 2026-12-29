@@ -276,6 +276,29 @@
       "version": "1.0.0",
       "visual": "Individual product card pending approved product artwork; no mock screenshot represented as a live customer result",
       "passport": "products/catalog.json#SR-SHOW-004"
+    },
+    {
+      "id": "SRI-WEB-001",
+      "slug": "local-business-website-builder",
+      "name": "Local Business Website Builder",
+      "category": "Web Tools",
+      "status": "built-preview",
+      "version": "1.0.0",
+      "price": {
+        "label": "Quote required after release and scope review",
+        "currency": "INR"
+      },
+      "description": "Browser-local tool for creating a responsive one-page HTML website draft from verified business details, with preview, standalone HTML download and copyable source.",
+      "deliverables": [
+        "Responsive one-page HTML preview",
+        "Downloadable standalone HTML file",
+        "Copyable HTML source",
+        "Usage and hosting-boundary handover note"
+      ],
+      "demo": "products/concrete/SRI-WEB-001-local-business-website-builder.html",
+      "usage_guide": "Enter only verified business details and contact information; inspect the preview; download the HTML or copy its source. The file must be hosted separately. Hosting, enquiry storage, CRM, analytics and payment are not included.",
+      "qc_gate": "Static, Chromium, Firefox and WebKit regression jobs passed on the review branch. Physical-device testing, accessibility review, content and rights review, delivery/support terms and customer acceptance remain pending.",
+      "commercial_status": "HOLD — not commercially ready; no approved public price or customer acceptance"
     }
   ]
 }
