@@ -22,6 +22,8 @@ The downloaded HTML must be separately hosted by the customer or another provide
 
 Latest review-branch head recorded for the product PR: `2a0cdb9221f3b85c842be022dcb2f23389d67b6a`.
 
+Follow-up fix and regression-test commits: `6629034671333df8957d9e44eb6b7456112bb88e`, `257b5fda0869157779e587c3c39a73fdcfaddc66`, and `43282000d7be7a35d93ef2d1ff992122694d461c`. These commits are newer than the CI run listed below; their CI result must be checked before treating the follow-up fix as verified.
+
 Latest recorded CI run: [52351256520](https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/actions/runs/52351256520).
 - Static regression: 6/6 passed.
 - Chromium: 13/13 passed.
@@ -40,6 +42,7 @@ Observed in the reviewed source:
 - Form controls have associated visible labels.
 - The builder status line uses `aria-live="polite"`.
 - The preview region itself does not currently announce every preview update to assistive technology.
+- Follow-up review found an empty-services wording contradiction when no phone or valid WhatsApp contact is supplied. The generator and regression tests were updated so that this state asks the business owner to add service and contact details rather than telling visitors to contact a business with no contact route. CI for this follow-up commit is pending.
 - No complete keyboard-only, screen-reader, contrast, or WCAG conformance audit has been performed.
 
 These observations are code-review notes, not a formal security or accessibility certification.
