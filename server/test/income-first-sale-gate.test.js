@@ -4,12 +4,17 @@ import test from "node:test";
 
 const read = path => fs.readFileSync(new URL(path, import.meta.url), "utf8");
 
-test("public sale enquiry endpoint requires consent, validates contact, deduplicates and audits", () => {
+test("public sale enquiry endpoints share consent, validation, duplicate suppression and audit", () => {
   const source = read("../src/index.js");
-  const start = source.indexOf('app.post("/api/enquiry"');
-  const end = source.indexOf("// Liveness:", start);
-  assert.ok(start >= 0 && end > start, "public /api/enquiry route must exist");
-  const route = source.slice(start, end);
+  assert.ok(source.includes('app.post("/api/enquiry", dbRequired, enquiryLimiter, (req, res) => saveClientEnquiry(req, res, { legacy: true }))'));
+  assert.ok(source.includes('app.post("/v1/enquiries", dbRequired, enquiryLimiter, (req, res) => saveClientEnquiry(req, res))'));
+  assert.equal(source.split('app.post("/api/enquiry"').length - 1, 1, "legacy endpoint must be registered once");
+  assert.equal(source.split('app.post("/v1/enquiries"').length - 1, 1, "current endpoint must be registered once");
+
+  const handlerStart = source.indexOf("async function saveClientEnquiry(");
+  const handlerEnd = source.indexOf('app.post("/v1/enquiries"', handlerStart);
+  assert.ok(handlerStart >= 0 && handlerEnd > handlerStart, "shared enquiry handler must exist");
+  const handler = source.slice(handlerStart, handlerEnd);
   for (const contract of [
     "body.consent !== true",
     "VALID_CONTACT_REQUIRED",
@@ -19,8 +24,8 @@ test("public sale enquiry endpoint requires consent, validates contact, deduplic
     "insert into client_enquiries",
     "insert into audit_events",
     "No order or payment was created."
-  ]) assert.ok(route.includes(contract), "missing enquiry contract: " + contract);
-  assert.doesNotMatch(route, /payment\s*=\s*["']VERIFIED/);
+  ]) assert.ok(handler.includes(contract), "missing shared enquiry contract: " + contract);
+  assert.doesNotMatch(handler, /payment\\s*=\\s*["']VERIFIED/);
 });
 
 test("public showroom exposes one featured SRI-SVC-001 pilot and posts only to the service API", () => {
