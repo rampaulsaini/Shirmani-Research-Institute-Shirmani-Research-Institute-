@@ -1,9 +1,10 @@
 # SRI-WEB-001 Release Readiness Review
 
-**Review date:** 2026-12-29  
+**Review date:** 2026-12-29 (branch-head and CI evidence reconciliation)  
 **Product source:** `products/concrete/SRI-WEB-001-local-business-website-builder.html`  
 **Review branch:** `review/sri-web-001-qa-fixes-2026-12-28`  
-**Product source/test head:** `b0d510114d952f5bce0e4ef03160a33080e69c65`  
+**Latest PR branch head at review:** `5e52a69cb304149753b6704ddd54f3a9adc01043`  
+**Product source/test head:** `b0d510114d952f5bce0e4ef03160a33080e69c65` (the product source and test files were unchanged by later catalog/showroom/documentation commits)  
 **Status:** `QC_AUTOMATION_PASS / HUMAN_RELEASE_REVIEW_PENDING / COMMERCIAL_READINESS_NOT_VERIFIED`
 
 ## 1. Verified product boundary
@@ -28,7 +29,7 @@ The downloaded HTML must be separately hosted by the customer or another provide
 
 ## 2. Automated evidence
 
-Latest review-branch head: `b0d510114d952f5bce0e4ef03160a33080e69c65`.
+Latest PR branch head when this review record was refreshed: `5e52a69cb304149753b6704ddd54f3a9adc01043`. The product source/test head used by the product-specific CI run remains `b0d510114d952f5bce0e4ef03160a33080e69c65`; subsequent branch commits changed catalog/showroom metadata and documentation, not the product source or its tests.
 
 Latest product-specific GitHub Actions run on that exact head: [run 52434714165](https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/actions/runs/52434714165).
 - Static regression job: **success**.
@@ -39,7 +40,7 @@ Latest product-specific GitHub Actions run on that exact head: [run 52434714165]
 
 The corrected empty-services fallback assertion was included in the latest head and its static regression job completed successfully. Chromium includes Android-profile emulation in the test suite; this is not a physical Android-device test.
 
-Other repository-wide workflows triggered for the same commit were still pending or in progress when checked. They are separate from the four product-specific jobs above and are not represented as passed by this product QA result.
+The four product-specific jobs were checked directly and all four completed successfully. This review does not claim that unrelated repository-wide workflows passed.
 
 ## 3. Source-level review observations
 
