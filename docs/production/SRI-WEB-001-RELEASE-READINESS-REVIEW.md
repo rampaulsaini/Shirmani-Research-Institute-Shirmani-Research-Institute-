@@ -87,3 +87,25 @@ No price, license grant, refund promise, support duration, delivery deadline, or
 Reason: product-specific static and cross-browser automation passes, but physical-device testing, accessibility review, human content review, rights/license terms, support/delivery terms, final commercial terms, and customer acceptance are not evidenced.
 
 This document is an internal review record on the review branch. It does not publish an offer, set a price, contact prospects, accept orders, or authorize deployment/merge.
+
+## 7. Market-fit check (2026-12-29)
+
+Public buyer-side and market evidence was reviewed to test whether the current artifact matches what Indian small-business buyers are requesting. These are market signals, not SRI leads, confirmed buyers, or permission to contact anyone.
+
+### Observed demand signals
+
+- A current Freelancer India listing for a local-service-business website requests Home, About, Services, Gallery and Contact pages, an online enquiry/booking form, mobile responsiveness, basic SEO, and WhatsApp/call buttons; the listing showed 58 bids when checked: https://www.freelancer.in/jobs/Website-Design/
+- Another current Freelancer India listing requests a maintainable 5–10 page business website with a working contact form: https://www.freelancer.in/jobs/Website-Design
+- A public buyer post in r/FreelanceIndia on 30 September 2026 sought a B2B brand website from scratch and stated compensation of ₹10,000–₹15,000 negotiable: https://www.reddit.com/r/FreelanceIndia/comments/1wtzd9d/hiring_website_developer/
+- A public buyer post in r/FreelanceIndia on 25 December 2026 sought a distinctive construction-company website and invited portfolios: https://www.reddit.com/r/FreelanceIndia/comments/1ytgy4r/need_a_website_for_rs_50k/
+- GoDaddy's 2023 India small-business survey reported that 48% of surveyed businesses without a website planned to build one within three months and 43% within a year. This is older intent evidence, not proof of current purchases: https://www.godaddy.com/resources/in/skills/majority-of-indian-small-businesses-plan-website-investments-godaddy-study-2023
+
+### Product-to-market gap
+
+The current SRI-WEB-001 artifact creates one browser-local HTML page only. It does not provide multi-page editing, a working enquiry form or lead delivery, CMS/self-service updates after handoff, hosting/domain setup, deployment, SEO implementation, or ongoing maintenance. Those features recur in the buyer requests above.
+
+### Decision
+
+**Do not position SRI-WEB-001 as a complete business-website service or as a market-matched standalone commercial product yet.** Its honest current role is an internal/local one-page HTML drafting tool. It may support a narrowly scoped one-page static-file service only after the owner approves the delivery, rights, support and commercial terms and the human release checks are completed.
+
+The public listings demonstrate that website work is being requested and bought, but they do not prove that those buyers will accept SRI's narrower deliverable. No SRI prospect has been qualified, no buyer has been contacted, and no income is verified. The next product-selection step should compare other existing SRI assets against actual buyer-request scope before committing further build effort to this category.
