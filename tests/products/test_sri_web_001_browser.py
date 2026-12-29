@@ -23,6 +23,19 @@ def main() -> int:
         missing_contact = "संपर्क जानकारी नहीं जोड़ी गई है। वेबसाइट प्रकाशित करने से पहले फोन या WhatsApp जोड़ें।"
         assert missing_contact in page.locator("#preview").inner_text()
         print("PASS: preview warns when no contact method is provided")
+
+        page.locator("#services").fill("")
+        with page.expect_download() as no_contact_download_info:
+            page.locator("#download").click()
+        with TemporaryDirectory() as tmp:
+            no_contact_output = Path(tmp) / no_contact_download_info.value.suggested_filename
+            no_contact_download_info.value.save_as(no_contact_output)
+            no_contact_html = no_contact_output.read_text(encoding="utf-8")
+            no_contact_fallback = "अभी सेवाएँ नहीं जोड़ी गई हैं। व्यवसाय की सेवाएँ और संपर्क विवरण जोड़ें।"
+            assert no_contact_fallback in no_contact_html
+            assert "कृपया विवरण के लिए व्यवसाय से संपर्क करें।" not in no_contact_html
+        print("PASS: empty-services fallback does not imply an unavailable contact route")
+
         with TemporaryDirectory() as tmp:
             with page.expect_download() as download_info:
                 page.locator("#download").click()
