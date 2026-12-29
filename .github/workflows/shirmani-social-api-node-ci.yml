@@ -39,3 +39,56 @@ jobs:
       - name: Check server entrypoint syntax
         working-directory: server
         run: npm run check
+
+  postgres-migrations:
+    name: PostgreSQL baseline and migration replay
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_DB: sri_test
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d sri_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      PGHOST: localhost
+      PGPORT: 5432
+      PGUSER: postgres
+      PGPASSWORD: postgres
+      PGDATABASE: sri_test
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes postgresql-client
+      - name: Apply canonical baseline and ordered migrations
+        run: |
+          set -euo pipefail
+          psql -v ON_ERROR_STOP=1 -f server/sql/schema.sql
+          psql -v ON_ERROR_STOP=1 -f server/sql/migrations/002_platform_hardening.sql
+          psql -v ON_ERROR_STOP=1 -f server/sql/migrations/003_private_income_proof.sql
+          psql -v ON_ERROR_STOP=1 -f server/sql/migrations/004_delivery_acceptance_evidence.sql
+          psql -v ON_ERROR_STOP=1 -f server/sql/migrations/004_yatharth_genesis_account_registry.sql
+          psql -v ON_ERROR_STOP=1 -f server/sql/migrations/005_yatharth_public_verification.sql
+      - name: Verify required schema and seed records
+        run: psql -v ON_ERROR_STOP=1 -f server/test/postgres-migration-contract.sql
+      - name: Verify baseline and migrations can be safely replayed
+        run: |
+          set -euo pipefail
+          psql -v ON_ERROR_STOP=1 -f server/sql/schema.sql
+          psql -v ON_ERROR_STOP=1 -f server/sql/migrations/002_platform_hardening.sql
+          psql -v ON_ERROR_STOP=1 -f server/sql/migrations/003_private_income_proof.sql
+          psql -v ON_ERROR_STOP=1 -f server/sql/migrations/004_delivery_acceptance_evidence.sql
+          psql -v ON_ERROR_STOP=1 -f server/sql/migrations/004_yatharth_genesis_account_registry.sql
+          psql -v ON_ERROR_STOP=1 -f server/sql/migrations/005_yatharth_public_verification.sql
+          psql -v ON_ERROR_STOP=1 -f server/test/postgres-migration-contract.sql
