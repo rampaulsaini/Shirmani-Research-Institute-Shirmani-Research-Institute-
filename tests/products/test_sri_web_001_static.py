@@ -18,6 +18,8 @@ def main() -> int:
         "new-tab WhatsApp link uses noopener and noreferrer": 'target="_blank" rel="noopener noreferrer"' in html,
         "download object URL is revoked after a delay": "setTimeout(()=>URL.revokeObjectURL(url),1000)" in html,
         "generated contact guidance does not promise unavailable follow-up": "हम आपसे संपर्क करेंगे" not in html and "const contactIntro=wa?" in html,
+        "builder does not prefill invented business claims or services": '<input id="biz" value=""' in html and '<textarea id="about" placeholder=' in html and '<textarea id="services" placeholder=' in html,
+        "download and copy require a business name": 'if(!data().biz){el("status").textContent="पहले व्यवसाय का नाम भरें;' in html and 'खाली नाम वाला कोड कॉपी नहीं होगा।' in html,
     }
     for label, passed in checks.items():
         print(f"{'PASS' if passed else 'FAIL'}: {label}")
