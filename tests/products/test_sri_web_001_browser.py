@@ -23,6 +23,11 @@ def main() -> int:
         missing_contact = "संपर्क जानकारी नहीं जोड़ी गई है। वेबसाइट प्रकाशित करने से पहले फोन या WhatsApp जोड़ें।"
         assert missing_contact in page.locator("#preview").inner_text()
         print("PASS: preview warns when no contact method is provided")
+        assert page.locator("#biz").input_value() == ""
+        page.locator("#download").click()
+        assert "पहले व्यवसाय का नाम भरें" in page.locator("#status").inner_text()
+        print("PASS: empty business name blocks download")
+        page.locator("#biz").fill("SRI Test Business")
 
         page.locator("#services").fill("")
         with page.expect_download() as no_contact_download_info:
@@ -141,7 +146,7 @@ def main() -> int:
             pixel.close()
 
         browser.close()
-    check_count = 13 if browser_name == "chromium" else 12
+    check_count = 14 if browser_name == "chromium" else 13
     print(f"{browser_name.title()} browser regression summary: {check_count} checks passed.")
     print("This is automated smoke testing, not full accessibility, cross-browser, hosting, or customer-acceptance QA.")
     return 0
