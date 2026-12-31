@@ -1,12 +1,22 @@
 #!/usr/bin/env python3
 """Cross-browser smoke tests plus Chromium Pixel-profile emulation; not real-device QA."""
 import os
+import re
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "products/concrete/SRI-WEB-001-local-business-website-builder.html"
+
+def relative_luminance(rgb: str) -> float:
+    channels = [int(value) / 255 for value in re.findall(r"\d+", rgb)[:3]]
+    linear = [value / 12.92 if value <= 0.04045 else ((value + 0.055) / 1.055) ** 2.4 for value in channels]
+    return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2]
+
+def contrast_ratio(first: str, second: str) -> float:
+    high, low = sorted((relative_luminance(first), relative_luminance(second)), reverse=True)
+    return (high + 0.05) / (low + 0.05)
 
 def main() -> int:
     if not SOURCE.is_file():
@@ -21,6 +31,11 @@ def main() -> int:
         page = browser.new_page(viewport={"width": 1365, "height": 900})
         page.goto(SOURCE.as_uri())
 
+        assert page.locator("html").get_attribute("lang") == "hi"
+        labelled_controls = page.evaluate("""() => ["biz", "tagline", "about", "services", "city", "phone", "wa", "accent"].every(id => document.querySelector('label[for="' + id + '"]'))""")
+        assert labelled_controls, "one or more form controls lack an associated label"
+        print("PASS: Hindi document language and all eight form controls have associated labels")
+
         # Keyboard-only smoke check: DOM order, operability, and visible focus.
         expected_tab_order = ["biz", "tagline", "about", "services", "city", "phone", "wa", "accent", "refresh", "download", "copy"]
         for index, expected_id in enumerate(expected_tab_order):
@@ -28,8 +43,10 @@ def main() -> int:
             focused_id = page.evaluate("document.activeElement.id")
             assert focused_id == expected_id, f"keyboard tab {index + 1}: expected {expected_id}, got {focused_id}"
             if index == 0:
-                focus_style = page.locator(":focus").evaluate("(el) => ({style: getComputedStyle(el).outlineStyle, width: getComputedStyle(el).outlineWidth})")
+                focus_style = page.locator(":focus").evaluate("(el) => ({style: getComputedStyle(el).outlineStyle, width: getComputedStyle(el).outlineWidth, color: getComputedStyle(el).outlineColor, background: getComputedStyle(el).backgroundColor})")
                 assert focus_style["style"] == "solid" and float(focus_style["width"].replace("px", "")) >= 3, f"visible focus indicator missing: {focus_style}"
+                assert contrast_ratio(focus_style["color"], focus_style["background"]) >= 3, f"focus indicator contrast below 3:1: {focus_style}"
+                print("PASS: keyboard focus indicator meets 3:1 non-text contrast against the focused control")
         print("PASS: keyboard-only Tab order reaches all fields and actions in logical order")
         print("PASS: keyboard focus indicator is visibly rendered on the first control")
         missing_contact = "संपर्क जानकारी नहीं जोड़ी गई है। वेबसाइट प्रकाशित करने से पहले फोन या WhatsApp जोड़ें।"
@@ -170,7 +187,7 @@ def main() -> int:
             pixel.close()
 
         browser.close()
-    check_count = 14 if browser_name == "chromium" else 13
+    check_count = 18 if browser_name == "chromium" else 17
     print(f"{browser_name.title()} browser regression summary: {check_count} checks passed.")
     print("This is automated smoke testing, not full accessibility, cross-browser, hosting, or customer-acceptance QA.")
     return 0
