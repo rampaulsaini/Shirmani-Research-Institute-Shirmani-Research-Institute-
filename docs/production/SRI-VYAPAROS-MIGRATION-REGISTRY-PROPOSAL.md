@@ -27,6 +27,7 @@ The SHA shown is Git's blob object SHA-1, not a SHA-256 digest and not a deploym
 | `sri.delivery.acceptance-evidence.v004` | `server/sql/migrations/004_delivery_acceptance_evidence.sql` | `f0dd5a03050ca374d9ab8b8b20f591255a99b872` | File comment explicitly requires `003_private_income_proof.sql`; alters `orders`. | **NOT VERIFIED** |
 | `sri.yatharth.genesis-account-registry.v004` | `server/sql/migrations/004_yatharth_genesis_account_registry.sql` | `2ca98f9ff7fe573d550f5ac8e95e93ba1606fa99` | Separate Yatharth registry domain. No dependency on the delivery-evidence migration is declared in the inspected file. | **NOT VERIFIED** |
 | `sri.yatharth.public-verification.v005` | `server/sql/migrations/005_yatharth_public_verification.sql` | `29e2e4e517d36b80608e17ba5feb8cef63357e05` | Creates `yatharth_accounts`; no dependency on either `004` file is declared in the inspected SQL. | **NOT VERIFIED** |
+| `sri.yatharth.mudra-honour-verification.v20261102` | `database/migrations/20261102_yatharth_mudra_verification.sql` | `30f27c6f565cc422b69d38aadf7b0604b40755e9` | Separate Yatharth honour-verification subsystem; declares `pgcrypto`, creates case/evidence/review/audit/certificate tables and triggers. No dependency on `server/sql` baseline is declared in the inspected file; access-policy review is explicitly required by its header. | **NOT VERIFIED** |
 
 ### Ordering rules supported by current evidence
 
@@ -35,7 +36,8 @@ The SHA shown is Git's blob object SHA-1, not a SHA-256 digest and not a deploym
 3. `sri.income.private-proof.v003` precedes `sri.delivery.acceptance-evidence.v004`.
 4. The two distinct `004` migrations are separate migration identities. Their shared numeric prefix does **not** establish an order between them.
 5. The inspected `005` file has no declared dependency on either `004` file. Do not invent one.
-6. These are source-level dependency observations, not proof of historical execution order.
+6. `database/migrations/20261102_yatharth_mudra_verification.sql` is a second migration stream outside `server/sql/migrations`; no cross-stream dependency is declared. Do not assume it was deployed by the same runner or to the same database.
+7. These are source-level dependency observations, not proof of historical execution order.
 
 ## 4. Applied-state ledger — deliberately unresolved
 
@@ -43,12 +45,12 @@ No authoritative migration-history table was identified in the inspected Neon br
 
 | Environment / target | Baseline state | Migration states | Evidence status |
 |---|---|---|---|
-| Neon project `green-fog-86335253`, production branch `br-round-dust-bnredzq9` | No user tables/views returned by read-only catalog inspection | All five migration states unknown | **NOT VERIFIED** |
+| Neon project `green-fog-86335253`, production branch `br-round-dust-bnredzq9` | No user tables/views returned by read-only catalog inspection | All six identified migration states unknown | **NOT VERIFIED** |
 | Neon project `green-fog-86335253`, validation branch `br-sweet-water-bnqo1p40` | 29 public tables observed; exact baseline not identified | All five migration states unknown | **NOT VERIFIED** |
 | Render-hosted database target(s) | Exact database target and schema state not established | Unknown | **ACCESS / DEPLOYMENT EVIDENCE REQUIRED** |
 | Local, backup, or other provider environments | Not exhaustively inspected | Unknown | **NOT VERIFIED** |
 
-Never translate an unknown applied state into “not applied”. Reconcile each environment from deployment logs, operator records, backup/restore history, and read-only database catalog evidence. Do not retrieve, print, or commit credentials.
+An additional SQL entry point exists at `database/migrations/20261102_yatharth_mudra_verification.sql`, separate from `server/sql/migrations`; its target environment and runner are also unknown. `server/schema.sql` is only a compatibility notice pointing to `server/sql/schema.sql`, not a second deployable baseline. Never translate an unknown applied state into “not applied”. Reconcile each environment from deployment logs, operator records, backup/restore history, and read-only database catalog evidence. Do not retrieve, print, or commit credentials.
 
 ## 5. Required registry record contract (future implementation only)
 
