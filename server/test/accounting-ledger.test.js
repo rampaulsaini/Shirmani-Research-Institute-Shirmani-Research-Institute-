@@ -124,6 +124,26 @@ test("rejects negative, fractional and unsafe monetary amounts", () => {
   }
 });
 
+test("requires a real ISO timestamp with an explicit timezone for posting", () => {
+  for (const postedAt of [
+    "2026-12-01",
+    "2026-12-01T10:00:00",
+    "2026-02-30T10:00:00.000Z",
+    "2026-12-01T25:00:00.000Z",
+    "2026-12-01T10:00:00+14:30"
+  ]) {
+    mustFail("INVALID_TIMESTAMP", () => post(base("bad-time-" + postedAt, "JE-BAD-TIME", "key-bad-time-" + postedAt, [
+      { accountId: "cash", debitMinor: 100, creditMinor: 0 },
+      { accountId: "sales", debitMinor: 0, creditMinor: 100 }
+    ], { postedAt })));
+  }
+  const accepted = post(base("valid-offset-time", "JE-VALID-TIME", "key-valid-time", [
+    { accountId: "cash", debitMinor: 100, creditMinor: 0 },
+    { accountId: "sales", debitMinor: 0, creditMinor: 100 }
+  ], { postedAt: "2026-12-01T10:00:00+05:30" }));
+  assert.equal(accepted.duplicate, false);
+});
+
 test("rejects invalid calendar dates", () => {
   mustFail("INVALID_DATE", () => post(base("bad5", "BAD-5", "bad-key-5", [
     { accountId: "cash", debitMinor: 100, creditMinor: 0 },
