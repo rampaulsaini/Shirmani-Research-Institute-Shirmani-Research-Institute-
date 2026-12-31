@@ -8,6 +8,7 @@ on:
     branches: [main]
     paths:
       - 'server/sql/schema.review-candidate.sql'
+      - 'server/sql/review-candidates/schema.review-candidate.sql'
       - 'server/sql/migrations/002_platform_hardening.sql'
       - 'server/sql/migrations/003_private_income_proof.sql'
       - 'server/sql/migrations/004_delivery_acceptance_evidence.sql'
@@ -53,6 +54,48 @@ jobs:
       - name: Replay baseline and migrations to test idempotency
         run: |
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f server/sql/schema.review-candidate.sql
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f server/sql/migrations/002_platform_hardening.sql
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f server/sql/migrations/003_private_income_proof.sql
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f server/sql/migrations/004_delivery_acceptance_evidence.sql
+
+  disposable-postgres-deduplicated-candidate:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: sri_test
+          POSTGRES_PASSWORD: sri_test_only
+          POSTGRES_DB: sri_vyaparos_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U sri_test -d sri_vyaparos_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      DATABASE_URL: postgresql://sri_test:sri_test_only@localhost:5432/sri_vyaparos_test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client
+      - name: Apply deduplicated review baseline to disposable database
+        run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f server/sql/review-candidates/schema.review-candidate.sql
+      - name: Apply migrations in declared dependency order
+        run: |
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f server/sql/migrations/002_platform_hardening.sql
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f server/sql/migrations/003_private_income_proof.sql
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f server/sql/migrations/004_delivery_acceptance_evidence.sql
+      - name: Verify required schema objects and delivery columns
+        run: |
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -Atc "SELECT to_regclass('public.accounts'), to_regclass('public.orders'), to_regclass('public.paid_orders'), to_regclass('public.ai_agents');" | grep -Fx 'accounts|orders|paid_orders|ai_agents'
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -Atc "SELECT count(*) FROM information_schema.columns WHERE table_schema='public' AND table_name='orders' AND column_name IN ('delivery_reference','delivered_at','customer_acceptance_reference','customer_accepted_at');" | grep -Fx '4'
+      - name: Replay deduplicated baseline and migrations to test idempotency
+        run: |
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f server/sql/review-candidates/schema.review-candidate.sql
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f server/sql/migrations/002_platform_hardening.sql
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f server/sql/migrations/003_private_income_proof.sql
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f server/sql/migrations/004_delivery_acceptance_evidence.sql
