@@ -1,0 +1,41 @@
+name: SRI-RES-003 Workbench Browser QA
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "showroom/research-summary-workbench.html"
+      - "tests/sri_res_003_workbench.spec.cjs"
+      - ".github/workflows/sri-res-003-browser-qa.yml"
+  push:
+    branches:
+      - "review/sri-res-003-evidence-ledger-2026-12-31"
+    paths:
+      - "showroom/research-summary-workbench.html"
+      - "tests/sri_res_003_workbench.spec.cjs"
+      - ".github/workflows/sri-res-003-browser-qa.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sri-res-003-browser-qa-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  browser-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Checkout review branch
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install Playwright
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Run desktop and mobile browser QA
+        run: node tests/sri_res_003_workbench.spec.cjs
