@@ -85,10 +85,16 @@ function hashPayload(payload) {
 function accountIndex(accounts, businessId) {
   if (!Array.isArray(accounts)) fail("INVALID_ACCOUNTS", "accounts must be an array.");
   const index = new Map();
+  const accountCodes = new Set();
   for (const account of accounts) {
     const accountId = requiredText(account?.accountId, "account.accountId");
     if (index.has(accountId)) fail("DUPLICATE_ACCOUNT", "Duplicate accountId: " + accountId);
     if (!ACCOUNT_TYPES.includes(account.type)) fail("INVALID_ACCOUNT_TYPE", "Unsupported account type.");
+    if (account.businessId === businessId && account.code != null) {
+      const code = requiredText(account.code, "account.code");
+      if (accountCodes.has(code)) fail("DUPLICATE_ACCOUNT_CODE", "Duplicate account code within business: " + code);
+      accountCodes.add(code);
+    }
     if (account.isActive === false) fail("INACTIVE_ACCOUNT", "Inactive accounts cannot receive postings.");
     index.set(accountId, account);
   }
@@ -242,7 +248,20 @@ export function buildTrialBalance(entries, accounts, options = {}) {
   const businessId = requiredText(options.businessId, "options.businessId");
   if (!Array.isArray(entries)) fail("INVALID_ENTRIES", "entries must be an array.");
   if (!Array.isArray(accounts)) fail("INVALID_ACCOUNTS", "accounts must be an array.");
-  const accountList = accounts.filter(account => account.businessId === businessId);
+  const accountList = accounts.filter(account => account?.businessId === businessId);
+  const accountIds = new Set();
+  const accountCodes = new Set();
+  for (const account of accountList) {
+    const accountId = requiredText(account?.accountId, "account.accountId");
+    if (accountIds.has(accountId)) fail("DUPLICATE_ACCOUNT", "Duplicate accountId in report scope: " + accountId);
+    accountIds.add(accountId);
+    if (!ACCOUNT_TYPES.includes(account.type)) fail("INVALID_ACCOUNT_TYPE", "Unsupported account type in report scope.");
+    if (account.code != null) {
+      const code = requiredText(account.code, "account.code");
+      if (accountCodes.has(code)) fail("DUPLICATE_ACCOUNT_CODE", "Duplicate account code within report scope: " + code);
+      accountCodes.add(code);
+    }
+  }
   const balances = new Map(accountList.map(account => [account.accountId, { debit: 0, credit: 0 }]));
   for (const entry of entries.filter(entry => inRange(entry, options))) {
     for (const line of entry.lines) {
