@@ -20,6 +20,18 @@ def main() -> int:
         browser = getattr(p, browser_name).launch()
         page = browser.new_page(viewport={"width": 1365, "height": 900})
         page.goto(SOURCE.as_uri())
+
+        # Keyboard-only smoke check: DOM order, operability, and visible focus.
+        expected_tab_order = ["biz", "tagline", "about", "services", "city", "phone", "wa", "accent", "refresh", "download", "copy"]
+        for index, expected_id in enumerate(expected_tab_order):
+            page.keyboard.press("Tab")
+            focused_id = page.evaluate("document.activeElement.id")
+            assert focused_id == expected_id, f"keyboard tab {index + 1}: expected {expected_id}, got {focused_id}"
+            if index == 0:
+                focus_style = page.locator(":focus").evaluate("(el) => ({style: getComputedStyle(el).outlineStyle, width: getComputedStyle(el).outlineWidth})")
+                assert focus_style["style"] == "solid" and float(focus_style["width"].replace("px", "")) >= 3, f"visible focus indicator missing: {focus_style}"
+        print("PASS: keyboard-only Tab order reaches all fields and actions in logical order")
+        print("PASS: keyboard focus indicator is visibly rendered on the first control")
         missing_contact = "संपर्क जानकारी नहीं जोड़ी गई है। वेबसाइट प्रकाशित करने से पहले फोन या WhatsApp जोड़ें।"
         assert missing_contact in page.locator("#preview").inner_text()
         print("PASS: preview warns when no contact method is provided")
