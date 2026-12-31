@@ -48,3 +48,17 @@ Design a separate, review-only persistence adapter and database contract with:
 Do not apply migrations to a production database or import customer records. No production deployment or merge is authorized by this evidence record.
 
 **Current classification:** PURE DOMAIN IMPLEMENTED / UNIT TESTED (CI PASS) / DATABASE PERSISTENCE NOT IMPLEMENTED OR VERIFIED / NOT COMMERCIAL-READY.
+
+
+## Follow-up correction after the first PASS
+
+After run `52988115750`, code review found that a Balance Sheet must carry forward opening balances before the selected reporting period. The first implementation had incorrectly reused the selected date range for a point-in-time balance sheet. The code was corrected on the review branch and two tests were added:
+- Carry forward opening balances before the selected period.
+- Require an explicit business scope for report queries.
+
+**Updated code commit:** `4e95d0cf8a4df43854075738fb208236133eb9c5`  
+**Updated tests commit:** `c4d429b21f28f8ff40896904cfbec08ed5848908`  
+**Latest CI run:** [52988764042](https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/actions/runs/52988764042)  
+**Status at evidence update:** IN PROGRESS / NO RESULT YET.
+
+The original 75/75 PASS applies to the earlier tested head `cdcbfb2c2174b15d466f88b501fa446764eef288`, not to the later correction. Do not transfer that PASS to the updated code until the latest run completes successfully.
