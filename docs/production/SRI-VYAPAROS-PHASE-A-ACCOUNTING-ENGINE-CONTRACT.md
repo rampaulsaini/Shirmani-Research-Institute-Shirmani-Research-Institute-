@@ -1,6 +1,6 @@
 # SRI VyaparOS — Phase A Accounting Engine Contract & Test Vectors
 
-**Status:** REVIEW-ONLY ENGINE CONTRACT — no executable ledger engine is claimed by this document.  
+**Status:** REVIEW CONTRACT + IMPLEMENTED PURE-DOMAIN PROTOTYPE — persistence and full acceptance remain incomplete.  
 **Parent product specification:** `docs/production/SRI-VYAPAROS-PRODUCT-AND-ARCHITECTURE-SPEC.md`  
 **Scope:** single-business, single-currency, manual bookkeeping core; no tax/GST engine, inventory valuation, payroll, bank sync or payment execution.
 
@@ -175,12 +175,17 @@ A passing pure-function test is not database persistence proof. A passing databa
 
 At this review snapshot:
 - The inspected `main` branch had no dedicated accounting-engine source module.
-- A first isolated pure-domain module now exists on review branch `review/sri-vyaparos-foundation-2026-12-31` at `server/src/accounting/ledger.js`.
-- A Node test file now exists at `server/test/accounting-ledger.test.js`, covering the six-entry deterministic vector, balancing, invalid amounts, account ownership, idempotency, posted-only reporting and reversals.
-- These files have been committed but **the tests have not yet been executed** in a Node runtime. Their status is IMPLEMENTED / NOT YET TESTED.
+- A pure-domain implementation now exists on review branch `review/sri-vyaparos-foundation-2026-12-31` at `server/src/accounting/ledger.js`.
+- The canonical candidate implements journal validation/post-result construction, reversals, Trial Balance, Profit & Loss and Balance Sheet calculations using synthetic in-memory inputs.
+- `server/test/accounting-ledger.test.js` covers the six-entry deterministic vector, balancing, invalid amounts, account ownership, idempotency, posted-only reporting, reversals, period carry-forward, loss handling and selected overflow/scope checks.
+- Latest recorded Node CI run [52994410417](https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/actions/runs/52994410417) passed 78 tests for its tested code revision. This is unit/syntax CI evidence only; it is not database, API, browser, production or commercial acceptance.
+- A separate legacy in-memory class remains at `server/src/vyaparos-ledger.js`, with its own legacy test. A 19-file scan of `server/src` and `server/test` found each implementation referenced only by its own test file; neither was found wired into the HTTP API. See `SRI-VYAPAROS-LEDGER-REFERENCE-AUDIT-2026-12-31.md`.
 - `server/package.json` contains a generic Express/PostgreSQL API foundation; this does not establish ledger persistence or database atomicity.
-- `server/schema.sql` is explicitly a legacy compatibility notice directing tooling to `server/sql/schema.sql`; it is not the accounting schema.
+- The inspected primary Neon branch had no application tables. A separate validation branch had 27 tables and 2 views, but no migration-history table was identified; exact applied migration IDs/order remain NOT VERIFIED.
+- The existing `server/sql/schema.sql` baseline has unresolved structural and duplicate-definition concerns. It must not be applied to production.
 - SRI-WEB-002 remains a browser-local invoice/quotation prototype, not a general ledger.
-- No database migration, production database write, customer data import, production deployment or customer integration has been made.
+- No accounting migration, production database write, customer data import, production deployment or customer integration has been made.
 
-**Next implementation boundary:** run the new Node tests on this branch, correct any failures, then design database constraints and transaction tests separately. Do not add database tables or alter existing API schema until pure-domain correctness has been demonstrated.
+**Next implementation boundary:** reconcile and validate the legacy schema/migration history, then design accounting persistence and transaction tests separately. Do not add accounting tables or alter existing API schema until the baseline and business-tenant model are accepted and disposable-PostgreSQL tests pass.
+
+A passing pure-function test is not database persistence proof. A passing database test is not production deployment proof. A deployed build is not customer acceptance or commercial readiness.
