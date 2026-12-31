@@ -94,3 +94,41 @@ No SQL migration was executed. No database was mutated. No accounting persistenc
 - PostgreSQL baseline: **BLOCKED / NOT PARSE-VALIDATED**.
 - Inspected Neon production branch: no user tables/views returned; migration ledger **NOT VERIFIED**.
 - Multi-business persistence, UI, API accounting routes, tax/statutory compliance, production readiness, commercial readiness, customers, and income: **NOT VERIFIED**.
+
+
+## Follow-up verification — 2026-12-31 (after initial audit)
+
+### Current PR and CI snapshot
+- PR #4076 remains open, draft, and unmerged.
+- Current tested PR head: `afd31323c7a101546c0ce91e3827d18ec247cda2`.
+- GitHub Actions run [52991245433](https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/actions/runs/52991245433) completed successfully for that exact head.
+- Its job steps confirm dependency installation, server test suite, and server entrypoint syntax check all completed successfully.
+- The tool response did not expose the test count for this run; count is therefore NOT VERIFIED here. This is Node-only CI and does not parse or apply PostgreSQL DDL.
+
+### Exact source locations for the baseline defect
+The baseline SHA remains `7243c1a1eccd00b784ab8f046e1969624e37207b`.
+- Lines 284–287: after the valid `verification_reviews` table ends at line 283, a free-standing `),` begins at line 284, followed by `payment_id`, `upi_ref`, and a truncated `screenshot_url` definition. These lines are not enclosed by a `CREATE TABLE paid_orders (...)` statement.
+- Lines 431–444: after the second `verification_reviews` definition ends at line 430, another free-standing `),` starts an orphaned fragment containing `customer_consent` and payment verification fields, again without a containing table declaration.
+- The source has two `disputes` declarations (first around line 262 and again around line 409) and two `verification_reviews` declarations (around lines 274 and 421).
+- The migration directory contains exactly the five files listed above: 002, 003, two different 004 files, and 005. There is no 001 migration in that directory.
+
+A PostgreSQL transaction-validation attempt using statement extraction reached the orphaned fragment as a standalone statement and PostgreSQL returned `syntax error at or near ")"` (SQLSTATE 42601). Because the extraction path did not execute the complete original file as one script, this is recorded as a parser rejection of the orphaned fragment, **not** as a full-file PostgreSQL validation report. No database write occurred.
+
+### Additional isolated-branch catalog observation
+A read-only catalog query was run against the Neon project's existing branch named `sri-schema-validation-2026-12-27` (not production):
+- It returned 29 public application tables.
+- It returned no table whose name matched migration, business, journal, ledger, or accounting.
+- The read-only catalog query on the `production` branch returned zero user tables/views.
+- No migration-history table was found by the read-only table-name query on either branch.
+- The validation branch's 29 tables do not establish which exact migrations created them; applied migration history remains NOT VERIFIED.
+
+### Updated gate decision
+- Baseline: **BLOCKED**; source contains orphaned SQL fragments and duplicate table declarations.
+- Full-file PostgreSQL parse/install test: **NOT YET COMPLETED**.
+- Existing migrations: contents inspected, but clean-install and upgrade sequence not tested.
+- Production branch: read-only inspection only; no tables/views returned.
+- Validation branch: read-only inspection only; 29 public tables, no accounting schema or migration ledger identified.
+- No migration, schema write, accounting persistence, merge, deployment, pricing change, or customer contact occurred.
+
+### Next bounded action
+Prepare a review-only repair proposal that separates the legacy public-platform schema from VyaparOS accounting migrations, assigns unique immutable migration identifiers, and chooses one canonical in-memory ledger contract. Do not apply SQL to the production branch. The repaired baseline and migration chain must first be tested on a disposable database/branch with a real PostgreSQL full-script parser and clean-install/upgrade checks.
