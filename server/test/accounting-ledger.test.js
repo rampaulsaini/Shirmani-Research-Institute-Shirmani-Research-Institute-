@@ -246,3 +246,41 @@ test("reports include explicit posted-only basis and do not call draft activity 
   assert.equal(tb.creditTotalMinor, 0);
   assert.equal(tb.balanced, true);
 });
+
+
+test("balance sheet carries forward opening balances before the selected period", () => {
+  const opening = post(base("open1", "JE-OPEN", "open-key", [
+    { accountId: "cash", debitMinor: 1_000_000, creditMinor: 0 },
+    { accountId: "capital", debitMinor: 0, creditMinor: 1_000_000 }
+  ], { entryDate: "2026-11-30" })).entry;
+  const sale = post(base("sale1", "JE-SALE", "sale-key", [
+    { accountId: "cash", debitMinor: 100_000, creditMinor: 0 },
+    { accountId: "sales", debitMinor: 0, creditMinor: 100_000 }
+  ], { entryDate: "2026-12-01" }), [opening]).entry;
+  const expense = post(base("expense1", "JE-EXP", "expense-key", [
+    { accountId: "expense", debitMinor: 20_000, creditMinor: 0 },
+    { accountId: "cash", debitMinor: 0, creditMinor: 20_000 }
+  ], { entryDate: "2026-12-02" }), [opening, sale]).entry;
+
+  const entries = [opening, sale, expense];
+  const periodPnl = buildProfitAndLoss(entries, accounts, {
+    businessId, startDate: "2026-12-01", endDate: "2026-12-31", currency: "INR"
+  });
+  assert.equal(periodPnl.netResultMinor, 80_000);
+
+  const bs = buildBalanceSheet(entries, accounts, {
+    businessId, startDate: "2026-12-01", endDate: "2026-12-31", currency: "INR"
+  });
+  assert.equal(bs.assetsMinor, 1_080_000);
+  assert.equal(bs.equityMinor, 1_000_000);
+  assert.equal(bs.currentPeriodResultMinor, 80_000 + 0);
+  assert.equal(bs.balanced, true);
+  assert.equal(bs.basis, "CUMULATIVE_POSTED_ENTRIES_TO_DATE");
+});
+
+test("reports require an explicit business scope", () => {
+  assert.throws(
+    () => buildTrialBalance([], accounts, { currency: "INR" }),
+    error => error instanceof LedgerError && error.code === "INVALID_FIELD"
+  );
+});
