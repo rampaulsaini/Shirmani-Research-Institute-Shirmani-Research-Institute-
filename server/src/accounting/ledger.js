@@ -147,6 +147,17 @@ export function postJournal(input, { accounts, existingEntries = [] } = {}) {
     if (existingEntries.some(entry => entry.businessId === businessId && entry.reversalOf === input.reversalOf)) {
       fail("ALREADY_REVERSED", "This entry already has a recorded reversal.");
     }
+    const isExactOpposite = Array.isArray(original.lines)
+      && normalized.lines.length === original.lines.length
+      && normalized.lines.every((line, index) => {
+        const originalLine = original.lines[index];
+        return line.accountId === originalLine.accountId
+          && line.debitMinor === originalLine.creditMinor
+          && line.creditMinor === originalLine.debitMinor;
+      });
+    if (!isExactOpposite) {
+      fail("INVALID_REVERSAL_LINES", "A reversal must exactly invert every account and amount line of its original entry.");
+    }
   }
 
   const entry = Object.freeze({
