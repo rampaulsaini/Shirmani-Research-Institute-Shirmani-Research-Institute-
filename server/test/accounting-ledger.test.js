@@ -143,6 +143,19 @@ test("rejects unknown and inactive accounts", () => {
   ]), { accounts: inactive }), error => error.code === "INACTIVE_ACCOUNT");
 });
 
+test("allows posting to active accounts when the chart also contains unused inactive accounts", () => {
+  const chart = [
+    ...accounts,
+    { accountId: "retired", businessId, code: "9999", name: "Retired Account", type: "ASSET", isActive: false }
+  ];
+  const result = postJournal(base("active-with-retired", "JE-ACTIVE-RETIRED", "key-active-retired", [
+    { accountId: "cash", debitMinor: 250, creditMinor: 0 },
+    { accountId: "sales", debitMinor: 0, creditMinor: 250 }
+  ]), { accounts: chart, existingEntries: [] });
+  assert.equal(result.duplicate, false);
+  assert.equal(result.entry.debitTotalMinor, 250);
+});
+
 test("rejects cross-business account references", () => {
   const mixed = accounts.map(a => a.accountId === "cash" ? { ...a, businessId: "other-business" } : a);
   assert.throws(() => postJournal(base("bad8", "BAD-8", "bad-key-8", [
