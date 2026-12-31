@@ -28,6 +28,14 @@ function validIsoDate(value) {
   return date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day;
 }
 
+function validIsoTimestamp(value) {
+  if (typeof value !== "string") return false;
+  const match = /^(\\d{4}-\\d{2}-\\d{2})T(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d{1,3})?(Z|[+-](?:0\\d|1[0-4]):[0-5]\\d)$/.exec(value);
+  if (!match || !validIsoDate(match[1])) return false;
+  if (match[2] !== "Z" && /^([+-])14:(?!00$)/.test(match[2])) return false;
+  return Number.isFinite(Date.parse(value));
+}
+
 function safeMinor(value, field) {
   if (!Number.isSafeInteger(value) || value < 0) {
     fail("INVALID_AMOUNT", field + " must be a non-negative safe integer in minor currency units.");
@@ -150,7 +158,7 @@ export function postJournal(input, { accounts, existingEntries = [] } = {}) {
   const idempotencyKey = requiredText(input?.idempotencyKey, "idempotencyKey");
   const postedBy = requiredText(input?.postedBy, "postedBy");
   const postedAt = requiredText(input?.postedAt, "postedAt");
-  if (!Number.isFinite(Date.parse(postedAt))) fail("INVALID_TIMESTAMP", "postedAt must be a valid timestamp.");
+  if (!validIsoTimestamp(postedAt)) fail("INVALID_TIMESTAMP", "postedAt must be a real ISO-8601 timestamp with an explicit timezone.");
 
   const accountsById = accountIndex(accounts, businessId);
   const normalized = normalizeLines(input.lines, accountsById, businessId);
