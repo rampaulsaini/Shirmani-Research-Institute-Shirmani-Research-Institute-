@@ -87,8 +87,10 @@ test("reversal creates an equal opposite journal while preserving original", () 
   });
   assert.equal(reversal.status, "POSTED");
   assert.equal(ledger.getJournal("J-008").lines[0].debitMinor, 750);
-  assert.equal(ledger.trialBalance().debitMinor, 750);
-  assert.equal(ledger.trialBalance().creditMinor, 750);
+  assert.equal(ledger.getJournal("J-009").reversesEntryId, "J-008");
+  assert.equal(ledger.trialBalance().balanced, true);
+  assert.equal(ledger.trialBalance().debitMinor, 1500);
+  assert.equal(ledger.trialBalance().creditMinor, 1500);
   assert.throws(() => ledger.reverseJournal({
     reversalEntryId: "J-010", idempotencyKey: "idem-010",
     originalEntryId: "J-008", date: "2026-12-31", reason: "Second reversal"
