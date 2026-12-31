@@ -95,7 +95,6 @@ function accountIndex(accounts, businessId) {
       if (accountCodes.has(code)) fail("DUPLICATE_ACCOUNT_CODE", "Duplicate account code within business: " + code);
       accountCodes.add(code);
     }
-    if (account.isActive === false) fail("INACTIVE_ACCOUNT", "Inactive accounts cannot receive postings.");
     index.set(accountId, account);
   }
   return index;
@@ -110,6 +109,9 @@ function normalizeLines(lines, accountsById, businessId) {
   const normalized = lines.map((line, index) => {
     const accountId = requiredText(line?.accountId, "lines[" + index + "].accountId");
     if (!accountsById.has(accountId)) fail("UNKNOWN_ACCOUNT", "Unknown account: " + accountId);
+    if (accountsById.get(accountId).isActive === false) {
+      fail("INACTIVE_ACCOUNT", "Inactive accounts cannot receive postings.");
+    }
     if (accountsById.get(accountId).businessId !== businessId) {
       fail("CROSS_BUSINESS_ACCOUNT", "Journal line references an account belonging to another business.");
     }
