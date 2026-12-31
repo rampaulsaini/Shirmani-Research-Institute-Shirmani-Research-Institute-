@@ -102,15 +102,27 @@ export class LedgerEngine {
 
   reverseJournal({ reversalEntryId, idempotencyKey, originalEntryId, date, reason }) {
     validId(originalEntryId, "originalEntryId");
+    validId(reversalEntryId, "reversalEntryId");
+    validId(idempotencyKey, "idempotencyKey");
+    if (typeof reason !== "string" || !reason.trim() || reason.length > 500) fail("A reversal reason is required");
+    const reversalDescription = `Reversal of ${originalEntryId}: ${reason.trim()}`;
+    const prior = this.#idempotency.get(idempotencyKey);
+    if (prior) {
+      const priorEntry = prior.entry;
+      if (priorEntry.entryId !== reversalEntryId || priorEntry.reversesEntryId !== originalEntryId ||
+          priorEntry.date !== date || priorEntry.description !== reversalDescription) {
+        fail("Idempotency key was already used for a different reversal");
+      }
+      return { ...priorEntry, lines: priorEntry.lines.map(line => ({ ...line })), duplicate: true };
+    }
     const original = this.#entries.get(originalEntryId);
     if (!original) fail("Original journal does not exist");
     if ([...this.#entries.values()].some(entry => entry.reversesEntryId === originalEntryId)) fail("Journal has already been reversed");
-    if (typeof reason !== "string" || !reason.trim() || reason.length > 500) fail("A reversal reason is required");
     return this.postJournal({
       entryId: reversalEntryId,
       idempotencyKey,
       date,
-      description: `Reversal of ${originalEntryId}: ${reason.trim()}`,
+      description: reversalDescription,
       currency: original.currency,
       reversesEntryId: originalEntryId,
       lines: original.lines.map(line => ({
