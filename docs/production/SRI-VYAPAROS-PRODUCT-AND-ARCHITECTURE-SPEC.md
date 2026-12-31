@@ -127,7 +127,9 @@ Do not select a cloud provider, database topology or paid dependency until cost,
 ## 8. Existing SRI assets — reuse candidates, not a finished suite
 
 - SRI-WEB-002 Invoice & Quotation Maker is a browser-local prototype. Its own specification states it has no server persistence, payment collection, GST portal integration, e-invoicing, accounting sync or automated numbering. It may be reused only after code review and acceptance testing.
-- Existing bookkeeping / stock spreadsheets, if located and inspected, may inform workflows and fixtures; spreadsheet templates are not a transactional accounting engine.
+- **SRI-FIN-001 Bookkeeping Kit v13 is located** in the Library as `SRI_FIN001_v13_supplier-advance-separated_QA-candidate.xlsx` (SHA-256 `041d97d39a03e6786a80b1054c2dad283950502fe8e0e2f9f4f6f975e104db79`). Direct byte-level inspection confirms 8 sheets and 3,933 formula cells. Its tabs cover sales, expenses, cash/bank, a basic general ledger, dashboard, P&L and a GST document hand-off checklist. It is a valuable workflow/test-fixture reference, not a transactional application database.
+- The workbook's existing validations include dates, non-negative amounts and duplicate invoice checks; the Ledger account-code/name fields, Expense category, Cash & Bank account and payment mode do not have controlled dropdown lists. Do not invent accounting taxonomy or auto-map entries. Its protection is an accidental-edit guard, not a security boundary. Existing QA evidence is synthetic LibreOffice-only; Microsoft Excel 2019 / Microsoft 365 acceptance and independent reviewer sign-off remain pending.
+- The exact named SRI-FIN-004 StockFlow workbook was not found in the Library search performed for this review. Treat its asset location and detailed formulas as NOT VERIFIED until recovered; do not rebuild it from a product-register description.
 - Existing invoice calculators are not a general ledger or inventory system.
 
 ## 9. Explicit exclusions from this milestone
