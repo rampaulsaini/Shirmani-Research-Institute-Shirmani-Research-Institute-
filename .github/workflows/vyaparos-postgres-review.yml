@@ -175,7 +175,7 @@ jobs:
       - name: Inject failure after payment-proof migration and verify rollback
         run: |
           set -euo pipefail
-          awk '1; !injected && /^\\);$/ { print "SELECT 1 / 0; -- deliberate failure immediately after table creation"; injected=1 } END { if (!injected) exit 2 }' server/sql/migrations/003_private_income_proof.sql > "$RUNNER_TEMP/003_private_income_proof_fail.sql"
+          awk '1; !injected && /^\);$/ { print "SELECT 1 / 0; -- deliberate failure immediately after table creation"; injected=1 } END { if (!injected) exit 2 }' server/sql/migrations/003_private_income_proof.sql > "$RUNNER_TEMP/003_private_income_proof_fail.sql"
           if psql "$DATABASE_URL" -v ON_ERROR_STOP=1 --single-transaction -f "$RUNNER_TEMP/003_private_income_proof_fail.sql"; then
             echo "Expected injected failure did not occur"
             exit 1
