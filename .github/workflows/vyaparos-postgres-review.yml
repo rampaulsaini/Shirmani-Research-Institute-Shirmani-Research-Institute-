@@ -103,6 +103,7 @@ jobs:
           --health-retries 20
     env:
       DATABASE_URL: postgresql://sri_test:sri_test_only@localhost:5432/sri_vyaparos_test
+      RESTORE_DATABASE_URL: postgresql://sri_test:sri_test_only@localhost:5432/sri_vyaparos_restore_test
     steps:
       - uses: actions/checkout@v4
       - name: Install PostgreSQL client
