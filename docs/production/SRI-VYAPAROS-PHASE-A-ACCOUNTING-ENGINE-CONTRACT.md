@@ -174,10 +174,13 @@ A passing pure-function test is not database persistence proof. A passing databa
 ## 9. Current evidence boundary
 
 At this review snapshot:
-- No dedicated accounting-engine source module was identified in the inspected `main` repository tree.
-- `server/package.json` contains a generic Express/PostgreSQL API foundation; this does not establish a ledger engine.
+- The inspected `main` branch had no dedicated accounting-engine source module.
+- A first isolated pure-domain module now exists on review branch `review/sri-vyaparos-foundation-2026-12-31` at `server/src/accounting/ledger.js`.
+- A Node test file now exists at `server/test/accounting-ledger.test.js`, covering the six-entry deterministic vector, balancing, invalid amounts, account ownership, idempotency, posted-only reporting and reversals.
+- These files have been committed but **the tests have not yet been executed** in a Node runtime. Their status is IMPLEMENTED / NOT YET TESTED.
+- `server/package.json` contains a generic Express/PostgreSQL API foundation; this does not establish ledger persistence or database atomicity.
 - `server/schema.sql` is explicitly a legacy compatibility notice directing tooling to `server/sql/schema.sql`; it is not the accounting schema.
 - SRI-WEB-002 remains a browser-local invoice/quotation prototype, not a general ledger.
-- No accounting-engine implementation, executable tests, live database migration, customer data or production integration is created by this contract.
+- No database migration, production database write, customer data import, production deployment or customer integration has been made.
 
-**Next implementation boundary:** create an isolated pure accounting domain module and its unit tests on this review branch. Do not add database tables or alter existing API schema until the domain contract and tests are reviewed.
+**Next implementation boundary:** run the new Node tests on this branch, correct any failures, then design database constraints and transaction tests separately. Do not add database tables or alter existing API schema until pure-domain correctness has been demonstrated.
