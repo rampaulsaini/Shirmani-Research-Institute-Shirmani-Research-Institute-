@@ -64,6 +64,18 @@ def main() -> int:
             assert generated_phone_html.count("फोन: +91 9876543210") == 1
         print("PASS: generated contact guidance uses the supplied phone number")
 
+        page.locator("#phone").fill("123")
+        assert "फोन नंबर का प्रारूप जाँचें।" in page.locator("#preview").inner_text()
+        with page.expect_download() as invalid_phone_download_info:
+            page.locator("#download").click()
+        with TemporaryDirectory() as tmp:
+            invalid_phone_output = Path(tmp) / invalid_phone_download_info.value.suggested_filename
+            invalid_phone_download_info.value.save_as(invalid_phone_output)
+            invalid_phone_html = invalid_phone_output.read_text(encoding="utf-8")
+            assert "फोन: 123" not in invalid_phone_html
+            assert "दिया गया फोन नंबर मान्य प्रारूप में नहीं है।" in invalid_phone_html
+        print("PASS: invalid optional phone number is excluded and clearly warned in downloaded HTML")
+
         page.locator("#phone").fill("")
         page.locator("#biz").fill("SRI Demo Shop")
         page.locator("#tagline").fill("Local service")
