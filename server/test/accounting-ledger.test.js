@@ -304,6 +304,38 @@ test("balance sheet carries forward opening balances and prior-period result", (
   assert.equal(bs.basis, "CUMULATIVE_POSTED_ENTRIES_TO_DATE");
 });
 
+test("reports reject invalid dates and reversed date ranges", () => {
+  for (const options of [
+    { businessId, startDate: "2026-02-30" },
+    { businessId, endDate: "2026-13-01" },
+    { businessId, startDate: "2026-12-31", endDate: "2026-12-01" }
+  ]) {
+    assert.throws(
+      () => buildTrialBalance([], accounts, options),
+      error => error instanceof LedgerError
+        && ["INVALID_REPORT_DATE", "INVALID_REPORT_RANGE"].includes(error.code)
+    );
+  }
+});
+
+test("reports reject aggregate totals beyond safe integer precision", () => {
+  const amount = Number.MAX_SAFE_INTEGER;
+  const entries = [
+    post(base("max1", "MAX-1", "max-key-1", [
+      { accountId: "cash", debitMinor: amount, creditMinor: 0 },
+      { accountId: "capital", debitMinor: 0, creditMinor: amount }
+    ])).entry,
+    post(base("max2", "MAX-2", "max-key-2", [
+      { accountId: "ar", debitMinor: amount, creditMinor: 0 },
+      { accountId: "ap", debitMinor: 0, creditMinor: amount }
+    ])).entry
+  ];
+  assert.throws(
+    () => buildTrialBalance(entries, accounts, { businessId }),
+    error => error instanceof LedgerError && error.code === "AMOUNT_OVERFLOW"
+  );
+});
+
 test("reports require an explicit business scope", () => {
   assert.throws(
     () => buildTrialBalance([], accounts, { currency: "INR" }),
