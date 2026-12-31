@@ -36,7 +36,8 @@ function canonicalPayload(entry) {
     date: entry.date,
     description: entry.description,
     currency: entry.currency,
-    lines: entry.lines
+    lines: entry.lines,
+    reversesEntryId: entry.reversesEntryId
   });
 }
 
@@ -65,7 +66,7 @@ export class LedgerEngine {
     return { ...account };
   }
 
-  postJournal({ entryId, idempotencyKey, date, description, currency = this.currency, lines }) {
+  postJournal({ entryId, idempotencyKey, date, description, currency = this.currency, lines, reversesEntryId = null }) {
     validId(entryId, "entryId");
     validId(idempotencyKey, "idempotencyKey");
     if (!validDate(date)) fail("date must be a real calendar date in YYYY-MM-DD format");
@@ -85,7 +86,7 @@ export class LedgerEngine {
       entryId, idempotencyKey, date, description: description.trim(), currency,
       lines: Object.freeze(normalizedLines),
       debitTotalMinor: debitTotal, creditTotalMinor: creditTotal,
-      status: "POSTED", postedAt: null, reversesEntryId: null
+      status: "POSTED", postedAt: null, reversesEntryId
     });
     const payload = canonicalPayload(entry);
     const prior = this.#idempotency.get(idempotencyKey);
@@ -111,13 +112,14 @@ export class LedgerEngine {
       date,
       description: `Reversal of ${originalEntryId}: ${reason.trim()}`,
       currency: original.currency,
+      reversesEntryId: originalEntryId,
       lines: original.lines.map(line => ({
         accountId: line.accountId,
         debitMinor: line.creditMinor,
         creditMinor: line.debitMinor,
         memo: `Reversal: ${line.memo}`
       }))
-    }).withReversalLink;
+    });
   }
 
   getJournal(entryId) {
