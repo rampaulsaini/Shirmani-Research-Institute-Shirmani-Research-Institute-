@@ -342,3 +342,27 @@ test("reports require an explicit business scope", () => {
     error => error instanceof LedgerError && error.code === "INVALID_FIELD"
   );
 });
+
+
+test("rejects duplicate account codes within one business before posting", () => {
+  const duplicateCodeAccounts = [
+    ...accounts,
+    { accountId: "cash-alias", businessId, code: "1000", name: "Cash Alias", type: "ASSET" }
+  ];
+  mustFail("DUPLICATE_ACCOUNT_CODE", () => postJournal(
+    base("dup-code", "JE-DUP-CODE", "key-dup-code", [
+      { accountId: "cash", debitMinor: 100, creditMinor: 0 },
+      { accountId: "sales", debitMinor: 0, creditMinor: 100 }
+    ]),
+    { accounts: duplicateCodeAccounts, existingEntries: [] }
+  ));
+});
+
+test("reports reject duplicate account IDs inside the requested business", () => {
+  const duplicateIdAccounts = [...accounts, { ...accounts[0], name: "Duplicate Cash Row" }];
+  mustFail("DUPLICATE_ACCOUNT", () => buildTrialBalance(
+    [],
+    duplicateIdAccounts,
+    { businessId, currency: "INR" }
+  ));
+});
