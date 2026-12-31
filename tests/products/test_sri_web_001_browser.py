@@ -38,7 +38,11 @@ def main() -> int:
         preview_region = page.get_by_role("region", name="आपकी वेबसाइट का पूर्वावलोकन")
         assert preview_region.count() == 1, "preview must be exposed as one named region"
         assert page.locator("#status").get_attribute("aria-live") == "polite", "status updates must use a polite live region"
-        print("PASS: preview has an accessible region name and status uses a polite live region")
+        assert page.locator("#preview-announcement").get_attribute("aria-live") == "polite", "preview updates need a polite live announcement"
+        page.locator("#biz").fill("Screen reader announcement test")
+        page.wait_for_timeout(700)
+        assert page.locator("#preview-announcement").text_content() == "Preview updated.", "preview update was not announced after the typing pause"
+        print("PASS: preview has an accessible region name, status uses a polite live region, and preview changes receive a debounced announcement")
 
         # Keyboard-only smoke check: DOM order, operability, and visible focus.
         expected_tab_order = ["biz", "tagline", "about", "services", "city", "phone", "wa", "accent", "refresh", "download", "copy"]
