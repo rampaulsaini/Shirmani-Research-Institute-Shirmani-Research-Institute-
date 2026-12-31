@@ -1,0 +1,282 @@
+import { createHash } from "node:crypto";
+
+export const ACCOUNT_TYPES = Object.freeze(["ASSET", "LIABILITY", "EQUITY", "INCOME", "EXPENSE"]);
+
+export class LedgerError extends Error {
+  constructor(code, message) {
+    super(message);
+    this.name = "LedgerError";
+    this.code = code;
+  }
+}
+
+function fail(code, message) {
+  throw new LedgerError(code, message);
+}
+
+function requiredText(value, field) {
+  if (typeof value !== "string" || !value.trim()) {
+    fail("INVALID_FIELD", field + " is required.");
+  }
+  return value.trim();
+}
+
+function validIsoDate(value) {
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const [year, month, day] = value.split("-").map(Number);
+  const date = new Date(Date.UTC(year, month - 1, day));
+  return date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day;
+}
+
+function safeMinor(value, field) {
+  if (!Number.isSafeInteger(value) || value < 0) {
+    fail("INVALID_AMOUNT", field + " must be a non-negative safe integer in minor currency units.");
+  }
+  return value;
+}
+
+function stablePayload(input, lines) {
+  return {
+    businessId: input.businessId,
+    entryDate: input.entryDate,
+    description: input.description.trim(),
+    sourceType: input.sourceType ?? null,
+    sourceId: input.sourceId ?? null,
+    reversalOf: input.reversalOf ?? null,
+    lines: lines.map(line => ({
+      accountId: line.accountId,
+      debitMinor: line.debitMinor,
+      creditMinor: line.creditMinor,
+      narration: line.narration ?? null
+    }))
+  };
+}
+
+function hashPayload(payload) {
+  return createHash("sha256").update(JSON.stringify(payload)).digest("hex");
+}
+
+function accountIndex(accounts, businessId) {
+  if (!Array.isArray(accounts)) fail("INVALID_ACCOUNTS", "accounts must be an array.");
+  const index = new Map();
+  for (const account of accounts) {
+    const accountId = requiredText(account?.accountId, "account.accountId");
+    if (index.has(accountId)) fail("DUPLICATE_ACCOUNT", "Duplicate accountId: " + accountId);
+    if (account.businessId !== businessId) fail("CROSS_BUSINESS_ACCOUNT", "Account belongs to another business.");
+    if (!ACCOUNT_TYPES.includes(account.type)) fail("INVALID_ACCOUNT_TYPE", "Unsupported account type.");
+    if (account.isActive === false) fail("INACTIVE_ACCOUNT", "Inactive accounts cannot receive postings.");
+    index.set(accountId, account);
+  }
+  return index;
+}
+
+function normalizeLines(lines, accountsById) {
+  if (!Array.isArray(lines) || lines.length < 2) {
+    fail("INVALID_LINES", "A journal entry must contain at least two lines.");
+  }
+  let debitTotal = 0;
+  let creditTotal = 0;
+  const normalized = lines.map((line, index) => {
+    const accountId = requiredText(line?.accountId, "lines[" + index + "].accountId");
+    if (!accountsById.has(accountId)) fail("UNKNOWN_ACCOUNT", "Unknown account: " + accountId);
+    const debitMinor = safeMinor(line.debitMinor, "debitMinor");
+    const creditMinor = safeMinor(line.creditMinor, "creditMinor");
+    if ((debitMinor > 0) === (creditMinor > 0)) {
+      fail("INVALID_LINE_SIDE", "Each line must have exactly one positive debit or credit amount.");
+    }
+    debitTotal += debitMinor;
+    creditTotal += creditMinor;
+    if (!Number.isSafeInteger(debitTotal) || !Number.isSafeInteger(creditTotal)) {
+      fail("AMOUNT_OVERFLOW", "Journal totals exceed the safe integer range.");
+    }
+    return {
+      accountId,
+      debitMinor,
+      creditMinor,
+      narration: line.narration == null ? null : String(line.narration).slice(0, 500)
+    };
+  });
+  if (debitTotal !== creditTotal) fail("UNBALANCED_ENTRY", "Total debits must equal total credits.");
+  return { lines: normalized, debitTotal, creditTotal };
+}
+
+/**
+ * Pure domain operation. It validates and returns a posted journal object;
+ * it does not persist data or provide database atomicity.
+ */
+export function postJournal(input, { accounts, existingEntries = [] } = {}) {
+  const businessId = requiredText(input?.businessId, "businessId");
+  const entryId = requiredText(input?.entryId, "entryId");
+  const entryNumber = requiredText(input?.entryNumber, "entryNumber");
+  const entryDate = input?.entryDate;
+  if (!validIsoDate(entryDate)) fail("INVALID_DATE", "entryDate must be a real ISO calendar date (YYYY-MM-DD).");
+  const description = requiredText(input?.description, "description");
+  const idempotencyKey = requiredText(input?.idempotencyKey, "idempotencyKey");
+  const postedBy = requiredText(input?.postedBy, "postedBy");
+  const postedAt = requiredText(input?.postedAt, "postedAt");
+  if (!Number.isFinite(Date.parse(postedAt))) fail("INVALID_TIMESTAMP", "postedAt must be a valid timestamp.");
+
+  const accountsById = accountIndex(accounts, businessId);
+  const normalized = normalizeLines(input.lines, accountsById);
+  const payload = stablePayload({ ...input, businessId, entryDate, description }, normalized.lines);
+  const payloadHash = hashPayload(payload);
+
+  const prior = existingEntries.find(entry =>
+    entry.businessId === businessId && entry.idempotencyKey === idempotencyKey
+  );
+  if (prior) {
+    if (prior.payloadHash !== payloadHash) {
+      fail("IDEMPOTENCY_CONFLICT", "The idempotency key was already used with a different payload.");
+    }
+    return { entry: prior, duplicate: true };
+  }
+
+  if (input.reversalOf) {
+    const original = existingEntries.find(entry =>
+      entry.businessId === businessId && entry.entryId === input.reversalOf && entry.status === "POSTED"
+    );
+    if (!original) fail("INVALID_REVERSAL_TARGET", "A reversal must reference an existing posted entry.");
+    if (existingEntries.some(entry => entry.businessId === businessId && entry.reversalOf === input.reversalOf)) {
+      fail("ALREADY_REVERSED", "This entry already has a recorded reversal.");
+    }
+  }
+
+  const entry = Object.freeze({
+    entryId,
+    businessId,
+    entryNumber,
+    entryDate,
+    description,
+    sourceType: input.sourceType ?? null,
+    sourceId: input.sourceId ?? null,
+    reversalOf: input.reversalOf ?? null,
+    idempotencyKey,
+    payloadHash,
+    status: "POSTED",
+    postedBy,
+    postedAt,
+    debitTotalMinor: normalized.debitTotal,
+    creditTotalMinor: normalized.creditTotal,
+    lines: Object.freeze(normalized.lines.map(line => Object.freeze(line)))
+  });
+  return { entry, duplicate: false };
+}
+
+/** Build a new equal-and-opposite entry; the original posted entry is untouched. */
+export function createReversal(original, metadata) {
+  if (!original || original.status !== "POSTED") {
+    fail("INVALID_REVERSAL_TARGET", "Only a posted journal entry can be reversed.");
+  }
+  return {
+    ...metadata,
+    businessId: original.businessId,
+    entryDate: metadata?.entryDate,
+    description: metadata?.description ?? ("Reversal of " + original.entryNumber),
+    sourceType: "REVERSAL",
+    sourceId: original.entryId,
+    reversalOf: original.entryId,
+    lines: original.lines.map(line => ({
+      accountId: line.accountId,
+      debitMinor: line.creditMinor,
+      creditMinor: line.debitMinor,
+      narration: "Reversal: " + (line.narration ?? original.description)
+    }))
+  };
+}
+
+function inRange(entry, options) {
+  if (entry.status !== "POSTED") return false;
+  if (options.businessId && entry.businessId !== options.businessId) return false;
+  if (options.startDate && entry.entryDate < options.startDate) return false;
+  if (options.endDate && entry.entryDate > options.endDate) return false;
+  return true;
+}
+
+export function buildTrialBalance(entries, accounts, options = {}) {
+  const accountList = accounts.filter(account =>
+    !options.businessId || account.businessId === options.businessId
+  );
+  const balances = new Map(accountList.map(account => [account.accountId, { debit: 0, credit: 0 }]));
+  for (const entry of entries.filter(entry => inRange(entry, options))) {
+    for (const line of entry.lines) {
+      const balance = balances.get(line.accountId);
+      if (!balance) fail("UNKNOWN_ACCOUNT", "Posted entry references an account outside the report scope.");
+      balance.debit += line.debitMinor;
+      balance.credit += line.creditMinor;
+      if (!Number.isSafeInteger(balance.debit) || !Number.isSafeInteger(balance.credit)) {
+        fail("AMOUNT_OVERFLOW", "Report balance exceeds the safe integer range.");
+      }
+    }
+  }
+  const rows = accountList.map(account => {
+    const movement = balances.get(account.accountId);
+    const net = movement.debit - movement.credit;
+    return {
+      accountId: account.accountId,
+      code: account.code ?? null,
+      name: account.name ?? account.accountId,
+      type: account.type,
+      debitBalanceMinor: Math.max(net, 0),
+      creditBalanceMinor: Math.max(-net, 0)
+    };
+  });
+  const debitTotalMinor = rows.reduce((sum, row) => sum + row.debitBalanceMinor, 0);
+  const creditTotalMinor = rows.reduce((sum, row) => sum + row.creditBalanceMinor, 0);
+  return {
+    currency: options.currency ?? null,
+    startDate: options.startDate ?? null,
+    endDate: options.endDate ?? null,
+    basis: "POSTED_ENTRIES_ONLY",
+    rows,
+    debitTotalMinor,
+    creditTotalMinor,
+    balanced: debitTotalMinor === creditTotalMinor
+  };
+}
+
+export function buildProfitAndLoss(entries, accounts, options = {}) {
+  const trialBalance = buildTrialBalance(entries, accounts, options);
+  const incomeMinor = trialBalance.rows
+    .filter(row => row.type === "INCOME")
+    .reduce((sum, row) => sum + row.creditBalanceMinor - row.debitBalanceMinor, 0);
+  const expenseMinor = trialBalance.rows
+    .filter(row => row.type === "EXPENSE")
+    .reduce((sum, row) => sum + row.debitBalanceMinor - row.creditBalanceMinor, 0);
+  return {
+    currency: trialBalance.currency,
+    startDate: trialBalance.startDate,
+    endDate: trialBalance.endDate,
+    basis: trialBalance.basis,
+    incomeMinor,
+    expenseMinor,
+    netResultMinor: incomeMinor - expenseMinor
+  };
+}
+
+export function buildBalanceSheet(entries, accounts, options = {}) {
+  const trialBalance = buildTrialBalance(entries, accounts, options);
+  const assetsMinor = trialBalance.rows
+    .filter(row => row.type === "ASSET")
+    .reduce((sum, row) => sum + row.debitBalanceMinor - row.creditBalanceMinor, 0);
+  const liabilitiesMinor = trialBalance.rows
+    .filter(row => row.type === "LIABILITY")
+    .reduce((sum, row) => sum + row.creditBalanceMinor - row.debitBalanceMinor, 0);
+  const equityMinor = trialBalance.rows
+    .filter(row => row.type === "EQUITY")
+    .reduce((sum, row) => sum + row.creditBalanceMinor - row.debitBalanceMinor, 0);
+  const profitAndLoss = buildProfitAndLoss(entries, accounts, options);
+  const equityWithCurrentResultMinor = equityMinor + profitAndLoss.netResultMinor;
+  const rightSideMinor = liabilitiesMinor + equityWithCurrentResultMinor;
+  return {
+    currency: trialBalance.currency,
+    startDate: trialBalance.startDate,
+    endDate: trialBalance.endDate,
+    basis: trialBalance.basis,
+    assetsMinor,
+    liabilitiesMinor,
+    equityMinor,
+    currentPeriodResultMinor: profitAndLoss.netResultMinor,
+    liabilitiesAndEquityMinor: rightSideMinor,
+    balanced: assetsMinor === rightSideMinor
+  };
+}
