@@ -59,3 +59,34 @@ The eventual schema proposal should include:
 Perform a read-only structural and PostgreSQL parse audit of the existing baseline and every migration, establish which migrations have actually been applied in each environment without exposing credentials or mutating data, then propose a canonical migration-order repair plan for owner review. Only after that should the accounting persistence schema be drafted.
 
 **Current classification:** PURE DOMAIN UNIT TESTED / PERSISTENCE DESIGN BLOCKED BY BASELINE AND TENANT-MODEL UNCERTAINTY / NOT COMMERCIAL-READY.
+
+
+## 6. Follow-up read-only verification (2026-12-31 21:28 IST)
+
+### A. Concrete malformed fragments confirmed in the checked-in baseline
+
+A focused reread of `server/sql/schema.sql` confirms that the concern is not merely repeated definitions:
+
+- Immediately after the complete `verification_reviews` table, the file continues with a standalone `),` followed by payment columns such as `payment_id`, `upi_ref` and a partial `screenshot_url` CHECK expression, without a visible opening `CREATE TABLE` statement.
+- A second standalone `),` appears after the later repeated `verification_reviews` definition, followed by orphaned `customer_consent` / verification columns and closing syntax.
+
+These fragments are visibly not a complete SQL statement. No PostgreSQL parser was executed, so this record does not claim a parser-produced diagnostic or identify every downstream syntax/dependency error. The baseline must be repaired and validated on a disposable PostgreSQL database before it can be considered a migration base.
+
+### B. Live Neon branch read-only check
+
+Read-only inspection of Neon project `green-fog-86335253`, branch `br-round-dust-bnredzq9` (branch name `production`), database `neondb` returned:
+
+- Branch state: `ready`; PostgreSQL 18.
+- Database table listing: empty array (no user tables or views returned).
+- Branch structure showed only database `neondb` and schema `public`.
+- No migration ledger/table was visible because no user tables were returned.
+
+This proves only that this specific Neon branch had no user tables at inspection time. It does not establish the state of any other Render, Neon, local or third-party database. Applied migration history across all environments remains **NOT VERIFIED**.
+
+### C. Migration numbering
+
+Both `004_delivery_acceptance_evidence.sql` and `004_yatharth_genesis_account_registry.sql` exist. The two files have different purposes and cannot safely be assumed to have a deterministic applied order from their numeric prefixes alone. No migration has been renamed, reordered or applied.
+
+## 7. Updated gate decision
+
+**BLOCKED:** Do not draft or apply accounting persistence DDL against the current baseline. First reconcile the broken baseline SQL, establish the actual migration ledger/order for each environment, and define the business/membership tenant model. Any schema repair proposal must be separately reviewed and tested against a disposable PostgreSQL instance; the live Neon branch remains unchanged.
