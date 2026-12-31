@@ -15,10 +15,10 @@ PR #491 contains:
 ## To make the multi-user platform genuinely live
 
 1. Deploy the API server from `server/` to a managed HTTPS runtime.
-2. Provision PostgreSQL and apply `server/schema.sql`.
-3. Set `DATABASE_URL`, `JWT_SECRET`, `CORS_ORIGIN`, and `PORT` as deployment secrets/environment variables.
-4. Configure the public MVP's API URL to the deployed HTTPS API.
-5. Run registration, login, feed and marketplace integration tests.
+2. Provision PostgreSQL only after an approved database plan. The canonical source path is `server/sql/schema.sql`; `server/schema.sql` is a compatibility notice and must not be applied.
+3. Do not apply SQL from this runbook yet: the current `server/sql/schema.sql` baseline has malformed fragments and repeated declarations. First reconcile the exact database target and applied history, repair the baseline in review, and pass clean-install/upgrade/replay/restore tests on disposable PostgreSQL. Then apply only the reviewed migration sequence recorded in the migration registry. `DATABASE_URL`, `JWT_SECRET`, `CORS_ORIGIN`, and `PORT` must remain deployment secrets/environment variables.
+4. The two `004` migration files and the separate `database/migrations/` root are distinct tracks; do not infer their execution order from filename prefixes.
+5. Configure the public MVP's API URL to the deployed HTTPS API, then run registration, login, feed and marketplace integration tests only after the database and API gates pass.
 6. Add object/media storage before accepting user uploads.
 7. Add payment/payout provider only after legal, tax, fraud, refund and webhook controls are implemented.
 8. Add moderation, reporting, appeals, deletion/export and audit logging before broad public exposure.
