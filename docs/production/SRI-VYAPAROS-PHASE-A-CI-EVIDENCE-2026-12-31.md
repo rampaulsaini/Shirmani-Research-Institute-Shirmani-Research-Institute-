@@ -64,3 +64,21 @@ The pure-domain account/business check is not a substitute for database-level te
 **Current classification:** PURE DOMAIN IMPLEMENTED / NODE CI PASS (77/77) / DATABASE PERSISTENCE NOT IMPLEMENTED OR VERIFIED / NOT COMMERCIAL-READY.
 
 No production deployment or merge is authorized by this evidence record.
+
+## Final follow-up CI verification of the latest PR head (2026-12-31)
+
+**PR head commit:** `6f1014b4f18836a558f3eaa53fc9322fa35d33c5`  
+**GitHub Actions run:** [52994410417 — Shirmani Social API Node CI](https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/actions/runs/52994410417)  
+**Job:** Node.js tests and syntax check  
+**Runner:** GitHub-hosted Ubuntu; Node.js 22
+
+Actual job log and step result:
+- Dependency installation: SUCCESS.
+- `npm test`: **78 tests passed, 0 failed, 0 cancelled, 0 skipped**.
+- The latest log includes the accounting ledger tests and the repository's other test suites.
+- `npm run check` / `node --check src/index.js`: SUCCESS.
+- Job conclusion: SUCCESS.
+
+This is the latest verified Node CI result for the current PR head at the time of this record. It verifies the repository's Node test suite and server entrypoint syntax only. It does not parse `server/sql/schema.sql`, apply migrations, test PostgreSQL persistence or change the persistence gate decision.
+
+**Updated classification:** PURE DOMAIN / REPOSITORY NODE CI PASS (78/78) / LIVE NEON BRANCH TABLES NOT PRESENT / SQL BASELINE RECONCILIATION REQUIRED / NOT COMMERCIAL-READY.
