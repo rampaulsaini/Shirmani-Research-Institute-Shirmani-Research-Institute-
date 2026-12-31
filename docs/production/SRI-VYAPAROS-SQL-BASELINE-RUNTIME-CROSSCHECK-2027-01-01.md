@@ -16,11 +16,11 @@ Git blob SHA-1: `7243c1a1eccd00b784ab8f046e1969624e37207b`
 A static scan found:
 - 50 `CREATE TABLE IF NOT EXISTS` declarations.
 - 13 table names each declared three times: `follows`, `comments`, `reactions`, `notifications`, `media_assets`, `ai_agents`, `ai_task_events`, `privacy_requests`, `verification_evidence`, `course_enrollments`, `work_orders`, `disputes`, and `verification_reviews`.
-- The repeated declarations are not evidence of three independent schema versions. PostgreSQL's `IF NOT EXISTS` does not reconcile differing definitions of an existing table; a later declaration can be skipped without proving that the existing shape matches.
+- A follow-up normalized-definition comparison found all 13 repeated names have the same table-definition text in all three copies. They are redundant copies, not 13 distinct shape conflicts. PostgreSQL's `IF NOT EXISTS` still does not reconcile an existing database table with source definitions; a later declaration can be skipped without proving the live shape matches.
 - Two malformed orphan payment-proof fragments remain around lines 284–287 and 431–444. They contain unmatched closing syntax and payment columns outside a valid `CREATE TABLE paid_orders (...)` statement.
 - The baseline must not be applied or labelled valid until a PostgreSQL parser and clean-install test pass.
 
-This is a source-level count, not a database execution result.
+This is a source-level count, not a database execution result. Existing Node tests inspect SQL source text with regular expressions and string assertions; the inspected workflow does not invoke PostgreSQL or a SQL parser. Therefore those checks do not validate SQL grammar, foreign-key creation, migration order, or runtime query compatibility.
 
 ## 3. Runtime dependencies confirmed in `server/src/index.js`
 
@@ -49,7 +49,7 @@ The payment-proof endpoint requires a private locator matching `private://...` a
 
 1. A valid Node test run cannot validate this SQL baseline unless the workflow explicitly parses/applies the SQL; the previously inspected Node CI jobs ran the server test suite and JavaScript syntax check.
 2. The baseline repair proposal must be expanded beyond deleting the two orphan fragments: the 13 triplicated table declarations require a definition-by-definition comparison before a canonical baseline is accepted.
-3. Migration 003 must be tested after a valid baseline and 002; runtime payment-proof endpoints must then be tested against the exact resulting schema in a disposable database.
+3. The 13 duplicated table definitions have now been compared and found text-identical after whitespace normalization; cleanup can remove duplicate copies while preserving one canonical declaration per table. Migration 003 must be tested after a valid baseline and 002; runtime payment-proof endpoints must then be tested against the exact resulting schema in a disposable database.
 4. Payment-proof records are evidence of a payment claim; only a verified, consented row is counted by the status/export code. Owner attestation must not be represented as independent verification.
 5. Even after payment schema works, it is not an accounting ledger. VyaparOS still needs tenant/business isolation, chart of accounts, journal headers/lines, accounting periods, atomic posting and concurrency-safe idempotency.
 
