@@ -211,6 +211,24 @@ test("reversal creates an equal-and-opposite posted journal without mutating ori
   assert.equal(reversal.lines[1].creditMinor, 0);
 });
 
+test("rejects a reversal that does not exactly invert the original account lines and amounts", () => {
+  const original = post(base("orig-exact", "JE-ORIG-EXACT", "orig-exact-key", [
+    { accountId: "cash", debitMinor: 2500, creditMinor: 0 },
+    { accountId: "sales", debitMinor: 0, creditMinor: 2500 }
+  ])).entry;
+  const tamperedReversal = createReversal(original, {
+    entryId: "rev-tampered",
+    entryNumber: "JE-REV-TAMPERED",
+    idempotencyKey: "rev-tampered-key",
+    entryDate: "2026-12-02",
+    postedBy: "test-owner",
+    postedAt: "2026-12-02T10:00:00.000Z"
+  });
+  tamperedReversal.lines[0].creditMinor = 2400;
+  tamperedReversal.lines[1].debitMinor = 2400;
+  mustFail("INVALID_REVERSAL_LINES", () => post(tamperedReversal, [original]));
+});
+
 test("does not permit a second reversal of the same original", () => {
   const original = post(base("orig2", "JE-ORIG-2", "orig-key-2", [
     { accountId: "cash", debitMinor: 2500, creditMinor: 0 },
