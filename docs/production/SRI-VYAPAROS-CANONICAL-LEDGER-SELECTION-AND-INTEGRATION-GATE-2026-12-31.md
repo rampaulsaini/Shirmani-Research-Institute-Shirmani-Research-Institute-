@@ -42,7 +42,7 @@ The current `server/src/index.js` entrypoint imports Express, PostgreSQL, auth, 
 
 Therefore:
 - The new ledger module is not reachable through a customer-facing accounting API route.
-- The 78-test CI result proves automated repository tests, not an API workflow.
+- The 80-test CI result proves automated repository tests, not an API workflow.
 - No chart-of-accounts, journal, posting, reversal, trial-balance, P&L or balance-sheet API has been exposed.
 - No SQL accounting schema or transaction layer exists.
 
@@ -76,3 +76,10 @@ Do not add accounting routes until the tenant/membership model and database migr
 No source module was changed or removed. No accounting API route was added. No SQL was executed or applied. No production database, deployment, merge, price, public listing or customer data was changed. PR #4076 remains draft and unmerged.
 
 **Status:** Canonical domain-engine candidate selected; legacy prototype retained; customer-facing accounting integration NOT IMPLEMENTED; persistence NOT IMPLEMENTED; commercial readiness and income NOT VERIFIED.
+
+
+## 7. Latest CI snapshot
+
+The latest verified PR merge-preview run is [52998684183](https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/actions/runs/52998684183): **80/80 tests passed**, 0 failed, 0 cancelled, 0 skipped; `npm run check` succeeded. PR head: `09761445e41695c2af85c8293a4f676c5050f48b`; checked-out merge-preview commit: `151627e8a1293fc97e2a4931cd4c31aa50d5389f`.
+
+This remains Node repository CI only. It does not change the decision that accounting API integration and PostgreSQL persistence are not implemented.
