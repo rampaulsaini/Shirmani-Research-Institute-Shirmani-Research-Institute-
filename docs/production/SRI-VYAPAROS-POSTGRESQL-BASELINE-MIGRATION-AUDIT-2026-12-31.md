@@ -132,3 +132,27 @@ A read-only catalog query was run against the Neon project's existing branch nam
 
 ### Next bounded action
 Prepare a review-only repair proposal that separates the legacy public-platform schema from VyaparOS accounting migrations, assigns unique immutable migration identifiers, and chooses one canonical in-memory ledger contract. Do not apply SQL to the production branch. The repaired baseline and migration chain must first be tested on a disposable database/branch with a real PostgreSQL full-script parser and clean-install/upgrade checks.
+
+
+## Follow-up domain-contract review — 2026-12-31
+
+### Two in-memory implementations compared
+
+| Concern | `server/src/accounting/ledger.js` | `server/src/vyaparos-ledger.js` |
+|---|---|---|
+| Business/tenant scope | Explicit `businessId` on entries, account checks, and report options | No business/tenant identifier |
+| Posting API | Pure validation operation; returns entry for a future persistence adapter | Mutates private in-memory Maps |
+| Reports | Trial Balance, P&L, Balance Sheet | Trial Balance only |
+| Reversal checks | Requires a posted same-business target and exact opposite lines | Requires an existing entry and opposite lines |
+| Persistence | Explicitly not persistent | Explicitly not persistent |
+| Currency | Report metadata; minor-unit values | Single currency per engine instance |
+
+### Recommended canonical contract (proposal, not implementation)
+Use `server/src/accounting/ledger.js` as the sole canonical domain contract for future VyaparOS persistence because it already enforces explicit business scope and provides the three core accounting reports. Treat `server/src/vyaparos-ledger.js` as a legacy prototype pending a reference/usage audit; do not delete or change it until all imports, tests, and external consumers have been checked.
+
+The persistence adapter must call the domain validator inside one database transaction, lock or otherwise serialize the relevant business-scoped idempotency/entry-number keys, insert the journal header and all lines atomically, and return the persisted canonical entry only after commit. A JavaScript in-memory check alone cannot guarantee concurrent idempotency or balanced persistence.
+
+### Report semantic issue to resolve before persistence
+In `buildBalanceSheet`, the implementation intentionally computes cumulative posted balances through `endDate` and adds cumulative income less expenses to equity. The returned field is currently named `currentPeriodResultMinor`, which can be mistaken for the selected reporting period even though the calculation is cumulative from inception. Before the report contract is frozen, rename/document this field as a cumulative result (for example `cumulativeNetResultMinor`) and add a test with activity before `startDate` proving the balance sheet carries it forward. Keep P&L period-filtered.
+
+This is a code-review finding only; no accounting engine source or test was modified in this follow-up.
