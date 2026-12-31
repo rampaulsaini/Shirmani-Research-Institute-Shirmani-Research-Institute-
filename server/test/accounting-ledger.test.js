@@ -91,7 +91,7 @@ test("posts six balanced sample journals and reproduces the deterministic test v
   assert.equal(bs.assetsMinor, 1_320_000);
   assert.equal(bs.liabilitiesMinor, 45_000);
   assert.equal(bs.equityMinor, 1_000_000);
-  assert.equal(bs.currentPeriodResultMinor, 275_000);
+  assert.equal(bs.cumulativeNetResultMinor, 275_000);
   assert.equal(bs.balanced, true);
 });
 
@@ -291,7 +291,7 @@ test("balance sheet carries forward opening balances before the selected period"
   });
   assert.equal(bs.assetsMinor, 1_080_000);
   assert.equal(bs.equityMinor, 1_000_000);
-  assert.equal(bs.currentPeriodResultMinor, 80_000 + 0);
+  assert.equal(bs.cumulativeNetResultMinor, 80_000 + 0);
   assert.equal(bs.balanced, true);
   assert.equal(bs.basis, "CUMULATIVE_POSTED_ENTRIES_TO_DATE");
 });
