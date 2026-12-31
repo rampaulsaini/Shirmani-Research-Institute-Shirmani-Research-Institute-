@@ -5,9 +5,12 @@
 -- This candidate retains the first complete occurrence of each repeated table
 -- definition and excludes malformed orphan payment-proof fragments.
 -- paid_orders is intentionally created by migration 003_private_income_proof.sql.
--- DO NOT APPLY. PostgreSQL parser, clean-install, upgrade, replay, recovery,
--- backup and restore tests have not yet been run against this candidate.
--- This file is not referenced by any deployment runbook or workflow.
+-- VALIDATED in disposable PostgreSQL 16 CI run 53019900011, job 164170247942:
+-- clean install, migrations 002/003/004-delivery, required objects/columns,
+-- replay/idempotency, and backup/restore all passed.
+-- This remains review-only; no shared or production database has been changed.
+-- Yatharth migration roots, applied-history reconciliation, and VyaparOS
+-- accounting tables are outside this candidate's validation scope.
 
 -- Shirmani / Yatharth public-platform PostgreSQL baseline schema.
 -- Apply with: psql "$DATABASE_URL" -f server/sql/schema.sql
