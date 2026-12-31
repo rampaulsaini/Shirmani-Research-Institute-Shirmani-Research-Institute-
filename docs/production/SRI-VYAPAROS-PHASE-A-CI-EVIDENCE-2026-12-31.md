@@ -82,3 +82,22 @@ Actual job log and step result:
 This is the latest verified Node CI result for the current PR head at the time of this record. It verifies the repository's Node test suite and server entrypoint syntax only. It does not parse `server/sql/schema.sql`, apply migrations, test PostgreSQL persistence or change the persistence gate decision.
 
 **Updated classification:** PURE DOMAIN / REPOSITORY NODE CI PASS (78/78) / LIVE NEON BRANCH TABLES NOT PRESENT / SQL BASELINE RECONCILIATION REQUIRED / NOT COMMERCIAL-READY.
+
+
+## Latest PR merge-preview verification (2026-12-31)
+
+**PR head commit:** `09761445e41695c2af85c8293a4f676c5050f48b`  
+**Checked-out PR merge-preview commit:** `151627e8a1293fc97e2a4931cd4c31aa50d5389f`  
+**GitHub Actions run:** [52998684183 — Shirmani Social API Node CI](https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/actions/runs/52998684183)  
+**Job:** Node.js tests and syntax check  
+**Runner:** GitHub-hosted Ubuntu; Node.js 22
+
+Actual job log:
+- Dependency installation: SUCCESS.
+- `npm test`: **80 tests passed, 0 failed, 0 cancelled, 0 skipped**.
+- `npm run check` / `node --check src/index.js`: SUCCESS.
+- Workflow job conclusion: SUCCESS.
+
+This verifies the PR merge-preview snapshot at the stated merge commit. It supersedes the previous 78/78 result for the newer reviewed snapshot. It does not establish PostgreSQL parsing, schema migration, persistence, API integration, tenant authorization, commercial readiness or income.
+
+**Current classification:** PURE DOMAIN CANDIDATE / PR MERGE-PREVIEW NODE CI PASS (80/80) / NO ACCOUNTING API OR PERSISTENCE / SQL BASELINE AND MIGRATION RECONCILIATION REQUIRED / NOT COMMERCIAL-READY.
