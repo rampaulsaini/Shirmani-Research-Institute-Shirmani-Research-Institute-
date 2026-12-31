@@ -35,6 +35,10 @@ def main() -> int:
         labelled_controls = page.evaluate("""() => ["biz", "tagline", "about", "services", "city", "phone", "wa", "accent"].every(id => document.querySelector('label[for="' + id + '"]'))""")
         assert labelled_controls, "one or more form controls lack an associated label"
         print("PASS: Hindi document language and all eight form controls have associated labels")
+        preview_region = page.get_by_role("region", name="आपकी वेबसाइट का पूर्वावलोकन")
+        assert preview_region.count() == 1, "preview must be exposed as one named region"
+        assert page.locator("#status").get_attribute("aria-live") == "polite", "status updates must use a polite live region"
+        print("PASS: preview has an accessible region name and status uses a polite live region")
 
         # Keyboard-only smoke check: DOM order, operability, and visible focus.
         expected_tab_order = ["biz", "tagline", "about", "services", "city", "phone", "wa", "accent", "refresh", "download", "copy"]
