@@ -296,7 +296,7 @@ export function buildBalanceSheet(entries, accounts, options = {}) {
     assetsMinor,
     liabilitiesMinor,
     equityMinor,
-    currentPeriodResultMinor: profitAndLoss.netResultMinor,
+    cumulativeNetResultMinor: profitAndLoss.netResultMinor,
     liabilitiesAndEquityMinor: rightSideMinor,
     balanced: assetsMinor === rightSideMinor
   };
