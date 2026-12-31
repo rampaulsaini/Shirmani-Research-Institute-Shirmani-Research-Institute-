@@ -30,12 +30,11 @@ function validIsoDate(value) {
 
 function validIsoTimestamp(value) {
   if (typeof value !== "string") return false;
-  const match = /^(\\d{4}-\\d{2}-\\d{2})T(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d{1,3})?(Z|[+-](?:0\\d|1[0-4]):[0-5]\\d)$/.exec(value);
+  const match = /^(\d{4}-\d{2}-\d{2})T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d{1,3})?(Z|[+-](?:0\d|1[0-4]):[0-5]\d)$/.exec(value);
   if (!match || !validIsoDate(match[1])) return false;
   if (match[2] !== "Z" && /^([+-])14:(?!00$)/.test(match[2])) return false;
   return Number.isFinite(Date.parse(value));
 }
-
 function safeMinor(value, field) {
   if (!Number.isSafeInteger(value) || value < 0) {
     fail("INVALID_AMOUNT", field + " must be a non-negative safe integer in minor currency units.");
