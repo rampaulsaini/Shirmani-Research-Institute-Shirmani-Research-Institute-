@@ -1,32 +1,71 @@
 # SRI-WRITE-006 — First Client Deliverable Studio
 
-**Status:** browser-local working prototype; human review required  
-**Primary use:** prepare a structured first-draft pack for Hindi/English writing, website/blog content, research summaries, explanatory articles, translation/editing, and proposals.
+**Status:** browser-local enquiry-drafting prototype; not commercially ready  
+**Source audited:** `products/concrete/SRI-WRITE-006-first-client-deliverable-studio.html`  
+**Audit basis:** static source inspection only; browser execution and acceptance tests have not been performed.
 
-## Current working features
-- Client brief inputs: topic, objective, audience, language, length, deadline, budget, source URLs, constraints and revision allowance.
-- Produces a structured deliverable pack with draft outline, source notes, scope/terms checklist and next actions.
-- Copy output, download TXT, print / save PDF.
-- Human release checklist for scope, commercial terms, factual checking, rights, proofreading and delivery record.
-- Responsive, self-contained HTML; no build step or external JavaScript dependency.
+## Verified features in the current HTML
 
-## Explicit limitations
-- No connected LLM, automatic web research, independent fact verification, server persistence, email/WhatsApp sending, invoicing, checkout, payment processing or client CRM.
-- Generated content is a scaffold, not a completed paid client deliverable. All facts, citations, terms and source rights require human review.
-- The browser page does not claim sales, income, customer endorsements, certification or guaranteed outcomes.
+- Service selection with three displayed pilot-package descriptions and a custom-scope option.
+- Enquiry form fields for service, goal, topic, language, word limit, preferred deadline, budget, optional contact, and sources / requirements.
+- Native required validation on the goal and topic fields.
+- Generates a plain-text enquiry draft from the entered fields.
+- Displays the generated text using `textContent`.
+- Copy action attempts the Clipboard API and provides manual-copy guidance if clipboard access is unavailable or fails.
+- TXT export uses a browser-generated Blob and temporary object URL.
+- Reset clears the form and restores the initial output message.
+- Self-contained HTML with inline CSS and JavaScript; no build step is evident in this file.
 
-## Acceptance tests
-1. Submit is blocked by native required validation if topic/objective are empty.
-2. A complete brief generates a structured output including every entered field.
-3. Copy action gives success only when clipboard write succeeds; errors show manual-copy guidance.
-4. TXT export downloads the generated text.
-5. Print action opens the browser print dialog for PDF saving.
-6. Release checklist updates its count when checkboxes change.
-7. Mobile layout uses responsive grid and readable controls.
-8. No secret, external credential, or customer data is transmitted by this page.
+## Explicit limitations verified by source inspection
 
-## Release next steps
-- Open the HTML locally and test on mobile/desktop.
-- Check console and all controls; correct any defect before publishing.
-- Add a product-specific actual screenshot and recorded demo only after they are genuinely captured.
-- Publish with price basis, enquiry route, terms and support path. Do not call a storyboard a video or a draft a verified research report.
+- No connected LLM or automatic research.
+- No independent fact verification or citation verification.
+- No structured research-report generator or completed customer deliverable.
+- No audience, constraints, or revision-allowance form fields.
+- No release checklist or checklist counter.
+- No print / Save PDF control is present in the current HTML.
+- No server persistence, CRM, email/WhatsApp sending, invoicing, checkout, or payment processing is present.
+- The page does not record orders, payment settlement, delivery acceptance, or customer feedback.
+- Displayed pilot prices and package descriptions are not proof of owner-approved final commercial terms. Other SRI materials have shown inconsistent package/price descriptions; do not quote, publish, or alter prices until one canonical owner-approved schedule exists.
+
+## Reproducible manual acceptance test plan
+
+Run only in a local or approved review environment. Do not enter real customer data or secrets.
+
+Use a fixed synthetic test brief:
+- Service: Research Summary
+- Goal: Prepare a concise overview of website security for a small business
+- Topic: Website Security for Small Businesses
+- Language: Hindi
+- Word limit: 800 words
+- Deadline: leave blank
+- Budget: 999
+- Contact: qa@example.invalid
+- Sources / requirements: one public test URL
+
+| ID | Test | Expected result | Status |
+|---|---|---|---|
+| WR006-T01 | Submit with Topic empty | Native required validation blocks submission | NOT RUN |
+| WR006-T02 | Submit with Goal empty | Native required validation blocks submission | NOT RUN |
+| WR006-T03 | Submit complete fixed brief | Draft contains every field and enquiry-not-order wording | NOT RUN |
+| WR006-T04 | Leave optional fields blank | Draft uses the stated fallback text | NOT RUN |
+| WR006-T05 | Copy with clipboard permission | Clipboard receives generated draft; visible result does not falsely claim success on failure | NOT RUN |
+| WR006-T06 | Copy with clipboard unavailable/denied | Manual-copy guidance is displayed | NOT RUN |
+| WR006-T07 | Download TXT | Browser downloads a readable UTF-8 text file | NOT RUN |
+| WR006-T08 | Reset after generation | Fields and output return to initial state | NOT RUN |
+| WR006-T09 | Enter HTML-like text in fields | Text is displayed as text, not executed as markup | NOT RUN |
+| WR006-T10 | Inspect browser network activity | No form content is transmitted to an unapproved external endpoint | NOT RUN |
+| WR006-T11 | Test mobile and desktop viewports | Form remains readable and operable without horizontal overflow | NOT RUN |
+| WR006-T12 | Test supported browsers and keyboard-only operation | Controls work and focus is visible/usable | NOT RUN |
+
+## Release and commercial-readiness gates
+
+Passing the manual tests is necessary but not sufficient. Before any commercial-ready claim:
+1. Record repeatable test evidence, browser/device versions, and defects.
+2. Confirm a real customer-ready output can be produced with documented human fact-checking and source-rights review.
+3. Approve one canonical scope, language, word limit, turnaround, revision policy, exclusions, support/refund terms, and price.
+4. Verify a workable enquiry → written quote/approval → payment proof → delivery → acceptance/support process.
+5. Complete privacy, security, accessibility, and customer handoff review.
+6. Obtain owner approval before publication, pricing changes, customer contact, checkout/payment setup, or production deployment.
+
+**Classification:** PROTOTYPE. The HTML is an enquiry-drafting tool, not a connected sales system or an automated research service.
