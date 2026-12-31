@@ -201,9 +201,8 @@ function inRange(entry, options) {
 }
 
 export function buildTrialBalance(entries, accounts, options = {}) {
-  const accountList = accounts.filter(account =>
-    !options.businessId || account.businessId === options.businessId
-  );
+  const businessId = requiredText(options.businessId, "options.businessId");
+  const accountList = accounts.filter(account => account.businessId === businessId);
   const balances = new Map(accountList.map(account => [account.accountId, { debit: 0, credit: 0 }]));
   for (const entry of entries.filter(entry => inRange(entry, options))) {
     for (const line of entry.lines) {
@@ -262,7 +261,10 @@ export function buildProfitAndLoss(entries, accounts, options = {}) {
 }
 
 export function buildBalanceSheet(entries, accounts, options = {}) {
-  const trialBalance = buildTrialBalance(entries, accounts, options);
+  // A balance sheet is a point-in-time cumulative position, not a period movement report.
+  // Carry forward all posted entries from inception through endDate.
+  const asOfOptions = { ...options, startDate: null };
+  const trialBalance = buildTrialBalance(entries, accounts, asOfOptions);
   const assetsMinor = trialBalance.rows
     .filter(row => row.type === "ASSET")
     .reduce((sum, row) => sum + row.debitBalanceMinor - row.creditBalanceMinor, 0);
@@ -272,14 +274,14 @@ export function buildBalanceSheet(entries, accounts, options = {}) {
   const equityMinor = trialBalance.rows
     .filter(row => row.type === "EQUITY")
     .reduce((sum, row) => sum + row.creditBalanceMinor - row.debitBalanceMinor, 0);
-  const profitAndLoss = buildProfitAndLoss(entries, accounts, options);
+  const profitAndLoss = buildProfitAndLoss(entries, accounts, asOfOptions);
   const equityWithCurrentResultMinor = equityMinor + profitAndLoss.netResultMinor;
   const rightSideMinor = liabilitiesMinor + equityWithCurrentResultMinor;
   return {
     currency: trialBalance.currency,
-    startDate: trialBalance.startDate,
+    startDate: null,
     endDate: trialBalance.endDate,
-    basis: trialBalance.basis,
+    basis: "CUMULATIVE_POSTED_ENTRIES_TO_DATE",
     assetsMinor,
     liabilitiesMinor,
     equityMinor,
