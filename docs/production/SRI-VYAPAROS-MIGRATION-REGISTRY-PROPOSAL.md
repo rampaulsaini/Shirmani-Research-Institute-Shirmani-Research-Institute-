@@ -46,7 +46,7 @@ No authoritative migration-history table was identified in the inspected Neon br
 | Environment / target | Baseline state | Migration states | Evidence status |
 |---|---|---|---|
 | Neon project `green-fog-86335253`, production branch `br-round-dust-bnredzq9` | No user tables/views returned by read-only catalog inspection | All six identified migration states unknown | **NOT VERIFIED** |
-| Neon project `green-fog-86335253`, validation branch `br-sweet-water-bnqo1p40` | 29 public tables observed; exact baseline not identified | All five migration states unknown | **NOT VERIFIED** |
+| Neon project `green-fog-86335253`, validation branch `br-sweet-water-bnqo1p40` | 29 public tables observed; exact baseline not identified | All six identified migration states unknown | **NOT VERIFIED** |
 | Render-hosted database target(s) | Exact database target and schema state not established | Unknown | **ACCESS / DEPLOYMENT EVIDENCE REQUIRED** |
 | Local, backup, or other provider environments | Not exhaustively inspected | Unknown | **NOT VERIFIED** |
 
