@@ -17,7 +17,9 @@ Reasons visible in the current source:
 
 Do not add new features to `server/src/vyaparos-ledger.js`. Treat it as a legacy/in-memory prototype pending a repository-wide usage/reference audit. Do not delete it until imports, routes, tests, and external references have been checked.
 
-This decision does not mean the selected engine is complete. Remaining domain gaps include enforcing that a reversal exactly mirrors its original journal (rather than merely naming a valid posted target), period-close controls, currency/exchange-rate policy, account-code uniqueness within a business, authorization/role checks, and persistence concurrency. These need separate tests and design.
+This decision does not mean the selected engine is complete. The current implementation now validates that a reversal exactly inverts the original posted account lines and amounts, and rejects a second reversal. Remaining domain gaps include period-close controls, explicit currency/base-currency policy, account-code uniqueness within a business, authorization/role checks, business timezone and financial-year rules, and persistence concurrency. These need separate tests and design.
+
+The 31 Dec follow-up also hardened report boundaries: report date inputs are validated as real ISO dates, reversed date ranges are rejected, and aggregate report totals are guarded against JavaScript safe-integer overflow. These checks have Node CI evidence at the exact code revision recorded below; they are not database tests.
 
 ## Decision 2 — no migration is safe to apply yet
 
@@ -47,10 +49,19 @@ The 003 migration explicitly depends on the base schema and `orders`; therefore 
 
 ## Evidence boundary
 
-- CI success for the Node test suite is evidence only for the tested in-memory code at that exact commit.
+- Node CI run [52997916867](https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/actions/runs/52997916867) passed 80/80 tests, 0 failed, with `npm run check` successful at code/test head `18a35cf629d39e6d1c5bd270cb809707b64bffc1`. This is evidence only for the tested in-memory code at that exact revision.
 - The isolated PostgreSQL parser failure is evidence that the inspected base schema is not currently executable as a complete script.
 - The existing Neon validation branch contains 29 public tables, but no migration-history table and no identified business/journal/ledger tables.
 - The inspected Neon production branch returned zero application tables.
 - No accounting schema has been applied; no production database was changed.
 
 Commercial readiness, statutory/GST compliance, customer demand, sales and settled income remain NOT VERIFIED.
+
+
+## 31 Dec implementation follow-up
+
+- Canonical source: `server/src/accounting/ledger.js`, blob SHA `12affa954e78ca2b0e9ebbff8da4502e456e8f60`.
+- Test source: `server/test/accounting-ledger.test.js`, blob SHA `ef84fc6e038fd9f7d7f43cfc7ffe56ff76989cf4`.
+- The 18 existing accounting tests were extended with two tests: invalid/reversed report date ranges and aggregate totals exceeding safe integer precision.
+- CI run `52997916867`: 80 tests, 80 pass, 0 fail, 0 skipped; Node entrypoint syntax check succeeded.
+- This run does not prove PostgreSQL persistence, accounting API integration, concurrency, tax/statutory compliance, or commercial readiness.
