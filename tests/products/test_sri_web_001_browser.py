@@ -43,6 +43,7 @@ def main() -> int:
         page.wait_for_timeout(700)
         assert page.locator("#preview-announcement").text_content() == "Preview updated.", "preview update was not announced after the typing pause"
         print("PASS: preview has an accessible region name, status uses a polite live region, and preview changes receive a debounced announcement")
+        page.locator("#biz").evaluate("(el) => el.blur()")
 
         # Keyboard-only smoke check: DOM order, operability, and visible focus.
         expected_tab_order = ["biz", "tagline", "about", "services", "city", "phone", "wa", "accent", "refresh", "download", "copy"]
