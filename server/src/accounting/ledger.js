@@ -35,6 +35,32 @@ function safeMinor(value, field) {
   return value;
 }
 
+function safeSum(values, field) {
+  let total = 0;
+  for (const value of values) {
+    total += value;
+    if (!Number.isSafeInteger(total)) {
+      fail("AMOUNT_OVERFLOW", field + " exceeds the safe integer range.");
+    }
+  }
+  return total;
+}
+
+function validateReportOptions(options) {
+  if (!options || typeof options !== "object" || Array.isArray(options)) {
+    fail("INVALID_REPORT_OPTIONS", "Report options must be an object.");
+  }
+  if (options.startDate != null && !validIsoDate(options.startDate)) {
+    fail("INVALID_REPORT_DATE", "startDate must be a real ISO calendar date.");
+  }
+  if (options.endDate != null && !validIsoDate(options.endDate)) {
+    fail("INVALID_REPORT_DATE", "endDate must be a real ISO calendar date.");
+  }
+  if (options.startDate && options.endDate && options.startDate > options.endDate) {
+    fail("INVALID_REPORT_RANGE", "startDate must not be after endDate.");
+  }
+}
+
 function stablePayload(input, lines) {
   return {
     businessId: input.businessId,
@@ -212,7 +238,10 @@ function inRange(entry, options) {
 }
 
 export function buildTrialBalance(entries, accounts, options = {}) {
+  validateReportOptions(options);
   const businessId = requiredText(options.businessId, "options.businessId");
+  if (!Array.isArray(entries)) fail("INVALID_ENTRIES", "entries must be an array.");
+  if (!Array.isArray(accounts)) fail("INVALID_ACCOUNTS", "accounts must be an array.");
   const accountList = accounts.filter(account => account.businessId === businessId);
   const balances = new Map(accountList.map(account => [account.accountId, { debit: 0, credit: 0 }]));
   for (const entry of entries.filter(entry => inRange(entry, options))) {
@@ -238,8 +267,8 @@ export function buildTrialBalance(entries, accounts, options = {}) {
       creditBalanceMinor: Math.max(-net, 0)
     };
   });
-  const debitTotalMinor = rows.reduce((sum, row) => sum + row.debitBalanceMinor, 0);
-  const creditTotalMinor = rows.reduce((sum, row) => sum + row.creditBalanceMinor, 0);
+  const debitTotalMinor = safeSum(rows.map(row => row.debitBalanceMinor), "Trial balance debit total");
+  const creditTotalMinor = safeSum(rows.map(row => row.creditBalanceMinor), "Trial balance credit total");
   return {
     currency: options.currency ?? null,
     startDate: options.startDate ?? null,
@@ -254,12 +283,17 @@ export function buildTrialBalance(entries, accounts, options = {}) {
 
 export function buildProfitAndLoss(entries, accounts, options = {}) {
   const trialBalance = buildTrialBalance(entries, accounts, options);
-  const incomeMinor = trialBalance.rows
-    .filter(row => row.type === "INCOME")
-    .reduce((sum, row) => sum + row.creditBalanceMinor - row.debitBalanceMinor, 0);
-  const expenseMinor = trialBalance.rows
-    .filter(row => row.type === "EXPENSE")
-    .reduce((sum, row) => sum + row.debitBalanceMinor - row.creditBalanceMinor, 0);
+  const incomeMinor = safeSum(
+    trialBalance.rows.filter(row => row.type === "INCOME")
+      .map(row => row.creditBalanceMinor - row.debitBalanceMinor),
+    "Profit and loss income total"
+  );
+  const expenseMinor = safeSum(
+    trialBalance.rows.filter(row => row.type === "EXPENSE")
+      .map(row => row.debitBalanceMinor - row.creditBalanceMinor),
+    "Profit and loss expense total"
+  );
+  const netResultMinor = safeSum([incomeMinor, -expenseMinor], "Profit and loss net result");
   return {
     currency: trialBalance.currency,
     startDate: trialBalance.startDate,
@@ -267,7 +301,7 @@ export function buildProfitAndLoss(entries, accounts, options = {}) {
     basis: trialBalance.basis,
     incomeMinor,
     expenseMinor,
-    netResultMinor: incomeMinor - expenseMinor
+    netResultMinor
   };
 }
 
@@ -276,18 +310,30 @@ export function buildBalanceSheet(entries, accounts, options = {}) {
   // Carry forward all posted entries from inception through endDate.
   const asOfOptions = { ...options, startDate: null };
   const trialBalance = buildTrialBalance(entries, accounts, asOfOptions);
-  const assetsMinor = trialBalance.rows
-    .filter(row => row.type === "ASSET")
-    .reduce((sum, row) => sum + row.debitBalanceMinor - row.creditBalanceMinor, 0);
-  const liabilitiesMinor = trialBalance.rows
-    .filter(row => row.type === "LIABILITY")
-    .reduce((sum, row) => sum + row.creditBalanceMinor - row.debitBalanceMinor, 0);
-  const equityMinor = trialBalance.rows
-    .filter(row => row.type === "EQUITY")
-    .reduce((sum, row) => sum + row.creditBalanceMinor - row.debitBalanceMinor, 0);
+  const assetsMinor = safeSum(
+    trialBalance.rows.filter(row => row.type === "ASSET")
+      .map(row => row.debitBalanceMinor - row.creditBalanceMinor),
+    "Balance sheet assets"
+  );
+  const liabilitiesMinor = safeSum(
+    trialBalance.rows.filter(row => row.type === "LIABILITY")
+      .map(row => row.creditBalanceMinor - row.debitBalanceMinor),
+    "Balance sheet liabilities"
+  );
+  const equityMinor = safeSum(
+    trialBalance.rows.filter(row => row.type === "EQUITY")
+      .map(row => row.creditBalanceMinor - row.debitBalanceMinor),
+    "Balance sheet equity"
+  );
   const profitAndLoss = buildProfitAndLoss(entries, accounts, asOfOptions);
-  const equityWithCurrentResultMinor = equityMinor + profitAndLoss.netResultMinor;
-  const rightSideMinor = liabilitiesMinor + equityWithCurrentResultMinor;
+  const equityWithCurrentResultMinor = safeSum(
+    [equityMinor, profitAndLoss.netResultMinor],
+    "Balance sheet equity including current result"
+  );
+  const rightSideMinor = safeSum(
+    [liabilitiesMinor, equityWithCurrentResultMinor],
+    "Balance sheet liabilities and equity"
+  );
   return {
     currency: trialBalance.currency,
     startDate: null,
