@@ -266,21 +266,29 @@ test("reports include explicit posted-only basis and do not call draft activity 
 });
 
 
-test("balance sheet carries forward opening balances before the selected period", () => {
+test("balance sheet carries forward opening balances and prior-period result", () => {
   const opening = post(base("open1", "JE-OPEN", "open-key", [
     { accountId: "cash", debitMinor: 1_000_000, creditMinor: 0 },
     { accountId: "capital", debitMinor: 0, creditMinor: 1_000_000 }
-  ], { entryDate: "2026-11-30" })).entry;
+  ], { entryDate: "2026-11-01" })).entry;
+  const priorSale = post(base("prior-sale", "JE-PRIOR-SALE", "prior-sale-key", [
+    { accountId: "cash", debitMinor: 50_000, creditMinor: 0 },
+    { accountId: "sales", debitMinor: 0, creditMinor: 50_000 }
+  ], { entryDate: "2026-11-15" }), [opening]).entry;
+  const priorExpense = post(base("prior-expense", "JE-PRIOR-EXP", "prior-expense-key", [
+    { accountId: "expense", debitMinor: 10_000, creditMinor: 0 },
+    { accountId: "cash", debitMinor: 0, creditMinor: 10_000 }
+  ], { entryDate: "2026-11-20" }), [opening, priorSale]).entry;
   const sale = post(base("sale1", "JE-SALE", "sale-key", [
     { accountId: "cash", debitMinor: 100_000, creditMinor: 0 },
     { accountId: "sales", debitMinor: 0, creditMinor: 100_000 }
-  ], { entryDate: "2026-12-01" }), [opening]).entry;
+  ], { entryDate: "2026-12-01" }), [opening, priorSale, priorExpense]).entry;
   const expense = post(base("expense1", "JE-EXP", "expense-key", [
     { accountId: "expense", debitMinor: 20_000, creditMinor: 0 },
     { accountId: "cash", debitMinor: 0, creditMinor: 20_000 }
-  ], { entryDate: "2026-12-02" }), [opening, sale]).entry;
+  ], { entryDate: "2026-12-02" }), [opening, priorSale, priorExpense, sale]).entry;
 
-  const entries = [opening, sale, expense];
+  const entries = [opening, priorSale, priorExpense, sale, expense];
   const periodPnl = buildProfitAndLoss(entries, accounts, {
     businessId, startDate: "2026-12-01", endDate: "2026-12-31", currency: "INR"
   });
@@ -289,9 +297,9 @@ test("balance sheet carries forward opening balances before the selected period"
   const bs = buildBalanceSheet(entries, accounts, {
     businessId, startDate: "2026-12-01", endDate: "2026-12-31", currency: "INR"
   });
-  assert.equal(bs.assetsMinor, 1_080_000);
+  assert.equal(bs.assetsMinor, 1_120_000);
   assert.equal(bs.equityMinor, 1_000_000);
-  assert.equal(bs.cumulativeNetResultMinor, 80_000 + 0);
+  assert.equal(bs.cumulativeNetResultMinor, 120_000);
   assert.equal(bs.balanced, true);
   assert.equal(bs.basis, "CUMULATIVE_POSTED_ENTRIES_TO_DATE");
 });
