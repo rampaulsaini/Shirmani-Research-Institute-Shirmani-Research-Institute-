@@ -13,6 +13,16 @@ on:
       - 'server/sql/migrations/003_private_income_proof.sql'
       - 'server/sql/migrations/004_delivery_acceptance_evidence.sql'
       - '.github/workflows/vyaparos-postgres-review.yml'
+  push:
+    branches:
+      - review/sri-vyaparos-foundation-2026-12-31
+    paths:
+      - 'server/sql/schema.review-candidate.sql'
+      - 'server/sql/review-candidates/schema.review-candidate.sql'
+      - 'server/sql/migrations/002_platform_hardening.sql'
+      - 'server/sql/migrations/003_private_income_proof.sql'
+      - 'server/sql/migrations/004_delivery_acceptance_evidence.sql'
+      - '.github/workflows/vyaparos-postgres-review.yml'
   workflow_dispatch:
 
 jobs:
