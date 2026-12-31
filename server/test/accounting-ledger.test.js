@@ -317,6 +317,31 @@ test("balance sheet carries forward opening balances and prior-period result", (
   assert.equal(bs.basis, "CUMULATIVE_POSTED_ENTRIES_TO_DATE");
 });
 
+test("supports a net loss and carries the negative result into balance-sheet equity", () => {
+  const capital = post(base("loss-capital", "JE-LOSS-CAPITAL", "loss-capital-key", [
+    { accountId: "cash", debitMinor: 100_000, creditMinor: 0 },
+    { accountId: "capital", debitMinor: 0, creditMinor: 100_000 }
+  ])).entry;
+  const expense = post(base("loss-expense", "JE-LOSS-EXPENSE", "loss-expense-key", [
+    { accountId: "expense", debitMinor: 150_000, creditMinor: 0 },
+    { accountId: "ap", debitMinor: 0, creditMinor: 150_000 }
+  ]), [capital]).entry;
+  const entries = [capital, expense];
+
+  const pnl = buildProfitAndLoss(entries, accounts, { businessId, currency: "INR" });
+  assert.equal(pnl.incomeMinor, 0);
+  assert.equal(pnl.expenseMinor, 150_000);
+  assert.equal(pnl.netResultMinor, -150_000);
+
+  const bs = buildBalanceSheet(entries, accounts, { businessId, currency: "INR" });
+  assert.equal(bs.assetsMinor, 100_000);
+  assert.equal(bs.liabilitiesMinor, 150_000);
+  assert.equal(bs.equityMinor, 100_000);
+  assert.equal(bs.cumulativeNetResultMinor, -150_000);
+  assert.equal(bs.liabilitiesAndEquityMinor, 100_000);
+  assert.equal(bs.balanced, true);
+});
+
 test("reports reject invalid dates and reversed date ranges", () => {
   for (const options of [
     { businessId, startDate: "2026-02-30" },
