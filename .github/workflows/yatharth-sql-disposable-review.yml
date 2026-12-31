@@ -1,0 +1,113 @@
+name: SRI Yatharth SQL Disposable Review
+
+permissions:
+  contents: read
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'server/sql/migrations/004_yatharth_genesis_account_registry.sql'
+      - 'server/sql/migrations/005_yatharth_public_verification.sql'
+      - 'database/migrations/20261102_yatharth_mudra_verification.sql'
+      - '.github/workflows/yatharth-sql-disposable-review.yml'
+  workflow_dispatch:
+
+jobs:
+  genesis-registry:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: sri_test
+          POSTGRES_PASSWORD: sri_test_only
+          POSTGRES_DB: sri_yatharth_registry_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U sri_test -d sri_yatharth_registry_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      DATABASE_URL: postgresql://sri_test:sri_test_only@localhost:5432/sri_yatharth_registry_test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client
+      - name: Apply Yatharth registry and public verification migrations
+        run: |
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f server/sql/migrations/004_yatharth_genesis_account_registry.sql
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f server/sql/migrations/005_yatharth_public_verification.sql
+      - name: Verify registry and reserved public identity
+        run: |
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -Atc "SELECT to_regclass('public.yatharth_account_registry'), to_regclass('public.yatharth_account_events'), to_regclass('public.yatharth_account_current_state'), to_regclass('public.yatharth_accounts');" | grep -Fx 'yatharth_account_registry|yatharth_account_events|yatharth_account_current_state|yatharth_accounts'
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -Atc "SELECT count(*) FROM yatharth_account_registry WHERE account_number='YTH-0000000001' AND account_type='GENESIS';" | grep -Fx '1'
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -Atc "SELECT count(*) FROM yatharth_account_events WHERE account_number='YTH-0000000001' AND event_type='ACCOUNT_RESERVED';" | grep -Fx '1'
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -Atc "SELECT count(*) FROM yatharth_accounts WHERE account_id='YTH-0000000001' AND status='RESERVED_PERMANENT';" | grep -Fx '1'
+      - name: Replay both migrations and verify idempotent seed records
+        run: |
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f server/sql/migrations/004_yatharth_genesis_account_registry.sql
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f server/sql/migrations/005_yatharth_public_verification.sql
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -Atc "SELECT count(*) FROM yatharth_account_registry WHERE account_number='YTH-0000000001';" | grep -Fx '1'
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -Atc "SELECT count(*) FROM yatharth_account_events WHERE account_number='YTH-0000000001' AND event_type='ACCOUNT_RESERVED';" | grep -Fx '1'
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -Atc "SELECT count(*) FROM yatharth_accounts WHERE account_id='YTH-0000000001';" | grep -Fx '1'
+
+  mudra-verification:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: sri_test
+          POSTGRES_PASSWORD: sri_test_only
+          POSTGRES_DB: sri_yatharth_mudra_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U sri_test -d sri_yatharth_mudra_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      DATABASE_URL: postgresql://sri_test:sri_test_only@localhost:5432/sri_yatharth_mudra_test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client
+      - name: Apply Yatharth Mudra verification migration
+        run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f database/migrations/20261102_yatharth_mudra_verification.sql
+      - name: Verify required tables, functions and triggers
+        run: |
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -Atc "SELECT count(*) FROM information_schema.tables WHERE table_schema='public' AND table_name IN ('yatharth_mudra_cases','yatharth_mudra_evidence','yatharth_mudra_reviews','yatharth_mudra_audit_events','yatharth_mudra_certificates');" | grep -Fx '5'
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -Atc "SELECT count(*) FROM pg_proc WHERE proname IN ('yatharth_mudra_reject_mutation','yatharth_mudra_validate_certificate','yatharth_mudra_mark_case_approved');" | grep -Fx '3'
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -Atc "SELECT count(*) FROM pg_trigger WHERE NOT tgisinternal AND tgname IN ('yatharth_evidence_no_mutation','yatharth_reviews_no_mutation','yatharth_audit_no_mutation','yatharth_certificate_issue_gate','yatharth_certificate_mark_case');" | grep -Fx '5'
+      - name: Verify certificate gate rejects a nonexistent case
+        run: |
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 <<'SQL'
+          DO $$
+          BEGIN
+            BEGIN
+              INSERT INTO yatharth_mudra_certificates(case_id, certificate_hash)
+              VALUES ('00000000-0000-0000-0000-000000000001', repeat('a', 64));
+              RAISE EXCEPTION 'expected certificate gate to reject nonexistent case';
+            EXCEPTION WHEN OTHERS THEN
+              IF SQLERRM = 'expected certificate gate to reject nonexistent case' THEN
+                RAISE;
+              END IF;
+              IF SQLERRM <> 'Yatharth Mudra case does not exist' THEN
+                RAISE;
+              END IF;
+            END;
+          END;
+          $$;
+          SQL
+      - name: Replay migration and verify objects remain
+        run: |
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f database/migrations/20261102_yatharth_mudra_verification.sql
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -Atc "SELECT count(*) FROM information_schema.tables WHERE table_schema='public' AND table_name IN ('yatharth_mudra_cases','yatharth_mudra_evidence','yatharth_mudra_reviews','yatharth_mudra_audit_events','yatharth_mudra_certificates');" | grep -Fx '5'
