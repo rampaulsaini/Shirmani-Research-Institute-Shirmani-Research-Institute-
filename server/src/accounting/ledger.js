@@ -62,7 +62,6 @@ function accountIndex(accounts, businessId) {
   for (const account of accounts) {
     const accountId = requiredText(account?.accountId, "account.accountId");
     if (index.has(accountId)) fail("DUPLICATE_ACCOUNT", "Duplicate accountId: " + accountId);
-    if (account.businessId !== businessId) fail("CROSS_BUSINESS_ACCOUNT", "Account belongs to another business.");
     if (!ACCOUNT_TYPES.includes(account.type)) fail("INVALID_ACCOUNT_TYPE", "Unsupported account type.");
     if (account.isActive === false) fail("INACTIVE_ACCOUNT", "Inactive accounts cannot receive postings.");
     index.set(accountId, account);
@@ -70,7 +69,7 @@ function accountIndex(accounts, businessId) {
   return index;
 }
 
-function normalizeLines(lines, accountsById) {
+function normalizeLines(lines, accountsById, businessId) {
   if (!Array.isArray(lines) || lines.length < 2) {
     fail("INVALID_LINES", "A journal entry must contain at least two lines.");
   }
@@ -79,6 +78,9 @@ function normalizeLines(lines, accountsById) {
   const normalized = lines.map((line, index) => {
     const accountId = requiredText(line?.accountId, "lines[" + index + "].accountId");
     if (!accountsById.has(accountId)) fail("UNKNOWN_ACCOUNT", "Unknown account: " + accountId);
+    if (accountsById.get(accountId).businessId !== businessId) {
+      fail("CROSS_BUSINESS_ACCOUNT", "Journal line references an account belonging to another business.");
+    }
     const debitMinor = safeMinor(line.debitMinor, "debitMinor");
     const creditMinor = safeMinor(line.creditMinor, "creditMinor");
     if ((debitMinor > 0) === (creditMinor > 0)) {
@@ -117,7 +119,7 @@ export function postJournal(input, { accounts, existingEntries = [] } = {}) {
   if (!Number.isFinite(Date.parse(postedAt))) fail("INVALID_TIMESTAMP", "postedAt must be a valid timestamp.");
 
   const accountsById = accountIndex(accounts, businessId);
-  const normalized = normalizeLines(input.lines, accountsById);
+  const normalized = normalizeLines(input.lines, accountsById, businessId);
   const payload = stablePayload({ ...input, businessId, entryDate, description }, normalized.lines);
   const payloadHash = hashPayload(payload);
 
@@ -129,6 +131,12 @@ export function postJournal(input, { accounts, existingEntries = [] } = {}) {
       fail("IDEMPOTENCY_CONFLICT", "The idempotency key was already used with a different payload.");
     }
     return { entry: prior, duplicate: true };
+  }
+  if (existingEntries.some(entry => entry.businessId === businessId && entry.entryId === entryId)) {
+    fail("DUPLICATE_ENTRY_ID", "entryId already exists in this business.");
+  }
+  if (existingEntries.some(entry => entry.businessId === businessId && entry.entryNumber === entryNumber)) {
+    fail("DUPLICATE_ENTRY_NUMBER", "entryNumber already exists in this business.");
   }
 
   if (input.reversalOf) {
