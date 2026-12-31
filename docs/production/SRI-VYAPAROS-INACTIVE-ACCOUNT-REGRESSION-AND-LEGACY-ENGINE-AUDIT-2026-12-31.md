@@ -20,9 +20,13 @@ Exact source blob SHAs:
 
 Commit containing the regression test: `9b55a62945bb569506d3adc223b1c31238037793`.
 
-## 2. CI status for the corrected code
+## 2. CI result for the corrected code
 
-Node CI run [52999979493](https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/actions/runs/52999979493) was observed as `in_progress`. The runner had completed job setup but was still at checkout; Node setup, dependency installation, tests and syntax check were pending. Therefore there is **no test result yet** for the inactive-account correction. Do not reuse the earlier 78/78 result as proof for this newer revision.
+Node CI run [52999979493](https://github.com/rampaulsaini/Shirmani-Research-Institute-Shirmani-Research-Institute-/actions/runs/52999979493) completed successfully for code commit `9b55a62945bb569506d3adc223b1c31238037793`, tested in the PR merge preview against base commit `aa1e28e34a428716261f75d94612d63d830ebb40`:
+- 83 tests, 83 passed, 0 failed, 0 cancelled, 0 skipped.
+- `npm run check` completed successfully.
+- This is the first passing Node CI evidence that includes the inactive-account regression test and source correction.
+- The later branch-head commit `2dffa2bac7a458788fe017a794e62a5cdc2f4bc0` only adds this audit document; it does not change the tested engine or test files.
 
 ## 3. Legacy engine usage/reference scan
 
@@ -48,4 +52,4 @@ A preliminary concern that `safeSum()` rejected negative P&L values was withdraw
 - No migration, production database write, merge, deployment, pricing, publication or customer communication was performed.
 - Commercial readiness, statutory/GST compliance, customer demand, sales and settled income remain **NOT VERIFIED**.
 
-Next action: obtain a completed CI result for commit `9b55a62945bb569506d3adc223b1c31238037793`; only after that continue with the separate read-only schema/migration parser and tenant-persistence design gates.
+Next action: continue the separate read-only schema/migration parser and tenant-persistence design gates. The engine regression correction now has passing Node CI evidence, but it remains an in-memory prototype until persistence, authorization and full workflow gates pass.
