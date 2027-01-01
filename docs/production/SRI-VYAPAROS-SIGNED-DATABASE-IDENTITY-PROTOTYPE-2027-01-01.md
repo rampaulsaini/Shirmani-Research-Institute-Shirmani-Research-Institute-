@@ -110,3 +110,27 @@ Workflow run `53150983047` — **PASS** on PostgreSQL 16 and 18:
 - Production migration, roles, RLS, deployments, and shared databases: **UNCHANGED**.
 
 These two successful workflow runs establish a useful cryptographic capability and a narrow primitive prototype only. They do not authorize implementing RLS in migration 005 or claiming tenant isolation is complete.
+
+## 8. Follow-up verifier privilege prototype — 2027-01-01
+
+Review-branch HEAD: `9afe76c8ea7b67d51efd4fc139e7d1c04589be7a`.
+
+Workflow evidence:
+- PR run `53157242917`: **PASS** on disposable PostgreSQL 16 and 18.
+- Push run `53157237961`: **PASS** on disposable PostgreSQL 16 and 18.
+- Both matrix jobs completed all steps successfully, including the verifier privilege test and container cleanup.
+
+The follow-up prototype creates a dedicated `NOLOGIN`, non-superuser verifier-owner role, assigns ownership of the private signing-key table and SECURITY DEFINER verifier function to that role, and grants the runtime role only function execution. The runtime-role test verifies a valid signature, rejects a signature generated with a different key, cannot read the private key table, and cannot `SET ROLE` to the verifier owner.
+
+The workflow also demonstrates that a caller-controlled custom GUC is not authentication. This is a deliberate negative security demonstration, not a tenant-isolation pass.
+
+### Strict limits remain
+
+This prototype still does **not** parse or validate issuer, audience, subject, business ID, issued-at, expiry, version, or jti; it does not implement replay protection, membership-revocation enforcement, RLS policies, A/B tenant isolation, no-context denial, or connection-pool reuse tests. The HMAC key-custody and API-process-compromise threat model remain unresolved. The SECURITY DEFINER function's equality comparison is only a test primitive and has not been approved as a production constant-time verification design.
+
+Decision remains:
+- PostgreSQL 16/18 HMAC capability: **VERIFIED IN DISPOSABLE CI**.
+- Separate verifier-owner privilege boundary in this narrow prototype: **TESTED IN DISPOSABLE CI**.
+- Full signed identity authentication: **NOT IMPLEMENTED**.
+- Database-enforced tenant isolation: **NOT VERIFIED**.
+- Production migration, roles, RLS, shared database, deployment, merge, and customer-facing release: **UNCHANGED / NOT AUTHORIZED**.
