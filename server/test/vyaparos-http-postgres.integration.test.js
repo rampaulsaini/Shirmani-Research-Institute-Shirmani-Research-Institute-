@@ -111,9 +111,9 @@ test("VyaparOS HTTP routes enforce authentication, tenant scope and PostgreSQL j
       `/v1/vyaparos/businesses/${businessId}/accounts`,
       { method: "POST", bearer, body: { account_code: code, account_name: name, account_type: type } }
     );
-    const cashA = await createAccount(businessA, ownerToken, "HTTP-CASH-" + suffix, "Cash A", "ASSET");
-    const incomeA = await createAccount(businessA, ownerToken, "HTTP-INCOME-" + suffix, "Income A", "INCOME");
-    const cashB = await createAccount(businessB, otherToken, "HTTP-CASH-B-" + suffix, "Cash B", "ASSET");
+    const cashA = await createAccount(businessA, ownerToken, "C" + suffix.replaceAll("-", "").slice(0, 10), "Cash A", "ASSET");
+    const incomeA = await createAccount(businessA, ownerToken, "I" + suffix.replaceAll("-", "").slice(0, 10), "Income A", "INCOME");
+    const cashB = await createAccount(businessB, otherToken, "B" + suffix.replaceAll("-", "").slice(0, 10), "Cash B", "ASSET");
     assert.equal(cashA.status, 201, JSON.stringify(cashA.payload));
     assert.equal(incomeA.status, 201, JSON.stringify(incomeA.payload));
     assert.equal(cashB.status, 201, JSON.stringify(cashB.payload));
