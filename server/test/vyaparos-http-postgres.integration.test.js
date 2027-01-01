@@ -46,6 +46,9 @@ test("VyaparOS HTTP routes enforce authentication, tenant scope and PostgreSQL j
   skip: enabled ? false : "Requires the explicitly enabled disposable localhost PostgreSQL CI database"
 }, async () => {
   const pool = new Pool({ connectionString: databaseUrl, max: 8 });
+  // Test-only DDL uses a separate setup connection; API traffic stays least-privilege.
+  const setupDatabaseUrl = process.env.E2E_SETUP_DATABASE_URL || databaseUrl;
+  const setupPool = new Pool({ connectionString: setupDatabaseUrl, max: 2 });
   const secret = "http-e2e-only-" + randomUUID();
   const port = await unusedPort();
   const baseUrl = `http://127.0.0.1:${port}`;
@@ -193,8 +196,8 @@ test("VyaparOS HTTP routes enforce authentication, tenant scope and PostgreSQL j
 
     const trigger = "http_e2e_fail_" + suffix.replaceAll("-", "");
     const triggerFunction = trigger + "_fn";
-    await pool.query(`create function ${triggerFunction}() returns trigger language plpgsql as $$ begin if new.narration = 'FORCE_HTTP_ROLLBACK' then raise exception 'HTTP_E2E_INJECTED_FAILURE'; end if; return new; end $$`);
-    await pool.query(`create trigger ${trigger} before insert on journal_lines for each row execute function ${triggerFunction}()`);
+    await setupPool.query(`create function ${triggerFunction}() returns trigger language plpgsql as $$ begin if new.narration = 'FORCE_HTTP_ROLLBACK' then raise exception 'HTTP_E2E_INJECTED_FAILURE'; end if; return new; end $$`);
+    await setupPool.query(`create trigger ${trigger} before insert on journal_lines for each row execute function ${triggerFunction}()`);
     try {
       const rollbackInput = journalInput("rollback", {
         lines: [
@@ -211,8 +214,8 @@ test("VyaparOS HTTP routes enforce authentication, tenant scope and PostgreSQL j
       );
       assert.equal(noHeader.rows[0].count, 0);
     } finally {
-      await pool.query(`drop trigger if exists ${trigger} on journal_lines`);
-      await pool.query(`drop function if exists ${triggerFunction}()`);
+      await setupPool.query(`drop trigger if exists ${trigger} on journal_lines`);
+      await setupPool.query(`drop function if exists ${triggerFunction}()`);
     }
 
     const original = posted.payload.entry;
@@ -293,6 +296,7 @@ test("VyaparOS HTTP routes enforce authentication, tenant scope and PostgreSQL j
       if (child.exitCode === null) child.kill("SIGKILL");
     }
     await pool.end();
+    await setupPool.end();
     if (child.exitCode !== 0 && child.exitCode !== null && stderr.length) {
       // Keep diagnostics available when the child fails; assertions above remain primary.
       process.stderr.write(stderr.join("").slice(-4000));
