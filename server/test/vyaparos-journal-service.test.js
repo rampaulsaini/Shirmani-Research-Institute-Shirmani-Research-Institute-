@@ -49,7 +49,7 @@ function successfulResponses() {
     { rows: [{ id: entryId }] },
     { rows: [] },
     { rows: [] },
-    { rows: [] },
+    { rows: [], rowCount: 1 },
     { rows: [{ id: entryId, business_id: businessId, status: "POSTED", currency: "INR", created_by: ownerId, posted_by: ownerId }] },
     { rows: [
       { line_number: 1, account_id: cashId, debit_minor: "10000", credit_minor: "0" },
