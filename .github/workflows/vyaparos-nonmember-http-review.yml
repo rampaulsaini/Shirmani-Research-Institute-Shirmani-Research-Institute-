@@ -1,0 +1,62 @@
+name: SRI VyaparOS Non-Member HTTP Authorization Review
+
+permissions:
+  contents: read
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'server/test/vyaparos-journal-http-nonmember.integration.test.js'
+      - '.github/workflows/vyaparos-nonmember-http-review.yml'
+  push:
+    branches:
+      - review/sri-vyaparos-foundation-2026-12-31
+    paths:
+      - 'server/test/vyaparos-journal-http-nonmember.integration.test.js'
+  workflow_dispatch:
+
+jobs:
+  nonmember-http-postgres:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: sri_test
+          POSTGRES_PASSWORD: sri_test_only
+          POSTGRES_DB: sri_vyaparos_nonmember_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U sri_test -d sri_vyaparos_nonmember_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      DATABASE_URL: postgresql://sri_test:sri_test_only@localhost:5432/sri_vyaparos_nonmember_test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client
+      - name: Apply review-only schema and migrations
+        run: |
+          set -euo pipefail
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f server/sql/review-candidates/schema.review-candidate.sql
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 --single-transaction -f server/sql/migrations/002_platform_hardening.sql
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 --single-transaction -f server/sql/migrations/003_private_income_proof.sql
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 --single-transaction -f server/sql/migrations/004_delivery_acceptance_evidence.sql
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 --single-transaction -f server/sql/migrations/005_vyaparos_accounting_core.sql
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install API dependencies
+        working-directory: server
+        run: npm install --ignore-scripts --no-audit --no-fund
+      - name: Test only the new non-member HTTP authorization case
+        working-directory: server
+        env:
+          SRI_VYAPAROS_HTTP_E2E: '1'
+        run: node --test test/vyaparos-journal-http-nonmember.integration.test.js
