@@ -24,14 +24,14 @@
       }
     ]
   },
-  "checksum_policy": "sha256 is computed over exact UTF-8 file contents returned for the pinned source commit; any byte change requires a new immutable migration ID and review.",
+  "checksum_policy": "sha256 values independently recomputed by disposable GitHub Actions CI from exact checked-out raw bytes; any byte change requires a new immutable migration ID and review.",
   "migrations": [
     {
       "id": "sri.platform.baseline.review-b.v1",
       "stream": "sri-platform",
       "path": "server/sql/review-candidates/schema.review-candidate.sql",
       "git_blob_sha1": "7f462bff86f8ebe33481f4c48ffd000d19c97a05",
-      "sha256": "a6f6a3bf32e1b59a3ec5f23398a69006f2db6b9e12486287479e37cb2abc853b",
+      "sha256": "57236e7f66a2e24a718fddc58d27fa3fc02ac363447e9371bddabd26bbdb584e",
       "utf8_bytes": 13706,
       "depends_on": [],
       "transaction_mode": "runner_owned_per_file_candidate",
@@ -47,7 +47,7 @@
       "stream": "sri-platform",
       "path": "server/sql/migrations/002_platform_hardening.sql",
       "git_blob_sha1": "2b0b1f3947d1b784527202c8c49ef4e7bf0703c4",
-      "sha256": "5409f8666be8d0bb0994b9e35cfe26e92dfb9b450c025d1fa93dd4fc60576497",
+      "sha256": "69a1f57408ed6e2c372f7663eff41c2163d0d6858eb4cae9a31dd00b989b1bbd",
       "utf8_bytes": 3993,
       "depends_on": [
         "sri.platform.baseline.review-b.v1"
@@ -65,7 +65,7 @@
       "stream": "sri-platform",
       "path": "server/sql/migrations/003_private_income_proof.sql",
       "git_blob_sha1": "21c7d8a13b29850422d6e13bf285068eda2280b2",
-      "sha256": "dde5262c957a8b5085c040392db532006f59a3aaa6d1ffb528a13e38b76baf26",
+      "sha256": "c7d0f30d23229fc182af4a93cdf8709b72204344ebd5351e31183993c5f49af7",
       "utf8_bytes": 2093,
       "depends_on": [
         "sri.platform.baseline.review-b.v1",
@@ -84,7 +84,7 @@
       "stream": "sri-platform",
       "path": "server/sql/migrations/004_delivery_acceptance_evidence.sql",
       "git_blob_sha1": "f0dd5a03050ca374d9ab8b8b20f591255a99b872",
-      "sha256": "71a84fc0a20e417b3942898fe07baa176dd944faba7857d910d52f3869013067",
+      "sha256": "45199f4bc6f16b7c4ea67e3da128c1f709e3992b642f3e9cc12f32d7b5c66a6c",
       "utf8_bytes": 1709,
       "depends_on": [
         "sri.platform.private-income-proof.003.v1"
@@ -102,7 +102,7 @@
       "stream": "yatharth-identity",
       "path": "server/sql/migrations/004_yatharth_genesis_account_registry.sql",
       "git_blob_sha1": "2ca98f9ff7fe573d550f5ac8e95e93ba1606fa99",
-      "sha256": "a17907dbe24b209539f6ed3bee61df7e49bcd7fbebb71c5063ab2bd3a374b416",
+      "sha256": "be0d4133f6b22617bdd398574fa484295d2b6d1577220247d0bb7d86adf9f948",
       "utf8_bytes": 3989,
       "depends_on": [],
       "transaction_mode": "self_managed_transaction",
@@ -118,7 +118,7 @@
       "stream": "yatharth-identity",
       "path": "server/sql/migrations/005_yatharth_public_verification.sql",
       "git_blob_sha1": "29e2e4e517d36b80608e17ba5feb8cef63357e05",
-      "sha256": "b6db329f50116921d0cb215098cfd23bcdd8d0f5caa1a099811eaaa9ee53f61e",
+      "sha256": "7d7c2ded4787bc481bb73dad5ab4f593c816ab85da28bb6fa936e28e569011f4",
       "utf8_bytes": 498,
       "depends_on": [],
       "transaction_mode": "self_managed_transaction",
@@ -134,7 +134,7 @@
       "stream": "yatharth-mudra",
       "path": "database/migrations/20261102_yatharth_mudra_verification.sql",
       "git_blob_sha1": "30f27c6f565cc422b69d38aadf7b0604b40755e9",
-      "sha256": "436356482ae78342843c532124d36a912df921ef82505d4e43c3a9377db3b18d",
+      "sha256": "282717f87103343e78736f0cbd87a5bb40e9545dd500fd95b231cf2cb621bffc",
       "utf8_bytes": 6970,
       "depends_on": [
         "postgres-extension:pgcrypto"
