@@ -12,6 +12,7 @@ import { createBusiness, listBusinesses, listChartOfAccounts, createChartAccount
 import { postJournal } from "./vyaparos/journal-service.js";
 import { getTrialBalance } from "./vyaparos/report-service.js";
 import { getGeneralLedger } from "./vyaparos/general-ledger-service.js";
+import { getProfitAndLoss, getBalanceSheet } from "./vyaparos/financial-statement-service.js";
 
 const { Pool } = pg;
 const app = express();
@@ -305,6 +306,53 @@ app.get("/v1/vyaparos/businesses/:businessId/reports/trial-balance", dbRequired,
     if (vyaparosAccessErrors.has(error?.code)) return res.status(403).json({ error: error.code });
     if (error?.code === "INVALID_REPORT_CURRENCY") return res.status(400).json({ error: error.code });
     return res.status(503).json({ error: "VYAPAROS_TRIAL_BALANCE_UNAVAILABLE" });
+  }
+});
+
+// Profit & Loss uses posted entries for the requested inclusive date range and one currency.
+app.get("/v1/vyaparos/businesses/:businessId/reports/profit-and-loss", dbRequired, auth, async (req, res) => {
+  if (!isUuid(req.params.businessId)) return res.status(400).json({ error: "INVALID_BUSINESS_ID" });
+  const { from, to, currency } = req.query;
+  const validDate = value => typeof value === "string" &&
+    /^\\d{4}-\\d{2}-\\d{2}$/.test(value) &&
+    Number.isFinite(Date.parse(value + "T00:00:00Z")) &&
+    new Date(value + "T00:00:00Z").toISOString().slice(0,10) === value;
+  if (!validDate(from) || !validDate(to) || from > to ||
+      typeof currency !== "string" || !/^[A-Za-z]{3}$/.test(currency)) {
+    return res.status(400).json({ error: "PROFIT_AND_LOSS_REQUIRES_DATE_RANGE_AND_CURRENCY" });
+  }
+  try {
+    const report = await getProfitAndLoss(pool, req.user.sub, req.params.businessId, from, to, currency);
+    return res.json(report);
+  } catch (error) {
+    if (vyaparosAccessErrors.has(error?.code)) return res.status(403).json({ error: error.code });
+    if (error?.code === "INVALID_STATEMENT_CURRENCY" || error?.code === "INVALID_STATEMENT_DATE_RANGE") {
+      return res.status(400).json({ error: error.code });
+    }
+    return res.status(503).json({ error: "VYAPAROS_PROFIT_AND_LOSS_UNAVAILABLE" });
+  }
+});
+
+// Balance Sheet is point-in-time; current earnings include all posted history through as_of.
+app.get("/v1/vyaparos/businesses/:businessId/reports/balance-sheet", dbRequired, auth, async (req, res) => {
+  if (!isUuid(req.params.businessId)) return res.status(400).json({ error: "INVALID_BUSINESS_ID" });
+  const { as_of: asOf, currency } = req.query;
+  const validDate = value => typeof value === "string" &&
+    /^\\d{4}-\\d{2}-\\d{2}$/.test(value) &&
+    Number.isFinite(Date.parse(value + "T00:00:00Z")) &&
+    new Date(value + "T00:00:00Z").toISOString().slice(0,10) === value;
+  if (!validDate(asOf) || typeof currency !== "string" || !/^[A-Za-z]{3}$/.test(currency)) {
+    return res.status(400).json({ error: "BALANCE_SHEET_REQUIRES_AS_OF_DATE_AND_CURRENCY" });
+  }
+  try {
+    const report = await getBalanceSheet(pool, req.user.sub, req.params.businessId, asOf, currency);
+    return res.json(report);
+  } catch (error) {
+    if (vyaparosAccessErrors.has(error?.code)) return res.status(403).json({ error: error.code });
+    if (error?.code === "INVALID_STATEMENT_CURRENCY" || error?.code === "INVALID_STATEMENT_DATE") {
+      return res.status(400).json({ error: error.code });
+    }
+    return res.status(503).json({ error: "VYAPAROS_BALANCE_SHEET_UNAVAILABLE" });
   }
 });
 
