@@ -156,3 +156,16 @@ Do not select or implement a cryptographic design until the following options ar
 First create a disposable-only prototype matrix for the candidate identity mechanisms. Do not alter migration 005 or production roles yet. Select a design only after a direct-SQL attacker test demonstrates that a caller with the runtime role cannot forge another account/business context, and pool-reuse tests demonstrate no identity leakage. Record the exact PostgreSQL versions, extension availability, role attributes, grants, and test outputs.
 
 Status remains: **API tenant authorization: tested; database-enforced tenant isolation: NOT VERIFIED.**
+
+
+## 10. Clarification of the existing CI role evidence — 2027-01-01
+
+The workflow's PostgreSQL service bootstrap account and the application runtime role are different concepts. The disposable service may be initialized by the container's bootstrap account to create test databases/roles. The latest recorded successful accounting CI run separately created and audited a least-privilege application runtime role, then ran authenticated HTTP integration tests using that runtime role.
+
+Therefore, do not state that all existing API integration tests ran as the PostgreSQL bootstrap superuser. The accurate boundary is:
+
+- **Verified in the latest recorded CI run:** a separate least-privilege runtime role was created and audited; it was not superuser, did not have CREATEDB/CREATEROLE/BYPASSRLS, lacked CREATE on the public schema, was not a member of the test bootstrap role, and was not owner of the protected accounting tables. Authenticated HTTP integration tests ran using that runtime role.
+- **Not yet verified:** database-enforced tenant isolation, because migration 005 has no RLS policies and the direct-SQL A/B/no-context/forged-identity RLS matrix has not been implemented and passed.
+- **Still required for a complete security claim:** inspect role inheritance and all effective grants/SET ROLE paths, confirm the runtime role cannot reach any bypass/owner credential, and run the full direct-SQL + HTTP + pool-reuse matrix after an identity model and RLS policies are implemented.
+
+This clarification supersedes any implication in the earlier CI correction section that the API integration tests necessarily ran as the bootstrap superuser. The status remains: **least-privilege API runtime role: tested in disposable CI; database-enforced tenant isolation: NOT VERIFIED.**
