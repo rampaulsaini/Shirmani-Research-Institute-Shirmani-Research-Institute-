@@ -103,6 +103,34 @@ begin
     null;
   end;
 
+  -- Journal lines must use the journal header currency.
+  begin
+    insert into journal_entries(business_id,period_id,entry_number,entry_date,currency,description,
+      idempotency_key,payload_hash,status,created_by)
+    values (b1,p1,'JV-CURRENCY','2026-12-31','INR','Currency mismatch','idem-currency',repeat('1',64),'DRAFT',
+      '10000000-0000-4000-8000-000000000001') returning id into bad_entry;
+    insert into journal_lines(business_id,journal_entry_id,line_number,account_id,currency,debit_minor,credit_minor)
+      values (b1,bad_entry,1,cash1,'USD',10000,0);
+    raise exception 'CROSS_CURRENCY_LINE_WAS_ACCEPTED';
+  exception when check_violation then
+    null;
+  end;
+
+  -- Inactive accounts cannot receive new journal lines.
+  update chart_of_accounts set is_active=false where id=cash1;
+  begin
+    insert into journal_entries(business_id,period_id,entry_number,entry_date,currency,description,
+      idempotency_key,payload_hash,status,created_by)
+    values (b1,p1,'JV-INACTIVE','2026-12-31','INR','Inactive account attempt','idem-inactive',repeat('2',64),'DRAFT',
+      '10000000-0000-4000-8000-000000000001') returning id into bad_entry;
+    insert into journal_lines(business_id,journal_entry_id,line_number,account_id,currency,debit_minor,credit_minor)
+      values (b1,bad_entry,1,cash1,'INR',10000,0);
+    raise exception 'INACTIVE_ACCOUNT_POST_WAS_ACCEPTED';
+  exception when check_violation then
+    null;
+  end;
+  update chart_of_accounts set is_active=true where id=cash1;
+
   -- A closed period rejects new postings.
   update accounting_periods set status='CLOSED',closed_at=now(),
     closed_by='10000000-0000-4000-8000-000000000001' where id=p1;
@@ -134,7 +162,7 @@ begin
     null;
   end;
 
-  raise notice 'PASS: tenant composite FKs, membership role, balanced posting, deferred totals, exact reversal, closed period and posted immutability';
+  raise notice 'PASS: tenant composite FKs, membership role, currency match, active accounts, balanced posting, deferred totals, exact reversal, closed period and posted immutability';
 end;
 $$;
 commit;
