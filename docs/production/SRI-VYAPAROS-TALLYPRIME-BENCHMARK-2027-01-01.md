@@ -19,18 +19,18 @@ Status labels:
 
 | Capability | TallyPrime — official published capability | SRI VyaparOS evidence at review date | SRI status |
 |---|---|---|---|
-| Double-entry bookkeeping | Integrated sales, purchase, receipt, payment and ledger workflows | Pure in-memory domain engine has balanced-journal validation and unit tests; no durable store or customer API | PARTIAL |
+| Double-entry bookkeeping | Integrated sales, purchase, receipt, payment and ledger workflows | Domain validation plus journal-posting API/service with PostgreSQL transaction and persistence tests on disposable PG16/18; no complete customer UI and database-enforced tenant isolation is NOT VERIFIED | PARTIAL |
 | Sales and purchase vouchers | Integrated billing and accounting entries | Voucher types are described in design contract; no working customer workflow | NOT BUILT |
 | Receipts, payments and bill-wise settlement | Bill-wise receivables/payables and settlement tracking | No persistent bill/open-item and allocation workflow | NOT BUILT |
-| Trial balance / General Ledger | Accounting reports and drill-down | In-memory trial-balance and ledger domain functions; not connected to customer records | PARTIAL |
-| Profit & Loss / Balance Sheet | Published financial statements and reports | In-memory report calculations exist in domain candidate; no end-to-end application data path | PARTIAL |
+| Trial balance / General Ledger | Accounting reports and drill-down | API/report services query posted journal data; disposable PostgreSQL integration tests exist, but no customer-facing screens or end-user workflow | PARTIAL |
+| Profit & Loss / Balance Sheet | Published financial statements and reports | API/report services calculate statements from posted journal data; disposable database/API tests exist, but customer UI and full end-to-end browser acceptance are absent | PARTIAL |
 | GST calculations, returns and reconciliation | Tally documents GST return preparation/filing and portal reconciliation | GST deliberately outside initial release until tax-expert validation and official integration | NOT BUILT |
 | e-Invoice / e-Way Bill | Connected e-invoice and e-way bill workflows | Explicitly excluded from Phase A; no integration or certification | NOT BUILT |
 | Inventory, stock movement and valuation | Stock groups/categories, locations/godowns, batches, valuation and stock reports | Inventory is a later design phase; existing SRI StockFlow workbook is a separate asset, not integrated into VyaparOS | NOT BUILT |
 | Bank statement import / reconciliation | Connected banking and bank reconciliation | No VyaparOS bank import or reconciliation workflow | NOT BUILT |
 | Payroll | Payroll and statutory deduction capabilities | No payroll module in the reviewed implementation | NOT BUILT |
 | Multi-company / group reporting | Tally publishes multi-company and group-company support | VyaparOS Phase A design is single-business; multi-company not implemented | NOT BUILT |
-| User roles / access controls | Tally publishes security levels and role-based access | No customer-facing accounting authorization or tenant-isolation proof; SQL review candidate is not production schema | NOT BUILT |
+| User roles / access controls | Tally publishes security levels and role-based access | Selected API membership/role checks and HTTP denial tests exist; database-enforced tenant isolation is NOT VERIFIED and customer-facing administration UI is absent | NOT BUILT |
 | Remote/mobile access | Tally publishes remote access and mobile-browser reports | No VyaparOS customer UI or responsive application | NOT BUILT |
 | AI document extraction | Tally documents AI-assisted document capture/review capability | AI is a future, human-approved design phase only | NOT BUILT |
 | Multi-currency | Tally publishes foreign-currency transactions and exchange gain/loss handling | Domain layer can keep currency totals separate; Phase A product design is single-base-currency and no FX revaluation/conversion is implemented | PARTIAL |
@@ -39,13 +39,15 @@ Status labels:
 
 ## 3. What SRI actually has today
 
-1. A product/architecture specification marked review-only and not implemented as a complete application.
-2. An in-memory double-entry domain-engine candidate with tests for balancing, validation, idempotency, reversal and selected reports.
-3. A separate SQL accounting schema review with competing migration candidates; neither candidate is approved for shared/production application.
-4. Disposable PostgreSQL CI tests for selected baseline/migration candidates. These tests do not establish that a live SRI customer accounting database exists.
-5. Existing SRI finance spreadsheets/workbooks, which are separate products and must pass their own compatibility, rights, usability, documentation and commercial-release gates.
+1. A product/architecture specification and a Phase A accounting foundation; the specification is not evidence of a complete application.
+2. An in-memory double-entry domain engine with balancing, validation, idempotency, reversal and report logic.
+3. Backend service/API routes for business setup, chart of accounts, journal posting/register/detail, accounting periods, Trial Balance, General Ledger, P&L and Balance Sheet.
+4. Review-only SQL accounting schema candidates and disposable PostgreSQL 16/18 migration, persistence and HTTP integration tests. These do not establish a production database deployment.
+5. Selected API membership/role checks are tested, but database-enforced tenant isolation (RLS or a justified equivalent) remains NOT VERIFIED.
+6. No complete customer-facing VyaparOS UI, responsive mobile/desktop workflow, production integration, customer acceptance or settled income is established.
+7. Existing SRI finance spreadsheets/workbooks are separate products and must pass their own compatibility, rights, usability, documentation and commercial-release gates.
 
-The current PR description explicitly states: in-memory only; no database persistence, API route, UI, multi-user support or production integration; not statutory accounting and not GST-compliance evidence.
+Correction to earlier PR-description language: the current source now contains backend API routes and disposable PostgreSQL persistence tests. The older statement that there are no API routes or persistence tests is stale. The absence of a complete customer UI and production integration remains accurate.
 
 ## 4. Product conclusion
 
