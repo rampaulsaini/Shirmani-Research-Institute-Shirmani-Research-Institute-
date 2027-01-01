@@ -9,7 +9,7 @@ function fakePool(responses = []) {
   const calls = [];
   const client = {
     async query(sql, params = []) {
-      calls.push({ sql: sql.replace(/\\s+/g, " ").trim(), params });
+      calls.push({ sql: sql.replace(/\s+/g, " ").trim(), params });
       const next = responses.shift();
       if (next instanceof Error) throw next;
       return next || { rows: [] };
