@@ -11,6 +11,10 @@ function seededLedger() {
   return ledger;
 }
 
+test("rejects unsupported three-letter currency codes", () => {
+  assert.throws(() => new LedgerEngine({ currency: "XYZ" }), /INVALID_CURRENCY_CODE/);
+});
+
 test("posts a balanced journal and produces a balanced trial balance", () => {
   const ledger = seededLedger();
   const posted = ledger.postJournal({
