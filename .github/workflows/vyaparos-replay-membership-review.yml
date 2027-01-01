@@ -1,0 +1,249 @@
+name: SRI VyaparOS Replay and Membership Revocation Review
+
+permissions:
+  contents: read
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/vyaparos-replay-membership-review.yml'
+  push:
+    branches:
+      - review/sri-vyaparos-foundation-2026-12-31
+    paths:
+      - '.github/workflows/vyaparos-replay-membership-review.yml'
+  workflow_dispatch:
+
+jobs:
+  disposable-replay-membership:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        postgres: [16, 18]
+    services:
+      postgres:
+        image: postgres:${{ matrix.postgres }}
+        env:
+          POSTGRES_USER: sri_test
+          POSTGRES_PASSWORD: sri_test_only
+          POSTGRES_DB: sri_vyaparos_replay_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U sri_test -d sri_vyaparos_replay_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    steps:
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client
+
+      - name: Build isolated verifier, membership, and replay ledger
+        env:
+          DATABASE_URL: postgresql://sri_test:sri_test_only@localhost:5432/sri_vyaparos_replay_test
+        run: |
+          set -euo pipefail
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 <<'SQL'
+          CREATE EXTENSION IF NOT EXISTS pgcrypto;
+          CREATE ROLE sri_runtime LOGIN PASSWORD 'runtime_test_only'
+            NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOREPLICATION NOBYPASSRLS;
+          GRANT CONNECT ON DATABASE sri_vyaparos_replay_test TO sri_runtime;
+          CREATE ROLE sri_verifier_owner NOLOGIN NOSUPERUSER NOCREATEDB
+            NOCREATEROLE NOINHERIT NOREPLICATION NOBYPASSRLS;
+          CREATE SCHEMA auth_private AUTHORIZATION sri_verifier_owner;
+          SET ROLE sri_verifier_owner;
+          CREATE TABLE auth_private.signing_keys (
+            key_id text PRIMARY KEY,
+            secret bytea NOT NULL
+          );
+          INSERT INTO auth_private.signing_keys
+          VALUES ('review-key-v1', decode(repeat('55', 32), 'hex'));
+
+          CREATE TABLE auth_private.business_memberships (
+            subject_id text NOT NULL,
+            business_id text NOT NULL,
+            is_active boolean NOT NULL DEFAULT true,
+            PRIMARY KEY (subject_id, business_id)
+          );
+          INSERT INTO auth_private.business_memberships
+          VALUES ('acct-a', 'biz-a', true);
+
+          CREATE TABLE auth_private.consumed_assertions (
+            issuer text NOT NULL,
+            jti text NOT NULL,
+            consumed_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+            PRIMARY KEY (issuer, jti)
+          );
+
+          CREATE FUNCTION public.consume_tenant_assertion(
+            payload text,
+            supplied_signature bytea,
+            expected_subject text,
+            expected_business text
+          )
+          RETURNS boolean
+          LANGUAGE plpgsql
+          SECURITY DEFINER
+          SET search_path = pg_catalog, public
+          AS $function$
+          DECLARE
+            c text[];
+            issued_at bigint;
+            expires_at bigint;
+            now_epoch bigint := floor(extract(epoch FROM clock_timestamp()))::bigint;
+            expected_signature bytea;
+          BEGIN
+            c := string_to_array(payload, '|');
+            IF cardinality(c) <> 8
+              OR c[1] <> 'v1'
+              OR c[2] <> 'shirmani-social-api'
+              OR c[3] <> 'sri-vyaparos-db'
+              OR c[4] IS DISTINCT FROM expected_subject
+              OR c[5] IS DISTINCT FROM expected_business
+              OR c[8] IS NULL OR c[8] = ''
+              OR c[6] !~ '^[0-9]{1,12}$'
+              OR c[7] !~ '^[0-9]{1,12}$' THEN
+              RETURN false;
+            END IF;
+            issued_at := c[6]::bigint;
+            expires_at := c[7]::bigint;
+            IF issued_at > now_epoch + 60
+              OR expires_at <= now_epoch
+              OR expires_at <= issued_at
+              OR expires_at > issued_at + 300 THEN
+              RETURN false;
+            END IF;
+
+            SELECT public.hmac(convert_to(payload, 'UTF8'), k.secret, 'sha256')
+              INTO expected_signature
+            FROM auth_private.signing_keys AS k
+            WHERE k.key_id = 'review-key-v1';
+            IF expected_signature IS NULL
+              OR supplied_signature IS DISTINCT FROM expected_signature THEN
+              RETURN false;
+            END IF;
+
+            IF NOT EXISTS (
+              SELECT 1 FROM auth_private.business_memberships m
+              WHERE m.subject_id = c[4]
+                AND m.business_id = c[5]
+                AND m.is_active = true
+            ) THEN
+              RETURN false;
+            END IF;
+
+            INSERT INTO auth_private.consumed_assertions(issuer, jti)
+            VALUES (c[2], c[8]);
+            RETURN true;
+          EXCEPTION
+            WHEN unique_violation THEN
+              RETURN false;
+            WHEN OTHERS THEN
+              RETURN false;
+          END
+          $function$;
+          REVOKE ALL ON FUNCTION public.consume_tenant_assertion(text, bytea, text, text) FROM PUBLIC;
+          GRANT EXECUTE ON FUNCTION public.consume_tenant_assertion(text, bytea, text, text) TO sri_runtime;
+          RESET ROLE;
+
+          REVOKE ALL ON SCHEMA auth_private FROM PUBLIC, sri_runtime;
+          REVOKE ALL ON ALL TABLES IN SCHEMA auth_private FROM PUBLIC, sri_runtime;
+          GRANT USAGE ON SCHEMA public TO sri_runtime;
+          SQL
+
+      - name: Exercise one-time use and membership revocation
+        env:
+          DATABASE_URL: postgresql://sri_test:sri_test_only@localhost:5432/sri_vyaparos_replay_test
+          RUNTIME_DATABASE_URL: postgresql://sri_runtime:runtime_test_only@localhost:5432/sri_vyaparos_replay_test
+        run: |
+          set -euo pipefail
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 <<'SQL'
+          CREATE TABLE public.assertion_vectors (
+            label text PRIMARY KEY,
+            payload text NOT NULL,
+            signature bytea NOT NULL
+          );
+          DO $vectors$
+          DECLARE
+            n bigint := floor(extract(epoch FROM clock_timestamp()))::bigint;
+            p text;
+          BEGIN
+            p := 'v1|shirmani-social-api|sri-vyaparos-db|acct-a|biz-a|' ||
+              n::text || '|' || (n + 180)::text || '|jti-once';
+            INSERT INTO public.assertion_vectors VALUES (
+              'one-time', p,
+              public.hmac(convert_to(p, 'UTF8'), decode(repeat('55', 32), 'hex'), 'sha256')
+            );
+            p := 'v1|shirmani-social-api|sri-vyaparos-db|acct-a|biz-a|' ||
+              n::text || '|' || (n + 180)::text || '|jti-after-revocation';
+            INSERT INTO public.assertion_vectors VALUES (
+              'revoked', p,
+              public.hmac(convert_to(p, 'UTF8'), decode(repeat('55', 32), 'hex'), 'sha256')
+            );
+          END
+          $vectors$;
+          GRANT SELECT ON public.assertion_vectors TO sri_runtime;
+          SQL
+
+          psql "$RUNTIME_DATABASE_URL" -v ON_ERROR_STOP=1 <<'SQL'
+          DO $test$
+          DECLARE
+            v record;
+            accepted boolean;
+          BEGIN
+            SELECT * INTO STRICT v FROM public.assertion_vectors WHERE label = 'one-time';
+            accepted := public.consume_tenant_assertion(v.payload, v.signature, 'acct-a', 'biz-a');
+            IF accepted IS DISTINCT FROM true THEN
+              RAISE EXCEPTION 'FIRST_VALID_ASSERTION_NOT_ACCEPTED';
+            END IF;
+            accepted := public.consume_tenant_assertion(v.payload, v.signature, 'acct-a', 'biz-a');
+            IF accepted IS DISTINCT FROM false THEN
+              RAISE EXCEPTION 'REPLAYED_ASSERTION_ACCEPTED';
+            END IF;
+          END
+          $test$;
+          SQL
+
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 <<'SQL'
+          UPDATE auth_private.business_memberships
+          SET is_active = false
+          WHERE subject_id = 'acct-a' AND business_id = 'biz-a';
+          SQL
+
+          psql "$RUNTIME_DATABASE_URL" -v ON_ERROR_STOP=1 <<'SQL'
+          DO $test$
+          DECLARE
+            v record;
+            accepted boolean;
+          BEGIN
+            SELECT * INTO STRICT v FROM public.assertion_vectors WHERE label = 'revoked';
+            accepted := public.consume_tenant_assertion(v.payload, v.signature, 'acct-a', 'biz-a');
+            IF accepted IS DISTINCT FROM false THEN
+              RAISE EXCEPTION 'REVOKED_MEMBERSHIP_ASSERTION_ACCEPTED';
+            END IF;
+          END
+          $test$;
+          SQL
+
+          if psql "$RUNTIME_DATABASE_URL" -v ON_ERROR_STOP=1 -c "SELECT * FROM auth_private.business_memberships;" > "$RUNNER_TEMP/runtime-membership-read.log" 2>&1; then
+            echo "Runtime role unexpectedly read private membership table"
+            exit 1
+          fi
+          grep -Eqi "permission denied" "$RUNNER_TEMP/runtime-membership-read.log"
+          if psql "$RUNTIME_DATABASE_URL" -v ON_ERROR_STOP=1 -c "SELECT * FROM auth_private.consumed_assertions;" > "$RUNNER_TEMP/runtime-replay-read.log" 2>&1; then
+            echo "Runtime role unexpectedly read private replay ledger"
+            exit 1
+          fi
+          grep -Eqi "permission denied" "$RUNNER_TEMP/runtime-replay-read.log"
+          echo "PASS: valid assertion accepted once; duplicate jti rejected; revoked membership rejected; runtime cannot read private membership or replay tables."
+
+      - name: State prototype boundaries
+        run: |
+          echo "Disposable prototype only: this does not integrate with VyaparOS production API, accounting tables, RLS policies, or deployed key custody."
+          echo "Membership state is checked at assertion-consumption time; revocation races, cross-transaction isolation, key rotation, constant-time comparison, and production operational controls still require separate review."
+          echo "No production database, credentials, or services are used."
