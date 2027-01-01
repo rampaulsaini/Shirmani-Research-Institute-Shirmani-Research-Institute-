@@ -367,8 +367,8 @@ jobs:
               END IF;
               total := total + 1;
             END LOOP;
-            IF total <> 9 THEN
-              RAISE EXCEPTION 'EXPECTED_9_CLAIM_CASES; got %', total;
+            IF total <> 10 THEN
+              RAISE EXCEPTION 'EXPECTED_10_CLAIM_CASES; got %', total;
             END IF;
           END
           $test$;
@@ -378,4 +378,4 @@ jobs:
             exit 1
           fi
           grep -Eqi "permission denied" "$RUNNER_TEMP/runtime-read-claim-key.log"
-          echo "PASS: 9 signed-claim cases checked; issuer, audience, subject, business, version, time bounds, malformed claims and forged signature fail closed; runtime cannot read claim key."
+          echo "PASS: 10 signed-claim cases checked; issuer, audience, subject, business, version, time bounds, malformed claims and forged signature fail closed; runtime cannot read claim key."
