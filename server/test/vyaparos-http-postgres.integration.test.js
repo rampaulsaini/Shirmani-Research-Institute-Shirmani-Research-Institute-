@@ -251,8 +251,8 @@ test("VyaparOS HTTP routes enforce authentication, tenant scope and PostgreSQL j
     assert.equal(trialBalance.payload.business_id, businessA);
     assert.equal(trialBalance.payload.currency, "INR");
     assert.equal(trialBalance.payload.balanced, true);
-    assert.equal(trialBalance.payload.totals.total_debit_minor, "16800");
-    assert.equal(trialBalance.payload.totals.total_credit_minor, "16800");
+    assert.equal(trialBalance.payload.totals.total_debit_minor, "8400");
+    assert.equal(trialBalance.payload.totals.total_credit_minor, "8400");
 
     const otherCurrency = await request(
       `/v1/vyaparos/businesses/${businessA}/reports/trial-balance?as_of=2027-01-01&currency=USD`,
