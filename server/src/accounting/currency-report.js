@@ -11,13 +11,13 @@ export function summarizeVerifiedIncome(rows) {
       throw new TypeError("INVALID_CURRENCY_CODE");
     }
 
-    let amount;
-    try {
-      amount = BigInt(row.amount_minor);
-    } catch {
+    // PostgreSQL BIGINT values arrive as decimal strings. Reject JS numbers:
+    // precision may already have been lost before this function receives them.
+    const rawAmount = row.amount_minor;
+    if (typeof rawAmount !== "string" || !/^(0|[1-9][0-9]*)$/.test(rawAmount)) {
       throw new TypeError("INVALID_MINOR_UNIT_AMOUNT");
     }
-    if (amount < 0n) throw new RangeError("NEGATIVE_MINOR_UNIT_AMOUNT");
+    const amount = BigInt(rawAmount);
 
     const current = totals.get(currency) || { currency, verified_paid_orders: 0, total_minor_units: 0n };
     current.verified_paid_orders += 1;
