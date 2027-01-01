@@ -79,3 +79,34 @@ Until all required experiments pass:
 - Production migration/roles/RLS: NOT CHANGED.
 
 No production database, credentials, customer data, deployment, merge, outreach, or commercial claim is authorized by this document.
+
+
+## 7. Disposable CI evidence update — 2027-01-01
+
+Review-branch HEAD tested: `d44f322b1bd0d91fed017c412eb25e9cb04687a5`.
+
+### Capability probe
+
+Workflow run `53150982731` — **PASS** on both disposable services:
+- PostgreSQL 16.16: pgcrypto 1.3 available; RFC 4231 HMAC-SHA256 known-answer vector passed; `hmac()` resolved in the explicitly selected `sri_crypto_probe` schema.
+- PostgreSQL 18.7: pgcrypto 1.4 available; the same known-answer vector passed; `hmac()` resolved in `sri_crypto_probe`.
+- Probe confirmed it created no VyaparOS tenant tables and no application roles.
+
+### Identity primitive prototype
+
+Workflow run `53150983047` — **PASS** on PostgreSQL 16 and 18:
+- A runtime role was able to verify a valid test HMAC assertion.
+- A signature generated with a different key was rejected.
+- The runtime role could not directly read the private signing-key table.
+- A deliberately caller-set `app.business_id` GUC was shown to expose the selected tenant row under the probe policy. This is an expected negative security demonstration: **a custom GUC alone is not authentication**.
+- The workflow used disposable localhost PostgreSQL services only; no shared database, production credential, production migration, or production role was used.
+
+### Updated decision
+
+- pgcrypto/HMAC primitive availability on tested PostgreSQL 16/18 images: **VERIFIED IN DISPOSABLE CI**.
+- Basic valid/forged HMAC verification and signing-key table privilege separation: **PROTOTYPE TESTED**.
+- Database-enforced tenant isolation for VyaparOS: **NOT VERIFIED**.
+- Full signed-claim validation (issuer, audience, subject, business, expiry/future-issued bounds, version), replay protection, membership revocation, RLS across all tenant tables, direct-SQL A/B/no-context coverage, pool reuse/rollback behavior, and complete role-escalation review: **NOT TESTED / NOT VERIFIED**.
+- Production migration, roles, RLS, deployments, and shared databases: **UNCHANGED**.
+
+These two successful workflow runs establish a useful cryptographic capability and a narrow primitive prototype only. They do not authorize implementing RLS in migration 005 or claiming tenant isolation is complete.
