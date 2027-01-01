@@ -175,7 +175,8 @@ begin
       where business_id = new.business_id
         and account_id = new.posted_by
         and status = 'ACTIVE'
-        and role in ('OWNER','ADMIN','BOOKKEEPER');
+        and role in ('OWNER','ADMIN','BOOKKEEPER')
+      for share;
     if not found then
       raise exception 'POSTING_ACTOR_NOT_AUTHORIZED_FOR_BUSINESS' using errcode = '42501';
     end if;
@@ -208,6 +209,25 @@ begin
     for update;
   if v_status = 'POSTED' then
     raise exception 'POSTED_JOURNAL_LINES_ARE_IMMUTABLE' using errcode = '55000';
+  end if;
+  if tg_op = 'UPDATE' and
+     (old.business_id <> new.business_id or old.journal_entry_id <> new.journal_entry_id) then
+    select status into v_status
+      from journal_entries
+      where business_id = old.business_id and id = old.journal_entry_id
+      for update;
+    if v_status = 'POSTED' then
+      raise exception 'POSTED_JOURNAL_LINES_ARE_IMMUTABLE' using errcode = '55000';
+    end if;
+  end if;
+  if tg_op <> 'DELETE' then
+    perform 1 from chart_of_accounts
+      where business_id = new.business_id and id = new.account_id
+        and currency = new.currency and is_active = true
+      for share;
+    if not found then
+      raise exception 'POSTING_TO_INACTIVE_OR_UNKNOWN_ACCOUNT' using errcode = '23514';
+    end if;
   end if;
   if tg_op = 'DELETE' then return old; end if;
   return new;
@@ -269,16 +289,6 @@ begin
       where business_id = v_business_id and id = v_reversal_of;
     if not found or v_original_status <> 'POSTED' or v_original_currency <> v_currency then
       raise exception 'INVALID_POSTED_JOURNAL_REVERSAL_TARGET' using errcode = '23514';
-    end if;
-    if exists (
-      select 1
-      from journal_lines r
-      full join journal_lines o
-        on o.business_id = r.business_id
-       and o.journal_entry_id = v_business_id::uuid -- replaced below by explicit matching query
-      where false
-    ) then
-      raise exception 'INVALID_REVERSAL_LINES' using errcode = '23514';
     end if;
     if (select count(*) from journal_lines where business_id=v_business_id and journal_entry_id=v_entry_id)
        <> (select count(*) from journal_lines where business_id=v_business_id and journal_entry_id=v_reversal_of) then
