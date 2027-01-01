@@ -4,7 +4,7 @@
   "created_on": "2027-01-01",
   "source_commit": "dbd4561aeaf3226968805c4034d6675287e47e2a",
   "source_tree_sql_inventory": {
-    "tracked_sql_file_count": 15,
+    "tracked_sql_file_count": 17,
     "recursive_tree_complete": true,
     "excluded_non_migrations": [
       {
@@ -41,6 +41,16 @@
         "path": "server/sql/tests/005_vyaparos_accounting_insert_after_post_expected_failure.sql",
         "git_blob_sha1": "0be7eb421b71840ac3b00da7dc6ede8ca1895c7b",
         "reason": "expected-failure test fixture, not an executable migration"
+      },
+      {
+        "path": "server/sql/migrations/010_vyaparos_accounting_core.sql",
+        "git_blob_sha1": "2d588b0517f8748fd340cfc2f684bfb0da643d12",
+        "reason": "unselected competing VyaparOS accounting migration candidate; not part of the canonical review manifest until owner-level schema selection"
+      },
+      {
+        "path": "server/sql/tests/vyaparos_accounting_core.review.sql",
+        "git_blob_sha1": "1903b1ac8a1e246009e236232ce581e404921729",
+        "reason": "disposable SQL review fixture for the competing candidate; not an executable migration"
       }
     ]
   },
