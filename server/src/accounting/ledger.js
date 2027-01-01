@@ -151,7 +151,7 @@ function normalizeLines(lines, accountsById, businessId) {
 export function postJournal(input, { accounts, existingEntries = [] } = {}) {
   const businessId = requiredText(input?.businessId, "businessId");
   const currency = requiredText(input?.currency, "currency").toUpperCase();
-  if (!/^[A-Z]{3}$/.test(currency)) fail("INVALID_CURRENCY", "currency must be a three-letter ISO currency code.");
+  if (!/^[A-Z]{3}$/.test(currency)) fail("INVALID_CURRENCY", "currency must be a three-letter code.");
   const entryId = requiredText(input?.entryId, "entryId");
   const entryNumber = requiredText(input?.entryNumber, "entryNumber");
   const entryDate = input?.entryDate;
@@ -262,7 +262,7 @@ export function buildTrialBalance(entries, accounts, options = {}) {
   validateReportOptions(options);
   const businessId = requiredText(options.businessId, "options.businessId");
   const currency = requiredText(options.currency, "options.currency").toUpperCase();
-  if (!/^[A-Z]{3}$/.test(currency)) fail("INVALID_CURRENCY", "currency must be a three-letter ISO currency code.");
+  if (!/^[A-Z]{3}$/.test(currency)) fail("INVALID_CURRENCY", "currency must be a three-letter code.");
   if (!Array.isArray(entries)) fail("INVALID_ENTRIES", "entries must be an array.");
   if (!Array.isArray(accounts)) fail("INVALID_ACCOUNTS", "accounts must be an array.");
   const accountList = accounts.filter(account => account?.businessId === businessId);
