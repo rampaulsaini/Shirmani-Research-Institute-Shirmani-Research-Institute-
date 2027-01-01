@@ -33,6 +33,7 @@ test("verified income summary handles empty records", () => {
 
 test("verified income summary rejects invalid currency codes and amounts", () => {
   assert.throws(() => summarizeVerifiedIncome([{ currency: "RUPEES", amount_minor: "100" }]), /INVALID_CURRENCY_CODE/);
+  assert.throws(() => summarizeVerifiedIncome([{ currency: "XYZ", amount_minor: "100" }]), /INVALID_CURRENCY_CODE/);
   assert.throws(() => summarizeVerifiedIncome([{ currency: "INR", amount_minor: "not-a-number" }]), /INVALID_MINOR_UNIT_AMOUNT/);
   assert.throws(() => summarizeVerifiedIncome([{ currency: "INR", amount_minor: "-1" }]), /NEGATIVE_MINOR_UNIT_AMOUNT/);
 });
