@@ -1,6 +1,7 @@
 /**
- * ISO 4217 currency-code validation using the Node.js ICU currency registry.
- * The runtime must provide Intl.supportedValuesOf("currency") (Node 22 in CI).
+ * Reject currency codes not recognized by the Node.js ICU/CLDR currency registry.
+ * This is a runtime-maintained allowlist, not a guarantee of full ISO 4217 coverage.
+ * CI uses Node 22, which provides Intl.supportedValuesOf("currency").
  */
 const SUPPORTED_CURRENCIES = new Set(Intl.supportedValuesOf("currency"));
 
