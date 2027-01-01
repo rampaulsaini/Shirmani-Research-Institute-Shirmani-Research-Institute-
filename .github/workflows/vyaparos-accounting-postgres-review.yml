@@ -1,0 +1,78 @@
+name: SRI VyaparOS Accounting Database Review
+
+permissions:
+  contents: read
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'server/sql/migrations/010_vyaparos_accounting_core.sql'
+      - 'server/sql/tests/vyaparos_accounting_core.review.sql'
+      - 'server/sql/review-candidates/schema.review-candidate.sql'
+      - 'server/sql/migrations/002_platform_hardening.sql'
+      - 'server/sql/migrations/003_private_income_proof.sql'
+      - 'server/sql/migrations/004_delivery_acceptance_evidence.sql'
+      - '.github/workflows/vyaparos-accounting-postgres-review.yml'
+  push:
+    branches:
+      - review/sri-vyaparos-foundation-2026-12-31
+    paths:
+      - 'server/sql/migrations/010_vyaparos_accounting_core.sql'
+      - 'server/sql/tests/vyaparos_accounting_core.review.sql'
+      - 'server/sql/review-candidates/schema.review-candidate.sql'
+      - 'server/sql/migrations/002_platform_hardening.sql'
+      - 'server/sql/migrations/003_private_income_proof.sql'
+      - 'server/sql/migrations/004_delivery_acceptance_evidence.sql'
+      - '.github/workflows/vyaparos-accounting-postgres-review.yml'
+  workflow_dispatch:
+
+jobs:
+  disposable-postgres:
+    name: PostgreSQL ${{ matrix.pg }} disposable accounting validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        pg: ['16', '18']
+    services:
+      postgres:
+        image: postgres:${{ matrix.pg }}
+        env:
+          POSTGRES_USER: sri_test
+          POSTGRES_PASSWORD: sri_test_only
+          POSTGRES_DB: sri_vyaparos_accounting_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U sri_test -d sri_vyaparos_accounting_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      DATABASE_URL: postgresql://sri_test:sri_test_only@localhost:5432/sri_vyaparos_accounting_test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install matching PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client
+      - name: Apply the selected review-only platform baseline and prerequisites
+        run: |
+          set -euo pipefail
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 --single-transaction -f server/sql/review-candidates/schema.review-candidate.sql
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 --single-transaction -f server/sql/migrations/002_platform_hardening.sql
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 --single-transaction -f server/sql/migrations/003_private_income_proof.sql
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 --single-transaction -f server/sql/migrations/004_delivery_acceptance_evidence.sql
+      - name: Install the VyaparOS accounting core candidate
+        run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 --single-transaction -f server/sql/migrations/010_vyaparos_accounting_core.sql
+      - name: Replay accounting migration to verify repeatability
+        run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 --single-transaction -f server/sql/migrations/010_vyaparos_accounting_core.sql
+      - name: Verify required tables, indexes and database guards
+        run: |
+          set -euo pipefail
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -Atc "SELECT count(*) FROM information_schema.tables WHERE table_schema='public' AND table_name IN ('businesses','business_members','accounting_periods','chart_of_accounts','journal_entries','journal_lines');" | grep -Fx '6'
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -Atc "SELECT count(*) FROM pg_trigger WHERE NOT tgisinternal AND tgname IN ('sri_vyaparos_period_guard','sri_vyaparos_journal_entry_guard','sri_vyaparos_journal_line_guard','sri_vyaparos_posted_journal_check_header','sri_vyaparos_posted_journal_check_lines');" | grep -Fx '5'
+      - name: Run tenant, membership, balance, reversal, period and immutability scenarios
+        run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f server/sql/tests/vyaparos_accounting_core.review.sql
