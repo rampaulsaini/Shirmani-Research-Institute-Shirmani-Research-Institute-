@@ -9,6 +9,8 @@ function inputError(message = "INVALID_BUSINESS_INPUT") {
 
 function validateBusiness(input = {}) {
   const displayName = typeof input.display_name === "string" ? input.display_name.trim() : "";
+  if (Object.hasOwn(input, "legal_name") && typeof input.legal_name !== "string") throw inputError("INVALID_BUSINESS_LEGAL_NAME");
+  if (Object.hasOwn(input, "timezone") && typeof input.timezone !== "string") throw inputError("INVALID_BUSINESS_TIMEZONE");
   const legalName = typeof input.legal_name === "string" ? input.legal_name.trim() : null;
   const baseCurrency = input.base_currency;
   const timezone = typeof input.timezone === "string" && input.timezone.trim() ? input.timezone.trim() : "Asia/Kolkata";
