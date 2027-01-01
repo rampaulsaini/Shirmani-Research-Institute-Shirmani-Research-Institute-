@@ -155,6 +155,52 @@ test("HTTP journal route enforces JWT, role and tenant boundaries against Postgr
     );
     assert.equal(persisted.rows[0].count, 1);
 
+    const journalList = await fetch(baseUrl + "/v1/vyaparos/businesses/" + ids.business + "/journals?from=2027-01-01&to=2027-12-31&currency=INR&limit=20&offset=0", {
+      headers: { authorization: `Bearer ${ownerToken}` }
+    });
+    assert.equal(journalList.status, 200);
+    const journalListBody = await journalList.json();
+    assert.equal(journalListBody.count, 1);
+    assert.equal(journalListBody.items[0].id, firstBody.entry.id);
+    assert.equal(journalListBody.items[0].line_count, 2);
+
+    const journalDetail = await fetch(baseUrl + "/v1/vyaparos/businesses/" + ids.business + "/journals/" + firstBody.entry.id, {
+      headers: { authorization: `Bearer ${ownerToken}` }
+    });
+    assert.equal(journalDetail.status, 200);
+    const journalDetailBody = await journalDetail.json();
+    assert.equal(journalDetailBody.entry.lines.length, 2);
+    assert.equal(journalDetailBody.entry.status, "POSTED");
+
+    const periodsBefore = await fetch(baseUrl + "/v1/vyaparos/businesses/" + ids.business + "/periods", {
+      headers: { authorization: `Bearer ${ownerToken}` }
+    });
+    assert.equal(periodsBefore.status, 200);
+    assert.equal((await periodsBefore.json()).count, 1);
+
+    const overlappingPeriod = await fetch(baseUrl + "/v1/vyaparos/businesses/" + ids.business + "/periods", {
+      method: "POST",
+      headers: { "content-type": "application/json", authorization: `Bearer ${ownerToken}` },
+      body: JSON.stringify({ period_name: "Overlapping FY", start_date: "2027-06-01", end_date: "2028-05-31" })
+    });
+    assert.equal(overlappingPeriod.status, 409);
+    assert.equal((await overlappingPeriod.json()).error, "ACCOUNTING_PERIOD_OVERLAP");
+
+    const nextPeriod = await fetch(baseUrl + "/v1/vyaparos/businesses/" + ids.business + "/periods", {
+      method: "POST",
+      headers: { "content-type": "application/json", authorization: `Bearer ${ownerToken}` },
+      body: JSON.stringify({ period_name: "FY 2028", start_date: "2028-01-01", end_date: "2028-12-31" })
+    });
+    assert.equal(nextPeriod.status, 201);
+    assert.equal((await nextPeriod.json()).period.status, "OPEN");
+
+    const viewerPeriodCreate = await fetch(baseUrl + "/v1/vyaparos/businesses/" + ids.business + "/periods", {
+      method: "POST",
+      headers: { "content-type": "application/json", authorization: `Bearer ${viewerToken}` },
+      body: JSON.stringify({ period_name: "Viewer FY", start_date: "2029-01-01", end_date: "2029-12-31" })
+    });
+    assert.equal(viewerPeriodCreate.status, 403);
+
     const trialBalance = await fetch(
       baseUrl + "/v1/vyaparos/businesses/" + ids.business + "/reports/trial-balance?as_of=2027-01-01&currency=INR",
       { headers: { authorization: `Bearer ${ownerToken}` } }
