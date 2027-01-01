@@ -1,0 +1,90 @@
+name: SRI VyaparOS Identity PoC — PostgreSQL Capability Probe
+
+permissions:
+  contents: read
+
+on:
+  push:
+    branches:
+      - review/vyaparos-identity-poc-2027-01-01
+    paths:
+      - '.github/workflows/vyaparos-identity-poc-capability.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/vyaparos-identity-poc-capability.yml'
+  workflow_dispatch:
+
+jobs:
+  postgres-capability:
+    name: PostgreSQL ${{ matrix.pg }} identity primitive probe
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        pg: ['16', '18']
+    services:
+      postgres:
+        image: postgres:${{ matrix.pg }}
+        env:
+          POSTGRES_USER: sri_probe_admin
+          POSTGRES_PASSWORD: sri_probe_admin_only
+          POSTGRES_DB: sri_identity_probe
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U sri_probe_admin -d sri_identity_probe"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      DATABASE_URL: postgresql://sri_probe_admin:sri_probe_admin_only@localhost:5432/sri_identity_probe
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check pgcrypto availability without installing or altering shared databases
+        run: |
+          set -euo pipefail
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -Atc "SELECT name || ':' || default_version FROM pg_available_extensions WHERE name='pgcrypto';" | grep -E '^pgcrypto:[0-9]'
+
+      - name: Install pgcrypto only in this disposable CI database and verify HMAC-SHA256 vector
+        run: |
+          set -euo pipefail
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 <<'SQL'
+          CREATE EXTENSION pgcrypto;
+          DO $$
+          DECLARE
+            actual text;
+          BEGIN
+            actual := encode(hmac('The quick brown fox jumps over the lazy dog', 'key', 'sha256'), 'hex');
+            IF actual <> 'f7bc83f430538424b13298e6aa6fb143ef4d59a14946175997479dbc2d1a3cd8' THEN
+              RAISE EXCEPTION 'HMAC_SHA256_KNOWN_VECTOR_FAILED: %', actual;
+            END IF;
+          END;
+          $$;
+          SQL
+
+      - name: Create restricted probe role and prove it cannot read extension internals or elevate
+        run: |
+          set -euo pipefail
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 <<'SQL'
+          CREATE ROLE sri_identity_probe_runtime
+            LOGIN PASSWORD 'probe_runtime_only'
+            NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOREPLICATION NOBYPASSRLS;
+          GRANT CONNECT ON DATABASE sri_identity_probe TO sri_identity_probe_runtime;
+          GRANT USAGE ON SCHEMA public TO sri_identity_probe_runtime;
+          SQL
+          RUNTIME_URL='postgresql://sri_identity_probe_runtime:probe_runtime_only@localhost:5432/sri_identity_probe'
+          psql "$RUNTIME_URL" -v ON_ERROR_STOP=1 -Atc "SELECT current_user;" | grep -Fx 'sri_identity_probe_runtime'
+          if psql "$RUNTIME_URL" -v ON_ERROR_STOP=1 -c "CREATE EXTENSION pgcrypto;" > "$RUNNER_TEMP/extension-denied.log" 2>&1; then
+            echo "Runtime role unexpectedly installed an extension"
+            exit 1
+          fi
+          if psql "$RUNTIME_URL" -v ON_ERROR_STOP=1 -c "CREATE ROLE sri_probe_escalation;" > "$RUNNER_TEMP/role-denied.log" 2>&1; then
+            echo "Runtime role unexpectedly created a role"
+            exit 1
+          fi
+          grep -Eqi "permission denied|must be superuser" "$RUNNER_TEMP/extension-denied.log"
+          grep -Eqi "permission denied|must have CREATEROLE" "$RUNNER_TEMP/role-denied.log"
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -Atc "SELECT current_setting('server_version');"
