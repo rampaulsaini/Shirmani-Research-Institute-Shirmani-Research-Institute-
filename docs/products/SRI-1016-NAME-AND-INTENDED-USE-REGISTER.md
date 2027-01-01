@@ -1,0 +1,1032 @@
+# SRI — 1,016 Existing Product Name & Intended-Use Register
+
+- Source: `generated/product-production-assets.json` on `main`
+- Source blob SHA: `4a9643086a5a15440f5900b45d7f4d99ced41aaf`
+- Generated at: 2026-10-06T12:42:23.756250+00:00
+- Records: 1016 (expected 1016)
+- Status: **DECLARED INTENDED USE ONLY**. The descriptions below are inferred from each record's `engine` and `family`; they do not prove that the HTML asset implements the function, works correctly, or is commercially ready.
+- Inventory `asset_state=CONCRETE_PRODUCT_ASSET` and QC/gate identifiers are inventory metadata, not proof of buyer-ready functionality.
+- `dispatch_no=NO` indicates no dispatch is recorded in this source.
+
+| # | Product ID | Exact product name | Engine / family | Declared intended use (not functionally verified) | Source asset | Dispatch |
+|---:|---|---|---|---|---|---|
+| 0001 | SP-0001 | SHIRMANI Starter Counting & Math 0001 | calculator / Counting & Math | गिनती, जोड़-घटाव और गणितीय गणना में सहायता | `products/production/sp-0001.html` | NO |
+| 0002 | SP-0002 | SHIRMANI Quick Text & Language 0002 | text / Text & Language | पाठ लिखने, संपादित करने या भाषा-संबंधी कार्य में सहायता | `products/production/sp-0002.html` | NO |
+| 0003 | SP-0003 | SHIRMANI Pro SEO & Web 0003 | seo / SEO & Web | वेबसाइट SEO और वेब सामग्री सुधार में सहायता | `products/production/sp-0003.html` | NO |
+| 0004 | SP-0004 | SHIRMANI Studio Data Tools 0004 | data / Data Tools | डेटा व्यवस्थित करने, बदलने या विश्लेषण में सहायता | `products/production/sp-0004.html` | NO |
+| 0005 | SP-0005 | SHIRMANI Mini Sketch & Drawing 0005 | draw / Sketch & Drawing | स्केच और ड्रॉइंग बनाने में सहायता | `products/production/sp-0005.html` | NO |
+| 0006 | SP-0006 | SHIRMANI Advanced Painting & Pixel Art 0006 | pixel / Painting & Pixel Art | पेंटिंग और पिक्सेल-आर्ट बनाने में सहायता | `products/production/sp-0006.html` | NO |
+| 0007 | SP-0007 | SHIRMANI Smart Mini Games 0007 | game / Mini Games | छोटे खेल खेलने या बनाने में सहायता | `products/production/sp-0007.html` | NO |
+| 0008 | SP-0008 | SHIRMANI Express Education 0008 | quiz / Education | शिक्षा, अभ्यास और क्विज़ के माध्यम से सीखने में सहायता | `products/production/sp-0008.html` | NO |
+| 0009 | SP-0009 | SHIRMANI Creator Research 0009 | research / Research | शोध और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0009.html` | NO |
+| 0010 | SP-0010 | SHIRMANI Research Productivity 0010 | productivity / Productivity | दैनिक कार्य और उत्पादकता प्रबंधन में सहायता | `products/production/sp-0010.html` | NO |
+| 0011 | SP-0011 | SHIRMANI Classroom Audio & Media 0011 | media / Audio & Media | ऑडियो और मीडिया सामग्री संबंधी कार्य में सहायता | `products/production/sp-0011.html` | NO |
+| 0012 | SP-0012 | SHIRMANI Mobile Commerce 0012 | commerce / Commerce | वाणिज्य और ऑनलाइन बिक्री-संबंधी कार्य में सहायता | `products/production/sp-0012.html` | NO |
+| 0013 | SP-0013 | SHIRMANI Visual Accessibility 0013 | access / Accessibility | दृश्य/डिजिटल पहुँच-सुगमता में सहायता | `products/production/sp-0013.html` | NO |
+| 0014 | SP-0014 | SHIRMANI Batch Visualization 0014 | visual / Visualization | डेटा या विचारों का दृश्यांकन करने में सहायता | `products/production/sp-0014.html` | NO |
+| 0015 | SP-0015 | SHIRMANI Insight Security & Quality 0015 | quality / Security & Quality | सुरक्षा, गुणवत्ता-जाँच या समीक्षा में सहायता | `products/production/sp-0015.html` | NO |
+| 0016 | SP-0016 | SHIRMANI Toolkit AI Prompt Tools 0016 | ai / AI Prompt Tools | AI prompts तैयार/व्यवस्थित करने में सहायता | `products/production/sp-0016.html` | NO |
+| 0017 | SP-0017 | SHIRMANI Generator ML/NLP Tools 0017 | nlp / ML/NLP Tools | ML/NLP तथा भाषा-प्रसंस्करण कार्य में सहायता | `products/production/sp-0017.html` | NO |
+| 0018 | SP-0018 | SHIRMANI Analyzer Quantum-Inspired 0018 | quantum / Quantum-Inspired | Quantum-inspired अवधारणात्मक/गणनात्मक कार्य में सहायता | `products/production/sp-0018.html` | NO |
+| 0019 | SP-0019 | SHIRMANI Planner Engineering 0019 | engineering / Engineering | इंजीनियरिंग गणना/कार्यप्रवाह में सहायता | `products/production/sp-0019.html` | NO |
+| 0020 | SP-0020 | SHIRMANI Lab Knowledge 0020 | knowledge / Knowledge | ज्ञान-संग्रह और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0020.html` | NO |
+| 0021 | SP-0021 | SHIRMANI Workspace Calendar & Time 0021 | time / Calendar & Time | कैलेंडर, समय और शेड्यूल प्रबंधन में सहायता | `products/production/sp-0021.html` | NO |
+| 0022 | SP-0022 | SHIRMANI Dashboard Files & Formats 0022 | files / Files & Formats | फाइलों और फॉर्मैट के प्रबंधन/रूपांतरण में सहायता | `products/production/sp-0022.html` | NO |
+| 0023 | SP-0023 | SHIRMANI Explorer Marketing 0023 | marketing / Marketing | मार्केटिंग सामग्री और अभियान योजना में सहायता | `products/production/sp-0023.html` | NO |
+| 0024 | SP-0024 | SHIRMANI Builder Creator Tools 0024 | creator / Creator Tools | क्रिएटर/रचनात्मक कार्यप्रवाह में सहायता | `products/production/sp-0024.html` | NO |
+| 0025 | SP-0025 | SHIRMANI Converter Nature & Earth 0025 | nature / Nature & Earth | प्रकृति और पर्यावरण-संबंधी जानकारी/कार्य में सहायता | `products/production/sp-0025.html` | NO |
+| 0026 | SP-0026 | SHIRMANI Inspector Counting & Math 0026 | calculator / Counting & Math | गिनती, जोड़-घटाव और गणितीय गणना में सहायता | `products/production/sp-0026.html` | NO |
+| 0027 | SP-0027 | SHIRMANI Composer Text & Language 0027 | text / Text & Language | पाठ लिखने, संपादित करने या भाषा-संबंधी कार्य में सहायता | `products/production/sp-0027.html` | NO |
+| 0028 | SP-0028 | SHIRMANI Maker SEO & Web 0028 | seo / SEO & Web | वेबसाइट SEO और वेब सामग्री सुधार में सहायता | `products/production/sp-0028.html` | NO |
+| 0029 | SP-0029 | SHIRMANI Trainer Data Tools 0029 | data / Data Tools | डेटा व्यवस्थित करने, बदलने या विश्लेषण में सहायता | `products/production/sp-0029.html` | NO |
+| 0030 | SP-0030 | SHIRMANI Simulator Sketch & Drawing 0030 | draw / Sketch & Drawing | स्केच और ड्रॉइंग बनाने में सहायता | `products/production/sp-0030.html` | NO |
+| 0031 | SP-0031 | SHIRMANI Manager Painting & Pixel Art 0031 | pixel / Painting & Pixel Art | पेंटिंग और पिक्सेल-आर्ट बनाने में सहायता | `products/production/sp-0031.html` | NO |
+| 0032 | SP-0032 | SHIRMANI Tracker Mini Games 0032 | game / Mini Games | छोटे खेल खेलने या बनाने में सहायता | `products/production/sp-0032.html` | NO |
+| 0033 | SP-0033 | SHIRMANI Mapper Education 0033 | quiz / Education | शिक्षा, अभ्यास और क्विज़ के माध्यम से सीखने में सहायता | `products/production/sp-0033.html` | NO |
+| 0034 | SP-0034 | SHIRMANI Canvas Research 0034 | research / Research | शोध और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0034.html` | NO |
+| 0035 | SP-0035 | SHIRMANI Workbench Productivity 0035 | productivity / Productivity | दैनिक कार्य और उत्पादकता प्रबंधन में सहायता | `products/production/sp-0035.html` | NO |
+| 0036 | SP-0036 | SHIRMANI Console Audio & Media 0036 | media / Audio & Media | ऑडियो और मीडिया सामग्री संबंधी कार्य में सहायता | `products/production/sp-0036.html` | NO |
+| 0037 | SP-0037 | SHIRMANI Assistant Commerce 0037 | commerce / Commerce | वाणिज्य और ऑनलाइन बिक्री-संबंधी कार्य में सहायता | `products/production/sp-0037.html` | NO |
+| 0038 | SP-0038 | SHIRMANI Monitor Accessibility 0038 | access / Accessibility | दृश्य/डिजिटल पहुँच-सुगमता में सहायता | `products/production/sp-0038.html` | NO |
+| 0039 | SP-0039 | SHIRMANI Archive Visualization 0039 | visual / Visualization | डेटा या विचारों का दृश्यांकन करने में सहायता | `products/production/sp-0039.html` | NO |
+| 0040 | SP-0040 | SHIRMANI Universal Security & Quality 0040 | quality / Security & Quality | सुरक्षा, गुणवत्ता-जाँच या समीक्षा में सहायता | `products/production/sp-0040.html` | NO |
+| 0041 | SP-0041 | SHIRMANI Starter AI Prompt Tools 0041 | ai / AI Prompt Tools | AI prompts तैयार/व्यवस्थित करने में सहायता | `products/production/sp-0041.html` | NO |
+| 0042 | SP-0042 | SHIRMANI Quick ML/NLP Tools 0042 | nlp / ML/NLP Tools | ML/NLP तथा भाषा-प्रसंस्करण कार्य में सहायता | `products/production/sp-0042.html` | NO |
+| 0043 | SP-0043 | SHIRMANI Pro Quantum-Inspired 0043 | quantum / Quantum-Inspired | Quantum-inspired अवधारणात्मक/गणनात्मक कार्य में सहायता | `products/production/sp-0043.html` | NO |
+| 0044 | SP-0044 | SHIRMANI Studio Engineering 0044 | engineering / Engineering | इंजीनियरिंग गणना/कार्यप्रवाह में सहायता | `products/production/sp-0044.html` | NO |
+| 0045 | SP-0045 | SHIRMANI Mini Knowledge 0045 | knowledge / Knowledge | ज्ञान-संग्रह और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0045.html` | NO |
+| 0046 | SP-0046 | SHIRMANI Advanced Calendar & Time 0046 | time / Calendar & Time | कैलेंडर, समय और शेड्यूल प्रबंधन में सहायता | `products/production/sp-0046.html` | NO |
+| 0047 | SP-0047 | SHIRMANI Smart Files & Formats 0047 | files / Files & Formats | फाइलों और फॉर्मैट के प्रबंधन/रूपांतरण में सहायता | `products/production/sp-0047.html` | NO |
+| 0048 | SP-0048 | SHIRMANI Express Marketing 0048 | marketing / Marketing | मार्केटिंग सामग्री और अभियान योजना में सहायता | `products/production/sp-0048.html` | NO |
+| 0049 | SP-0049 | SHIRMANI Creator Creator Tools 0049 | creator / Creator Tools | क्रिएटर/रचनात्मक कार्यप्रवाह में सहायता | `products/production/sp-0049.html` | NO |
+| 0050 | SP-0050 | SHIRMANI Research Nature & Earth 0050 | nature / Nature & Earth | प्रकृति और पर्यावरण-संबंधी जानकारी/कार्य में सहायता | `products/production/sp-0050.html` | NO |
+| 0051 | SP-0051 | SHIRMANI Classroom Counting & Math 0051 | calculator / Counting & Math | गिनती, जोड़-घटाव और गणितीय गणना में सहायता | `products/production/sp-0051.html` | NO |
+| 0052 | SP-0052 | SHIRMANI Mobile Text & Language 0052 | text / Text & Language | पाठ लिखने, संपादित करने या भाषा-संबंधी कार्य में सहायता | `products/production/sp-0052.html` | NO |
+| 0053 | SP-0053 | SHIRMANI Visual SEO & Web 0053 | seo / SEO & Web | वेबसाइट SEO और वेब सामग्री सुधार में सहायता | `products/production/sp-0053.html` | NO |
+| 0054 | SP-0054 | SHIRMANI Batch Data Tools 0054 | data / Data Tools | डेटा व्यवस्थित करने, बदलने या विश्लेषण में सहायता | `products/production/sp-0054.html` | NO |
+| 0055 | SP-0055 | SHIRMANI Insight Sketch & Drawing 0055 | draw / Sketch & Drawing | स्केच और ड्रॉइंग बनाने में सहायता | `products/production/sp-0055.html` | NO |
+| 0056 | SP-0056 | SHIRMANI Toolkit Painting & Pixel Art 0056 | pixel / Painting & Pixel Art | पेंटिंग और पिक्सेल-आर्ट बनाने में सहायता | `products/production/sp-0056.html` | NO |
+| 0057 | SP-0057 | SHIRMANI Generator Mini Games 0057 | game / Mini Games | छोटे खेल खेलने या बनाने में सहायता | `products/production/sp-0057.html` | NO |
+| 0058 | SP-0058 | SHIRMANI Analyzer Education 0058 | quiz / Education | शिक्षा, अभ्यास और क्विज़ के माध्यम से सीखने में सहायता | `products/production/sp-0058.html` | NO |
+| 0059 | SP-0059 | SHIRMANI Planner Research 0059 | research / Research | शोध और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0059.html` | NO |
+| 0060 | SP-0060 | SHIRMANI Lab Productivity 0060 | productivity / Productivity | दैनिक कार्य और उत्पादकता प्रबंधन में सहायता | `products/production/sp-0060.html` | NO |
+| 0061 | SP-0061 | SHIRMANI Workspace Audio & Media 0061 | media / Audio & Media | ऑडियो और मीडिया सामग्री संबंधी कार्य में सहायता | `products/production/sp-0061.html` | NO |
+| 0062 | SP-0062 | SHIRMANI Dashboard Commerce 0062 | commerce / Commerce | वाणिज्य और ऑनलाइन बिक्री-संबंधी कार्य में सहायता | `products/production/sp-0062.html` | NO |
+| 0063 | SP-0063 | SHIRMANI Explorer Accessibility 0063 | access / Accessibility | दृश्य/डिजिटल पहुँच-सुगमता में सहायता | `products/production/sp-0063.html` | NO |
+| 0064 | SP-0064 | SHIRMANI Builder Visualization 0064 | visual / Visualization | डेटा या विचारों का दृश्यांकन करने में सहायता | `products/production/sp-0064.html` | NO |
+| 0065 | SP-0065 | SHIRMANI Converter Security & Quality 0065 | quality / Security & Quality | सुरक्षा, गुणवत्ता-जाँच या समीक्षा में सहायता | `products/production/sp-0065.html` | NO |
+| 0066 | SP-0066 | SHIRMANI Inspector AI Prompt Tools 0066 | ai / AI Prompt Tools | AI prompts तैयार/व्यवस्थित करने में सहायता | `products/production/sp-0066.html` | NO |
+| 0067 | SP-0067 | SHIRMANI Composer ML/NLP Tools 0067 | nlp / ML/NLP Tools | ML/NLP तथा भाषा-प्रसंस्करण कार्य में सहायता | `products/production/sp-0067.html` | NO |
+| 0068 | SP-0068 | SHIRMANI Maker Quantum-Inspired 0068 | quantum / Quantum-Inspired | Quantum-inspired अवधारणात्मक/गणनात्मक कार्य में सहायता | `products/production/sp-0068.html` | NO |
+| 0069 | SP-0069 | SHIRMANI Trainer Engineering 0069 | engineering / Engineering | इंजीनियरिंग गणना/कार्यप्रवाह में सहायता | `products/production/sp-0069.html` | NO |
+| 0070 | SP-0070 | SHIRMANI Simulator Knowledge 0070 | knowledge / Knowledge | ज्ञान-संग्रह और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0070.html` | NO |
+| 0071 | SP-0071 | SHIRMANI Manager Calendar & Time 0071 | time / Calendar & Time | कैलेंडर, समय और शेड्यूल प्रबंधन में सहायता | `products/production/sp-0071.html` | NO |
+| 0072 | SP-0072 | SHIRMANI Tracker Files & Formats 0072 | files / Files & Formats | फाइलों और फॉर्मैट के प्रबंधन/रूपांतरण में सहायता | `products/production/sp-0072.html` | NO |
+| 0073 | SP-0073 | SHIRMANI Mapper Marketing 0073 | marketing / Marketing | मार्केटिंग सामग्री और अभियान योजना में सहायता | `products/production/sp-0073.html` | NO |
+| 0074 | SP-0074 | SHIRMANI Canvas Creator Tools 0074 | creator / Creator Tools | क्रिएटर/रचनात्मक कार्यप्रवाह में सहायता | `products/production/sp-0074.html` | NO |
+| 0075 | SP-0075 | SHIRMANI Workbench Nature & Earth 0075 | nature / Nature & Earth | प्रकृति और पर्यावरण-संबंधी जानकारी/कार्य में सहायता | `products/production/sp-0075.html` | NO |
+| 0076 | SP-0076 | SHIRMANI Console Counting & Math 0076 | calculator / Counting & Math | गिनती, जोड़-घटाव और गणितीय गणना में सहायता | `products/production/sp-0076.html` | NO |
+| 0077 | SP-0077 | SHIRMANI Assistant Text & Language 0077 | text / Text & Language | पाठ लिखने, संपादित करने या भाषा-संबंधी कार्य में सहायता | `products/production/sp-0077.html` | NO |
+| 0078 | SP-0078 | SHIRMANI Monitor SEO & Web 0078 | seo / SEO & Web | वेबसाइट SEO और वेब सामग्री सुधार में सहायता | `products/production/sp-0078.html` | NO |
+| 0079 | SP-0079 | SHIRMANI Archive Data Tools 0079 | data / Data Tools | डेटा व्यवस्थित करने, बदलने या विश्लेषण में सहायता | `products/production/sp-0079.html` | NO |
+| 0080 | SP-0080 | SHIRMANI Universal Sketch & Drawing 0080 | draw / Sketch & Drawing | स्केच और ड्रॉइंग बनाने में सहायता | `products/production/sp-0080.html` | NO |
+| 0081 | SP-0081 | SHIRMANI Starter Painting & Pixel Art 0081 | pixel / Painting & Pixel Art | पेंटिंग और पिक्सेल-आर्ट बनाने में सहायता | `products/production/sp-0081.html` | NO |
+| 0082 | SP-0082 | SHIRMANI Quick Mini Games 0082 | game / Mini Games | छोटे खेल खेलने या बनाने में सहायता | `products/production/sp-0082.html` | NO |
+| 0083 | SP-0083 | SHIRMANI Pro Education 0083 | quiz / Education | शिक्षा, अभ्यास और क्विज़ के माध्यम से सीखने में सहायता | `products/production/sp-0083.html` | NO |
+| 0084 | SP-0084 | SHIRMANI Studio Research 0084 | research / Research | शोध और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0084.html` | NO |
+| 0085 | SP-0085 | SHIRMANI Mini Productivity 0085 | productivity / Productivity | दैनिक कार्य और उत्पादकता प्रबंधन में सहायता | `products/production/sp-0085.html` | NO |
+| 0086 | SP-0086 | SHIRMANI Advanced Audio & Media 0086 | media / Audio & Media | ऑडियो और मीडिया सामग्री संबंधी कार्य में सहायता | `products/production/sp-0086.html` | NO |
+| 0087 | SP-0087 | SHIRMANI Smart Commerce 0087 | commerce / Commerce | वाणिज्य और ऑनलाइन बिक्री-संबंधी कार्य में सहायता | `products/production/sp-0087.html` | NO |
+| 0088 | SP-0088 | SHIRMANI Express Accessibility 0088 | access / Accessibility | दृश्य/डिजिटल पहुँच-सुगमता में सहायता | `products/production/sp-0088.html` | NO |
+| 0089 | SP-0089 | SHIRMANI Creator Visualization 0089 | visual / Visualization | डेटा या विचारों का दृश्यांकन करने में सहायता | `products/production/sp-0089.html` | NO |
+| 0090 | SP-0090 | SHIRMANI Research Security & Quality 0090 | quality / Security & Quality | सुरक्षा, गुणवत्ता-जाँच या समीक्षा में सहायता | `products/production/sp-0090.html` | NO |
+| 0091 | SP-0091 | SHIRMANI Classroom AI Prompt Tools 0091 | ai / AI Prompt Tools | AI prompts तैयार/व्यवस्थित करने में सहायता | `products/production/sp-0091.html` | NO |
+| 0092 | SP-0092 | SHIRMANI Mobile ML/NLP Tools 0092 | nlp / ML/NLP Tools | ML/NLP तथा भाषा-प्रसंस्करण कार्य में सहायता | `products/production/sp-0092.html` | NO |
+| 0093 | SP-0093 | SHIRMANI Visual Quantum-Inspired 0093 | quantum / Quantum-Inspired | Quantum-inspired अवधारणात्मक/गणनात्मक कार्य में सहायता | `products/production/sp-0093.html` | NO |
+| 0094 | SP-0094 | SHIRMANI Batch Engineering 0094 | engineering / Engineering | इंजीनियरिंग गणना/कार्यप्रवाह में सहायता | `products/production/sp-0094.html` | NO |
+| 0095 | SP-0095 | SHIRMANI Insight Knowledge 0095 | knowledge / Knowledge | ज्ञान-संग्रह और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0095.html` | NO |
+| 0096 | SP-0096 | SHIRMANI Toolkit Calendar & Time 0096 | time / Calendar & Time | कैलेंडर, समय और शेड्यूल प्रबंधन में सहायता | `products/production/sp-0096.html` | NO |
+| 0097 | SP-0097 | SHIRMANI Generator Files & Formats 0097 | files / Files & Formats | फाइलों और फॉर्मैट के प्रबंधन/रूपांतरण में सहायता | `products/production/sp-0097.html` | NO |
+| 0098 | SP-0098 | SHIRMANI Analyzer Marketing 0098 | marketing / Marketing | मार्केटिंग सामग्री और अभियान योजना में सहायता | `products/production/sp-0098.html` | NO |
+| 0099 | SP-0099 | SHIRMANI Planner Creator Tools 0099 | creator / Creator Tools | क्रिएटर/रचनात्मक कार्यप्रवाह में सहायता | `products/production/sp-0099.html` | NO |
+| 0100 | SP-0100 | SHIRMANI Lab Nature & Earth 0100 | nature / Nature & Earth | प्रकृति और पर्यावरण-संबंधी जानकारी/कार्य में सहायता | `products/production/sp-0100.html` | NO |
+| 0101 | SP-0101 | SHIRMANI Workspace Counting & Math 0101 | calculator / Counting & Math | गिनती, जोड़-घटाव और गणितीय गणना में सहायता | `products/production/sp-0101.html` | NO |
+| 0102 | SP-0102 | SHIRMANI Dashboard Text & Language 0102 | text / Text & Language | पाठ लिखने, संपादित करने या भाषा-संबंधी कार्य में सहायता | `products/production/sp-0102.html` | NO |
+| 0103 | SP-0103 | SHIRMANI Explorer SEO & Web 0103 | seo / SEO & Web | वेबसाइट SEO और वेब सामग्री सुधार में सहायता | `products/production/sp-0103.html` | NO |
+| 0104 | SP-0104 | SHIRMANI Builder Data Tools 0104 | data / Data Tools | डेटा व्यवस्थित करने, बदलने या विश्लेषण में सहायता | `products/production/sp-0104.html` | NO |
+| 0105 | SP-0105 | SHIRMANI Converter Sketch & Drawing 0105 | draw / Sketch & Drawing | स्केच और ड्रॉइंग बनाने में सहायता | `products/production/sp-0105.html` | NO |
+| 0106 | SP-0106 | SHIRMANI Inspector Painting & Pixel Art 0106 | pixel / Painting & Pixel Art | पेंटिंग और पिक्सेल-आर्ट बनाने में सहायता | `products/production/sp-0106.html` | NO |
+| 0107 | SP-0107 | SHIRMANI Composer Mini Games 0107 | game / Mini Games | छोटे खेल खेलने या बनाने में सहायता | `products/production/sp-0107.html` | NO |
+| 0108 | SP-0108 | SHIRMANI Maker Education 0108 | quiz / Education | शिक्षा, अभ्यास और क्विज़ के माध्यम से सीखने में सहायता | `products/production/sp-0108.html` | NO |
+| 0109 | SP-0109 | SHIRMANI Trainer Research 0109 | research / Research | शोध और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0109.html` | NO |
+| 0110 | SP-0110 | SHIRMANI Simulator Productivity 0110 | productivity / Productivity | दैनिक कार्य और उत्पादकता प्रबंधन में सहायता | `products/production/sp-0110.html` | NO |
+| 0111 | SP-0111 | SHIRMANI Manager Audio & Media 0111 | media / Audio & Media | ऑडियो और मीडिया सामग्री संबंधी कार्य में सहायता | `products/production/sp-0111.html` | NO |
+| 0112 | SP-0112 | SHIRMANI Tracker Commerce 0112 | commerce / Commerce | वाणिज्य और ऑनलाइन बिक्री-संबंधी कार्य में सहायता | `products/production/sp-0112.html` | NO |
+| 0113 | SP-0113 | SHIRMANI Mapper Accessibility 0113 | access / Accessibility | दृश्य/डिजिटल पहुँच-सुगमता में सहायता | `products/production/sp-0113.html` | NO |
+| 0114 | SP-0114 | SHIRMANI Canvas Visualization 0114 | visual / Visualization | डेटा या विचारों का दृश्यांकन करने में सहायता | `products/production/sp-0114.html` | NO |
+| 0115 | SP-0115 | SHIRMANI Workbench Security & Quality 0115 | quality / Security & Quality | सुरक्षा, गुणवत्ता-जाँच या समीक्षा में सहायता | `products/production/sp-0115.html` | NO |
+| 0116 | SP-0116 | SHIRMANI Console AI Prompt Tools 0116 | ai / AI Prompt Tools | AI prompts तैयार/व्यवस्थित करने में सहायता | `products/production/sp-0116.html` | NO |
+| 0117 | SP-0117 | SHIRMANI Assistant ML/NLP Tools 0117 | nlp / ML/NLP Tools | ML/NLP तथा भाषा-प्रसंस्करण कार्य में सहायता | `products/production/sp-0117.html` | NO |
+| 0118 | SP-0118 | SHIRMANI Monitor Quantum-Inspired 0118 | quantum / Quantum-Inspired | Quantum-inspired अवधारणात्मक/गणनात्मक कार्य में सहायता | `products/production/sp-0118.html` | NO |
+| 0119 | SP-0119 | SHIRMANI Archive Engineering 0119 | engineering / Engineering | इंजीनियरिंग गणना/कार्यप्रवाह में सहायता | `products/production/sp-0119.html` | NO |
+| 0120 | SP-0120 | SHIRMANI Universal Knowledge 0120 | knowledge / Knowledge | ज्ञान-संग्रह और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0120.html` | NO |
+| 0121 | SP-0121 | SHIRMANI Starter Calendar & Time 0121 | time / Calendar & Time | कैलेंडर, समय और शेड्यूल प्रबंधन में सहायता | `products/production/sp-0121.html` | NO |
+| 0122 | SP-0122 | SHIRMANI Quick Files & Formats 0122 | files / Files & Formats | फाइलों और फॉर्मैट के प्रबंधन/रूपांतरण में सहायता | `products/production/sp-0122.html` | NO |
+| 0123 | SP-0123 | SHIRMANI Pro Marketing 0123 | marketing / Marketing | मार्केटिंग सामग्री और अभियान योजना में सहायता | `products/production/sp-0123.html` | NO |
+| 0124 | SP-0124 | SHIRMANI Studio Creator Tools 0124 | creator / Creator Tools | क्रिएटर/रचनात्मक कार्यप्रवाह में सहायता | `products/production/sp-0124.html` | NO |
+| 0125 | SP-0125 | SHIRMANI Mini Nature & Earth 0125 | nature / Nature & Earth | प्रकृति और पर्यावरण-संबंधी जानकारी/कार्य में सहायता | `products/production/sp-0125.html` | NO |
+| 0126 | SP-0126 | SHIRMANI Advanced Counting & Math 0126 | calculator / Counting & Math | गिनती, जोड़-घटाव और गणितीय गणना में सहायता | `products/production/sp-0126.html` | NO |
+| 0127 | SP-0127 | SHIRMANI Smart Text & Language 0127 | text / Text & Language | पाठ लिखने, संपादित करने या भाषा-संबंधी कार्य में सहायता | `products/production/sp-0127.html` | NO |
+| 0128 | SP-0128 | SHIRMANI Express SEO & Web 0128 | seo / SEO & Web | वेबसाइट SEO और वेब सामग्री सुधार में सहायता | `products/production/sp-0128.html` | NO |
+| 0129 | SP-0129 | SHIRMANI Creator Data Tools 0129 | data / Data Tools | डेटा व्यवस्थित करने, बदलने या विश्लेषण में सहायता | `products/production/sp-0129.html` | NO |
+| 0130 | SP-0130 | SHIRMANI Research Sketch & Drawing 0130 | draw / Sketch & Drawing | स्केच और ड्रॉइंग बनाने में सहायता | `products/production/sp-0130.html` | NO |
+| 0131 | SP-0131 | SHIRMANI Classroom Painting & Pixel Art 0131 | pixel / Painting & Pixel Art | पेंटिंग और पिक्सेल-आर्ट बनाने में सहायता | `products/production/sp-0131.html` | NO |
+| 0132 | SP-0132 | SHIRMANI Mobile Mini Games 0132 | game / Mini Games | छोटे खेल खेलने या बनाने में सहायता | `products/production/sp-0132.html` | NO |
+| 0133 | SP-0133 | SHIRMANI Visual Education 0133 | quiz / Education | शिक्षा, अभ्यास और क्विज़ के माध्यम से सीखने में सहायता | `products/production/sp-0133.html` | NO |
+| 0134 | SP-0134 | SHIRMANI Batch Research 0134 | research / Research | शोध और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0134.html` | NO |
+| 0135 | SP-0135 | SHIRMANI Insight Productivity 0135 | productivity / Productivity | दैनिक कार्य और उत्पादकता प्रबंधन में सहायता | `products/production/sp-0135.html` | NO |
+| 0136 | SP-0136 | SHIRMANI Toolkit Audio & Media 0136 | media / Audio & Media | ऑडियो और मीडिया सामग्री संबंधी कार्य में सहायता | `products/production/sp-0136.html` | NO |
+| 0137 | SP-0137 | SHIRMANI Generator Commerce 0137 | commerce / Commerce | वाणिज्य और ऑनलाइन बिक्री-संबंधी कार्य में सहायता | `products/production/sp-0137.html` | NO |
+| 0138 | SP-0138 | SHIRMANI Analyzer Accessibility 0138 | access / Accessibility | दृश्य/डिजिटल पहुँच-सुगमता में सहायता | `products/production/sp-0138.html` | NO |
+| 0139 | SP-0139 | SHIRMANI Planner Visualization 0139 | visual / Visualization | डेटा या विचारों का दृश्यांकन करने में सहायता | `products/production/sp-0139.html` | NO |
+| 0140 | SP-0140 | SHIRMANI Lab Security & Quality 0140 | quality / Security & Quality | सुरक्षा, गुणवत्ता-जाँच या समीक्षा में सहायता | `products/production/sp-0140.html` | NO |
+| 0141 | SP-0141 | SHIRMANI Workspace AI Prompt Tools 0141 | ai / AI Prompt Tools | AI prompts तैयार/व्यवस्थित करने में सहायता | `products/production/sp-0141.html` | NO |
+| 0142 | SP-0142 | SHIRMANI Dashboard ML/NLP Tools 0142 | nlp / ML/NLP Tools | ML/NLP तथा भाषा-प्रसंस्करण कार्य में सहायता | `products/production/sp-0142.html` | NO |
+| 0143 | SP-0143 | SHIRMANI Explorer Quantum-Inspired 0143 | quantum / Quantum-Inspired | Quantum-inspired अवधारणात्मक/गणनात्मक कार्य में सहायता | `products/production/sp-0143.html` | NO |
+| 0144 | SP-0144 | SHIRMANI Builder Engineering 0144 | engineering / Engineering | इंजीनियरिंग गणना/कार्यप्रवाह में सहायता | `products/production/sp-0144.html` | NO |
+| 0145 | SP-0145 | SHIRMANI Converter Knowledge 0145 | knowledge / Knowledge | ज्ञान-संग्रह और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0145.html` | NO |
+| 0146 | SP-0146 | SHIRMANI Inspector Calendar & Time 0146 | time / Calendar & Time | कैलेंडर, समय और शेड्यूल प्रबंधन में सहायता | `products/production/sp-0146.html` | NO |
+| 0147 | SP-0147 | SHIRMANI Composer Files & Formats 0147 | files / Files & Formats | फाइलों और फॉर्मैट के प्रबंधन/रूपांतरण में सहायता | `products/production/sp-0147.html` | NO |
+| 0148 | SP-0148 | SHIRMANI Maker Marketing 0148 | marketing / Marketing | मार्केटिंग सामग्री और अभियान योजना में सहायता | `products/production/sp-0148.html` | NO |
+| 0149 | SP-0149 | SHIRMANI Trainer Creator Tools 0149 | creator / Creator Tools | क्रिएटर/रचनात्मक कार्यप्रवाह में सहायता | `products/production/sp-0149.html` | NO |
+| 0150 | SP-0150 | SHIRMANI Simulator Nature & Earth 0150 | nature / Nature & Earth | प्रकृति और पर्यावरण-संबंधी जानकारी/कार्य में सहायता | `products/production/sp-0150.html` | NO |
+| 0151 | SP-0151 | SHIRMANI Manager Counting & Math 0151 | calculator / Counting & Math | गिनती, जोड़-घटाव और गणितीय गणना में सहायता | `products/production/sp-0151.html` | NO |
+| 0152 | SP-0152 | SHIRMANI Tracker Text & Language 0152 | text / Text & Language | पाठ लिखने, संपादित करने या भाषा-संबंधी कार्य में सहायता | `products/production/sp-0152.html` | NO |
+| 0153 | SP-0153 | SHIRMANI Mapper SEO & Web 0153 | seo / SEO & Web | वेबसाइट SEO और वेब सामग्री सुधार में सहायता | `products/production/sp-0153.html` | NO |
+| 0154 | SP-0154 | SHIRMANI Canvas Data Tools 0154 | data / Data Tools | डेटा व्यवस्थित करने, बदलने या विश्लेषण में सहायता | `products/production/sp-0154.html` | NO |
+| 0155 | SP-0155 | SHIRMANI Workbench Sketch & Drawing 0155 | draw / Sketch & Drawing | स्केच और ड्रॉइंग बनाने में सहायता | `products/production/sp-0155.html` | NO |
+| 0156 | SP-0156 | SHIRMANI Console Painting & Pixel Art 0156 | pixel / Painting & Pixel Art | पेंटिंग और पिक्सेल-आर्ट बनाने में सहायता | `products/production/sp-0156.html` | NO |
+| 0157 | SP-0157 | SHIRMANI Assistant Mini Games 0157 | game / Mini Games | छोटे खेल खेलने या बनाने में सहायता | `products/production/sp-0157.html` | NO |
+| 0158 | SP-0158 | SHIRMANI Monitor Education 0158 | quiz / Education | शिक्षा, अभ्यास और क्विज़ के माध्यम से सीखने में सहायता | `products/production/sp-0158.html` | NO |
+| 0159 | SP-0159 | SHIRMANI Archive Research 0159 | research / Research | शोध और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0159.html` | NO |
+| 0160 | SP-0160 | SHIRMANI Universal Productivity 0160 | productivity / Productivity | दैनिक कार्य और उत्पादकता प्रबंधन में सहायता | `products/production/sp-0160.html` | NO |
+| 0161 | SP-0161 | SHIRMANI Starter Audio & Media 0161 | media / Audio & Media | ऑडियो और मीडिया सामग्री संबंधी कार्य में सहायता | `products/production/sp-0161.html` | NO |
+| 0162 | SP-0162 | SHIRMANI Quick Commerce 0162 | commerce / Commerce | वाणिज्य और ऑनलाइन बिक्री-संबंधी कार्य में सहायता | `products/production/sp-0162.html` | NO |
+| 0163 | SP-0163 | SHIRMANI Pro Accessibility 0163 | access / Accessibility | दृश्य/डिजिटल पहुँच-सुगमता में सहायता | `products/production/sp-0163.html` | NO |
+| 0164 | SP-0164 | SHIRMANI Studio Visualization 0164 | visual / Visualization | डेटा या विचारों का दृश्यांकन करने में सहायता | `products/production/sp-0164.html` | NO |
+| 0165 | SP-0165 | SHIRMANI Mini Security & Quality 0165 | quality / Security & Quality | सुरक्षा, गुणवत्ता-जाँच या समीक्षा में सहायता | `products/production/sp-0165.html` | NO |
+| 0166 | SP-0166 | SHIRMANI Advanced AI Prompt Tools 0166 | ai / AI Prompt Tools | AI prompts तैयार/व्यवस्थित करने में सहायता | `products/production/sp-0166.html` | NO |
+| 0167 | SP-0167 | SHIRMANI Smart ML/NLP Tools 0167 | nlp / ML/NLP Tools | ML/NLP तथा भाषा-प्रसंस्करण कार्य में सहायता | `products/production/sp-0167.html` | NO |
+| 0168 | SP-0168 | SHIRMANI Express Quantum-Inspired 0168 | quantum / Quantum-Inspired | Quantum-inspired अवधारणात्मक/गणनात्मक कार्य में सहायता | `products/production/sp-0168.html` | NO |
+| 0169 | SP-0169 | SHIRMANI Creator Engineering 0169 | engineering / Engineering | इंजीनियरिंग गणना/कार्यप्रवाह में सहायता | `products/production/sp-0169.html` | NO |
+| 0170 | SP-0170 | SHIRMANI Research Knowledge 0170 | knowledge / Knowledge | ज्ञान-संग्रह और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0170.html` | NO |
+| 0171 | SP-0171 | SHIRMANI Classroom Calendar & Time 0171 | time / Calendar & Time | कैलेंडर, समय और शेड्यूल प्रबंधन में सहायता | `products/production/sp-0171.html` | NO |
+| 0172 | SP-0172 | SHIRMANI Mobile Files & Formats 0172 | files / Files & Formats | फाइलों और फॉर्मैट के प्रबंधन/रूपांतरण में सहायता | `products/production/sp-0172.html` | NO |
+| 0173 | SP-0173 | SHIRMANI Visual Marketing 0173 | marketing / Marketing | मार्केटिंग सामग्री और अभियान योजना में सहायता | `products/production/sp-0173.html` | NO |
+| 0174 | SP-0174 | SHIRMANI Batch Creator Tools 0174 | creator / Creator Tools | क्रिएटर/रचनात्मक कार्यप्रवाह में सहायता | `products/production/sp-0174.html` | NO |
+| 0175 | SP-0175 | SHIRMANI Insight Nature & Earth 0175 | nature / Nature & Earth | प्रकृति और पर्यावरण-संबंधी जानकारी/कार्य में सहायता | `products/production/sp-0175.html` | NO |
+| 0176 | SP-0176 | SHIRMANI Toolkit Counting & Math 0176 | calculator / Counting & Math | गिनती, जोड़-घटाव और गणितीय गणना में सहायता | `products/production/sp-0176.html` | NO |
+| 0177 | SP-0177 | SHIRMANI Generator Text & Language 0177 | text / Text & Language | पाठ लिखने, संपादित करने या भाषा-संबंधी कार्य में सहायता | `products/production/sp-0177.html` | NO |
+| 0178 | SP-0178 | SHIRMANI Analyzer SEO & Web 0178 | seo / SEO & Web | वेबसाइट SEO और वेब सामग्री सुधार में सहायता | `products/production/sp-0178.html` | NO |
+| 0179 | SP-0179 | SHIRMANI Planner Data Tools 0179 | data / Data Tools | डेटा व्यवस्थित करने, बदलने या विश्लेषण में सहायता | `products/production/sp-0179.html` | NO |
+| 0180 | SP-0180 | SHIRMANI Lab Sketch & Drawing 0180 | draw / Sketch & Drawing | स्केच और ड्रॉइंग बनाने में सहायता | `products/production/sp-0180.html` | NO |
+| 0181 | SP-0181 | SHIRMANI Workspace Painting & Pixel Art 0181 | pixel / Painting & Pixel Art | पेंटिंग और पिक्सेल-आर्ट बनाने में सहायता | `products/production/sp-0181.html` | NO |
+| 0182 | SP-0182 | SHIRMANI Dashboard Mini Games 0182 | game / Mini Games | छोटे खेल खेलने या बनाने में सहायता | `products/production/sp-0182.html` | NO |
+| 0183 | SP-0183 | SHIRMANI Explorer Education 0183 | quiz / Education | शिक्षा, अभ्यास और क्विज़ के माध्यम से सीखने में सहायता | `products/production/sp-0183.html` | NO |
+| 0184 | SP-0184 | SHIRMANI Builder Research 0184 | research / Research | शोध और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0184.html` | NO |
+| 0185 | SP-0185 | SHIRMANI Converter Productivity 0185 | productivity / Productivity | दैनिक कार्य और उत्पादकता प्रबंधन में सहायता | `products/production/sp-0185.html` | NO |
+| 0186 | SP-0186 | SHIRMANI Inspector Audio & Media 0186 | media / Audio & Media | ऑडियो और मीडिया सामग्री संबंधी कार्य में सहायता | `products/production/sp-0186.html` | NO |
+| 0187 | SP-0187 | SHIRMANI Composer Commerce 0187 | commerce / Commerce | वाणिज्य और ऑनलाइन बिक्री-संबंधी कार्य में सहायता | `products/production/sp-0187.html` | NO |
+| 0188 | SP-0188 | SHIRMANI Maker Accessibility 0188 | access / Accessibility | दृश्य/डिजिटल पहुँच-सुगमता में सहायता | `products/production/sp-0188.html` | NO |
+| 0189 | SP-0189 | SHIRMANI Trainer Visualization 0189 | visual / Visualization | डेटा या विचारों का दृश्यांकन करने में सहायता | `products/production/sp-0189.html` | NO |
+| 0190 | SP-0190 | SHIRMANI Simulator Security & Quality 0190 | quality / Security & Quality | सुरक्षा, गुणवत्ता-जाँच या समीक्षा में सहायता | `products/production/sp-0190.html` | NO |
+| 0191 | SP-0191 | SHIRMANI Manager AI Prompt Tools 0191 | ai / AI Prompt Tools | AI prompts तैयार/व्यवस्थित करने में सहायता | `products/production/sp-0191.html` | NO |
+| 0192 | SP-0192 | SHIRMANI Tracker ML/NLP Tools 0192 | nlp / ML/NLP Tools | ML/NLP तथा भाषा-प्रसंस्करण कार्य में सहायता | `products/production/sp-0192.html` | NO |
+| 0193 | SP-0193 | SHIRMANI Mapper Quantum-Inspired 0193 | quantum / Quantum-Inspired | Quantum-inspired अवधारणात्मक/गणनात्मक कार्य में सहायता | `products/production/sp-0193.html` | NO |
+| 0194 | SP-0194 | SHIRMANI Canvas Engineering 0194 | engineering / Engineering | इंजीनियरिंग गणना/कार्यप्रवाह में सहायता | `products/production/sp-0194.html` | NO |
+| 0195 | SP-0195 | SHIRMANI Workbench Knowledge 0195 | knowledge / Knowledge | ज्ञान-संग्रह और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0195.html` | NO |
+| 0196 | SP-0196 | SHIRMANI Console Calendar & Time 0196 | time / Calendar & Time | कैलेंडर, समय और शेड्यूल प्रबंधन में सहायता | `products/production/sp-0196.html` | NO |
+| 0197 | SP-0197 | SHIRMANI Assistant Files & Formats 0197 | files / Files & Formats | फाइलों और फॉर्मैट के प्रबंधन/रूपांतरण में सहायता | `products/production/sp-0197.html` | NO |
+| 0198 | SP-0198 | SHIRMANI Monitor Marketing 0198 | marketing / Marketing | मार्केटिंग सामग्री और अभियान योजना में सहायता | `products/production/sp-0198.html` | NO |
+| 0199 | SP-0199 | SHIRMANI Archive Creator Tools 0199 | creator / Creator Tools | क्रिएटर/रचनात्मक कार्यप्रवाह में सहायता | `products/production/sp-0199.html` | NO |
+| 0200 | SP-0200 | SHIRMANI Universal Nature & Earth 0200 | nature / Nature & Earth | प्रकृति और पर्यावरण-संबंधी जानकारी/कार्य में सहायता | `products/production/sp-0200.html` | NO |
+| 0201 | SP-0201 | SHIRMANI Starter Counting & Math 0201 | calculator / Counting & Math | गिनती, जोड़-घटाव और गणितीय गणना में सहायता | `products/production/sp-0201.html` | NO |
+| 0202 | SP-0202 | SHIRMANI Quick Text & Language 0202 | text / Text & Language | पाठ लिखने, संपादित करने या भाषा-संबंधी कार्य में सहायता | `products/production/sp-0202.html` | NO |
+| 0203 | SP-0203 | SHIRMANI Pro SEO & Web 0203 | seo / SEO & Web | वेबसाइट SEO और वेब सामग्री सुधार में सहायता | `products/production/sp-0203.html` | NO |
+| 0204 | SP-0204 | SHIRMANI Studio Data Tools 0204 | data / Data Tools | डेटा व्यवस्थित करने, बदलने या विश्लेषण में सहायता | `products/production/sp-0204.html` | NO |
+| 0205 | SP-0205 | SHIRMANI Mini Sketch & Drawing 0205 | draw / Sketch & Drawing | स्केच और ड्रॉइंग बनाने में सहायता | `products/production/sp-0205.html` | NO |
+| 0206 | SP-0206 | SHIRMANI Advanced Painting & Pixel Art 0206 | pixel / Painting & Pixel Art | पेंटिंग और पिक्सेल-आर्ट बनाने में सहायता | `products/production/sp-0206.html` | NO |
+| 0207 | SP-0207 | SHIRMANI Smart Mini Games 0207 | game / Mini Games | छोटे खेल खेलने या बनाने में सहायता | `products/production/sp-0207.html` | NO |
+| 0208 | SP-0208 | SHIRMANI Express Education 0208 | quiz / Education | शिक्षा, अभ्यास और क्विज़ के माध्यम से सीखने में सहायता | `products/production/sp-0208.html` | NO |
+| 0209 | SP-0209 | SHIRMANI Creator Research 0209 | research / Research | शोध और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0209.html` | NO |
+| 0210 | SP-0210 | SHIRMANI Research Productivity 0210 | productivity / Productivity | दैनिक कार्य और उत्पादकता प्रबंधन में सहायता | `products/production/sp-0210.html` | NO |
+| 0211 | SP-0211 | SHIRMANI Classroom Audio & Media 0211 | media / Audio & Media | ऑडियो और मीडिया सामग्री संबंधी कार्य में सहायता | `products/production/sp-0211.html` | NO |
+| 0212 | SP-0212 | SHIRMANI Mobile Commerce 0212 | commerce / Commerce | वाणिज्य और ऑनलाइन बिक्री-संबंधी कार्य में सहायता | `products/production/sp-0212.html` | NO |
+| 0213 | SP-0213 | SHIRMANI Visual Accessibility 0213 | access / Accessibility | दृश्य/डिजिटल पहुँच-सुगमता में सहायता | `products/production/sp-0213.html` | NO |
+| 0214 | SP-0214 | SHIRMANI Batch Visualization 0214 | visual / Visualization | डेटा या विचारों का दृश्यांकन करने में सहायता | `products/production/sp-0214.html` | NO |
+| 0215 | SP-0215 | SHIRMANI Insight Security & Quality 0215 | quality / Security & Quality | सुरक्षा, गुणवत्ता-जाँच या समीक्षा में सहायता | `products/production/sp-0215.html` | NO |
+| 0216 | SP-0216 | SHIRMANI Toolkit AI Prompt Tools 0216 | ai / AI Prompt Tools | AI prompts तैयार/व्यवस्थित करने में सहायता | `products/production/sp-0216.html` | NO |
+| 0217 | SP-0217 | SHIRMANI Generator ML/NLP Tools 0217 | nlp / ML/NLP Tools | ML/NLP तथा भाषा-प्रसंस्करण कार्य में सहायता | `products/production/sp-0217.html` | NO |
+| 0218 | SP-0218 | SHIRMANI Analyzer Quantum-Inspired 0218 | quantum / Quantum-Inspired | Quantum-inspired अवधारणात्मक/गणनात्मक कार्य में सहायता | `products/production/sp-0218.html` | NO |
+| 0219 | SP-0219 | SHIRMANI Planner Engineering 0219 | engineering / Engineering | इंजीनियरिंग गणना/कार्यप्रवाह में सहायता | `products/production/sp-0219.html` | NO |
+| 0220 | SP-0220 | SHIRMANI Lab Knowledge 0220 | knowledge / Knowledge | ज्ञान-संग्रह और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0220.html` | NO |
+| 0221 | SP-0221 | SHIRMANI Workspace Calendar & Time 0221 | time / Calendar & Time | कैलेंडर, समय और शेड्यूल प्रबंधन में सहायता | `products/production/sp-0221.html` | NO |
+| 0222 | SP-0222 | SHIRMANI Dashboard Files & Formats 0222 | files / Files & Formats | फाइलों और फॉर्मैट के प्रबंधन/रूपांतरण में सहायता | `products/production/sp-0222.html` | NO |
+| 0223 | SP-0223 | SHIRMANI Explorer Marketing 0223 | marketing / Marketing | मार्केटिंग सामग्री और अभियान योजना में सहायता | `products/production/sp-0223.html` | NO |
+| 0224 | SP-0224 | SHIRMANI Builder Creator Tools 0224 | creator / Creator Tools | क्रिएटर/रचनात्मक कार्यप्रवाह में सहायता | `products/production/sp-0224.html` | NO |
+| 0225 | SP-0225 | SHIRMANI Converter Nature & Earth 0225 | nature / Nature & Earth | प्रकृति और पर्यावरण-संबंधी जानकारी/कार्य में सहायता | `products/production/sp-0225.html` | NO |
+| 0226 | SP-0226 | SHIRMANI Inspector Counting & Math 0226 | calculator / Counting & Math | गिनती, जोड़-घटाव और गणितीय गणना में सहायता | `products/production/sp-0226.html` | NO |
+| 0227 | SP-0227 | SHIRMANI Composer Text & Language 0227 | text / Text & Language | पाठ लिखने, संपादित करने या भाषा-संबंधी कार्य में सहायता | `products/production/sp-0227.html` | NO |
+| 0228 | SP-0228 | SHIRMANI Maker SEO & Web 0228 | seo / SEO & Web | वेबसाइट SEO और वेब सामग्री सुधार में सहायता | `products/production/sp-0228.html` | NO |
+| 0229 | SP-0229 | SHIRMANI Trainer Data Tools 0229 | data / Data Tools | डेटा व्यवस्थित करने, बदलने या विश्लेषण में सहायता | `products/production/sp-0229.html` | NO |
+| 0230 | SP-0230 | SHIRMANI Simulator Sketch & Drawing 0230 | draw / Sketch & Drawing | स्केच और ड्रॉइंग बनाने में सहायता | `products/production/sp-0230.html` | NO |
+| 0231 | SP-0231 | SHIRMANI Manager Painting & Pixel Art 0231 | pixel / Painting & Pixel Art | पेंटिंग और पिक्सेल-आर्ट बनाने में सहायता | `products/production/sp-0231.html` | NO |
+| 0232 | SP-0232 | SHIRMANI Tracker Mini Games 0232 | game / Mini Games | छोटे खेल खेलने या बनाने में सहायता | `products/production/sp-0232.html` | NO |
+| 0233 | SP-0233 | SHIRMANI Mapper Education 0233 | quiz / Education | शिक्षा, अभ्यास और क्विज़ के माध्यम से सीखने में सहायता | `products/production/sp-0233.html` | NO |
+| 0234 | SP-0234 | SHIRMANI Canvas Research 0234 | research / Research | शोध और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0234.html` | NO |
+| 0235 | SP-0235 | SHIRMANI Workbench Productivity 0235 | productivity / Productivity | दैनिक कार्य और उत्पादकता प्रबंधन में सहायता | `products/production/sp-0235.html` | NO |
+| 0236 | SP-0236 | SHIRMANI Console Audio & Media 0236 | media / Audio & Media | ऑडियो और मीडिया सामग्री संबंधी कार्य में सहायता | `products/production/sp-0236.html` | NO |
+| 0237 | SP-0237 | SHIRMANI Assistant Commerce 0237 | commerce / Commerce | वाणिज्य और ऑनलाइन बिक्री-संबंधी कार्य में सहायता | `products/production/sp-0237.html` | NO |
+| 0238 | SP-0238 | SHIRMANI Monitor Accessibility 0238 | access / Accessibility | दृश्य/डिजिटल पहुँच-सुगमता में सहायता | `products/production/sp-0238.html` | NO |
+| 0239 | SP-0239 | SHIRMANI Archive Visualization 0239 | visual / Visualization | डेटा या विचारों का दृश्यांकन करने में सहायता | `products/production/sp-0239.html` | NO |
+| 0240 | SP-0240 | SHIRMANI Universal Security & Quality 0240 | quality / Security & Quality | सुरक्षा, गुणवत्ता-जाँच या समीक्षा में सहायता | `products/production/sp-0240.html` | NO |
+| 0241 | SP-0241 | SHIRMANI Starter AI Prompt Tools 0241 | ai / AI Prompt Tools | AI prompts तैयार/व्यवस्थित करने में सहायता | `products/production/sp-0241.html` | NO |
+| 0242 | SP-0242 | SHIRMANI Quick ML/NLP Tools 0242 | nlp / ML/NLP Tools | ML/NLP तथा भाषा-प्रसंस्करण कार्य में सहायता | `products/production/sp-0242.html` | NO |
+| 0243 | SP-0243 | SHIRMANI Pro Quantum-Inspired 0243 | quantum / Quantum-Inspired | Quantum-inspired अवधारणात्मक/गणनात्मक कार्य में सहायता | `products/production/sp-0243.html` | NO |
+| 0244 | SP-0244 | SHIRMANI Studio Engineering 0244 | engineering / Engineering | इंजीनियरिंग गणना/कार्यप्रवाह में सहायता | `products/production/sp-0244.html` | NO |
+| 0245 | SP-0245 | SHIRMANI Mini Knowledge 0245 | knowledge / Knowledge | ज्ञान-संग्रह और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0245.html` | NO |
+| 0246 | SP-0246 | SHIRMANI Advanced Calendar & Time 0246 | time / Calendar & Time | कैलेंडर, समय और शेड्यूल प्रबंधन में सहायता | `products/production/sp-0246.html` | NO |
+| 0247 | SP-0247 | SHIRMANI Smart Files & Formats 0247 | files / Files & Formats | फाइलों और फॉर्मैट के प्रबंधन/रूपांतरण में सहायता | `products/production/sp-0247.html` | NO |
+| 0248 | SP-0248 | SHIRMANI Express Marketing 0248 | marketing / Marketing | मार्केटिंग सामग्री और अभियान योजना में सहायता | `products/production/sp-0248.html` | NO |
+| 0249 | SP-0249 | SHIRMANI Creator Creator Tools 0249 | creator / Creator Tools | क्रिएटर/रचनात्मक कार्यप्रवाह में सहायता | `products/production/sp-0249.html` | NO |
+| 0250 | SP-0250 | SHIRMANI Research Nature & Earth 0250 | nature / Nature & Earth | प्रकृति और पर्यावरण-संबंधी जानकारी/कार्य में सहायता | `products/production/sp-0250.html` | NO |
+| 0251 | SP-0251 | SHIRMANI Classroom Counting & Math 0251 | calculator / Counting & Math | गिनती, जोड़-घटाव और गणितीय गणना में सहायता | `products/production/sp-0251.html` | NO |
+| 0252 | SP-0252 | SHIRMANI Mobile Text & Language 0252 | text / Text & Language | पाठ लिखने, संपादित करने या भाषा-संबंधी कार्य में सहायता | `products/production/sp-0252.html` | NO |
+| 0253 | SP-0253 | SHIRMANI Visual SEO & Web 0253 | seo / SEO & Web | वेबसाइट SEO और वेब सामग्री सुधार में सहायता | `products/production/sp-0253.html` | NO |
+| 0254 | SP-0254 | SHIRMANI Batch Data Tools 0254 | data / Data Tools | डेटा व्यवस्थित करने, बदलने या विश्लेषण में सहायता | `products/production/sp-0254.html` | NO |
+| 0255 | SP-0255 | SHIRMANI Insight Sketch & Drawing 0255 | draw / Sketch & Drawing | स्केच और ड्रॉइंग बनाने में सहायता | `products/production/sp-0255.html` | NO |
+| 0256 | SP-0256 | SHIRMANI Toolkit Painting & Pixel Art 0256 | pixel / Painting & Pixel Art | पेंटिंग और पिक्सेल-आर्ट बनाने में सहायता | `products/production/sp-0256.html` | NO |
+| 0257 | SP-0257 | SHIRMANI Generator Mini Games 0257 | game / Mini Games | छोटे खेल खेलने या बनाने में सहायता | `products/production/sp-0257.html` | NO |
+| 0258 | SP-0258 | SHIRMANI Analyzer Education 0258 | quiz / Education | शिक्षा, अभ्यास और क्विज़ के माध्यम से सीखने में सहायता | `products/production/sp-0258.html` | NO |
+| 0259 | SP-0259 | SHIRMANI Planner Research 0259 | research / Research | शोध और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0259.html` | NO |
+| 0260 | SP-0260 | SHIRMANI Lab Productivity 0260 | productivity / Productivity | दैनिक कार्य और उत्पादकता प्रबंधन में सहायता | `products/production/sp-0260.html` | NO |
+| 0261 | SP-0261 | SHIRMANI Workspace Audio & Media 0261 | media / Audio & Media | ऑडियो और मीडिया सामग्री संबंधी कार्य में सहायता | `products/production/sp-0261.html` | NO |
+| 0262 | SP-0262 | SHIRMANI Dashboard Commerce 0262 | commerce / Commerce | वाणिज्य और ऑनलाइन बिक्री-संबंधी कार्य में सहायता | `products/production/sp-0262.html` | NO |
+| 0263 | SP-0263 | SHIRMANI Explorer Accessibility 0263 | access / Accessibility | दृश्य/डिजिटल पहुँच-सुगमता में सहायता | `products/production/sp-0263.html` | NO |
+| 0264 | SP-0264 | SHIRMANI Builder Visualization 0264 | visual / Visualization | डेटा या विचारों का दृश्यांकन करने में सहायता | `products/production/sp-0264.html` | NO |
+| 0265 | SP-0265 | SHIRMANI Converter Security & Quality 0265 | quality / Security & Quality | सुरक्षा, गुणवत्ता-जाँच या समीक्षा में सहायता | `products/production/sp-0265.html` | NO |
+| 0266 | SP-0266 | SHIRMANI Inspector AI Prompt Tools 0266 | ai / AI Prompt Tools | AI prompts तैयार/व्यवस्थित करने में सहायता | `products/production/sp-0266.html` | NO |
+| 0267 | SP-0267 | SHIRMANI Composer ML/NLP Tools 0267 | nlp / ML/NLP Tools | ML/NLP तथा भाषा-प्रसंस्करण कार्य में सहायता | `products/production/sp-0267.html` | NO |
+| 0268 | SP-0268 | SHIRMANI Maker Quantum-Inspired 0268 | quantum / Quantum-Inspired | Quantum-inspired अवधारणात्मक/गणनात्मक कार्य में सहायता | `products/production/sp-0268.html` | NO |
+| 0269 | SP-0269 | SHIRMANI Trainer Engineering 0269 | engineering / Engineering | इंजीनियरिंग गणना/कार्यप्रवाह में सहायता | `products/production/sp-0269.html` | NO |
+| 0270 | SP-0270 | SHIRMANI Simulator Knowledge 0270 | knowledge / Knowledge | ज्ञान-संग्रह और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0270.html` | NO |
+| 0271 | SP-0271 | SHIRMANI Manager Calendar & Time 0271 | time / Calendar & Time | कैलेंडर, समय और शेड्यूल प्रबंधन में सहायता | `products/production/sp-0271.html` | NO |
+| 0272 | SP-0272 | SHIRMANI Tracker Files & Formats 0272 | files / Files & Formats | फाइलों और फॉर्मैट के प्रबंधन/रूपांतरण में सहायता | `products/production/sp-0272.html` | NO |
+| 0273 | SP-0273 | SHIRMANI Mapper Marketing 0273 | marketing / Marketing | मार्केटिंग सामग्री और अभियान योजना में सहायता | `products/production/sp-0273.html` | NO |
+| 0274 | SP-0274 | SHIRMANI Canvas Creator Tools 0274 | creator / Creator Tools | क्रिएटर/रचनात्मक कार्यप्रवाह में सहायता | `products/production/sp-0274.html` | NO |
+| 0275 | SP-0275 | SHIRMANI Workbench Nature & Earth 0275 | nature / Nature & Earth | प्रकृति और पर्यावरण-संबंधी जानकारी/कार्य में सहायता | `products/production/sp-0275.html` | NO |
+| 0276 | SP-0276 | SHIRMANI Console Counting & Math 0276 | calculator / Counting & Math | गिनती, जोड़-घटाव और गणितीय गणना में सहायता | `products/production/sp-0276.html` | NO |
+| 0277 | SP-0277 | SHIRMANI Assistant Text & Language 0277 | text / Text & Language | पाठ लिखने, संपादित करने या भाषा-संबंधी कार्य में सहायता | `products/production/sp-0277.html` | NO |
+| 0278 | SP-0278 | SHIRMANI Monitor SEO & Web 0278 | seo / SEO & Web | वेबसाइट SEO और वेब सामग्री सुधार में सहायता | `products/production/sp-0278.html` | NO |
+| 0279 | SP-0279 | SHIRMANI Archive Data Tools 0279 | data / Data Tools | डेटा व्यवस्थित करने, बदलने या विश्लेषण में सहायता | `products/production/sp-0279.html` | NO |
+| 0280 | SP-0280 | SHIRMANI Universal Sketch & Drawing 0280 | draw / Sketch & Drawing | स्केच और ड्रॉइंग बनाने में सहायता | `products/production/sp-0280.html` | NO |
+| 0281 | SP-0281 | SHIRMANI Starter Painting & Pixel Art 0281 | pixel / Painting & Pixel Art | पेंटिंग और पिक्सेल-आर्ट बनाने में सहायता | `products/production/sp-0281.html` | NO |
+| 0282 | SP-0282 | SHIRMANI Quick Mini Games 0282 | game / Mini Games | छोटे खेल खेलने या बनाने में सहायता | `products/production/sp-0282.html` | NO |
+| 0283 | SP-0283 | SHIRMANI Pro Education 0283 | quiz / Education | शिक्षा, अभ्यास और क्विज़ के माध्यम से सीखने में सहायता | `products/production/sp-0283.html` | NO |
+| 0284 | SP-0284 | SHIRMANI Studio Research 0284 | research / Research | शोध और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0284.html` | NO |
+| 0285 | SP-0285 | SHIRMANI Mini Productivity 0285 | productivity / Productivity | दैनिक कार्य और उत्पादकता प्रबंधन में सहायता | `products/production/sp-0285.html` | NO |
+| 0286 | SP-0286 | SHIRMANI Advanced Audio & Media 0286 | media / Audio & Media | ऑडियो और मीडिया सामग्री संबंधी कार्य में सहायता | `products/production/sp-0286.html` | NO |
+| 0287 | SP-0287 | SHIRMANI Smart Commerce 0287 | commerce / Commerce | वाणिज्य और ऑनलाइन बिक्री-संबंधी कार्य में सहायता | `products/production/sp-0287.html` | NO |
+| 0288 | SP-0288 | SHIRMANI Express Accessibility 0288 | access / Accessibility | दृश्य/डिजिटल पहुँच-सुगमता में सहायता | `products/production/sp-0288.html` | NO |
+| 0289 | SP-0289 | SHIRMANI Creator Visualization 0289 | visual / Visualization | डेटा या विचारों का दृश्यांकन करने में सहायता | `products/production/sp-0289.html` | NO |
+| 0290 | SP-0290 | SHIRMANI Research Security & Quality 0290 | quality / Security & Quality | सुरक्षा, गुणवत्ता-जाँच या समीक्षा में सहायता | `products/production/sp-0290.html` | NO |
+| 0291 | SP-0291 | SHIRMANI Classroom AI Prompt Tools 0291 | ai / AI Prompt Tools | AI prompts तैयार/व्यवस्थित करने में सहायता | `products/production/sp-0291.html` | NO |
+| 0292 | SP-0292 | SHIRMANI Mobile ML/NLP Tools 0292 | nlp / ML/NLP Tools | ML/NLP तथा भाषा-प्रसंस्करण कार्य में सहायता | `products/production/sp-0292.html` | NO |
+| 0293 | SP-0293 | SHIRMANI Visual Quantum-Inspired 0293 | quantum / Quantum-Inspired | Quantum-inspired अवधारणात्मक/गणनात्मक कार्य में सहायता | `products/production/sp-0293.html` | NO |
+| 0294 | SP-0294 | SHIRMANI Batch Engineering 0294 | engineering / Engineering | इंजीनियरिंग गणना/कार्यप्रवाह में सहायता | `products/production/sp-0294.html` | NO |
+| 0295 | SP-0295 | SHIRMANI Insight Knowledge 0295 | knowledge / Knowledge | ज्ञान-संग्रह और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0295.html` | NO |
+| 0296 | SP-0296 | SHIRMANI Toolkit Calendar & Time 0296 | time / Calendar & Time | कैलेंडर, समय और शेड्यूल प्रबंधन में सहायता | `products/production/sp-0296.html` | NO |
+| 0297 | SP-0297 | SHIRMANI Generator Files & Formats 0297 | files / Files & Formats | फाइलों और फॉर्मैट के प्रबंधन/रूपांतरण में सहायता | `products/production/sp-0297.html` | NO |
+| 0298 | SP-0298 | SHIRMANI Analyzer Marketing 0298 | marketing / Marketing | मार्केटिंग सामग्री और अभियान योजना में सहायता | `products/production/sp-0298.html` | NO |
+| 0299 | SP-0299 | SHIRMANI Planner Creator Tools 0299 | creator / Creator Tools | क्रिएटर/रचनात्मक कार्यप्रवाह में सहायता | `products/production/sp-0299.html` | NO |
+| 0300 | SP-0300 | SHIRMANI Lab Nature & Earth 0300 | nature / Nature & Earth | प्रकृति और पर्यावरण-संबंधी जानकारी/कार्य में सहायता | `products/production/sp-0300.html` | NO |
+| 0301 | SP-0301 | SHIRMANI Workspace Counting & Math 0301 | calculator / Counting & Math | गिनती, जोड़-घटाव और गणितीय गणना में सहायता | `products/production/sp-0301.html` | NO |
+| 0302 | SP-0302 | SHIRMANI Dashboard Text & Language 0302 | text / Text & Language | पाठ लिखने, संपादित करने या भाषा-संबंधी कार्य में सहायता | `products/production/sp-0302.html` | NO |
+| 0303 | SP-0303 | SHIRMANI Explorer SEO & Web 0303 | seo / SEO & Web | वेबसाइट SEO और वेब सामग्री सुधार में सहायता | `products/production/sp-0303.html` | NO |
+| 0304 | SP-0304 | SHIRMANI Builder Data Tools 0304 | data / Data Tools | डेटा व्यवस्थित करने, बदलने या विश्लेषण में सहायता | `products/production/sp-0304.html` | NO |
+| 0305 | SP-0305 | SHIRMANI Converter Sketch & Drawing 0305 | draw / Sketch & Drawing | स्केच और ड्रॉइंग बनाने में सहायता | `products/production/sp-0305.html` | NO |
+| 0306 | SP-0306 | SHIRMANI Inspector Painting & Pixel Art 0306 | pixel / Painting & Pixel Art | पेंटिंग और पिक्सेल-आर्ट बनाने में सहायता | `products/production/sp-0306.html` | NO |
+| 0307 | SP-0307 | SHIRMANI Composer Mini Games 0307 | game / Mini Games | छोटे खेल खेलने या बनाने में सहायता | `products/production/sp-0307.html` | NO |
+| 0308 | SP-0308 | SHIRMANI Maker Education 0308 | quiz / Education | शिक्षा, अभ्यास और क्विज़ के माध्यम से सीखने में सहायता | `products/production/sp-0308.html` | NO |
+| 0309 | SP-0309 | SHIRMANI Trainer Research 0309 | research / Research | शोध और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0309.html` | NO |
+| 0310 | SP-0310 | SHIRMANI Simulator Productivity 0310 | productivity / Productivity | दैनिक कार्य और उत्पादकता प्रबंधन में सहायता | `products/production/sp-0310.html` | NO |
+| 0311 | SP-0311 | SHIRMANI Manager Audio & Media 0311 | media / Audio & Media | ऑडियो और मीडिया सामग्री संबंधी कार्य में सहायता | `products/production/sp-0311.html` | NO |
+| 0312 | SP-0312 | SHIRMANI Tracker Commerce 0312 | commerce / Commerce | वाणिज्य और ऑनलाइन बिक्री-संबंधी कार्य में सहायता | `products/production/sp-0312.html` | NO |
+| 0313 | SP-0313 | SHIRMANI Mapper Accessibility 0313 | access / Accessibility | दृश्य/डिजिटल पहुँच-सुगमता में सहायता | `products/production/sp-0313.html` | NO |
+| 0314 | SP-0314 | SHIRMANI Canvas Visualization 0314 | visual / Visualization | डेटा या विचारों का दृश्यांकन करने में सहायता | `products/production/sp-0314.html` | NO |
+| 0315 | SP-0315 | SHIRMANI Workbench Security & Quality 0315 | quality / Security & Quality | सुरक्षा, गुणवत्ता-जाँच या समीक्षा में सहायता | `products/production/sp-0315.html` | NO |
+| 0316 | SP-0316 | SHIRMANI Console AI Prompt Tools 0316 | ai / AI Prompt Tools | AI prompts तैयार/व्यवस्थित करने में सहायता | `products/production/sp-0316.html` | NO |
+| 0317 | SP-0317 | SHIRMANI Assistant ML/NLP Tools 0317 | nlp / ML/NLP Tools | ML/NLP तथा भाषा-प्रसंस्करण कार्य में सहायता | `products/production/sp-0317.html` | NO |
+| 0318 | SP-0318 | SHIRMANI Monitor Quantum-Inspired 0318 | quantum / Quantum-Inspired | Quantum-inspired अवधारणात्मक/गणनात्मक कार्य में सहायता | `products/production/sp-0318.html` | NO |
+| 0319 | SP-0319 | SHIRMANI Archive Engineering 0319 | engineering / Engineering | इंजीनियरिंग गणना/कार्यप्रवाह में सहायता | `products/production/sp-0319.html` | NO |
+| 0320 | SP-0320 | SHIRMANI Universal Knowledge 0320 | knowledge / Knowledge | ज्ञान-संग्रह और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0320.html` | NO |
+| 0321 | SP-0321 | SHIRMANI Starter Calendar & Time 0321 | time / Calendar & Time | कैलेंडर, समय और शेड्यूल प्रबंधन में सहायता | `products/production/sp-0321.html` | NO |
+| 0322 | SP-0322 | SHIRMANI Quick Files & Formats 0322 | files / Files & Formats | फाइलों और फॉर्मैट के प्रबंधन/रूपांतरण में सहायता | `products/production/sp-0322.html` | NO |
+| 0323 | SP-0323 | SHIRMANI Pro Marketing 0323 | marketing / Marketing | मार्केटिंग सामग्री और अभियान योजना में सहायता | `products/production/sp-0323.html` | NO |
+| 0324 | SP-0324 | SHIRMANI Studio Creator Tools 0324 | creator / Creator Tools | क्रिएटर/रचनात्मक कार्यप्रवाह में सहायता | `products/production/sp-0324.html` | NO |
+| 0325 | SP-0325 | SHIRMANI Mini Nature & Earth 0325 | nature / Nature & Earth | प्रकृति और पर्यावरण-संबंधी जानकारी/कार्य में सहायता | `products/production/sp-0325.html` | NO |
+| 0326 | SP-0326 | SHIRMANI Advanced Counting & Math 0326 | calculator / Counting & Math | गिनती, जोड़-घटाव और गणितीय गणना में सहायता | `products/production/sp-0326.html` | NO |
+| 0327 | SP-0327 | SHIRMANI Smart Text & Language 0327 | text / Text & Language | पाठ लिखने, संपादित करने या भाषा-संबंधी कार्य में सहायता | `products/production/sp-0327.html` | NO |
+| 0328 | SP-0328 | SHIRMANI Express SEO & Web 0328 | seo / SEO & Web | वेबसाइट SEO और वेब सामग्री सुधार में सहायता | `products/production/sp-0328.html` | NO |
+| 0329 | SP-0329 | SHIRMANI Creator Data Tools 0329 | data / Data Tools | डेटा व्यवस्थित करने, बदलने या विश्लेषण में सहायता | `products/production/sp-0329.html` | NO |
+| 0330 | SP-0330 | SHIRMANI Research Sketch & Drawing 0330 | draw / Sketch & Drawing | स्केच और ड्रॉइंग बनाने में सहायता | `products/production/sp-0330.html` | NO |
+| 0331 | SP-0331 | SHIRMANI Classroom Painting & Pixel Art 0331 | pixel / Painting & Pixel Art | पेंटिंग और पिक्सेल-आर्ट बनाने में सहायता | `products/production/sp-0331.html` | NO |
+| 0332 | SP-0332 | SHIRMANI Mobile Mini Games 0332 | game / Mini Games | छोटे खेल खेलने या बनाने में सहायता | `products/production/sp-0332.html` | NO |
+| 0333 | SP-0333 | SHIRMANI Visual Education 0333 | quiz / Education | शिक्षा, अभ्यास और क्विज़ के माध्यम से सीखने में सहायता | `products/production/sp-0333.html` | NO |
+| 0334 | SP-0334 | SHIRMANI Batch Research 0334 | research / Research | शोध और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0334.html` | NO |
+| 0335 | SP-0335 | SHIRMANI Insight Productivity 0335 | productivity / Productivity | दैनिक कार्य और उत्पादकता प्रबंधन में सहायता | `products/production/sp-0335.html` | NO |
+| 0336 | SP-0336 | SHIRMANI Toolkit Audio & Media 0336 | media / Audio & Media | ऑडियो और मीडिया सामग्री संबंधी कार्य में सहायता | `products/production/sp-0336.html` | NO |
+| 0337 | SP-0337 | SHIRMANI Generator Commerce 0337 | commerce / Commerce | वाणिज्य और ऑनलाइन बिक्री-संबंधी कार्य में सहायता | `products/production/sp-0337.html` | NO |
+| 0338 | SP-0338 | SHIRMANI Analyzer Accessibility 0338 | access / Accessibility | दृश्य/डिजिटल पहुँच-सुगमता में सहायता | `products/production/sp-0338.html` | NO |
+| 0339 | SP-0339 | SHIRMANI Planner Visualization 0339 | visual / Visualization | डेटा या विचारों का दृश्यांकन करने में सहायता | `products/production/sp-0339.html` | NO |
+| 0340 | SP-0340 | SHIRMANI Lab Security & Quality 0340 | quality / Security & Quality | सुरक्षा, गुणवत्ता-जाँच या समीक्षा में सहायता | `products/production/sp-0340.html` | NO |
+| 0341 | SP-0341 | SHIRMANI Workspace AI Prompt Tools 0341 | ai / AI Prompt Tools | AI prompts तैयार/व्यवस्थित करने में सहायता | `products/production/sp-0341.html` | NO |
+| 0342 | SP-0342 | SHIRMANI Dashboard ML/NLP Tools 0342 | nlp / ML/NLP Tools | ML/NLP तथा भाषा-प्रसंस्करण कार्य में सहायता | `products/production/sp-0342.html` | NO |
+| 0343 | SP-0343 | SHIRMANI Explorer Quantum-Inspired 0343 | quantum / Quantum-Inspired | Quantum-inspired अवधारणात्मक/गणनात्मक कार्य में सहायता | `products/production/sp-0343.html` | NO |
+| 0344 | SP-0344 | SHIRMANI Builder Engineering 0344 | engineering / Engineering | इंजीनियरिंग गणना/कार्यप्रवाह में सहायता | `products/production/sp-0344.html` | NO |
+| 0345 | SP-0345 | SHIRMANI Converter Knowledge 0345 | knowledge / Knowledge | ज्ञान-संग्रह और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0345.html` | NO |
+| 0346 | SP-0346 | SHIRMANI Inspector Calendar & Time 0346 | time / Calendar & Time | कैलेंडर, समय और शेड्यूल प्रबंधन में सहायता | `products/production/sp-0346.html` | NO |
+| 0347 | SP-0347 | SHIRMANI Composer Files & Formats 0347 | files / Files & Formats | फाइलों और फॉर्मैट के प्रबंधन/रूपांतरण में सहायता | `products/production/sp-0347.html` | NO |
+| 0348 | SP-0348 | SHIRMANI Maker Marketing 0348 | marketing / Marketing | मार्केटिंग सामग्री और अभियान योजना में सहायता | `products/production/sp-0348.html` | NO |
+| 0349 | SP-0349 | SHIRMANI Trainer Creator Tools 0349 | creator / Creator Tools | क्रिएटर/रचनात्मक कार्यप्रवाह में सहायता | `products/production/sp-0349.html` | NO |
+| 0350 | SP-0350 | SHIRMANI Simulator Nature & Earth 0350 | nature / Nature & Earth | प्रकृति और पर्यावरण-संबंधी जानकारी/कार्य में सहायता | `products/production/sp-0350.html` | NO |
+| 0351 | SP-0351 | SHIRMANI Manager Counting & Math 0351 | calculator / Counting & Math | गिनती, जोड़-घटाव और गणितीय गणना में सहायता | `products/production/sp-0351.html` | NO |
+| 0352 | SP-0352 | SHIRMANI Tracker Text & Language 0352 | text / Text & Language | पाठ लिखने, संपादित करने या भाषा-संबंधी कार्य में सहायता | `products/production/sp-0352.html` | NO |
+| 0353 | SP-0353 | SHIRMANI Mapper SEO & Web 0353 | seo / SEO & Web | वेबसाइट SEO और वेब सामग्री सुधार में सहायता | `products/production/sp-0353.html` | NO |
+| 0354 | SP-0354 | SHIRMANI Canvas Data Tools 0354 | data / Data Tools | डेटा व्यवस्थित करने, बदलने या विश्लेषण में सहायता | `products/production/sp-0354.html` | NO |
+| 0355 | SP-0355 | SHIRMANI Workbench Sketch & Drawing 0355 | draw / Sketch & Drawing | स्केच और ड्रॉइंग बनाने में सहायता | `products/production/sp-0355.html` | NO |
+| 0356 | SP-0356 | SHIRMANI Console Painting & Pixel Art 0356 | pixel / Painting & Pixel Art | पेंटिंग और पिक्सेल-आर्ट बनाने में सहायता | `products/production/sp-0356.html` | NO |
+| 0357 | SP-0357 | SHIRMANI Assistant Mini Games 0357 | game / Mini Games | छोटे खेल खेलने या बनाने में सहायता | `products/production/sp-0357.html` | NO |
+| 0358 | SP-0358 | SHIRMANI Monitor Education 0358 | quiz / Education | शिक्षा, अभ्यास और क्विज़ के माध्यम से सीखने में सहायता | `products/production/sp-0358.html` | NO |
+| 0359 | SP-0359 | SHIRMANI Archive Research 0359 | research / Research | शोध और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0359.html` | NO |
+| 0360 | SP-0360 | SHIRMANI Universal Productivity 0360 | productivity / Productivity | दैनिक कार्य और उत्पादकता प्रबंधन में सहायता | `products/production/sp-0360.html` | NO |
+| 0361 | SP-0361 | SHIRMANI Starter Audio & Media 0361 | media / Audio & Media | ऑडियो और मीडिया सामग्री संबंधी कार्य में सहायता | `products/production/sp-0361.html` | NO |
+| 0362 | SP-0362 | SHIRMANI Quick Commerce 0362 | commerce / Commerce | वाणिज्य और ऑनलाइन बिक्री-संबंधी कार्य में सहायता | `products/production/sp-0362.html` | NO |
+| 0363 | SP-0363 | SHIRMANI Pro Accessibility 0363 | access / Accessibility | दृश्य/डिजिटल पहुँच-सुगमता में सहायता | `products/production/sp-0363.html` | NO |
+| 0364 | SP-0364 | SHIRMANI Studio Visualization 0364 | visual / Visualization | डेटा या विचारों का दृश्यांकन करने में सहायता | `products/production/sp-0364.html` | NO |
+| 0365 | SP-0365 | SHIRMANI Mini Security & Quality 0365 | quality / Security & Quality | सुरक्षा, गुणवत्ता-जाँच या समीक्षा में सहायता | `products/production/sp-0365.html` | NO |
+| 0366 | SP-0366 | SHIRMANI Advanced AI Prompt Tools 0366 | ai / AI Prompt Tools | AI prompts तैयार/व्यवस्थित करने में सहायता | `products/production/sp-0366.html` | NO |
+| 0367 | SP-0367 | SHIRMANI Smart ML/NLP Tools 0367 | nlp / ML/NLP Tools | ML/NLP तथा भाषा-प्रसंस्करण कार्य में सहायता | `products/production/sp-0367.html` | NO |
+| 0368 | SP-0368 | SHIRMANI Express Quantum-Inspired 0368 | quantum / Quantum-Inspired | Quantum-inspired अवधारणात्मक/गणनात्मक कार्य में सहायता | `products/production/sp-0368.html` | NO |
+| 0369 | SP-0369 | SHIRMANI Creator Engineering 0369 | engineering / Engineering | इंजीनियरिंग गणना/कार्यप्रवाह में सहायता | `products/production/sp-0369.html` | NO |
+| 0370 | SP-0370 | SHIRMANI Research Knowledge 0370 | knowledge / Knowledge | ज्ञान-संग्रह और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0370.html` | NO |
+| 0371 | SP-0371 | SHIRMANI Classroom Calendar & Time 0371 | time / Calendar & Time | कैलेंडर, समय और शेड्यूल प्रबंधन में सहायता | `products/production/sp-0371.html` | NO |
+| 0372 | SP-0372 | SHIRMANI Mobile Files & Formats 0372 | files / Files & Formats | फाइलों और फॉर्मैट के प्रबंधन/रूपांतरण में सहायता | `products/production/sp-0372.html` | NO |
+| 0373 | SP-0373 | SHIRMANI Visual Marketing 0373 | marketing / Marketing | मार्केटिंग सामग्री और अभियान योजना में सहायता | `products/production/sp-0373.html` | NO |
+| 0374 | SP-0374 | SHIRMANI Batch Creator Tools 0374 | creator / Creator Tools | क्रिएटर/रचनात्मक कार्यप्रवाह में सहायता | `products/production/sp-0374.html` | NO |
+| 0375 | SP-0375 | SHIRMANI Insight Nature & Earth 0375 | nature / Nature & Earth | प्रकृति और पर्यावरण-संबंधी जानकारी/कार्य में सहायता | `products/production/sp-0375.html` | NO |
+| 0376 | SP-0376 | SHIRMANI Toolkit Counting & Math 0376 | calculator / Counting & Math | गिनती, जोड़-घटाव और गणितीय गणना में सहायता | `products/production/sp-0376.html` | NO |
+| 0377 | SP-0377 | SHIRMANI Generator Text & Language 0377 | text / Text & Language | पाठ लिखने, संपादित करने या भाषा-संबंधी कार्य में सहायता | `products/production/sp-0377.html` | NO |
+| 0378 | SP-0378 | SHIRMANI Analyzer SEO & Web 0378 | seo / SEO & Web | वेबसाइट SEO और वेब सामग्री सुधार में सहायता | `products/production/sp-0378.html` | NO |
+| 0379 | SP-0379 | SHIRMANI Planner Data Tools 0379 | data / Data Tools | डेटा व्यवस्थित करने, बदलने या विश्लेषण में सहायता | `products/production/sp-0379.html` | NO |
+| 0380 | SP-0380 | SHIRMANI Lab Sketch & Drawing 0380 | draw / Sketch & Drawing | स्केच और ड्रॉइंग बनाने में सहायता | `products/production/sp-0380.html` | NO |
+| 0381 | SP-0381 | SHIRMANI Workspace Painting & Pixel Art 0381 | pixel / Painting & Pixel Art | पेंटिंग और पिक्सेल-आर्ट बनाने में सहायता | `products/production/sp-0381.html` | NO |
+| 0382 | SP-0382 | SHIRMANI Dashboard Mini Games 0382 | game / Mini Games | छोटे खेल खेलने या बनाने में सहायता | `products/production/sp-0382.html` | NO |
+| 0383 | SP-0383 | SHIRMANI Explorer Education 0383 | quiz / Education | शिक्षा, अभ्यास और क्विज़ के माध्यम से सीखने में सहायता | `products/production/sp-0383.html` | NO |
+| 0384 | SP-0384 | SHIRMANI Builder Research 0384 | research / Research | शोध और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0384.html` | NO |
+| 0385 | SP-0385 | SHIRMANI Converter Productivity 0385 | productivity / Productivity | दैनिक कार्य और उत्पादकता प्रबंधन में सहायता | `products/production/sp-0385.html` | NO |
+| 0386 | SP-0386 | SHIRMANI Inspector Audio & Media 0386 | media / Audio & Media | ऑडियो और मीडिया सामग्री संबंधी कार्य में सहायता | `products/production/sp-0386.html` | NO |
+| 0387 | SP-0387 | SHIRMANI Composer Commerce 0387 | commerce / Commerce | वाणिज्य और ऑनलाइन बिक्री-संबंधी कार्य में सहायता | `products/production/sp-0387.html` | NO |
+| 0388 | SP-0388 | SHIRMANI Maker Accessibility 0388 | access / Accessibility | दृश्य/डिजिटल पहुँच-सुगमता में सहायता | `products/production/sp-0388.html` | NO |
+| 0389 | SP-0389 | SHIRMANI Trainer Visualization 0389 | visual / Visualization | डेटा या विचारों का दृश्यांकन करने में सहायता | `products/production/sp-0389.html` | NO |
+| 0390 | SP-0390 | SHIRMANI Simulator Security & Quality 0390 | quality / Security & Quality | सुरक्षा, गुणवत्ता-जाँच या समीक्षा में सहायता | `products/production/sp-0390.html` | NO |
+| 0391 | SP-0391 | SHIRMANI Manager AI Prompt Tools 0391 | ai / AI Prompt Tools | AI prompts तैयार/व्यवस्थित करने में सहायता | `products/production/sp-0391.html` | NO |
+| 0392 | SP-0392 | SHIRMANI Tracker ML/NLP Tools 0392 | nlp / ML/NLP Tools | ML/NLP तथा भाषा-प्रसंस्करण कार्य में सहायता | `products/production/sp-0392.html` | NO |
+| 0393 | SP-0393 | SHIRMANI Mapper Quantum-Inspired 0393 | quantum / Quantum-Inspired | Quantum-inspired अवधारणात्मक/गणनात्मक कार्य में सहायता | `products/production/sp-0393.html` | NO |
+| 0394 | SP-0394 | SHIRMANI Canvas Engineering 0394 | engineering / Engineering | इंजीनियरिंग गणना/कार्यप्रवाह में सहायता | `products/production/sp-0394.html` | NO |
+| 0395 | SP-0395 | SHIRMANI Workbench Knowledge 0395 | knowledge / Knowledge | ज्ञान-संग्रह और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0395.html` | NO |
+| 0396 | SP-0396 | SHIRMANI Console Calendar & Time 0396 | time / Calendar & Time | कैलेंडर, समय और शेड्यूल प्रबंधन में सहायता | `products/production/sp-0396.html` | NO |
+| 0397 | SP-0397 | SHIRMANI Assistant Files & Formats 0397 | files / Files & Formats | फाइलों और फॉर्मैट के प्रबंधन/रूपांतरण में सहायता | `products/production/sp-0397.html` | NO |
+| 0398 | SP-0398 | SHIRMANI Monitor Marketing 0398 | marketing / Marketing | मार्केटिंग सामग्री और अभियान योजना में सहायता | `products/production/sp-0398.html` | NO |
+| 0399 | SP-0399 | SHIRMANI Archive Creator Tools 0399 | creator / Creator Tools | क्रिएटर/रचनात्मक कार्यप्रवाह में सहायता | `products/production/sp-0399.html` | NO |
+| 0400 | SP-0400 | SHIRMANI Universal Nature & Earth 0400 | nature / Nature & Earth | प्रकृति और पर्यावरण-संबंधी जानकारी/कार्य में सहायता | `products/production/sp-0400.html` | NO |
+| 0401 | SP-0401 | SHIRMANI Starter Counting & Math 0401 | calculator / Counting & Math | गिनती, जोड़-घटाव और गणितीय गणना में सहायता | `products/production/sp-0401.html` | NO |
+| 0402 | SP-0402 | SHIRMANI Quick Text & Language 0402 | text / Text & Language | पाठ लिखने, संपादित करने या भाषा-संबंधी कार्य में सहायता | `products/production/sp-0402.html` | NO |
+| 0403 | SP-0403 | SHIRMANI Pro SEO & Web 0403 | seo / SEO & Web | वेबसाइट SEO और वेब सामग्री सुधार में सहायता | `products/production/sp-0403.html` | NO |
+| 0404 | SP-0404 | SHIRMANI Studio Data Tools 0404 | data / Data Tools | डेटा व्यवस्थित करने, बदलने या विश्लेषण में सहायता | `products/production/sp-0404.html` | NO |
+| 0405 | SP-0405 | SHIRMANI Mini Sketch & Drawing 0405 | draw / Sketch & Drawing | स्केच और ड्रॉइंग बनाने में सहायता | `products/production/sp-0405.html` | NO |
+| 0406 | SP-0406 | SHIRMANI Advanced Painting & Pixel Art 0406 | pixel / Painting & Pixel Art | पेंटिंग और पिक्सेल-आर्ट बनाने में सहायता | `products/production/sp-0406.html` | NO |
+| 0407 | SP-0407 | SHIRMANI Smart Mini Games 0407 | game / Mini Games | छोटे खेल खेलने या बनाने में सहायता | `products/production/sp-0407.html` | NO |
+| 0408 | SP-0408 | SHIRMANI Express Education 0408 | quiz / Education | शिक्षा, अभ्यास और क्विज़ के माध्यम से सीखने में सहायता | `products/production/sp-0408.html` | NO |
+| 0409 | SP-0409 | SHIRMANI Creator Research 0409 | research / Research | शोध और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0409.html` | NO |
+| 0410 | SP-0410 | SHIRMANI Research Productivity 0410 | productivity / Productivity | दैनिक कार्य और उत्पादकता प्रबंधन में सहायता | `products/production/sp-0410.html` | NO |
+| 0411 | SP-0411 | SHIRMANI Classroom Audio & Media 0411 | media / Audio & Media | ऑडियो और मीडिया सामग्री संबंधी कार्य में सहायता | `products/production/sp-0411.html` | NO |
+| 0412 | SP-0412 | SHIRMANI Mobile Commerce 0412 | commerce / Commerce | वाणिज्य और ऑनलाइन बिक्री-संबंधी कार्य में सहायता | `products/production/sp-0412.html` | NO |
+| 0413 | SP-0413 | SHIRMANI Visual Accessibility 0413 | access / Accessibility | दृश्य/डिजिटल पहुँच-सुगमता में सहायता | `products/production/sp-0413.html` | NO |
+| 0414 | SP-0414 | SHIRMANI Batch Visualization 0414 | visual / Visualization | डेटा या विचारों का दृश्यांकन करने में सहायता | `products/production/sp-0414.html` | NO |
+| 0415 | SP-0415 | SHIRMANI Insight Security & Quality 0415 | quality / Security & Quality | सुरक्षा, गुणवत्ता-जाँच या समीक्षा में सहायता | `products/production/sp-0415.html` | NO |
+| 0416 | SP-0416 | SHIRMANI Toolkit AI Prompt Tools 0416 | ai / AI Prompt Tools | AI prompts तैयार/व्यवस्थित करने में सहायता | `products/production/sp-0416.html` | NO |
+| 0417 | SP-0417 | SHIRMANI Generator ML/NLP Tools 0417 | nlp / ML/NLP Tools | ML/NLP तथा भाषा-प्रसंस्करण कार्य में सहायता | `products/production/sp-0417.html` | NO |
+| 0418 | SP-0418 | SHIRMANI Analyzer Quantum-Inspired 0418 | quantum / Quantum-Inspired | Quantum-inspired अवधारणात्मक/गणनात्मक कार्य में सहायता | `products/production/sp-0418.html` | NO |
+| 0419 | SP-0419 | SHIRMANI Planner Engineering 0419 | engineering / Engineering | इंजीनियरिंग गणना/कार्यप्रवाह में सहायता | `products/production/sp-0419.html` | NO |
+| 0420 | SP-0420 | SHIRMANI Lab Knowledge 0420 | knowledge / Knowledge | ज्ञान-संग्रह और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0420.html` | NO |
+| 0421 | SP-0421 | SHIRMANI Workspace Calendar & Time 0421 | time / Calendar & Time | कैलेंडर, समय और शेड्यूल प्रबंधन में सहायता | `products/production/sp-0421.html` | NO |
+| 0422 | SP-0422 | SHIRMANI Dashboard Files & Formats 0422 | files / Files & Formats | फाइलों और फॉर्मैट के प्रबंधन/रूपांतरण में सहायता | `products/production/sp-0422.html` | NO |
+| 0423 | SP-0423 | SHIRMANI Explorer Marketing 0423 | marketing / Marketing | मार्केटिंग सामग्री और अभियान योजना में सहायता | `products/production/sp-0423.html` | NO |
+| 0424 | SP-0424 | SHIRMANI Builder Creator Tools 0424 | creator / Creator Tools | क्रिएटर/रचनात्मक कार्यप्रवाह में सहायता | `products/production/sp-0424.html` | NO |
+| 0425 | SP-0425 | SHIRMANI Converter Nature & Earth 0425 | nature / Nature & Earth | प्रकृति और पर्यावरण-संबंधी जानकारी/कार्य में सहायता | `products/production/sp-0425.html` | NO |
+| 0426 | SP-0426 | SHIRMANI Inspector Counting & Math 0426 | calculator / Counting & Math | गिनती, जोड़-घटाव और गणितीय गणना में सहायता | `products/production/sp-0426.html` | NO |
+| 0427 | SP-0427 | SHIRMANI Composer Text & Language 0427 | text / Text & Language | पाठ लिखने, संपादित करने या भाषा-संबंधी कार्य में सहायता | `products/production/sp-0427.html` | NO |
+| 0428 | SP-0428 | SHIRMANI Maker SEO & Web 0428 | seo / SEO & Web | वेबसाइट SEO और वेब सामग्री सुधार में सहायता | `products/production/sp-0428.html` | NO |
+| 0429 | SP-0429 | SHIRMANI Trainer Data Tools 0429 | data / Data Tools | डेटा व्यवस्थित करने, बदलने या विश्लेषण में सहायता | `products/production/sp-0429.html` | NO |
+| 0430 | SP-0430 | SHIRMANI Simulator Sketch & Drawing 0430 | draw / Sketch & Drawing | स्केच और ड्रॉइंग बनाने में सहायता | `products/production/sp-0430.html` | NO |
+| 0431 | SP-0431 | SHIRMANI Manager Painting & Pixel Art 0431 | pixel / Painting & Pixel Art | पेंटिंग और पिक्सेल-आर्ट बनाने में सहायता | `products/production/sp-0431.html` | NO |
+| 0432 | SP-0432 | SHIRMANI Tracker Mini Games 0432 | game / Mini Games | छोटे खेल खेलने या बनाने में सहायता | `products/production/sp-0432.html` | NO |
+| 0433 | SP-0433 | SHIRMANI Mapper Education 0433 | quiz / Education | शिक्षा, अभ्यास और क्विज़ के माध्यम से सीखने में सहायता | `products/production/sp-0433.html` | NO |
+| 0434 | SP-0434 | SHIRMANI Canvas Research 0434 | research / Research | शोध और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0434.html` | NO |
+| 0435 | SP-0435 | SHIRMANI Workbench Productivity 0435 | productivity / Productivity | दैनिक कार्य और उत्पादकता प्रबंधन में सहायता | `products/production/sp-0435.html` | NO |
+| 0436 | SP-0436 | SHIRMANI Console Audio & Media 0436 | media / Audio & Media | ऑडियो और मीडिया सामग्री संबंधी कार्य में सहायता | `products/production/sp-0436.html` | NO |
+| 0437 | SP-0437 | SHIRMANI Assistant Commerce 0437 | commerce / Commerce | वाणिज्य और ऑनलाइन बिक्री-संबंधी कार्य में सहायता | `products/production/sp-0437.html` | NO |
+| 0438 | SP-0438 | SHIRMANI Monitor Accessibility 0438 | access / Accessibility | दृश्य/डिजिटल पहुँच-सुगमता में सहायता | `products/production/sp-0438.html` | NO |
+| 0439 | SP-0439 | SHIRMANI Archive Visualization 0439 | visual / Visualization | डेटा या विचारों का दृश्यांकन करने में सहायता | `products/production/sp-0439.html` | NO |
+| 0440 | SP-0440 | SHIRMANI Universal Security & Quality 0440 | quality / Security & Quality | सुरक्षा, गुणवत्ता-जाँच या समीक्षा में सहायता | `products/production/sp-0440.html` | NO |
+| 0441 | SP-0441 | SHIRMANI Starter AI Prompt Tools 0441 | ai / AI Prompt Tools | AI prompts तैयार/व्यवस्थित करने में सहायता | `products/production/sp-0441.html` | NO |
+| 0442 | SP-0442 | SHIRMANI Quick ML/NLP Tools 0442 | nlp / ML/NLP Tools | ML/NLP तथा भाषा-प्रसंस्करण कार्य में सहायता | `products/production/sp-0442.html` | NO |
+| 0443 | SP-0443 | SHIRMANI Pro Quantum-Inspired 0443 | quantum / Quantum-Inspired | Quantum-inspired अवधारणात्मक/गणनात्मक कार्य में सहायता | `products/production/sp-0443.html` | NO |
+| 0444 | SP-0444 | SHIRMANI Studio Engineering 0444 | engineering / Engineering | इंजीनियरिंग गणना/कार्यप्रवाह में सहायता | `products/production/sp-0444.html` | NO |
+| 0445 | SP-0445 | SHIRMANI Mini Knowledge 0445 | knowledge / Knowledge | ज्ञान-संग्रह और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0445.html` | NO |
+| 0446 | SP-0446 | SHIRMANI Advanced Calendar & Time 0446 | time / Calendar & Time | कैलेंडर, समय और शेड्यूल प्रबंधन में सहायता | `products/production/sp-0446.html` | NO |
+| 0447 | SP-0447 | SHIRMANI Smart Files & Formats 0447 | files / Files & Formats | फाइलों और फॉर्मैट के प्रबंधन/रूपांतरण में सहायता | `products/production/sp-0447.html` | NO |
+| 0448 | SP-0448 | SHIRMANI Express Marketing 0448 | marketing / Marketing | मार्केटिंग सामग्री और अभियान योजना में सहायता | `products/production/sp-0448.html` | NO |
+| 0449 | SP-0449 | SHIRMANI Creator Creator Tools 0449 | creator / Creator Tools | क्रिएटर/रचनात्मक कार्यप्रवाह में सहायता | `products/production/sp-0449.html` | NO |
+| 0450 | SP-0450 | SHIRMANI Research Nature & Earth 0450 | nature / Nature & Earth | प्रकृति और पर्यावरण-संबंधी जानकारी/कार्य में सहायता | `products/production/sp-0450.html` | NO |
+| 0451 | SP-0451 | SHIRMANI Classroom Counting & Math 0451 | calculator / Counting & Math | गिनती, जोड़-घटाव और गणितीय गणना में सहायता | `products/production/sp-0451.html` | NO |
+| 0452 | SP-0452 | SHIRMANI Mobile Text & Language 0452 | text / Text & Language | पाठ लिखने, संपादित करने या भाषा-संबंधी कार्य में सहायता | `products/production/sp-0452.html` | NO |
+| 0453 | SP-0453 | SHIRMANI Visual SEO & Web 0453 | seo / SEO & Web | वेबसाइट SEO और वेब सामग्री सुधार में सहायता | `products/production/sp-0453.html` | NO |
+| 0454 | SP-0454 | SHIRMANI Batch Data Tools 0454 | data / Data Tools | डेटा व्यवस्थित करने, बदलने या विश्लेषण में सहायता | `products/production/sp-0454.html` | NO |
+| 0455 | SP-0455 | SHIRMANI Insight Sketch & Drawing 0455 | draw / Sketch & Drawing | स्केच और ड्रॉइंग बनाने में सहायता | `products/production/sp-0455.html` | NO |
+| 0456 | SP-0456 | SHIRMANI Toolkit Painting & Pixel Art 0456 | pixel / Painting & Pixel Art | पेंटिंग और पिक्सेल-आर्ट बनाने में सहायता | `products/production/sp-0456.html` | NO |
+| 0457 | SP-0457 | SHIRMANI Generator Mini Games 0457 | game / Mini Games | छोटे खेल खेलने या बनाने में सहायता | `products/production/sp-0457.html` | NO |
+| 0458 | SP-0458 | SHIRMANI Analyzer Education 0458 | quiz / Education | शिक्षा, अभ्यास और क्विज़ के माध्यम से सीखने में सहायता | `products/production/sp-0458.html` | NO |
+| 0459 | SP-0459 | SHIRMANI Planner Research 0459 | research / Research | शोध और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0459.html` | NO |
+| 0460 | SP-0460 | SHIRMANI Lab Productivity 0460 | productivity / Productivity | दैनिक कार्य और उत्पादकता प्रबंधन में सहायता | `products/production/sp-0460.html` | NO |
+| 0461 | SP-0461 | SHIRMANI Workspace Audio & Media 0461 | media / Audio & Media | ऑडियो और मीडिया सामग्री संबंधी कार्य में सहायता | `products/production/sp-0461.html` | NO |
+| 0462 | SP-0462 | SHIRMANI Dashboard Commerce 0462 | commerce / Commerce | वाणिज्य और ऑनलाइन बिक्री-संबंधी कार्य में सहायता | `products/production/sp-0462.html` | NO |
+| 0463 | SP-0463 | SHIRMANI Explorer Accessibility 0463 | access / Accessibility | दृश्य/डिजिटल पहुँच-सुगमता में सहायता | `products/production/sp-0463.html` | NO |
+| 0464 | SP-0464 | SHIRMANI Builder Visualization 0464 | visual / Visualization | डेटा या विचारों का दृश्यांकन करने में सहायता | `products/production/sp-0464.html` | NO |
+| 0465 | SP-0465 | SHIRMANI Converter Security & Quality 0465 | quality / Security & Quality | सुरक्षा, गुणवत्ता-जाँच या समीक्षा में सहायता | `products/production/sp-0465.html` | NO |
+| 0466 | SP-0466 | SHIRMANI Inspector AI Prompt Tools 0466 | ai / AI Prompt Tools | AI prompts तैयार/व्यवस्थित करने में सहायता | `products/production/sp-0466.html` | NO |
+| 0467 | SP-0467 | SHIRMANI Composer ML/NLP Tools 0467 | nlp / ML/NLP Tools | ML/NLP तथा भाषा-प्रसंस्करण कार्य में सहायता | `products/production/sp-0467.html` | NO |
+| 0468 | SP-0468 | SHIRMANI Maker Quantum-Inspired 0468 | quantum / Quantum-Inspired | Quantum-inspired अवधारणात्मक/गणनात्मक कार्य में सहायता | `products/production/sp-0468.html` | NO |
+| 0469 | SP-0469 | SHIRMANI Trainer Engineering 0469 | engineering / Engineering | इंजीनियरिंग गणना/कार्यप्रवाह में सहायता | `products/production/sp-0469.html` | NO |
+| 0470 | SP-0470 | SHIRMANI Simulator Knowledge 0470 | knowledge / Knowledge | ज्ञान-संग्रह और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0470.html` | NO |
+| 0471 | SP-0471 | SHIRMANI Manager Calendar & Time 0471 | time / Calendar & Time | कैलेंडर, समय और शेड्यूल प्रबंधन में सहायता | `products/production/sp-0471.html` | NO |
+| 0472 | SP-0472 | SHIRMANI Tracker Files & Formats 0472 | files / Files & Formats | फाइलों और फॉर्मैट के प्रबंधन/रूपांतरण में सहायता | `products/production/sp-0472.html` | NO |
+| 0473 | SP-0473 | SHIRMANI Mapper Marketing 0473 | marketing / Marketing | मार्केटिंग सामग्री और अभियान योजना में सहायता | `products/production/sp-0473.html` | NO |
+| 0474 | SP-0474 | SHIRMANI Canvas Creator Tools 0474 | creator / Creator Tools | क्रिएटर/रचनात्मक कार्यप्रवाह में सहायता | `products/production/sp-0474.html` | NO |
+| 0475 | SP-0475 | SHIRMANI Workbench Nature & Earth 0475 | nature / Nature & Earth | प्रकृति और पर्यावरण-संबंधी जानकारी/कार्य में सहायता | `products/production/sp-0475.html` | NO |
+| 0476 | SP-0476 | SHIRMANI Console Counting & Math 0476 | calculator / Counting & Math | गिनती, जोड़-घटाव और गणितीय गणना में सहायता | `products/production/sp-0476.html` | NO |
+| 0477 | SP-0477 | SHIRMANI Assistant Text & Language 0477 | text / Text & Language | पाठ लिखने, संपादित करने या भाषा-संबंधी कार्य में सहायता | `products/production/sp-0477.html` | NO |
+| 0478 | SP-0478 | SHIRMANI Monitor SEO & Web 0478 | seo / SEO & Web | वेबसाइट SEO और वेब सामग्री सुधार में सहायता | `products/production/sp-0478.html` | NO |
+| 0479 | SP-0479 | SHIRMANI Archive Data Tools 0479 | data / Data Tools | डेटा व्यवस्थित करने, बदलने या विश्लेषण में सहायता | `products/production/sp-0479.html` | NO |
+| 0480 | SP-0480 | SHIRMANI Universal Sketch & Drawing 0480 | draw / Sketch & Drawing | स्केच और ड्रॉइंग बनाने में सहायता | `products/production/sp-0480.html` | NO |
+| 0481 | SP-0481 | SHIRMANI Starter Painting & Pixel Art 0481 | pixel / Painting & Pixel Art | पेंटिंग और पिक्सेल-आर्ट बनाने में सहायता | `products/production/sp-0481.html` | NO |
+| 0482 | SP-0482 | SHIRMANI Quick Mini Games 0482 | game / Mini Games | छोटे खेल खेलने या बनाने में सहायता | `products/production/sp-0482.html` | NO |
+| 0483 | SP-0483 | SHIRMANI Pro Education 0483 | quiz / Education | शिक्षा, अभ्यास और क्विज़ के माध्यम से सीखने में सहायता | `products/production/sp-0483.html` | NO |
+| 0484 | SP-0484 | SHIRMANI Studio Research 0484 | research / Research | शोध और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0484.html` | NO |
+| 0485 | SP-0485 | SHIRMANI Mini Productivity 0485 | productivity / Productivity | दैनिक कार्य और उत्पादकता प्रबंधन में सहायता | `products/production/sp-0485.html` | NO |
+| 0486 | SP-0486 | SHIRMANI Advanced Audio & Media 0486 | media / Audio & Media | ऑडियो और मीडिया सामग्री संबंधी कार्य में सहायता | `products/production/sp-0486.html` | NO |
+| 0487 | SP-0487 | SHIRMANI Smart Commerce 0487 | commerce / Commerce | वाणिज्य और ऑनलाइन बिक्री-संबंधी कार्य में सहायता | `products/production/sp-0487.html` | NO |
+| 0488 | SP-0488 | SHIRMANI Express Accessibility 0488 | access / Accessibility | दृश्य/डिजिटल पहुँच-सुगमता में सहायता | `products/production/sp-0488.html` | NO |
+| 0489 | SP-0489 | SHIRMANI Creator Visualization 0489 | visual / Visualization | डेटा या विचारों का दृश्यांकन करने में सहायता | `products/production/sp-0489.html` | NO |
+| 0490 | SP-0490 | SHIRMANI Research Security & Quality 0490 | quality / Security & Quality | सुरक्षा, गुणवत्ता-जाँच या समीक्षा में सहायता | `products/production/sp-0490.html` | NO |
+| 0491 | SP-0491 | SHIRMANI Classroom AI Prompt Tools 0491 | ai / AI Prompt Tools | AI prompts तैयार/व्यवस्थित करने में सहायता | `products/production/sp-0491.html` | NO |
+| 0492 | SP-0492 | SHIRMANI Mobile ML/NLP Tools 0492 | nlp / ML/NLP Tools | ML/NLP तथा भाषा-प्रसंस्करण कार्य में सहायता | `products/production/sp-0492.html` | NO |
+| 0493 | SP-0493 | SHIRMANI Visual Quantum-Inspired 0493 | quantum / Quantum-Inspired | Quantum-inspired अवधारणात्मक/गणनात्मक कार्य में सहायता | `products/production/sp-0493.html` | NO |
+| 0494 | SP-0494 | SHIRMANI Batch Engineering 0494 | engineering / Engineering | इंजीनियरिंग गणना/कार्यप्रवाह में सहायता | `products/production/sp-0494.html` | NO |
+| 0495 | SP-0495 | SHIRMANI Insight Knowledge 0495 | knowledge / Knowledge | ज्ञान-संग्रह और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0495.html` | NO |
+| 0496 | SP-0496 | SHIRMANI Toolkit Calendar & Time 0496 | time / Calendar & Time | कैलेंडर, समय और शेड्यूल प्रबंधन में सहायता | `products/production/sp-0496.html` | NO |
+| 0497 | SP-0497 | SHIRMANI Generator Files & Formats 0497 | files / Files & Formats | फाइलों और फॉर्मैट के प्रबंधन/रूपांतरण में सहायता | `products/production/sp-0497.html` | NO |
+| 0498 | SP-0498 | SHIRMANI Analyzer Marketing 0498 | marketing / Marketing | मार्केटिंग सामग्री और अभियान योजना में सहायता | `products/production/sp-0498.html` | NO |
+| 0499 | SP-0499 | SHIRMANI Planner Creator Tools 0499 | creator / Creator Tools | क्रिएटर/रचनात्मक कार्यप्रवाह में सहायता | `products/production/sp-0499.html` | NO |
+| 0500 | SP-0500 | SHIRMANI Lab Nature & Earth 0500 | nature / Nature & Earth | प्रकृति और पर्यावरण-संबंधी जानकारी/कार्य में सहायता | `products/production/sp-0500.html` | NO |
+| 0501 | SP-0501 | SHIRMANI Workspace Counting & Math 0501 | calculator / Counting & Math | गिनती, जोड़-घटाव और गणितीय गणना में सहायता | `products/production/sp-0501.html` | NO |
+| 0502 | SP-0502 | SHIRMANI Dashboard Text & Language 0502 | text / Text & Language | पाठ लिखने, संपादित करने या भाषा-संबंधी कार्य में सहायता | `products/production/sp-0502.html` | NO |
+| 0503 | SP-0503 | SHIRMANI Explorer SEO & Web 0503 | seo / SEO & Web | वेबसाइट SEO और वेब सामग्री सुधार में सहायता | `products/production/sp-0503.html` | NO |
+| 0504 | SP-0504 | SHIRMANI Builder Data Tools 0504 | data / Data Tools | डेटा व्यवस्थित करने, बदलने या विश्लेषण में सहायता | `products/production/sp-0504.html` | NO |
+| 0505 | SP-0505 | SHIRMANI Converter Sketch & Drawing 0505 | draw / Sketch & Drawing | स्केच और ड्रॉइंग बनाने में सहायता | `products/production/sp-0505.html` | NO |
+| 0506 | SP-0506 | SHIRMANI Inspector Painting & Pixel Art 0506 | pixel / Painting & Pixel Art | पेंटिंग और पिक्सेल-आर्ट बनाने में सहायता | `products/production/sp-0506.html` | NO |
+| 0507 | SP-0507 | SHIRMANI Composer Mini Games 0507 | game / Mini Games | छोटे खेल खेलने या बनाने में सहायता | `products/production/sp-0507.html` | NO |
+| 0508 | SP-0508 | SHIRMANI Maker Education 0508 | quiz / Education | शिक्षा, अभ्यास और क्विज़ के माध्यम से सीखने में सहायता | `products/production/sp-0508.html` | NO |
+| 0509 | SP-0509 | SHIRMANI Trainer Research 0509 | research / Research | शोध और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0509.html` | NO |
+| 0510 | SP-0510 | SHIRMANI Simulator Productivity 0510 | productivity / Productivity | दैनिक कार्य और उत्पादकता प्रबंधन में सहायता | `products/production/sp-0510.html` | NO |
+| 0511 | SP-0511 | SHIRMANI Manager Audio & Media 0511 | media / Audio & Media | ऑडियो और मीडिया सामग्री संबंधी कार्य में सहायता | `products/production/sp-0511.html` | NO |
+| 0512 | SP-0512 | SHIRMANI Tracker Commerce 0512 | commerce / Commerce | वाणिज्य और ऑनलाइन बिक्री-संबंधी कार्य में सहायता | `products/production/sp-0512.html` | NO |
+| 0513 | SP-0513 | SHIRMANI Mapper Accessibility 0513 | access / Accessibility | दृश्य/डिजिटल पहुँच-सुगमता में सहायता | `products/production/sp-0513.html` | NO |
+| 0514 | SP-0514 | SHIRMANI Canvas Visualization 0514 | visual / Visualization | डेटा या विचारों का दृश्यांकन करने में सहायता | `products/production/sp-0514.html` | NO |
+| 0515 | SP-0515 | SHIRMANI Workbench Security & Quality 0515 | quality / Security & Quality | सुरक्षा, गुणवत्ता-जाँच या समीक्षा में सहायता | `products/production/sp-0515.html` | NO |
+| 0516 | SP-0516 | SHIRMANI Console AI Prompt Tools 0516 | ai / AI Prompt Tools | AI prompts तैयार/व्यवस्थित करने में सहायता | `products/production/sp-0516.html` | NO |
+| 0517 | SP-0517 | SHIRMANI Assistant ML/NLP Tools 0517 | nlp / ML/NLP Tools | ML/NLP तथा भाषा-प्रसंस्करण कार्य में सहायता | `products/production/sp-0517.html` | NO |
+| 0518 | SP-0518 | SHIRMANI Monitor Quantum-Inspired 0518 | quantum / Quantum-Inspired | Quantum-inspired अवधारणात्मक/गणनात्मक कार्य में सहायता | `products/production/sp-0518.html` | NO |
+| 0519 | SP-0519 | SHIRMANI Archive Engineering 0519 | engineering / Engineering | इंजीनियरिंग गणना/कार्यप्रवाह में सहायता | `products/production/sp-0519.html` | NO |
+| 0520 | SP-0520 | SHIRMANI Universal Knowledge 0520 | knowledge / Knowledge | ज्ञान-संग्रह और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0520.html` | NO |
+| 0521 | SP-0521 | SHIRMANI Starter Calendar & Time 0521 | time / Calendar & Time | कैलेंडर, समय और शेड्यूल प्रबंधन में सहायता | `products/production/sp-0521.html` | NO |
+| 0522 | SP-0522 | SHIRMANI Quick Files & Formats 0522 | files / Files & Formats | फाइलों और फॉर्मैट के प्रबंधन/रूपांतरण में सहायता | `products/production/sp-0522.html` | NO |
+| 0523 | SP-0523 | SHIRMANI Pro Marketing 0523 | marketing / Marketing | मार्केटिंग सामग्री और अभियान योजना में सहायता | `products/production/sp-0523.html` | NO |
+| 0524 | SP-0524 | SHIRMANI Studio Creator Tools 0524 | creator / Creator Tools | क्रिएटर/रचनात्मक कार्यप्रवाह में सहायता | `products/production/sp-0524.html` | NO |
+| 0525 | SP-0525 | SHIRMANI Mini Nature & Earth 0525 | nature / Nature & Earth | प्रकृति और पर्यावरण-संबंधी जानकारी/कार्य में सहायता | `products/production/sp-0525.html` | NO |
+| 0526 | SP-0526 | SHIRMANI Advanced Counting & Math 0526 | calculator / Counting & Math | गिनती, जोड़-घटाव और गणितीय गणना में सहायता | `products/production/sp-0526.html` | NO |
+| 0527 | SP-0527 | SHIRMANI Smart Text & Language 0527 | text / Text & Language | पाठ लिखने, संपादित करने या भाषा-संबंधी कार्य में सहायता | `products/production/sp-0527.html` | NO |
+| 0528 | SP-0528 | SHIRMANI Express SEO & Web 0528 | seo / SEO & Web | वेबसाइट SEO और वेब सामग्री सुधार में सहायता | `products/production/sp-0528.html` | NO |
+| 0529 | SP-0529 | SHIRMANI Creator Data Tools 0529 | data / Data Tools | डेटा व्यवस्थित करने, बदलने या विश्लेषण में सहायता | `products/production/sp-0529.html` | NO |
+| 0530 | SP-0530 | SHIRMANI Research Sketch & Drawing 0530 | draw / Sketch & Drawing | स्केच और ड्रॉइंग बनाने में सहायता | `products/production/sp-0530.html` | NO |
+| 0531 | SP-0531 | SHIRMANI Classroom Painting & Pixel Art 0531 | pixel / Painting & Pixel Art | पेंटिंग और पिक्सेल-आर्ट बनाने में सहायता | `products/production/sp-0531.html` | NO |
+| 0532 | SP-0532 | SHIRMANI Mobile Mini Games 0532 | game / Mini Games | छोटे खेल खेलने या बनाने में सहायता | `products/production/sp-0532.html` | NO |
+| 0533 | SP-0533 | SHIRMANI Visual Education 0533 | quiz / Education | शिक्षा, अभ्यास और क्विज़ के माध्यम से सीखने में सहायता | `products/production/sp-0533.html` | NO |
+| 0534 | SP-0534 | SHIRMANI Batch Research 0534 | research / Research | शोध और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0534.html` | NO |
+| 0535 | SP-0535 | SHIRMANI Insight Productivity 0535 | productivity / Productivity | दैनिक कार्य और उत्पादकता प्रबंधन में सहायता | `products/production/sp-0535.html` | NO |
+| 0536 | SP-0536 | SHIRMANI Toolkit Audio & Media 0536 | media / Audio & Media | ऑडियो और मीडिया सामग्री संबंधी कार्य में सहायता | `products/production/sp-0536.html` | NO |
+| 0537 | SP-0537 | SHIRMANI Generator Commerce 0537 | commerce / Commerce | वाणिज्य और ऑनलाइन बिक्री-संबंधी कार्य में सहायता | `products/production/sp-0537.html` | NO |
+| 0538 | SP-0538 | SHIRMANI Analyzer Accessibility 0538 | access / Accessibility | दृश्य/डिजिटल पहुँच-सुगमता में सहायता | `products/production/sp-0538.html` | NO |
+| 0539 | SP-0539 | SHIRMANI Planner Visualization 0539 | visual / Visualization | डेटा या विचारों का दृश्यांकन करने में सहायता | `products/production/sp-0539.html` | NO |
+| 0540 | SP-0540 | SHIRMANI Lab Security & Quality 0540 | quality / Security & Quality | सुरक्षा, गुणवत्ता-जाँच या समीक्षा में सहायता | `products/production/sp-0540.html` | NO |
+| 0541 | SP-0541 | SHIRMANI Workspace AI Prompt Tools 0541 | ai / AI Prompt Tools | AI prompts तैयार/व्यवस्थित करने में सहायता | `products/production/sp-0541.html` | NO |
+| 0542 | SP-0542 | SHIRMANI Dashboard ML/NLP Tools 0542 | nlp / ML/NLP Tools | ML/NLP तथा भाषा-प्रसंस्करण कार्य में सहायता | `products/production/sp-0542.html` | NO |
+| 0543 | SP-0543 | SHIRMANI Explorer Quantum-Inspired 0543 | quantum / Quantum-Inspired | Quantum-inspired अवधारणात्मक/गणनात्मक कार्य में सहायता | `products/production/sp-0543.html` | NO |
+| 0544 | SP-0544 | SHIRMANI Builder Engineering 0544 | engineering / Engineering | इंजीनियरिंग गणना/कार्यप्रवाह में सहायता | `products/production/sp-0544.html` | NO |
+| 0545 | SP-0545 | SHIRMANI Converter Knowledge 0545 | knowledge / Knowledge | ज्ञान-संग्रह और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0545.html` | NO |
+| 0546 | SP-0546 | SHIRMANI Inspector Calendar & Time 0546 | time / Calendar & Time | कैलेंडर, समय और शेड्यूल प्रबंधन में सहायता | `products/production/sp-0546.html` | NO |
+| 0547 | SP-0547 | SHIRMANI Composer Files & Formats 0547 | files / Files & Formats | फाइलों और फॉर्मैट के प्रबंधन/रूपांतरण में सहायता | `products/production/sp-0547.html` | NO |
+| 0548 | SP-0548 | SHIRMANI Maker Marketing 0548 | marketing / Marketing | मार्केटिंग सामग्री और अभियान योजना में सहायता | `products/production/sp-0548.html` | NO |
+| 0549 | SP-0549 | SHIRMANI Trainer Creator Tools 0549 | creator / Creator Tools | क्रिएटर/रचनात्मक कार्यप्रवाह में सहायता | `products/production/sp-0549.html` | NO |
+| 0550 | SP-0550 | SHIRMANI Simulator Nature & Earth 0550 | nature / Nature & Earth | प्रकृति और पर्यावरण-संबंधी जानकारी/कार्य में सहायता | `products/production/sp-0550.html` | NO |
+| 0551 | SP-0551 | SHIRMANI Manager Counting & Math 0551 | calculator / Counting & Math | गिनती, जोड़-घटाव और गणितीय गणना में सहायता | `products/production/sp-0551.html` | NO |
+| 0552 | SP-0552 | SHIRMANI Tracker Text & Language 0552 | text / Text & Language | पाठ लिखने, संपादित करने या भाषा-संबंधी कार्य में सहायता | `products/production/sp-0552.html` | NO |
+| 0553 | SP-0553 | SHIRMANI Mapper SEO & Web 0553 | seo / SEO & Web | वेबसाइट SEO और वेब सामग्री सुधार में सहायता | `products/production/sp-0553.html` | NO |
+| 0554 | SP-0554 | SHIRMANI Canvas Data Tools 0554 | data / Data Tools | डेटा व्यवस्थित करने, बदलने या विश्लेषण में सहायता | `products/production/sp-0554.html` | NO |
+| 0555 | SP-0555 | SHIRMANI Workbench Sketch & Drawing 0555 | draw / Sketch & Drawing | स्केच और ड्रॉइंग बनाने में सहायता | `products/production/sp-0555.html` | NO |
+| 0556 | SP-0556 | SHIRMANI Console Painting & Pixel Art 0556 | pixel / Painting & Pixel Art | पेंटिंग और पिक्सेल-आर्ट बनाने में सहायता | `products/production/sp-0556.html` | NO |
+| 0557 | SP-0557 | SHIRMANI Assistant Mini Games 0557 | game / Mini Games | छोटे खेल खेलने या बनाने में सहायता | `products/production/sp-0557.html` | NO |
+| 0558 | SP-0558 | SHIRMANI Monitor Education 0558 | quiz / Education | शिक्षा, अभ्यास और क्विज़ के माध्यम से सीखने में सहायता | `products/production/sp-0558.html` | NO |
+| 0559 | SP-0559 | SHIRMANI Archive Research 0559 | research / Research | शोध और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0559.html` | NO |
+| 0560 | SP-0560 | SHIRMANI Universal Productivity 0560 | productivity / Productivity | दैनिक कार्य और उत्पादकता प्रबंधन में सहायता | `products/production/sp-0560.html` | NO |
+| 0561 | SP-0561 | SHIRMANI Starter Audio & Media 0561 | media / Audio & Media | ऑडियो और मीडिया सामग्री संबंधी कार्य में सहायता | `products/production/sp-0561.html` | NO |
+| 0562 | SP-0562 | SHIRMANI Quick Commerce 0562 | commerce / Commerce | वाणिज्य और ऑनलाइन बिक्री-संबंधी कार्य में सहायता | `products/production/sp-0562.html` | NO |
+| 0563 | SP-0563 | SHIRMANI Pro Accessibility 0563 | access / Accessibility | दृश्य/डिजिटल पहुँच-सुगमता में सहायता | `products/production/sp-0563.html` | NO |
+| 0564 | SP-0564 | SHIRMANI Studio Visualization 0564 | visual / Visualization | डेटा या विचारों का दृश्यांकन करने में सहायता | `products/production/sp-0564.html` | NO |
+| 0565 | SP-0565 | SHIRMANI Mini Security & Quality 0565 | quality / Security & Quality | सुरक्षा, गुणवत्ता-जाँच या समीक्षा में सहायता | `products/production/sp-0565.html` | NO |
+| 0566 | SP-0566 | SHIRMANI Advanced AI Prompt Tools 0566 | ai / AI Prompt Tools | AI prompts तैयार/व्यवस्थित करने में सहायता | `products/production/sp-0566.html` | NO |
+| 0567 | SP-0567 | SHIRMANI Smart ML/NLP Tools 0567 | nlp / ML/NLP Tools | ML/NLP तथा भाषा-प्रसंस्करण कार्य में सहायता | `products/production/sp-0567.html` | NO |
+| 0568 | SP-0568 | SHIRMANI Express Quantum-Inspired 0568 | quantum / Quantum-Inspired | Quantum-inspired अवधारणात्मक/गणनात्मक कार्य में सहायता | `products/production/sp-0568.html` | NO |
+| 0569 | SP-0569 | SHIRMANI Creator Engineering 0569 | engineering / Engineering | इंजीनियरिंग गणना/कार्यप्रवाह में सहायता | `products/production/sp-0569.html` | NO |
+| 0570 | SP-0570 | SHIRMANI Research Knowledge 0570 | knowledge / Knowledge | ज्ञान-संग्रह और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0570.html` | NO |
+| 0571 | SP-0571 | SHIRMANI Classroom Calendar & Time 0571 | time / Calendar & Time | कैलेंडर, समय और शेड्यूल प्रबंधन में सहायता | `products/production/sp-0571.html` | NO |
+| 0572 | SP-0572 | SHIRMANI Mobile Files & Formats 0572 | files / Files & Formats | फाइलों और फॉर्मैट के प्रबंधन/रूपांतरण में सहायता | `products/production/sp-0572.html` | NO |
+| 0573 | SP-0573 | SHIRMANI Visual Marketing 0573 | marketing / Marketing | मार्केटिंग सामग्री और अभियान योजना में सहायता | `products/production/sp-0573.html` | NO |
+| 0574 | SP-0574 | SHIRMANI Batch Creator Tools 0574 | creator / Creator Tools | क्रिएटर/रचनात्मक कार्यप्रवाह में सहायता | `products/production/sp-0574.html` | NO |
+| 0575 | SP-0575 | SHIRMANI Insight Nature & Earth 0575 | nature / Nature & Earth | प्रकृति और पर्यावरण-संबंधी जानकारी/कार्य में सहायता | `products/production/sp-0575.html` | NO |
+| 0576 | SP-0576 | SHIRMANI Toolkit Counting & Math 0576 | calculator / Counting & Math | गिनती, जोड़-घटाव और गणितीय गणना में सहायता | `products/production/sp-0576.html` | NO |
+| 0577 | SP-0577 | SHIRMANI Generator Text & Language 0577 | text / Text & Language | पाठ लिखने, संपादित करने या भाषा-संबंधी कार्य में सहायता | `products/production/sp-0577.html` | NO |
+| 0578 | SP-0578 | SHIRMANI Analyzer SEO & Web 0578 | seo / SEO & Web | वेबसाइट SEO और वेब सामग्री सुधार में सहायता | `products/production/sp-0578.html` | NO |
+| 0579 | SP-0579 | SHIRMANI Planner Data Tools 0579 | data / Data Tools | डेटा व्यवस्थित करने, बदलने या विश्लेषण में सहायता | `products/production/sp-0579.html` | NO |
+| 0580 | SP-0580 | SHIRMANI Lab Sketch & Drawing 0580 | draw / Sketch & Drawing | स्केच और ड्रॉइंग बनाने में सहायता | `products/production/sp-0580.html` | NO |
+| 0581 | SP-0581 | SHIRMANI Workspace Painting & Pixel Art 0581 | pixel / Painting & Pixel Art | पेंटिंग और पिक्सेल-आर्ट बनाने में सहायता | `products/production/sp-0581.html` | NO |
+| 0582 | SP-0582 | SHIRMANI Dashboard Mini Games 0582 | game / Mini Games | छोटे खेल खेलने या बनाने में सहायता | `products/production/sp-0582.html` | NO |
+| 0583 | SP-0583 | SHIRMANI Explorer Education 0583 | quiz / Education | शिक्षा, अभ्यास और क्विज़ के माध्यम से सीखने में सहायता | `products/production/sp-0583.html` | NO |
+| 0584 | SP-0584 | SHIRMANI Builder Research 0584 | research / Research | शोध और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0584.html` | NO |
+| 0585 | SP-0585 | SHIRMANI Converter Productivity 0585 | productivity / Productivity | दैनिक कार्य और उत्पादकता प्रबंधन में सहायता | `products/production/sp-0585.html` | NO |
+| 0586 | SP-0586 | SHIRMANI Inspector Audio & Media 0586 | media / Audio & Media | ऑडियो और मीडिया सामग्री संबंधी कार्य में सहायता | `products/production/sp-0586.html` | NO |
+| 0587 | SP-0587 | SHIRMANI Composer Commerce 0587 | commerce / Commerce | वाणिज्य और ऑनलाइन बिक्री-संबंधी कार्य में सहायता | `products/production/sp-0587.html` | NO |
+| 0588 | SP-0588 | SHIRMANI Maker Accessibility 0588 | access / Accessibility | दृश्य/डिजिटल पहुँच-सुगमता में सहायता | `products/production/sp-0588.html` | NO |
+| 0589 | SP-0589 | SHIRMANI Trainer Visualization 0589 | visual / Visualization | डेटा या विचारों का दृश्यांकन करने में सहायता | `products/production/sp-0589.html` | NO |
+| 0590 | SP-0590 | SHIRMANI Simulator Security & Quality 0590 | quality / Security & Quality | सुरक्षा, गुणवत्ता-जाँच या समीक्षा में सहायता | `products/production/sp-0590.html` | NO |
+| 0591 | SP-0591 | SHIRMANI Manager AI Prompt Tools 0591 | ai / AI Prompt Tools | AI prompts तैयार/व्यवस्थित करने में सहायता | `products/production/sp-0591.html` | NO |
+| 0592 | SP-0592 | SHIRMANI Tracker ML/NLP Tools 0592 | nlp / ML/NLP Tools | ML/NLP तथा भाषा-प्रसंस्करण कार्य में सहायता | `products/production/sp-0592.html` | NO |
+| 0593 | SP-0593 | SHIRMANI Mapper Quantum-Inspired 0593 | quantum / Quantum-Inspired | Quantum-inspired अवधारणात्मक/गणनात्मक कार्य में सहायता | `products/production/sp-0593.html` | NO |
+| 0594 | SP-0594 | SHIRMANI Canvas Engineering 0594 | engineering / Engineering | इंजीनियरिंग गणना/कार्यप्रवाह में सहायता | `products/production/sp-0594.html` | NO |
+| 0595 | SP-0595 | SHIRMANI Workbench Knowledge 0595 | knowledge / Knowledge | ज्ञान-संग्रह और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0595.html` | NO |
+| 0596 | SP-0596 | SHIRMANI Console Calendar & Time 0596 | time / Calendar & Time | कैलेंडर, समय और शेड्यूल प्रबंधन में सहायता | `products/production/sp-0596.html` | NO |
+| 0597 | SP-0597 | SHIRMANI Assistant Files & Formats 0597 | files / Files & Formats | फाइलों और फॉर्मैट के प्रबंधन/रूपांतरण में सहायता | `products/production/sp-0597.html` | NO |
+| 0598 | SP-0598 | SHIRMANI Monitor Marketing 0598 | marketing / Marketing | मार्केटिंग सामग्री और अभियान योजना में सहायता | `products/production/sp-0598.html` | NO |
+| 0599 | SP-0599 | SHIRMANI Archive Creator Tools 0599 | creator / Creator Tools | क्रिएटर/रचनात्मक कार्यप्रवाह में सहायता | `products/production/sp-0599.html` | NO |
+| 0600 | SP-0600 | SHIRMANI Universal Nature & Earth 0600 | nature / Nature & Earth | प्रकृति और पर्यावरण-संबंधी जानकारी/कार्य में सहायता | `products/production/sp-0600.html` | NO |
+| 0601 | SP-0601 | SHIRMANI Starter Counting & Math 0601 | calculator / Counting & Math | गिनती, जोड़-घटाव और गणितीय गणना में सहायता | `products/production/sp-0601.html` | NO |
+| 0602 | SP-0602 | SHIRMANI Quick Text & Language 0602 | text / Text & Language | पाठ लिखने, संपादित करने या भाषा-संबंधी कार्य में सहायता | `products/production/sp-0602.html` | NO |
+| 0603 | SP-0603 | SHIRMANI Pro SEO & Web 0603 | seo / SEO & Web | वेबसाइट SEO और वेब सामग्री सुधार में सहायता | `products/production/sp-0603.html` | NO |
+| 0604 | SP-0604 | SHIRMANI Studio Data Tools 0604 | data / Data Tools | डेटा व्यवस्थित करने, बदलने या विश्लेषण में सहायता | `products/production/sp-0604.html` | NO |
+| 0605 | SP-0605 | SHIRMANI Mini Sketch & Drawing 0605 | draw / Sketch & Drawing | स्केच और ड्रॉइंग बनाने में सहायता | `products/production/sp-0605.html` | NO |
+| 0606 | SP-0606 | SHIRMANI Advanced Painting & Pixel Art 0606 | pixel / Painting & Pixel Art | पेंटिंग और पिक्सेल-आर्ट बनाने में सहायता | `products/production/sp-0606.html` | NO |
+| 0607 | SP-0607 | SHIRMANI Smart Mini Games 0607 | game / Mini Games | छोटे खेल खेलने या बनाने में सहायता | `products/production/sp-0607.html` | NO |
+| 0608 | SP-0608 | SHIRMANI Express Education 0608 | quiz / Education | शिक्षा, अभ्यास और क्विज़ के माध्यम से सीखने में सहायता | `products/production/sp-0608.html` | NO |
+| 0609 | SP-0609 | SHIRMANI Creator Research 0609 | research / Research | शोध और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0609.html` | NO |
+| 0610 | SP-0610 | SHIRMANI Research Productivity 0610 | productivity / Productivity | दैनिक कार्य और उत्पादकता प्रबंधन में सहायता | `products/production/sp-0610.html` | NO |
+| 0611 | SP-0611 | SHIRMANI Classroom Audio & Media 0611 | media / Audio & Media | ऑडियो और मीडिया सामग्री संबंधी कार्य में सहायता | `products/production/sp-0611.html` | NO |
+| 0612 | SP-0612 | SHIRMANI Mobile Commerce 0612 | commerce / Commerce | वाणिज्य और ऑनलाइन बिक्री-संबंधी कार्य में सहायता | `products/production/sp-0612.html` | NO |
+| 0613 | SP-0613 | SHIRMANI Visual Accessibility 0613 | access / Accessibility | दृश्य/डिजिटल पहुँच-सुगमता में सहायता | `products/production/sp-0613.html` | NO |
+| 0614 | SP-0614 | SHIRMANI Batch Visualization 0614 | visual / Visualization | डेटा या विचारों का दृश्यांकन करने में सहायता | `products/production/sp-0614.html` | NO |
+| 0615 | SP-0615 | SHIRMANI Insight Security & Quality 0615 | quality / Security & Quality | सुरक्षा, गुणवत्ता-जाँच या समीक्षा में सहायता | `products/production/sp-0615.html` | NO |
+| 0616 | SP-0616 | SHIRMANI Toolkit AI Prompt Tools 0616 | ai / AI Prompt Tools | AI prompts तैयार/व्यवस्थित करने में सहायता | `products/production/sp-0616.html` | NO |
+| 0617 | SP-0617 | SHIRMANI Generator ML/NLP Tools 0617 | nlp / ML/NLP Tools | ML/NLP तथा भाषा-प्रसंस्करण कार्य में सहायता | `products/production/sp-0617.html` | NO |
+| 0618 | SP-0618 | SHIRMANI Analyzer Quantum-Inspired 0618 | quantum / Quantum-Inspired | Quantum-inspired अवधारणात्मक/गणनात्मक कार्य में सहायता | `products/production/sp-0618.html` | NO |
+| 0619 | SP-0619 | SHIRMANI Planner Engineering 0619 | engineering / Engineering | इंजीनियरिंग गणना/कार्यप्रवाह में सहायता | `products/production/sp-0619.html` | NO |
+| 0620 | SP-0620 | SHIRMANI Lab Knowledge 0620 | knowledge / Knowledge | ज्ञान-संग्रह और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0620.html` | NO |
+| 0621 | SP-0621 | SHIRMANI Workspace Calendar & Time 0621 | time / Calendar & Time | कैलेंडर, समय और शेड्यूल प्रबंधन में सहायता | `products/production/sp-0621.html` | NO |
+| 0622 | SP-0622 | SHIRMANI Dashboard Files & Formats 0622 | files / Files & Formats | फाइलों और फॉर्मैट के प्रबंधन/रूपांतरण में सहायता | `products/production/sp-0622.html` | NO |
+| 0623 | SP-0623 | SHIRMANI Explorer Marketing 0623 | marketing / Marketing | मार्केटिंग सामग्री और अभियान योजना में सहायता | `products/production/sp-0623.html` | NO |
+| 0624 | SP-0624 | SHIRMANI Builder Creator Tools 0624 | creator / Creator Tools | क्रिएटर/रचनात्मक कार्यप्रवाह में सहायता | `products/production/sp-0624.html` | NO |
+| 0625 | SP-0625 | SHIRMANI Converter Nature & Earth 0625 | nature / Nature & Earth | प्रकृति और पर्यावरण-संबंधी जानकारी/कार्य में सहायता | `products/production/sp-0625.html` | NO |
+| 0626 | SP-0626 | SHIRMANI Inspector Counting & Math 0626 | calculator / Counting & Math | गिनती, जोड़-घटाव और गणितीय गणना में सहायता | `products/production/sp-0626.html` | NO |
+| 0627 | SP-0627 | SHIRMANI Composer Text & Language 0627 | text / Text & Language | पाठ लिखने, संपादित करने या भाषा-संबंधी कार्य में सहायता | `products/production/sp-0627.html` | NO |
+| 0628 | SP-0628 | SHIRMANI Maker SEO & Web 0628 | seo / SEO & Web | वेबसाइट SEO और वेब सामग्री सुधार में सहायता | `products/production/sp-0628.html` | NO |
+| 0629 | SP-0629 | SHIRMANI Trainer Data Tools 0629 | data / Data Tools | डेटा व्यवस्थित करने, बदलने या विश्लेषण में सहायता | `products/production/sp-0629.html` | NO |
+| 0630 | SP-0630 | SHIRMANI Simulator Sketch & Drawing 0630 | draw / Sketch & Drawing | स्केच और ड्रॉइंग बनाने में सहायता | `products/production/sp-0630.html` | NO |
+| 0631 | SP-0631 | SHIRMANI Manager Painting & Pixel Art 0631 | pixel / Painting & Pixel Art | पेंटिंग और पिक्सेल-आर्ट बनाने में सहायता | `products/production/sp-0631.html` | NO |
+| 0632 | SP-0632 | SHIRMANI Tracker Mini Games 0632 | game / Mini Games | छोटे खेल खेलने या बनाने में सहायता | `products/production/sp-0632.html` | NO |
+| 0633 | SP-0633 | SHIRMANI Mapper Education 0633 | quiz / Education | शिक्षा, अभ्यास और क्विज़ के माध्यम से सीखने में सहायता | `products/production/sp-0633.html` | NO |
+| 0634 | SP-0634 | SHIRMANI Canvas Research 0634 | research / Research | शोध और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0634.html` | NO |
+| 0635 | SP-0635 | SHIRMANI Workbench Productivity 0635 | productivity / Productivity | दैनिक कार्य और उत्पादकता प्रबंधन में सहायता | `products/production/sp-0635.html` | NO |
+| 0636 | SP-0636 | SHIRMANI Console Audio & Media 0636 | media / Audio & Media | ऑडियो और मीडिया सामग्री संबंधी कार्य में सहायता | `products/production/sp-0636.html` | NO |
+| 0637 | SP-0637 | SHIRMANI Assistant Commerce 0637 | commerce / Commerce | वाणिज्य और ऑनलाइन बिक्री-संबंधी कार्य में सहायता | `products/production/sp-0637.html` | NO |
+| 0638 | SP-0638 | SHIRMANI Monitor Accessibility 0638 | access / Accessibility | दृश्य/डिजिटल पहुँच-सुगमता में सहायता | `products/production/sp-0638.html` | NO |
+| 0639 | SP-0639 | SHIRMANI Archive Visualization 0639 | visual / Visualization | डेटा या विचारों का दृश्यांकन करने में सहायता | `products/production/sp-0639.html` | NO |
+| 0640 | SP-0640 | SHIRMANI Universal Security & Quality 0640 | quality / Security & Quality | सुरक्षा, गुणवत्ता-जाँच या समीक्षा में सहायता | `products/production/sp-0640.html` | NO |
+| 0641 | SP-0641 | SHIRMANI Starter AI Prompt Tools 0641 | ai / AI Prompt Tools | AI prompts तैयार/व्यवस्थित करने में सहायता | `products/production/sp-0641.html` | NO |
+| 0642 | SP-0642 | SHIRMANI Quick ML/NLP Tools 0642 | nlp / ML/NLP Tools | ML/NLP तथा भाषा-प्रसंस्करण कार्य में सहायता | `products/production/sp-0642.html` | NO |
+| 0643 | SP-0643 | SHIRMANI Pro Quantum-Inspired 0643 | quantum / Quantum-Inspired | Quantum-inspired अवधारणात्मक/गणनात्मक कार्य में सहायता | `products/production/sp-0643.html` | NO |
+| 0644 | SP-0644 | SHIRMANI Studio Engineering 0644 | engineering / Engineering | इंजीनियरिंग गणना/कार्यप्रवाह में सहायता | `products/production/sp-0644.html` | NO |
+| 0645 | SP-0645 | SHIRMANI Mini Knowledge 0645 | knowledge / Knowledge | ज्ञान-संग्रह और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0645.html` | NO |
+| 0646 | SP-0646 | SHIRMANI Advanced Calendar & Time 0646 | time / Calendar & Time | कैलेंडर, समय और शेड्यूल प्रबंधन में सहायता | `products/production/sp-0646.html` | NO |
+| 0647 | SP-0647 | SHIRMANI Smart Files & Formats 0647 | files / Files & Formats | फाइलों और फॉर्मैट के प्रबंधन/रूपांतरण में सहायता | `products/production/sp-0647.html` | NO |
+| 0648 | SP-0648 | SHIRMANI Express Marketing 0648 | marketing / Marketing | मार्केटिंग सामग्री और अभियान योजना में सहायता | `products/production/sp-0648.html` | NO |
+| 0649 | SP-0649 | SHIRMANI Creator Creator Tools 0649 | creator / Creator Tools | क्रिएटर/रचनात्मक कार्यप्रवाह में सहायता | `products/production/sp-0649.html` | NO |
+| 0650 | SP-0650 | SHIRMANI Research Nature & Earth 0650 | nature / Nature & Earth | प्रकृति और पर्यावरण-संबंधी जानकारी/कार्य में सहायता | `products/production/sp-0650.html` | NO |
+| 0651 | SP-0651 | SHIRMANI Classroom Counting & Math 0651 | calculator / Counting & Math | गिनती, जोड़-घटाव और गणितीय गणना में सहायता | `products/production/sp-0651.html` | NO |
+| 0652 | SP-0652 | SHIRMANI Mobile Text & Language 0652 | text / Text & Language | पाठ लिखने, संपादित करने या भाषा-संबंधी कार्य में सहायता | `products/production/sp-0652.html` | NO |
+| 0653 | SP-0653 | SHIRMANI Visual SEO & Web 0653 | seo / SEO & Web | वेबसाइट SEO और वेब सामग्री सुधार में सहायता | `products/production/sp-0653.html` | NO |
+| 0654 | SP-0654 | SHIRMANI Batch Data Tools 0654 | data / Data Tools | डेटा व्यवस्थित करने, बदलने या विश्लेषण में सहायता | `products/production/sp-0654.html` | NO |
+| 0655 | SP-0655 | SHIRMANI Insight Sketch & Drawing 0655 | draw / Sketch & Drawing | स्केच और ड्रॉइंग बनाने में सहायता | `products/production/sp-0655.html` | NO |
+| 0656 | SP-0656 | SHIRMANI Toolkit Painting & Pixel Art 0656 | pixel / Painting & Pixel Art | पेंटिंग और पिक्सेल-आर्ट बनाने में सहायता | `products/production/sp-0656.html` | NO |
+| 0657 | SP-0657 | SHIRMANI Generator Mini Games 0657 | game / Mini Games | छोटे खेल खेलने या बनाने में सहायता | `products/production/sp-0657.html` | NO |
+| 0658 | SP-0658 | SHIRMANI Analyzer Education 0658 | quiz / Education | शिक्षा, अभ्यास और क्विज़ के माध्यम से सीखने में सहायता | `products/production/sp-0658.html` | NO |
+| 0659 | SP-0659 | SHIRMANI Planner Research 0659 | research / Research | शोध और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0659.html` | NO |
+| 0660 | SP-0660 | SHIRMANI Lab Productivity 0660 | productivity / Productivity | दैनिक कार्य और उत्पादकता प्रबंधन में सहायता | `products/production/sp-0660.html` | NO |
+| 0661 | SP-0661 | SHIRMANI Workspace Audio & Media 0661 | media / Audio & Media | ऑडियो और मीडिया सामग्री संबंधी कार्य में सहायता | `products/production/sp-0661.html` | NO |
+| 0662 | SP-0662 | SHIRMANI Dashboard Commerce 0662 | commerce / Commerce | वाणिज्य और ऑनलाइन बिक्री-संबंधी कार्य में सहायता | `products/production/sp-0662.html` | NO |
+| 0663 | SP-0663 | SHIRMANI Explorer Accessibility 0663 | access / Accessibility | दृश्य/डिजिटल पहुँच-सुगमता में सहायता | `products/production/sp-0663.html` | NO |
+| 0664 | SP-0664 | SHIRMANI Builder Visualization 0664 | visual / Visualization | डेटा या विचारों का दृश्यांकन करने में सहायता | `products/production/sp-0664.html` | NO |
+| 0665 | SP-0665 | SHIRMANI Converter Security & Quality 0665 | quality / Security & Quality | सुरक्षा, गुणवत्ता-जाँच या समीक्षा में सहायता | `products/production/sp-0665.html` | NO |
+| 0666 | SP-0666 | SHIRMANI Inspector AI Prompt Tools 0666 | ai / AI Prompt Tools | AI prompts तैयार/व्यवस्थित करने में सहायता | `products/production/sp-0666.html` | NO |
+| 0667 | SP-0667 | SHIRMANI Composer ML/NLP Tools 0667 | nlp / ML/NLP Tools | ML/NLP तथा भाषा-प्रसंस्करण कार्य में सहायता | `products/production/sp-0667.html` | NO |
+| 0668 | SP-0668 | SHIRMANI Maker Quantum-Inspired 0668 | quantum / Quantum-Inspired | Quantum-inspired अवधारणात्मक/गणनात्मक कार्य में सहायता | `products/production/sp-0668.html` | NO |
+| 0669 | SP-0669 | SHIRMANI Trainer Engineering 0669 | engineering / Engineering | इंजीनियरिंग गणना/कार्यप्रवाह में सहायता | `products/production/sp-0669.html` | NO |
+| 0670 | SP-0670 | SHIRMANI Simulator Knowledge 0670 | knowledge / Knowledge | ज्ञान-संग्रह और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0670.html` | NO |
+| 0671 | SP-0671 | SHIRMANI Manager Calendar & Time 0671 | time / Calendar & Time | कैलेंडर, समय और शेड्यूल प्रबंधन में सहायता | `products/production/sp-0671.html` | NO |
+| 0672 | SP-0672 | SHIRMANI Tracker Files & Formats 0672 | files / Files & Formats | फाइलों और फॉर्मैट के प्रबंधन/रूपांतरण में सहायता | `products/production/sp-0672.html` | NO |
+| 0673 | SP-0673 | SHIRMANI Mapper Marketing 0673 | marketing / Marketing | मार्केटिंग सामग्री और अभियान योजना में सहायता | `products/production/sp-0673.html` | NO |
+| 0674 | SP-0674 | SHIRMANI Canvas Creator Tools 0674 | creator / Creator Tools | क्रिएटर/रचनात्मक कार्यप्रवाह में सहायता | `products/production/sp-0674.html` | NO |
+| 0675 | SP-0675 | SHIRMANI Workbench Nature & Earth 0675 | nature / Nature & Earth | प्रकृति और पर्यावरण-संबंधी जानकारी/कार्य में सहायता | `products/production/sp-0675.html` | NO |
+| 0676 | SP-0676 | SHIRMANI Console Counting & Math 0676 | calculator / Counting & Math | गिनती, जोड़-घटाव और गणितीय गणना में सहायता | `products/production/sp-0676.html` | NO |
+| 0677 | SP-0677 | SHIRMANI Assistant Text & Language 0677 | text / Text & Language | पाठ लिखने, संपादित करने या भाषा-संबंधी कार्य में सहायता | `products/production/sp-0677.html` | NO |
+| 0678 | SP-0678 | SHIRMANI Monitor SEO & Web 0678 | seo / SEO & Web | वेबसाइट SEO और वेब सामग्री सुधार में सहायता | `products/production/sp-0678.html` | NO |
+| 0679 | SP-0679 | SHIRMANI Archive Data Tools 0679 | data / Data Tools | डेटा व्यवस्थित करने, बदलने या विश्लेषण में सहायता | `products/production/sp-0679.html` | NO |
+| 0680 | SP-0680 | SHIRMANI Universal Sketch & Drawing 0680 | draw / Sketch & Drawing | स्केच और ड्रॉइंग बनाने में सहायता | `products/production/sp-0680.html` | NO |
+| 0681 | SP-0681 | SHIRMANI Starter Painting & Pixel Art 0681 | pixel / Painting & Pixel Art | पेंटिंग और पिक्सेल-आर्ट बनाने में सहायता | `products/production/sp-0681.html` | NO |
+| 0682 | SP-0682 | SHIRMANI Quick Mini Games 0682 | game / Mini Games | छोटे खेल खेलने या बनाने में सहायता | `products/production/sp-0682.html` | NO |
+| 0683 | SP-0683 | SHIRMANI Pro Education 0683 | quiz / Education | शिक्षा, अभ्यास और क्विज़ के माध्यम से सीखने में सहायता | `products/production/sp-0683.html` | NO |
+| 0684 | SP-0684 | SHIRMANI Studio Research 0684 | research / Research | शोध और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0684.html` | NO |
+| 0685 | SP-0685 | SHIRMANI Mini Productivity 0685 | productivity / Productivity | दैनिक कार्य और उत्पादकता प्रबंधन में सहायता | `products/production/sp-0685.html` | NO |
+| 0686 | SP-0686 | SHIRMANI Advanced Audio & Media 0686 | media / Audio & Media | ऑडियो और मीडिया सामग्री संबंधी कार्य में सहायता | `products/production/sp-0686.html` | NO |
+| 0687 | SP-0687 | SHIRMANI Smart Commerce 0687 | commerce / Commerce | वाणिज्य और ऑनलाइन बिक्री-संबंधी कार्य में सहायता | `products/production/sp-0687.html` | NO |
+| 0688 | SP-0688 | SHIRMANI Express Accessibility 0688 | access / Accessibility | दृश्य/डिजिटल पहुँच-सुगमता में सहायता | `products/production/sp-0688.html` | NO |
+| 0689 | SP-0689 | SHIRMANI Creator Visualization 0689 | visual / Visualization | डेटा या विचारों का दृश्यांकन करने में सहायता | `products/production/sp-0689.html` | NO |
+| 0690 | SP-0690 | SHIRMANI Research Security & Quality 0690 | quality / Security & Quality | सुरक्षा, गुणवत्ता-जाँच या समीक्षा में सहायता | `products/production/sp-0690.html` | NO |
+| 0691 | SP-0691 | SHIRMANI Classroom AI Prompt Tools 0691 | ai / AI Prompt Tools | AI prompts तैयार/व्यवस्थित करने में सहायता | `products/production/sp-0691.html` | NO |
+| 0692 | SP-0692 | SHIRMANI Mobile ML/NLP Tools 0692 | nlp / ML/NLP Tools | ML/NLP तथा भाषा-प्रसंस्करण कार्य में सहायता | `products/production/sp-0692.html` | NO |
+| 0693 | SP-0693 | SHIRMANI Visual Quantum-Inspired 0693 | quantum / Quantum-Inspired | Quantum-inspired अवधारणात्मक/गणनात्मक कार्य में सहायता | `products/production/sp-0693.html` | NO |
+| 0694 | SP-0694 | SHIRMANI Batch Engineering 0694 | engineering / Engineering | इंजीनियरिंग गणना/कार्यप्रवाह में सहायता | `products/production/sp-0694.html` | NO |
+| 0695 | SP-0695 | SHIRMANI Insight Knowledge 0695 | knowledge / Knowledge | ज्ञान-संग्रह और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0695.html` | NO |
+| 0696 | SP-0696 | SHIRMANI Toolkit Calendar & Time 0696 | time / Calendar & Time | कैलेंडर, समय और शेड्यूल प्रबंधन में सहायता | `products/production/sp-0696.html` | NO |
+| 0697 | SP-0697 | SHIRMANI Generator Files & Formats 0697 | files / Files & Formats | फाइलों और फॉर्मैट के प्रबंधन/रूपांतरण में सहायता | `products/production/sp-0697.html` | NO |
+| 0698 | SP-0698 | SHIRMANI Analyzer Marketing 0698 | marketing / Marketing | मार्केटिंग सामग्री और अभियान योजना में सहायता | `products/production/sp-0698.html` | NO |
+| 0699 | SP-0699 | SHIRMANI Planner Creator Tools 0699 | creator / Creator Tools | क्रिएटर/रचनात्मक कार्यप्रवाह में सहायता | `products/production/sp-0699.html` | NO |
+| 0700 | SP-0700 | SHIRMANI Lab Nature & Earth 0700 | nature / Nature & Earth | प्रकृति और पर्यावरण-संबंधी जानकारी/कार्य में सहायता | `products/production/sp-0700.html` | NO |
+| 0701 | SP-0701 | SHIRMANI Workspace Counting & Math 0701 | calculator / Counting & Math | गिनती, जोड़-घटाव और गणितीय गणना में सहायता | `products/production/sp-0701.html` | NO |
+| 0702 | SP-0702 | SHIRMANI Dashboard Text & Language 0702 | text / Text & Language | पाठ लिखने, संपादित करने या भाषा-संबंधी कार्य में सहायता | `products/production/sp-0702.html` | NO |
+| 0703 | SP-0703 | SHIRMANI Explorer SEO & Web 0703 | seo / SEO & Web | वेबसाइट SEO और वेब सामग्री सुधार में सहायता | `products/production/sp-0703.html` | NO |
+| 0704 | SP-0704 | SHIRMANI Builder Data Tools 0704 | data / Data Tools | डेटा व्यवस्थित करने, बदलने या विश्लेषण में सहायता | `products/production/sp-0704.html` | NO |
+| 0705 | SP-0705 | SHIRMANI Converter Sketch & Drawing 0705 | draw / Sketch & Drawing | स्केच और ड्रॉइंग बनाने में सहायता | `products/production/sp-0705.html` | NO |
+| 0706 | SP-0706 | SHIRMANI Inspector Painting & Pixel Art 0706 | pixel / Painting & Pixel Art | पेंटिंग और पिक्सेल-आर्ट बनाने में सहायता | `products/production/sp-0706.html` | NO |
+| 0707 | SP-0707 | SHIRMANI Composer Mini Games 0707 | game / Mini Games | छोटे खेल खेलने या बनाने में सहायता | `products/production/sp-0707.html` | NO |
+| 0708 | SP-0708 | SHIRMANI Maker Education 0708 | quiz / Education | शिक्षा, अभ्यास और क्विज़ के माध्यम से सीखने में सहायता | `products/production/sp-0708.html` | NO |
+| 0709 | SP-0709 | SHIRMANI Trainer Research 0709 | research / Research | शोध और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0709.html` | NO |
+| 0710 | SP-0710 | SHIRMANI Simulator Productivity 0710 | productivity / Productivity | दैनिक कार्य और उत्पादकता प्रबंधन में सहायता | `products/production/sp-0710.html` | NO |
+| 0711 | SP-0711 | SHIRMANI Manager Audio & Media 0711 | media / Audio & Media | ऑडियो और मीडिया सामग्री संबंधी कार्य में सहायता | `products/production/sp-0711.html` | NO |
+| 0712 | SP-0712 | SHIRMANI Tracker Commerce 0712 | commerce / Commerce | वाणिज्य और ऑनलाइन बिक्री-संबंधी कार्य में सहायता | `products/production/sp-0712.html` | NO |
+| 0713 | SP-0713 | SHIRMANI Mapper Accessibility 0713 | access / Accessibility | दृश्य/डिजिटल पहुँच-सुगमता में सहायता | `products/production/sp-0713.html` | NO |
+| 0714 | SP-0714 | SHIRMANI Canvas Visualization 0714 | visual / Visualization | डेटा या विचारों का दृश्यांकन करने में सहायता | `products/production/sp-0714.html` | NO |
+| 0715 | SP-0715 | SHIRMANI Workbench Security & Quality 0715 | quality / Security & Quality | सुरक्षा, गुणवत्ता-जाँच या समीक्षा में सहायता | `products/production/sp-0715.html` | NO |
+| 0716 | SP-0716 | SHIRMANI Console AI Prompt Tools 0716 | ai / AI Prompt Tools | AI prompts तैयार/व्यवस्थित करने में सहायता | `products/production/sp-0716.html` | NO |
+| 0717 | SP-0717 | SHIRMANI Assistant ML/NLP Tools 0717 | nlp / ML/NLP Tools | ML/NLP तथा भाषा-प्रसंस्करण कार्य में सहायता | `products/production/sp-0717.html` | NO |
+| 0718 | SP-0718 | SHIRMANI Monitor Quantum-Inspired 0718 | quantum / Quantum-Inspired | Quantum-inspired अवधारणात्मक/गणनात्मक कार्य में सहायता | `products/production/sp-0718.html` | NO |
+| 0719 | SP-0719 | SHIRMANI Archive Engineering 0719 | engineering / Engineering | इंजीनियरिंग गणना/कार्यप्रवाह में सहायता | `products/production/sp-0719.html` | NO |
+| 0720 | SP-0720 | SHIRMANI Universal Knowledge 0720 | knowledge / Knowledge | ज्ञान-संग्रह और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0720.html` | NO |
+| 0721 | SP-0721 | SHIRMANI Starter Calendar & Time 0721 | time / Calendar & Time | कैलेंडर, समय और शेड्यूल प्रबंधन में सहायता | `products/production/sp-0721.html` | NO |
+| 0722 | SP-0722 | SHIRMANI Quick Files & Formats 0722 | files / Files & Formats | फाइलों और फॉर्मैट के प्रबंधन/रूपांतरण में सहायता | `products/production/sp-0722.html` | NO |
+| 0723 | SP-0723 | SHIRMANI Pro Marketing 0723 | marketing / Marketing | मार्केटिंग सामग्री और अभियान योजना में सहायता | `products/production/sp-0723.html` | NO |
+| 0724 | SP-0724 | SHIRMANI Studio Creator Tools 0724 | creator / Creator Tools | क्रिएटर/रचनात्मक कार्यप्रवाह में सहायता | `products/production/sp-0724.html` | NO |
+| 0725 | SP-0725 | SHIRMANI Mini Nature & Earth 0725 | nature / Nature & Earth | प्रकृति और पर्यावरण-संबंधी जानकारी/कार्य में सहायता | `products/production/sp-0725.html` | NO |
+| 0726 | SP-0726 | SHIRMANI Advanced Counting & Math 0726 | calculator / Counting & Math | गिनती, जोड़-घटाव और गणितीय गणना में सहायता | `products/production/sp-0726.html` | NO |
+| 0727 | SP-0727 | SHIRMANI Smart Text & Language 0727 | text / Text & Language | पाठ लिखने, संपादित करने या भाषा-संबंधी कार्य में सहायता | `products/production/sp-0727.html` | NO |
+| 0728 | SP-0728 | SHIRMANI Express SEO & Web 0728 | seo / SEO & Web | वेबसाइट SEO और वेब सामग्री सुधार में सहायता | `products/production/sp-0728.html` | NO |
+| 0729 | SP-0729 | SHIRMANI Creator Data Tools 0729 | data / Data Tools | डेटा व्यवस्थित करने, बदलने या विश्लेषण में सहायता | `products/production/sp-0729.html` | NO |
+| 0730 | SP-0730 | SHIRMANI Research Sketch & Drawing 0730 | draw / Sketch & Drawing | स्केच और ड्रॉइंग बनाने में सहायता | `products/production/sp-0730.html` | NO |
+| 0731 | SP-0731 | SHIRMANI Classroom Painting & Pixel Art 0731 | pixel / Painting & Pixel Art | पेंटिंग और पिक्सेल-आर्ट बनाने में सहायता | `products/production/sp-0731.html` | NO |
+| 0732 | SP-0732 | SHIRMANI Mobile Mini Games 0732 | game / Mini Games | छोटे खेल खेलने या बनाने में सहायता | `products/production/sp-0732.html` | NO |
+| 0733 | SP-0733 | SHIRMANI Visual Education 0733 | quiz / Education | शिक्षा, अभ्यास और क्विज़ के माध्यम से सीखने में सहायता | `products/production/sp-0733.html` | NO |
+| 0734 | SP-0734 | SHIRMANI Batch Research 0734 | research / Research | शोध और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0734.html` | NO |
+| 0735 | SP-0735 | SHIRMANI Insight Productivity 0735 | productivity / Productivity | दैनिक कार्य और उत्पादकता प्रबंधन में सहायता | `products/production/sp-0735.html` | NO |
+| 0736 | SP-0736 | SHIRMANI Toolkit Audio & Media 0736 | media / Audio & Media | ऑडियो और मीडिया सामग्री संबंधी कार्य में सहायता | `products/production/sp-0736.html` | NO |
+| 0737 | SP-0737 | SHIRMANI Generator Commerce 0737 | commerce / Commerce | वाणिज्य और ऑनलाइन बिक्री-संबंधी कार्य में सहायता | `products/production/sp-0737.html` | NO |
+| 0738 | SP-0738 | SHIRMANI Analyzer Accessibility 0738 | access / Accessibility | दृश्य/डिजिटल पहुँच-सुगमता में सहायता | `products/production/sp-0738.html` | NO |
+| 0739 | SP-0739 | SHIRMANI Planner Visualization 0739 | visual / Visualization | डेटा या विचारों का दृश्यांकन करने में सहायता | `products/production/sp-0739.html` | NO |
+| 0740 | SP-0740 | SHIRMANI Lab Security & Quality 0740 | quality / Security & Quality | सुरक्षा, गुणवत्ता-जाँच या समीक्षा में सहायता | `products/production/sp-0740.html` | NO |
+| 0741 | SP-0741 | SHIRMANI Workspace AI Prompt Tools 0741 | ai / AI Prompt Tools | AI prompts तैयार/व्यवस्थित करने में सहायता | `products/production/sp-0741.html` | NO |
+| 0742 | SP-0742 | SHIRMANI Dashboard ML/NLP Tools 0742 | nlp / ML/NLP Tools | ML/NLP तथा भाषा-प्रसंस्करण कार्य में सहायता | `products/production/sp-0742.html` | NO |
+| 0743 | SP-0743 | SHIRMANI Explorer Quantum-Inspired 0743 | quantum / Quantum-Inspired | Quantum-inspired अवधारणात्मक/गणनात्मक कार्य में सहायता | `products/production/sp-0743.html` | NO |
+| 0744 | SP-0744 | SHIRMANI Builder Engineering 0744 | engineering / Engineering | इंजीनियरिंग गणना/कार्यप्रवाह में सहायता | `products/production/sp-0744.html` | NO |
+| 0745 | SP-0745 | SHIRMANI Converter Knowledge 0745 | knowledge / Knowledge | ज्ञान-संग्रह और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0745.html` | NO |
+| 0746 | SP-0746 | SHIRMANI Inspector Calendar & Time 0746 | time / Calendar & Time | कैलेंडर, समय और शेड्यूल प्रबंधन में सहायता | `products/production/sp-0746.html` | NO |
+| 0747 | SP-0747 | SHIRMANI Composer Files & Formats 0747 | files / Files & Formats | फाइलों और फॉर्मैट के प्रबंधन/रूपांतरण में सहायता | `products/production/sp-0747.html` | NO |
+| 0748 | SP-0748 | SHIRMANI Maker Marketing 0748 | marketing / Marketing | मार्केटिंग सामग्री और अभियान योजना में सहायता | `products/production/sp-0748.html` | NO |
+| 0749 | SP-0749 | SHIRMANI Trainer Creator Tools 0749 | creator / Creator Tools | क्रिएटर/रचनात्मक कार्यप्रवाह में सहायता | `products/production/sp-0749.html` | NO |
+| 0750 | SP-0750 | SHIRMANI Simulator Nature & Earth 0750 | nature / Nature & Earth | प्रकृति और पर्यावरण-संबंधी जानकारी/कार्य में सहायता | `products/production/sp-0750.html` | NO |
+| 0751 | SP-0751 | SHIRMANI Manager Counting & Math 0751 | calculator / Counting & Math | गिनती, जोड़-घटाव और गणितीय गणना में सहायता | `products/production/sp-0751.html` | NO |
+| 0752 | SP-0752 | SHIRMANI Tracker Text & Language 0752 | text / Text & Language | पाठ लिखने, संपादित करने या भाषा-संबंधी कार्य में सहायता | `products/production/sp-0752.html` | NO |
+| 0753 | SP-0753 | SHIRMANI Mapper SEO & Web 0753 | seo / SEO & Web | वेबसाइट SEO और वेब सामग्री सुधार में सहायता | `products/production/sp-0753.html` | NO |
+| 0754 | SP-0754 | SHIRMANI Canvas Data Tools 0754 | data / Data Tools | डेटा व्यवस्थित करने, बदलने या विश्लेषण में सहायता | `products/production/sp-0754.html` | NO |
+| 0755 | SP-0755 | SHIRMANI Workbench Sketch & Drawing 0755 | draw / Sketch & Drawing | स्केच और ड्रॉइंग बनाने में सहायता | `products/production/sp-0755.html` | NO |
+| 0756 | SP-0756 | SHIRMANI Console Painting & Pixel Art 0756 | pixel / Painting & Pixel Art | पेंटिंग और पिक्सेल-आर्ट बनाने में सहायता | `products/production/sp-0756.html` | NO |
+| 0757 | SP-0757 | SHIRMANI Assistant Mini Games 0757 | game / Mini Games | छोटे खेल खेलने या बनाने में सहायता | `products/production/sp-0757.html` | NO |
+| 0758 | SP-0758 | SHIRMANI Monitor Education 0758 | quiz / Education | शिक्षा, अभ्यास और क्विज़ के माध्यम से सीखने में सहायता | `products/production/sp-0758.html` | NO |
+| 0759 | SP-0759 | SHIRMANI Archive Research 0759 | research / Research | शोध और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0759.html` | NO |
+| 0760 | SP-0760 | SHIRMANI Universal Productivity 0760 | productivity / Productivity | दैनिक कार्य और उत्पादकता प्रबंधन में सहायता | `products/production/sp-0760.html` | NO |
+| 0761 | SP-0761 | SHIRMANI Starter Audio & Media 0761 | media / Audio & Media | ऑडियो और मीडिया सामग्री संबंधी कार्य में सहायता | `products/production/sp-0761.html` | NO |
+| 0762 | SP-0762 | SHIRMANI Quick Commerce 0762 | commerce / Commerce | वाणिज्य और ऑनलाइन बिक्री-संबंधी कार्य में सहायता | `products/production/sp-0762.html` | NO |
+| 0763 | SP-0763 | SHIRMANI Pro Accessibility 0763 | access / Accessibility | दृश्य/डिजिटल पहुँच-सुगमता में सहायता | `products/production/sp-0763.html` | NO |
+| 0764 | SP-0764 | SHIRMANI Studio Visualization 0764 | visual / Visualization | डेटा या विचारों का दृश्यांकन करने में सहायता | `products/production/sp-0764.html` | NO |
+| 0765 | SP-0765 | SHIRMANI Mini Security & Quality 0765 | quality / Security & Quality | सुरक्षा, गुणवत्ता-जाँच या समीक्षा में सहायता | `products/production/sp-0765.html` | NO |
+| 0766 | SP-0766 | SHIRMANI Advanced AI Prompt Tools 0766 | ai / AI Prompt Tools | AI prompts तैयार/व्यवस्थित करने में सहायता | `products/production/sp-0766.html` | NO |
+| 0767 | SP-0767 | SHIRMANI Smart ML/NLP Tools 0767 | nlp / ML/NLP Tools | ML/NLP तथा भाषा-प्रसंस्करण कार्य में सहायता | `products/production/sp-0767.html` | NO |
+| 0768 | SP-0768 | SHIRMANI Express Quantum-Inspired 0768 | quantum / Quantum-Inspired | Quantum-inspired अवधारणात्मक/गणनात्मक कार्य में सहायता | `products/production/sp-0768.html` | NO |
+| 0769 | SP-0769 | SHIRMANI Creator Engineering 0769 | engineering / Engineering | इंजीनियरिंग गणना/कार्यप्रवाह में सहायता | `products/production/sp-0769.html` | NO |
+| 0770 | SP-0770 | SHIRMANI Research Knowledge 0770 | knowledge / Knowledge | ज्ञान-संग्रह और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0770.html` | NO |
+| 0771 | SP-0771 | SHIRMANI Classroom Calendar & Time 0771 | time / Calendar & Time | कैलेंडर, समय और शेड्यूल प्रबंधन में सहायता | `products/production/sp-0771.html` | NO |
+| 0772 | SP-0772 | SHIRMANI Mobile Files & Formats 0772 | files / Files & Formats | फाइलों और फॉर्मैट के प्रबंधन/रूपांतरण में सहायता | `products/production/sp-0772.html` | NO |
+| 0773 | SP-0773 | SHIRMANI Visual Marketing 0773 | marketing / Marketing | मार्केटिंग सामग्री और अभियान योजना में सहायता | `products/production/sp-0773.html` | NO |
+| 0774 | SP-0774 | SHIRMANI Batch Creator Tools 0774 | creator / Creator Tools | क्रिएटर/रचनात्मक कार्यप्रवाह में सहायता | `products/production/sp-0774.html` | NO |
+| 0775 | SP-0775 | SHIRMANI Insight Nature & Earth 0775 | nature / Nature & Earth | प्रकृति और पर्यावरण-संबंधी जानकारी/कार्य में सहायता | `products/production/sp-0775.html` | NO |
+| 0776 | SP-0776 | SHIRMANI Toolkit Counting & Math 0776 | calculator / Counting & Math | गिनती, जोड़-घटाव और गणितीय गणना में सहायता | `products/production/sp-0776.html` | NO |
+| 0777 | SP-0777 | SHIRMANI Generator Text & Language 0777 | text / Text & Language | पाठ लिखने, संपादित करने या भाषा-संबंधी कार्य में सहायता | `products/production/sp-0777.html` | NO |
+| 0778 | SP-0778 | SHIRMANI Analyzer SEO & Web 0778 | seo / SEO & Web | वेबसाइट SEO और वेब सामग्री सुधार में सहायता | `products/production/sp-0778.html` | NO |
+| 0779 | SP-0779 | SHIRMANI Planner Data Tools 0779 | data / Data Tools | डेटा व्यवस्थित करने, बदलने या विश्लेषण में सहायता | `products/production/sp-0779.html` | NO |
+| 0780 | SP-0780 | SHIRMANI Lab Sketch & Drawing 0780 | draw / Sketch & Drawing | स्केच और ड्रॉइंग बनाने में सहायता | `products/production/sp-0780.html` | NO |
+| 0781 | SP-0781 | SHIRMANI Workspace Painting & Pixel Art 0781 | pixel / Painting & Pixel Art | पेंटिंग और पिक्सेल-आर्ट बनाने में सहायता | `products/production/sp-0781.html` | NO |
+| 0782 | SP-0782 | SHIRMANI Dashboard Mini Games 0782 | game / Mini Games | छोटे खेल खेलने या बनाने में सहायता | `products/production/sp-0782.html` | NO |
+| 0783 | SP-0783 | SHIRMANI Explorer Education 0783 | quiz / Education | शिक्षा, अभ्यास और क्विज़ के माध्यम से सीखने में सहायता | `products/production/sp-0783.html` | NO |
+| 0784 | SP-0784 | SHIRMANI Builder Research 0784 | research / Research | शोध और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0784.html` | NO |
+| 0785 | SP-0785 | SHIRMANI Converter Productivity 0785 | productivity / Productivity | दैनिक कार्य और उत्पादकता प्रबंधन में सहायता | `products/production/sp-0785.html` | NO |
+| 0786 | SP-0786 | SHIRMANI Inspector Audio & Media 0786 | media / Audio & Media | ऑडियो और मीडिया सामग्री संबंधी कार्य में सहायता | `products/production/sp-0786.html` | NO |
+| 0787 | SP-0787 | SHIRMANI Composer Commerce 0787 | commerce / Commerce | वाणिज्य और ऑनलाइन बिक्री-संबंधी कार्य में सहायता | `products/production/sp-0787.html` | NO |
+| 0788 | SP-0788 | SHIRMANI Maker Accessibility 0788 | access / Accessibility | दृश्य/डिजिटल पहुँच-सुगमता में सहायता | `products/production/sp-0788.html` | NO |
+| 0789 | SP-0789 | SHIRMANI Trainer Visualization 0789 | visual / Visualization | डेटा या विचारों का दृश्यांकन करने में सहायता | `products/production/sp-0789.html` | NO |
+| 0790 | SP-0790 | SHIRMANI Simulator Security & Quality 0790 | quality / Security & Quality | सुरक्षा, गुणवत्ता-जाँच या समीक्षा में सहायता | `products/production/sp-0790.html` | NO |
+| 0791 | SP-0791 | SHIRMANI Manager AI Prompt Tools 0791 | ai / AI Prompt Tools | AI prompts तैयार/व्यवस्थित करने में सहायता | `products/production/sp-0791.html` | NO |
+| 0792 | SP-0792 | SHIRMANI Tracker ML/NLP Tools 0792 | nlp / ML/NLP Tools | ML/NLP तथा भाषा-प्रसंस्करण कार्य में सहायता | `products/production/sp-0792.html` | NO |
+| 0793 | SP-0793 | SHIRMANI Mapper Quantum-Inspired 0793 | quantum / Quantum-Inspired | Quantum-inspired अवधारणात्मक/गणनात्मक कार्य में सहायता | `products/production/sp-0793.html` | NO |
+| 0794 | SP-0794 | SHIRMANI Canvas Engineering 0794 | engineering / Engineering | इंजीनियरिंग गणना/कार्यप्रवाह में सहायता | `products/production/sp-0794.html` | NO |
+| 0795 | SP-0795 | SHIRMANI Workbench Knowledge 0795 | knowledge / Knowledge | ज्ञान-संग्रह और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0795.html` | NO |
+| 0796 | SP-0796 | SHIRMANI Console Calendar & Time 0796 | time / Calendar & Time | कैलेंडर, समय और शेड्यूल प्रबंधन में सहायता | `products/production/sp-0796.html` | NO |
+| 0797 | SP-0797 | SHIRMANI Assistant Files & Formats 0797 | files / Files & Formats | फाइलों और फॉर्मैट के प्रबंधन/रूपांतरण में सहायता | `products/production/sp-0797.html` | NO |
+| 0798 | SP-0798 | SHIRMANI Monitor Marketing 0798 | marketing / Marketing | मार्केटिंग सामग्री और अभियान योजना में सहायता | `products/production/sp-0798.html` | NO |
+| 0799 | SP-0799 | SHIRMANI Archive Creator Tools 0799 | creator / Creator Tools | क्रिएटर/रचनात्मक कार्यप्रवाह में सहायता | `products/production/sp-0799.html` | NO |
+| 0800 | SP-0800 | SHIRMANI Universal Nature & Earth 0800 | nature / Nature & Earth | प्रकृति और पर्यावरण-संबंधी जानकारी/कार्य में सहायता | `products/production/sp-0800.html` | NO |
+| 0801 | SP-0801 | SHIRMANI Starter Counting & Math 0801 | calculator / Counting & Math | गिनती, जोड़-घटाव और गणितीय गणना में सहायता | `products/production/sp-0801.html` | NO |
+| 0802 | SP-0802 | SHIRMANI Quick Text & Language 0802 | text / Text & Language | पाठ लिखने, संपादित करने या भाषा-संबंधी कार्य में सहायता | `products/production/sp-0802.html` | NO |
+| 0803 | SP-0803 | SHIRMANI Pro SEO & Web 0803 | seo / SEO & Web | वेबसाइट SEO और वेब सामग्री सुधार में सहायता | `products/production/sp-0803.html` | NO |
+| 0804 | SP-0804 | SHIRMANI Studio Data Tools 0804 | data / Data Tools | डेटा व्यवस्थित करने, बदलने या विश्लेषण में सहायता | `products/production/sp-0804.html` | NO |
+| 0805 | SP-0805 | SHIRMANI Mini Sketch & Drawing 0805 | draw / Sketch & Drawing | स्केच और ड्रॉइंग बनाने में सहायता | `products/production/sp-0805.html` | NO |
+| 0806 | SP-0806 | SHIRMANI Advanced Painting & Pixel Art 0806 | pixel / Painting & Pixel Art | पेंटिंग और पिक्सेल-आर्ट बनाने में सहायता | `products/production/sp-0806.html` | NO |
+| 0807 | SP-0807 | SHIRMANI Smart Mini Games 0807 | game / Mini Games | छोटे खेल खेलने या बनाने में सहायता | `products/production/sp-0807.html` | NO |
+| 0808 | SP-0808 | SHIRMANI Express Education 0808 | quiz / Education | शिक्षा, अभ्यास और क्विज़ के माध्यम से सीखने में सहायता | `products/production/sp-0808.html` | NO |
+| 0809 | SP-0809 | SHIRMANI Creator Research 0809 | research / Research | शोध और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0809.html` | NO |
+| 0810 | SP-0810 | SHIRMANI Research Productivity 0810 | productivity / Productivity | दैनिक कार्य और उत्पादकता प्रबंधन में सहायता | `products/production/sp-0810.html` | NO |
+| 0811 | SP-0811 | SHIRMANI Classroom Audio & Media 0811 | media / Audio & Media | ऑडियो और मीडिया सामग्री संबंधी कार्य में सहायता | `products/production/sp-0811.html` | NO |
+| 0812 | SP-0812 | SHIRMANI Mobile Commerce 0812 | commerce / Commerce | वाणिज्य और ऑनलाइन बिक्री-संबंधी कार्य में सहायता | `products/production/sp-0812.html` | NO |
+| 0813 | SP-0813 | SHIRMANI Visual Accessibility 0813 | access / Accessibility | दृश्य/डिजिटल पहुँच-सुगमता में सहायता | `products/production/sp-0813.html` | NO |
+| 0814 | SP-0814 | SHIRMANI Batch Visualization 0814 | visual / Visualization | डेटा या विचारों का दृश्यांकन करने में सहायता | `products/production/sp-0814.html` | NO |
+| 0815 | SP-0815 | SHIRMANI Insight Security & Quality 0815 | quality / Security & Quality | सुरक्षा, गुणवत्ता-जाँच या समीक्षा में सहायता | `products/production/sp-0815.html` | NO |
+| 0816 | SP-0816 | SHIRMANI Toolkit AI Prompt Tools 0816 | ai / AI Prompt Tools | AI prompts तैयार/व्यवस्थित करने में सहायता | `products/production/sp-0816.html` | NO |
+| 0817 | SP-0817 | SHIRMANI Generator ML/NLP Tools 0817 | nlp / ML/NLP Tools | ML/NLP तथा भाषा-प्रसंस्करण कार्य में सहायता | `products/production/sp-0817.html` | NO |
+| 0818 | SP-0818 | SHIRMANI Analyzer Quantum-Inspired 0818 | quantum / Quantum-Inspired | Quantum-inspired अवधारणात्मक/गणनात्मक कार्य में सहायता | `products/production/sp-0818.html` | NO |
+| 0819 | SP-0819 | SHIRMANI Planner Engineering 0819 | engineering / Engineering | इंजीनियरिंग गणना/कार्यप्रवाह में सहायता | `products/production/sp-0819.html` | NO |
+| 0820 | SP-0820 | SHIRMANI Lab Knowledge 0820 | knowledge / Knowledge | ज्ञान-संग्रह और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0820.html` | NO |
+| 0821 | SP-0821 | SHIRMANI Workspace Calendar & Time 0821 | time / Calendar & Time | कैलेंडर, समय और शेड्यूल प्रबंधन में सहायता | `products/production/sp-0821.html` | NO |
+| 0822 | SP-0822 | SHIRMANI Dashboard Files & Formats 0822 | files / Files & Formats | फाइलों और फॉर्मैट के प्रबंधन/रूपांतरण में सहायता | `products/production/sp-0822.html` | NO |
+| 0823 | SP-0823 | SHIRMANI Explorer Marketing 0823 | marketing / Marketing | मार्केटिंग सामग्री और अभियान योजना में सहायता | `products/production/sp-0823.html` | NO |
+| 0824 | SP-0824 | SHIRMANI Builder Creator Tools 0824 | creator / Creator Tools | क्रिएटर/रचनात्मक कार्यप्रवाह में सहायता | `products/production/sp-0824.html` | NO |
+| 0825 | SP-0825 | SHIRMANI Converter Nature & Earth 0825 | nature / Nature & Earth | प्रकृति और पर्यावरण-संबंधी जानकारी/कार्य में सहायता | `products/production/sp-0825.html` | NO |
+| 0826 | SP-0826 | SHIRMANI Inspector Counting & Math 0826 | calculator / Counting & Math | गिनती, जोड़-घटाव और गणितीय गणना में सहायता | `products/production/sp-0826.html` | NO |
+| 0827 | SP-0827 | SHIRMANI Composer Text & Language 0827 | text / Text & Language | पाठ लिखने, संपादित करने या भाषा-संबंधी कार्य में सहायता | `products/production/sp-0827.html` | NO |
+| 0828 | SP-0828 | SHIRMANI Maker SEO & Web 0828 | seo / SEO & Web | वेबसाइट SEO और वेब सामग्री सुधार में सहायता | `products/production/sp-0828.html` | NO |
+| 0829 | SP-0829 | SHIRMANI Trainer Data Tools 0829 | data / Data Tools | डेटा व्यवस्थित करने, बदलने या विश्लेषण में सहायता | `products/production/sp-0829.html` | NO |
+| 0830 | SP-0830 | SHIRMANI Simulator Sketch & Drawing 0830 | draw / Sketch & Drawing | स्केच और ड्रॉइंग बनाने में सहायता | `products/production/sp-0830.html` | NO |
+| 0831 | SP-0831 | SHIRMANI Manager Painting & Pixel Art 0831 | pixel / Painting & Pixel Art | पेंटिंग और पिक्सेल-आर्ट बनाने में सहायता | `products/production/sp-0831.html` | NO |
+| 0832 | SP-0832 | SHIRMANI Tracker Mini Games 0832 | game / Mini Games | छोटे खेल खेलने या बनाने में सहायता | `products/production/sp-0832.html` | NO |
+| 0833 | SP-0833 | SHIRMANI Mapper Education 0833 | quiz / Education | शिक्षा, अभ्यास और क्विज़ के माध्यम से सीखने में सहायता | `products/production/sp-0833.html` | NO |
+| 0834 | SP-0834 | SHIRMANI Canvas Research 0834 | research / Research | शोध और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0834.html` | NO |
+| 0835 | SP-0835 | SHIRMANI Workbench Productivity 0835 | productivity / Productivity | दैनिक कार्य और उत्पादकता प्रबंधन में सहायता | `products/production/sp-0835.html` | NO |
+| 0836 | SP-0836 | SHIRMANI Console Audio & Media 0836 | media / Audio & Media | ऑडियो और मीडिया सामग्री संबंधी कार्य में सहायता | `products/production/sp-0836.html` | NO |
+| 0837 | SP-0837 | SHIRMANI Assistant Commerce 0837 | commerce / Commerce | वाणिज्य और ऑनलाइन बिक्री-संबंधी कार्य में सहायता | `products/production/sp-0837.html` | NO |
+| 0838 | SP-0838 | SHIRMANI Monitor Accessibility 0838 | access / Accessibility | दृश्य/डिजिटल पहुँच-सुगमता में सहायता | `products/production/sp-0838.html` | NO |
+| 0839 | SP-0839 | SHIRMANI Archive Visualization 0839 | visual / Visualization | डेटा या विचारों का दृश्यांकन करने में सहायता | `products/production/sp-0839.html` | NO |
+| 0840 | SP-0840 | SHIRMANI Universal Security & Quality 0840 | quality / Security & Quality | सुरक्षा, गुणवत्ता-जाँच या समीक्षा में सहायता | `products/production/sp-0840.html` | NO |
+| 0841 | SP-0841 | SHIRMANI Starter AI Prompt Tools 0841 | ai / AI Prompt Tools | AI prompts तैयार/व्यवस्थित करने में सहायता | `products/production/sp-0841.html` | NO |
+| 0842 | SP-0842 | SHIRMANI Quick ML/NLP Tools 0842 | nlp / ML/NLP Tools | ML/NLP तथा भाषा-प्रसंस्करण कार्य में सहायता | `products/production/sp-0842.html` | NO |
+| 0843 | SP-0843 | SHIRMANI Pro Quantum-Inspired 0843 | quantum / Quantum-Inspired | Quantum-inspired अवधारणात्मक/गणनात्मक कार्य में सहायता | `products/production/sp-0843.html` | NO |
+| 0844 | SP-0844 | SHIRMANI Studio Engineering 0844 | engineering / Engineering | इंजीनियरिंग गणना/कार्यप्रवाह में सहायता | `products/production/sp-0844.html` | NO |
+| 0845 | SP-0845 | SHIRMANI Mini Knowledge 0845 | knowledge / Knowledge | ज्ञान-संग्रह और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0845.html` | NO |
+| 0846 | SP-0846 | SHIRMANI Advanced Calendar & Time 0846 | time / Calendar & Time | कैलेंडर, समय और शेड्यूल प्रबंधन में सहायता | `products/production/sp-0846.html` | NO |
+| 0847 | SP-0847 | SHIRMANI Smart Files & Formats 0847 | files / Files & Formats | फाइलों और फॉर्मैट के प्रबंधन/रूपांतरण में सहायता | `products/production/sp-0847.html` | NO |
+| 0848 | SP-0848 | SHIRMANI Express Marketing 0848 | marketing / Marketing | मार्केटिंग सामग्री और अभियान योजना में सहायता | `products/production/sp-0848.html` | NO |
+| 0849 | SP-0849 | SHIRMANI Creator Creator Tools 0849 | creator / Creator Tools | क्रिएटर/रचनात्मक कार्यप्रवाह में सहायता | `products/production/sp-0849.html` | NO |
+| 0850 | SP-0850 | SHIRMANI Research Nature & Earth 0850 | nature / Nature & Earth | प्रकृति और पर्यावरण-संबंधी जानकारी/कार्य में सहायता | `products/production/sp-0850.html` | NO |
+| 0851 | SP-0851 | SHIRMANI Classroom Counting & Math 0851 | calculator / Counting & Math | गिनती, जोड़-घटाव और गणितीय गणना में सहायता | `products/production/sp-0851.html` | NO |
+| 0852 | SP-0852 | SHIRMANI Mobile Text & Language 0852 | text / Text & Language | पाठ लिखने, संपादित करने या भाषा-संबंधी कार्य में सहायता | `products/production/sp-0852.html` | NO |
+| 0853 | SP-0853 | SHIRMANI Visual SEO & Web 0853 | seo / SEO & Web | वेबसाइट SEO और वेब सामग्री सुधार में सहायता | `products/production/sp-0853.html` | NO |
+| 0854 | SP-0854 | SHIRMANI Batch Data Tools 0854 | data / Data Tools | डेटा व्यवस्थित करने, बदलने या विश्लेषण में सहायता | `products/production/sp-0854.html` | NO |
+| 0855 | SP-0855 | SHIRMANI Insight Sketch & Drawing 0855 | draw / Sketch & Drawing | स्केच और ड्रॉइंग बनाने में सहायता | `products/production/sp-0855.html` | NO |
+| 0856 | SP-0856 | SHIRMANI Toolkit Painting & Pixel Art 0856 | pixel / Painting & Pixel Art | पेंटिंग और पिक्सेल-आर्ट बनाने में सहायता | `products/production/sp-0856.html` | NO |
+| 0857 | SP-0857 | SHIRMANI Generator Mini Games 0857 | game / Mini Games | छोटे खेल खेलने या बनाने में सहायता | `products/production/sp-0857.html` | NO |
+| 0858 | SP-0858 | SHIRMANI Analyzer Education 0858 | quiz / Education | शिक्षा, अभ्यास और क्विज़ के माध्यम से सीखने में सहायता | `products/production/sp-0858.html` | NO |
+| 0859 | SP-0859 | SHIRMANI Planner Research 0859 | research / Research | शोध और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0859.html` | NO |
+| 0860 | SP-0860 | SHIRMANI Lab Productivity 0860 | productivity / Productivity | दैनिक कार्य और उत्पादकता प्रबंधन में सहायता | `products/production/sp-0860.html` | NO |
+| 0861 | SP-0861 | SHIRMANI Workspace Audio & Media 0861 | media / Audio & Media | ऑडियो और मीडिया सामग्री संबंधी कार्य में सहायता | `products/production/sp-0861.html` | NO |
+| 0862 | SP-0862 | SHIRMANI Dashboard Commerce 0862 | commerce / Commerce | वाणिज्य और ऑनलाइन बिक्री-संबंधी कार्य में सहायता | `products/production/sp-0862.html` | NO |
+| 0863 | SP-0863 | SHIRMANI Explorer Accessibility 0863 | access / Accessibility | दृश्य/डिजिटल पहुँच-सुगमता में सहायता | `products/production/sp-0863.html` | NO |
+| 0864 | SP-0864 | SHIRMANI Builder Visualization 0864 | visual / Visualization | डेटा या विचारों का दृश्यांकन करने में सहायता | `products/production/sp-0864.html` | NO |
+| 0865 | SP-0865 | SHIRMANI Converter Security & Quality 0865 | quality / Security & Quality | सुरक्षा, गुणवत्ता-जाँच या समीक्षा में सहायता | `products/production/sp-0865.html` | NO |
+| 0866 | SP-0866 | SHIRMANI Inspector AI Prompt Tools 0866 | ai / AI Prompt Tools | AI prompts तैयार/व्यवस्थित करने में सहायता | `products/production/sp-0866.html` | NO |
+| 0867 | SP-0867 | SHIRMANI Composer ML/NLP Tools 0867 | nlp / ML/NLP Tools | ML/NLP तथा भाषा-प्रसंस्करण कार्य में सहायता | `products/production/sp-0867.html` | NO |
+| 0868 | SP-0868 | SHIRMANI Maker Quantum-Inspired 0868 | quantum / Quantum-Inspired | Quantum-inspired अवधारणात्मक/गणनात्मक कार्य में सहायता | `products/production/sp-0868.html` | NO |
+| 0869 | SP-0869 | SHIRMANI Trainer Engineering 0869 | engineering / Engineering | इंजीनियरिंग गणना/कार्यप्रवाह में सहायता | `products/production/sp-0869.html` | NO |
+| 0870 | SP-0870 | SHIRMANI Simulator Knowledge 0870 | knowledge / Knowledge | ज्ञान-संग्रह और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0870.html` | NO |
+| 0871 | SP-0871 | SHIRMANI Manager Calendar & Time 0871 | time / Calendar & Time | कैलेंडर, समय और शेड्यूल प्रबंधन में सहायता | `products/production/sp-0871.html` | NO |
+| 0872 | SP-0872 | SHIRMANI Tracker Files & Formats 0872 | files / Files & Formats | फाइलों और फॉर्मैट के प्रबंधन/रूपांतरण में सहायता | `products/production/sp-0872.html` | NO |
+| 0873 | SP-0873 | SHIRMANI Mapper Marketing 0873 | marketing / Marketing | मार्केटिंग सामग्री और अभियान योजना में सहायता | `products/production/sp-0873.html` | NO |
+| 0874 | SP-0874 | SHIRMANI Canvas Creator Tools 0874 | creator / Creator Tools | क्रिएटर/रचनात्मक कार्यप्रवाह में सहायता | `products/production/sp-0874.html` | NO |
+| 0875 | SP-0875 | SHIRMANI Workbench Nature & Earth 0875 | nature / Nature & Earth | प्रकृति और पर्यावरण-संबंधी जानकारी/कार्य में सहायता | `products/production/sp-0875.html` | NO |
+| 0876 | SP-0876 | SHIRMANI Console Counting & Math 0876 | calculator / Counting & Math | गिनती, जोड़-घटाव और गणितीय गणना में सहायता | `products/production/sp-0876.html` | NO |
+| 0877 | SP-0877 | SHIRMANI Assistant Text & Language 0877 | text / Text & Language | पाठ लिखने, संपादित करने या भाषा-संबंधी कार्य में सहायता | `products/production/sp-0877.html` | NO |
+| 0878 | SP-0878 | SHIRMANI Monitor SEO & Web 0878 | seo / SEO & Web | वेबसाइट SEO और वेब सामग्री सुधार में सहायता | `products/production/sp-0878.html` | NO |
+| 0879 | SP-0879 | SHIRMANI Archive Data Tools 0879 | data / Data Tools | डेटा व्यवस्थित करने, बदलने या विश्लेषण में सहायता | `products/production/sp-0879.html` | NO |
+| 0880 | SP-0880 | SHIRMANI Universal Sketch & Drawing 0880 | draw / Sketch & Drawing | स्केच और ड्रॉइंग बनाने में सहायता | `products/production/sp-0880.html` | NO |
+| 0881 | SP-0881 | SHIRMANI Starter Painting & Pixel Art 0881 | pixel / Painting & Pixel Art | पेंटिंग और पिक्सेल-आर्ट बनाने में सहायता | `products/production/sp-0881.html` | NO |
+| 0882 | SP-0882 | SHIRMANI Quick Mini Games 0882 | game / Mini Games | छोटे खेल खेलने या बनाने में सहायता | `products/production/sp-0882.html` | NO |
+| 0883 | SP-0883 | SHIRMANI Pro Education 0883 | quiz / Education | शिक्षा, अभ्यास और क्विज़ के माध्यम से सीखने में सहायता | `products/production/sp-0883.html` | NO |
+| 0884 | SP-0884 | SHIRMANI Studio Research 0884 | research / Research | शोध और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0884.html` | NO |
+| 0885 | SP-0885 | SHIRMANI Mini Productivity 0885 | productivity / Productivity | दैनिक कार्य और उत्पादकता प्रबंधन में सहायता | `products/production/sp-0885.html` | NO |
+| 0886 | SP-0886 | SHIRMANI Advanced Audio & Media 0886 | media / Audio & Media | ऑडियो और मीडिया सामग्री संबंधी कार्य में सहायता | `products/production/sp-0886.html` | NO |
+| 0887 | SP-0887 | SHIRMANI Smart Commerce 0887 | commerce / Commerce | वाणिज्य और ऑनलाइन बिक्री-संबंधी कार्य में सहायता | `products/production/sp-0887.html` | NO |
+| 0888 | SP-0888 | SHIRMANI Express Accessibility 0888 | access / Accessibility | दृश्य/डिजिटल पहुँच-सुगमता में सहायता | `products/production/sp-0888.html` | NO |
+| 0889 | SP-0889 | SHIRMANI Creator Visualization 0889 | visual / Visualization | डेटा या विचारों का दृश्यांकन करने में सहायता | `products/production/sp-0889.html` | NO |
+| 0890 | SP-0890 | SHIRMANI Research Security & Quality 0890 | quality / Security & Quality | सुरक्षा, गुणवत्ता-जाँच या समीक्षा में सहायता | `products/production/sp-0890.html` | NO |
+| 0891 | SP-0891 | SHIRMANI Classroom AI Prompt Tools 0891 | ai / AI Prompt Tools | AI prompts तैयार/व्यवस्थित करने में सहायता | `products/production/sp-0891.html` | NO |
+| 0892 | SP-0892 | SHIRMANI Mobile ML/NLP Tools 0892 | nlp / ML/NLP Tools | ML/NLP तथा भाषा-प्रसंस्करण कार्य में सहायता | `products/production/sp-0892.html` | NO |
+| 0893 | SP-0893 | SHIRMANI Visual Quantum-Inspired 0893 | quantum / Quantum-Inspired | Quantum-inspired अवधारणात्मक/गणनात्मक कार्य में सहायता | `products/production/sp-0893.html` | NO |
+| 0894 | SP-0894 | SHIRMANI Batch Engineering 0894 | engineering / Engineering | इंजीनियरिंग गणना/कार्यप्रवाह में सहायता | `products/production/sp-0894.html` | NO |
+| 0895 | SP-0895 | SHIRMANI Insight Knowledge 0895 | knowledge / Knowledge | ज्ञान-संग्रह और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0895.html` | NO |
+| 0896 | SP-0896 | SHIRMANI Toolkit Calendar & Time 0896 | time / Calendar & Time | कैलेंडर, समय और शेड्यूल प्रबंधन में सहायता | `products/production/sp-0896.html` | NO |
+| 0897 | SP-0897 | SHIRMANI Generator Files & Formats 0897 | files / Files & Formats | फाइलों और फॉर्मैट के प्रबंधन/रूपांतरण में सहायता | `products/production/sp-0897.html` | NO |
+| 0898 | SP-0898 | SHIRMANI Analyzer Marketing 0898 | marketing / Marketing | मार्केटिंग सामग्री और अभियान योजना में सहायता | `products/production/sp-0898.html` | NO |
+| 0899 | SP-0899 | SHIRMANI Planner Creator Tools 0899 | creator / Creator Tools | क्रिएटर/रचनात्मक कार्यप्रवाह में सहायता | `products/production/sp-0899.html` | NO |
+| 0900 | SP-0900 | SHIRMANI Lab Nature & Earth 0900 | nature / Nature & Earth | प्रकृति और पर्यावरण-संबंधी जानकारी/कार्य में सहायता | `products/production/sp-0900.html` | NO |
+| 0901 | SP-0901 | SHIRMANI Workspace Counting & Math 0901 | calculator / Counting & Math | गिनती, जोड़-घटाव और गणितीय गणना में सहायता | `products/production/sp-0901.html` | NO |
+| 0902 | SP-0902 | SHIRMANI Dashboard Text & Language 0902 | text / Text & Language | पाठ लिखने, संपादित करने या भाषा-संबंधी कार्य में सहायता | `products/production/sp-0902.html` | NO |
+| 0903 | SP-0903 | SHIRMANI Explorer SEO & Web 0903 | seo / SEO & Web | वेबसाइट SEO और वेब सामग्री सुधार में सहायता | `products/production/sp-0903.html` | NO |
+| 0904 | SP-0904 | SHIRMANI Builder Data Tools 0904 | data / Data Tools | डेटा व्यवस्थित करने, बदलने या विश्लेषण में सहायता | `products/production/sp-0904.html` | NO |
+| 0905 | SP-0905 | SHIRMANI Converter Sketch & Drawing 0905 | draw / Sketch & Drawing | स्केच और ड्रॉइंग बनाने में सहायता | `products/production/sp-0905.html` | NO |
+| 0906 | SP-0906 | SHIRMANI Inspector Painting & Pixel Art 0906 | pixel / Painting & Pixel Art | पेंटिंग और पिक्सेल-आर्ट बनाने में सहायता | `products/production/sp-0906.html` | NO |
+| 0907 | SP-0907 | SHIRMANI Composer Mini Games 0907 | game / Mini Games | छोटे खेल खेलने या बनाने में सहायता | `products/production/sp-0907.html` | NO |
+| 0908 | SP-0908 | SHIRMANI Maker Education 0908 | quiz / Education | शिक्षा, अभ्यास और क्विज़ के माध्यम से सीखने में सहायता | `products/production/sp-0908.html` | NO |
+| 0909 | SP-0909 | SHIRMANI Trainer Research 0909 | research / Research | शोध और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0909.html` | NO |
+| 0910 | SP-0910 | SHIRMANI Simulator Productivity 0910 | productivity / Productivity | दैनिक कार्य और उत्पादकता प्रबंधन में सहायता | `products/production/sp-0910.html` | NO |
+| 0911 | SP-0911 | SHIRMANI Manager Audio & Media 0911 | media / Audio & Media | ऑडियो और मीडिया सामग्री संबंधी कार्य में सहायता | `products/production/sp-0911.html` | NO |
+| 0912 | SP-0912 | SHIRMANI Tracker Commerce 0912 | commerce / Commerce | वाणिज्य और ऑनलाइन बिक्री-संबंधी कार्य में सहायता | `products/production/sp-0912.html` | NO |
+| 0913 | SP-0913 | SHIRMANI Mapper Accessibility 0913 | access / Accessibility | दृश्य/डिजिटल पहुँच-सुगमता में सहायता | `products/production/sp-0913.html` | NO |
+| 0914 | SP-0914 | SHIRMANI Canvas Visualization 0914 | visual / Visualization | डेटा या विचारों का दृश्यांकन करने में सहायता | `products/production/sp-0914.html` | NO |
+| 0915 | SP-0915 | SHIRMANI Workbench Security & Quality 0915 | quality / Security & Quality | सुरक्षा, गुणवत्ता-जाँच या समीक्षा में सहायता | `products/production/sp-0915.html` | NO |
+| 0916 | SP-0916 | SHIRMANI Console AI Prompt Tools 0916 | ai / AI Prompt Tools | AI prompts तैयार/व्यवस्थित करने में सहायता | `products/production/sp-0916.html` | NO |
+| 0917 | SP-0917 | SHIRMANI Assistant ML/NLP Tools 0917 | nlp / ML/NLP Tools | ML/NLP तथा भाषा-प्रसंस्करण कार्य में सहायता | `products/production/sp-0917.html` | NO |
+| 0918 | SP-0918 | SHIRMANI Monitor Quantum-Inspired 0918 | quantum / Quantum-Inspired | Quantum-inspired अवधारणात्मक/गणनात्मक कार्य में सहायता | `products/production/sp-0918.html` | NO |
+| 0919 | SP-0919 | SHIRMANI Archive Engineering 0919 | engineering / Engineering | इंजीनियरिंग गणना/कार्यप्रवाह में सहायता | `products/production/sp-0919.html` | NO |
+| 0920 | SP-0920 | SHIRMANI Universal Knowledge 0920 | knowledge / Knowledge | ज्ञान-संग्रह और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0920.html` | NO |
+| 0921 | SP-0921 | SHIRMANI Starter Calendar & Time 0921 | time / Calendar & Time | कैलेंडर, समय और शेड्यूल प्रबंधन में सहायता | `products/production/sp-0921.html` | NO |
+| 0922 | SP-0922 | SHIRMANI Quick Files & Formats 0922 | files / Files & Formats | फाइलों और फॉर्मैट के प्रबंधन/रूपांतरण में सहायता | `products/production/sp-0922.html` | NO |
+| 0923 | SP-0923 | SHIRMANI Pro Marketing 0923 | marketing / Marketing | मार्केटिंग सामग्री और अभियान योजना में सहायता | `products/production/sp-0923.html` | NO |
+| 0924 | SP-0924 | SHIRMANI Studio Creator Tools 0924 | creator / Creator Tools | क्रिएटर/रचनात्मक कार्यप्रवाह में सहायता | `products/production/sp-0924.html` | NO |
+| 0925 | SP-0925 | SHIRMANI Mini Nature & Earth 0925 | nature / Nature & Earth | प्रकृति और पर्यावरण-संबंधी जानकारी/कार्य में सहायता | `products/production/sp-0925.html` | NO |
+| 0926 | SP-0926 | SHIRMANI Advanced Counting & Math 0926 | calculator / Counting & Math | गिनती, जोड़-घटाव और गणितीय गणना में सहायता | `products/production/sp-0926.html` | NO |
+| 0927 | SP-0927 | SHIRMANI Smart Text & Language 0927 | text / Text & Language | पाठ लिखने, संपादित करने या भाषा-संबंधी कार्य में सहायता | `products/production/sp-0927.html` | NO |
+| 0928 | SP-0928 | SHIRMANI Express SEO & Web 0928 | seo / SEO & Web | वेबसाइट SEO और वेब सामग्री सुधार में सहायता | `products/production/sp-0928.html` | NO |
+| 0929 | SP-0929 | SHIRMANI Creator Data Tools 0929 | data / Data Tools | डेटा व्यवस्थित करने, बदलने या विश्लेषण में सहायता | `products/production/sp-0929.html` | NO |
+| 0930 | SP-0930 | SHIRMANI Research Sketch & Drawing 0930 | draw / Sketch & Drawing | स्केच और ड्रॉइंग बनाने में सहायता | `products/production/sp-0930.html` | NO |
+| 0931 | SP-0931 | SHIRMANI Classroom Painting & Pixel Art 0931 | pixel / Painting & Pixel Art | पेंटिंग और पिक्सेल-आर्ट बनाने में सहायता | `products/production/sp-0931.html` | NO |
+| 0932 | SP-0932 | SHIRMANI Mobile Mini Games 0932 | game / Mini Games | छोटे खेल खेलने या बनाने में सहायता | `products/production/sp-0932.html` | NO |
+| 0933 | SP-0933 | SHIRMANI Visual Education 0933 | quiz / Education | शिक्षा, अभ्यास और क्विज़ के माध्यम से सीखने में सहायता | `products/production/sp-0933.html` | NO |
+| 0934 | SP-0934 | SHIRMANI Batch Research 0934 | research / Research | शोध और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0934.html` | NO |
+| 0935 | SP-0935 | SHIRMANI Insight Productivity 0935 | productivity / Productivity | दैनिक कार्य और उत्पादकता प्रबंधन में सहायता | `products/production/sp-0935.html` | NO |
+| 0936 | SP-0936 | SHIRMANI Toolkit Audio & Media 0936 | media / Audio & Media | ऑडियो और मीडिया सामग्री संबंधी कार्य में सहायता | `products/production/sp-0936.html` | NO |
+| 0937 | SP-0937 | SHIRMANI Generator Commerce 0937 | commerce / Commerce | वाणिज्य और ऑनलाइन बिक्री-संबंधी कार्य में सहायता | `products/production/sp-0937.html` | NO |
+| 0938 | SP-0938 | SHIRMANI Analyzer Accessibility 0938 | access / Accessibility | दृश्य/डिजिटल पहुँच-सुगमता में सहायता | `products/production/sp-0938.html` | NO |
+| 0939 | SP-0939 | SHIRMANI Planner Visualization 0939 | visual / Visualization | डेटा या विचारों का दृश्यांकन करने में सहायता | `products/production/sp-0939.html` | NO |
+| 0940 | SP-0940 | SHIRMANI Lab Security & Quality 0940 | quality / Security & Quality | सुरक्षा, गुणवत्ता-जाँच या समीक्षा में सहायता | `products/production/sp-0940.html` | NO |
+| 0941 | SP-0941 | SHIRMANI Workspace AI Prompt Tools 0941 | ai / AI Prompt Tools | AI prompts तैयार/व्यवस्थित करने में सहायता | `products/production/sp-0941.html` | NO |
+| 0942 | SP-0942 | SHIRMANI Dashboard ML/NLP Tools 0942 | nlp / ML/NLP Tools | ML/NLP तथा भाषा-प्रसंस्करण कार्य में सहायता | `products/production/sp-0942.html` | NO |
+| 0943 | SP-0943 | SHIRMANI Explorer Quantum-Inspired 0943 | quantum / Quantum-Inspired | Quantum-inspired अवधारणात्मक/गणनात्मक कार्य में सहायता | `products/production/sp-0943.html` | NO |
+| 0944 | SP-0944 | SHIRMANI Builder Engineering 0944 | engineering / Engineering | इंजीनियरिंग गणना/कार्यप्रवाह में सहायता | `products/production/sp-0944.html` | NO |
+| 0945 | SP-0945 | SHIRMANI Converter Knowledge 0945 | knowledge / Knowledge | ज्ञान-संग्रह और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0945.html` | NO |
+| 0946 | SP-0946 | SHIRMANI Inspector Calendar & Time 0946 | time / Calendar & Time | कैलेंडर, समय और शेड्यूल प्रबंधन में सहायता | `products/production/sp-0946.html` | NO |
+| 0947 | SP-0947 | SHIRMANI Composer Files & Formats 0947 | files / Files & Formats | फाइलों और फॉर्मैट के प्रबंधन/रूपांतरण में सहायता | `products/production/sp-0947.html` | NO |
+| 0948 | SP-0948 | SHIRMANI Maker Marketing 0948 | marketing / Marketing | मार्केटिंग सामग्री और अभियान योजना में सहायता | `products/production/sp-0948.html` | NO |
+| 0949 | SP-0949 | SHIRMANI Trainer Creator Tools 0949 | creator / Creator Tools | क्रिएटर/रचनात्मक कार्यप्रवाह में सहायता | `products/production/sp-0949.html` | NO |
+| 0950 | SP-0950 | SHIRMANI Simulator Nature & Earth 0950 | nature / Nature & Earth | प्रकृति और पर्यावरण-संबंधी जानकारी/कार्य में सहायता | `products/production/sp-0950.html` | NO |
+| 0951 | SP-0951 | SHIRMANI Manager Counting & Math 0951 | calculator / Counting & Math | गिनती, जोड़-घटाव और गणितीय गणना में सहायता | `products/production/sp-0951.html` | NO |
+| 0952 | SP-0952 | SHIRMANI Tracker Text & Language 0952 | text / Text & Language | पाठ लिखने, संपादित करने या भाषा-संबंधी कार्य में सहायता | `products/production/sp-0952.html` | NO |
+| 0953 | SP-0953 | SHIRMANI Mapper SEO & Web 0953 | seo / SEO & Web | वेबसाइट SEO और वेब सामग्री सुधार में सहायता | `products/production/sp-0953.html` | NO |
+| 0954 | SP-0954 | SHIRMANI Canvas Data Tools 0954 | data / Data Tools | डेटा व्यवस्थित करने, बदलने या विश्लेषण में सहायता | `products/production/sp-0954.html` | NO |
+| 0955 | SP-0955 | SHIRMANI Workbench Sketch & Drawing 0955 | draw / Sketch & Drawing | स्केच और ड्रॉइंग बनाने में सहायता | `products/production/sp-0955.html` | NO |
+| 0956 | SP-0956 | SHIRMANI Console Painting & Pixel Art 0956 | pixel / Painting & Pixel Art | पेंटिंग और पिक्सेल-आर्ट बनाने में सहायता | `products/production/sp-0956.html` | NO |
+| 0957 | SP-0957 | SHIRMANI Assistant Mini Games 0957 | game / Mini Games | छोटे खेल खेलने या बनाने में सहायता | `products/production/sp-0957.html` | NO |
+| 0958 | SP-0958 | SHIRMANI Monitor Education 0958 | quiz / Education | शिक्षा, अभ्यास और क्विज़ के माध्यम से सीखने में सहायता | `products/production/sp-0958.html` | NO |
+| 0959 | SP-0959 | SHIRMANI Archive Research 0959 | research / Research | शोध और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0959.html` | NO |
+| 0960 | SP-0960 | SHIRMANI Universal Productivity 0960 | productivity / Productivity | दैनिक कार्य और उत्पादकता प्रबंधन में सहायता | `products/production/sp-0960.html` | NO |
+| 0961 | SP-0961 | SHIRMANI Starter Audio & Media 0961 | media / Audio & Media | ऑडियो और मीडिया सामग्री संबंधी कार्य में सहायता | `products/production/sp-0961.html` | NO |
+| 0962 | SP-0962 | SHIRMANI Quick Commerce 0962 | commerce / Commerce | वाणिज्य और ऑनलाइन बिक्री-संबंधी कार्य में सहायता | `products/production/sp-0962.html` | NO |
+| 0963 | SP-0963 | SHIRMANI Pro Accessibility 0963 | access / Accessibility | दृश्य/डिजिटल पहुँच-सुगमता में सहायता | `products/production/sp-0963.html` | NO |
+| 0964 | SP-0964 | SHIRMANI Studio Visualization 0964 | visual / Visualization | डेटा या विचारों का दृश्यांकन करने में सहायता | `products/production/sp-0964.html` | NO |
+| 0965 | SP-0965 | SHIRMANI Mini Security & Quality 0965 | quality / Security & Quality | सुरक्षा, गुणवत्ता-जाँच या समीक्षा में सहायता | `products/production/sp-0965.html` | NO |
+| 0966 | SP-0966 | SHIRMANI Advanced AI Prompt Tools 0966 | ai / AI Prompt Tools | AI prompts तैयार/व्यवस्थित करने में सहायता | `products/production/sp-0966.html` | NO |
+| 0967 | SP-0967 | SHIRMANI Smart ML/NLP Tools 0967 | nlp / ML/NLP Tools | ML/NLP तथा भाषा-प्रसंस्करण कार्य में सहायता | `products/production/sp-0967.html` | NO |
+| 0968 | SP-0968 | SHIRMANI Express Quantum-Inspired 0968 | quantum / Quantum-Inspired | Quantum-inspired अवधारणात्मक/गणनात्मक कार्य में सहायता | `products/production/sp-0968.html` | NO |
+| 0969 | SP-0969 | SHIRMANI Creator Engineering 0969 | engineering / Engineering | इंजीनियरिंग गणना/कार्यप्रवाह में सहायता | `products/production/sp-0969.html` | NO |
+| 0970 | SP-0970 | SHIRMANI Research Knowledge 0970 | knowledge / Knowledge | ज्ञान-संग्रह और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0970.html` | NO |
+| 0971 | SP-0971 | SHIRMANI Classroom Calendar & Time 0971 | time / Calendar & Time | कैलेंडर, समय और शेड्यूल प्रबंधन में सहायता | `products/production/sp-0971.html` | NO |
+| 0972 | SP-0972 | SHIRMANI Mobile Files & Formats 0972 | files / Files & Formats | फाइलों और फॉर्मैट के प्रबंधन/रूपांतरण में सहायता | `products/production/sp-0972.html` | NO |
+| 0973 | SP-0973 | SHIRMANI Visual Marketing 0973 | marketing / Marketing | मार्केटिंग सामग्री और अभियान योजना में सहायता | `products/production/sp-0973.html` | NO |
+| 0974 | SP-0974 | SHIRMANI Batch Creator Tools 0974 | creator / Creator Tools | क्रिएटर/रचनात्मक कार्यप्रवाह में सहायता | `products/production/sp-0974.html` | NO |
+| 0975 | SP-0975 | SHIRMANI Insight Nature & Earth 0975 | nature / Nature & Earth | प्रकृति और पर्यावरण-संबंधी जानकारी/कार्य में सहायता | `products/production/sp-0975.html` | NO |
+| 0976 | SP-0976 | SHIRMANI Toolkit Counting & Math 0976 | calculator / Counting & Math | गिनती, जोड़-घटाव और गणितीय गणना में सहायता | `products/production/sp-0976.html` | NO |
+| 0977 | SP-0977 | SHIRMANI Generator Text & Language 0977 | text / Text & Language | पाठ लिखने, संपादित करने या भाषा-संबंधी कार्य में सहायता | `products/production/sp-0977.html` | NO |
+| 0978 | SP-0978 | SHIRMANI Analyzer SEO & Web 0978 | seo / SEO & Web | वेबसाइट SEO और वेब सामग्री सुधार में सहायता | `products/production/sp-0978.html` | NO |
+| 0979 | SP-0979 | SHIRMANI Planner Data Tools 0979 | data / Data Tools | डेटा व्यवस्थित करने, बदलने या विश्लेषण में सहायता | `products/production/sp-0979.html` | NO |
+| 0980 | SP-0980 | SHIRMANI Lab Sketch & Drawing 0980 | draw / Sketch & Drawing | स्केच और ड्रॉइंग बनाने में सहायता | `products/production/sp-0980.html` | NO |
+| 0981 | SP-0981 | SHIRMANI Workspace Painting & Pixel Art 0981 | pixel / Painting & Pixel Art | पेंटिंग और पिक्सेल-आर्ट बनाने में सहायता | `products/production/sp-0981.html` | NO |
+| 0982 | SP-0982 | SHIRMANI Dashboard Mini Games 0982 | game / Mini Games | छोटे खेल खेलने या बनाने में सहायता | `products/production/sp-0982.html` | NO |
+| 0983 | SP-0983 | SHIRMANI Explorer Education 0983 | quiz / Education | शिक्षा, अभ्यास और क्विज़ के माध्यम से सीखने में सहायता | `products/production/sp-0983.html` | NO |
+| 0984 | SP-0984 | SHIRMANI Builder Research 0984 | research / Research | शोध और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0984.html` | NO |
+| 0985 | SP-0985 | SHIRMANI Converter Productivity 0985 | productivity / Productivity | दैनिक कार्य और उत्पादकता प्रबंधन में सहायता | `products/production/sp-0985.html` | NO |
+| 0986 | SP-0986 | SHIRMANI Inspector Audio & Media 0986 | media / Audio & Media | ऑडियो और मीडिया सामग्री संबंधी कार्य में सहायता | `products/production/sp-0986.html` | NO |
+| 0987 | SP-0987 | SHIRMANI Composer Commerce 0987 | commerce / Commerce | वाणिज्य और ऑनलाइन बिक्री-संबंधी कार्य में सहायता | `products/production/sp-0987.html` | NO |
+| 0988 | SP-0988 | SHIRMANI Maker Accessibility 0988 | access / Accessibility | दृश्य/डिजिटल पहुँच-सुगमता में सहायता | `products/production/sp-0988.html` | NO |
+| 0989 | SP-0989 | SHIRMANI Trainer Visualization 0989 | visual / Visualization | डेटा या विचारों का दृश्यांकन करने में सहायता | `products/production/sp-0989.html` | NO |
+| 0990 | SP-0990 | SHIRMANI Simulator Security & Quality 0990 | quality / Security & Quality | सुरक्षा, गुणवत्ता-जाँच या समीक्षा में सहायता | `products/production/sp-0990.html` | NO |
+| 0991 | SP-0991 | SHIRMANI Manager AI Prompt Tools 0991 | ai / AI Prompt Tools | AI prompts तैयार/व्यवस्थित करने में सहायता | `products/production/sp-0991.html` | NO |
+| 0992 | SP-0992 | SHIRMANI Tracker ML/NLP Tools 0992 | nlp / ML/NLP Tools | ML/NLP तथा भाषा-प्रसंस्करण कार्य में सहायता | `products/production/sp-0992.html` | NO |
+| 0993 | SP-0993 | SHIRMANI Mapper Quantum-Inspired 0993 | quantum / Quantum-Inspired | Quantum-inspired अवधारणात्मक/गणनात्मक कार्य में सहायता | `products/production/sp-0993.html` | NO |
+| 0994 | SP-0994 | SHIRMANI Canvas Engineering 0994 | engineering / Engineering | इंजीनियरिंग गणना/कार्यप्रवाह में सहायता | `products/production/sp-0994.html` | NO |
+| 0995 | SP-0995 | SHIRMANI Workbench Knowledge 0995 | knowledge / Knowledge | ज्ञान-संग्रह और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-0995.html` | NO |
+| 0996 | SP-0996 | SHIRMANI Console Calendar & Time 0996 | time / Calendar & Time | कैलेंडर, समय और शेड्यूल प्रबंधन में सहायता | `products/production/sp-0996.html` | NO |
+| 0997 | SP-0997 | SHIRMANI Assistant Files & Formats 0997 | files / Files & Formats | फाइलों और फॉर्मैट के प्रबंधन/रूपांतरण में सहायता | `products/production/sp-0997.html` | NO |
+| 0998 | SP-0998 | SHIRMANI Monitor Marketing 0998 | marketing / Marketing | मार्केटिंग सामग्री और अभियान योजना में सहायता | `products/production/sp-0998.html` | NO |
+| 0999 | SP-0999 | SHIRMANI Archive Creator Tools 0999 | creator / Creator Tools | क्रिएटर/रचनात्मक कार्यप्रवाह में सहायता | `products/production/sp-0999.html` | NO |
+| 1000 | SP-1000 | SHIRMANI Universal Nature & Earth 1000 | nature / Nature & Earth | प्रकृति और पर्यावरण-संबंधी जानकारी/कार्य में सहायता | `products/production/sp-1000.html` | NO |
+| 1001 | SP-1001 | SHIRMANI Starter Counting & Math 1001 | calculator / Counting & Math | गिनती, जोड़-घटाव और गणितीय गणना में सहायता | `products/production/sp-1001.html` | NO |
+| 1002 | SP-1002 | SHIRMANI Quick Text & Language 1002 | text / Text & Language | पाठ लिखने, संपादित करने या भाषा-संबंधी कार्य में सहायता | `products/production/sp-1002.html` | NO |
+| 1003 | SP-1003 | SHIRMANI Pro SEO & Web 1003 | seo / SEO & Web | वेबसाइट SEO और वेब सामग्री सुधार में सहायता | `products/production/sp-1003.html` | NO |
+| 1004 | SP-1004 | SHIRMANI Studio Data Tools 1004 | data / Data Tools | डेटा व्यवस्थित करने, बदलने या विश्लेषण में सहायता | `products/production/sp-1004.html` | NO |
+| 1005 | SP-1005 | SHIRMANI Mini Sketch & Drawing 1005 | draw / Sketch & Drawing | स्केच और ड्रॉइंग बनाने में सहायता | `products/production/sp-1005.html` | NO |
+| 1006 | SP-1006 | SHIRMANI Advanced Painting & Pixel Art 1006 | pixel / Painting & Pixel Art | पेंटिंग और पिक्सेल-आर्ट बनाने में सहायता | `products/production/sp-1006.html` | NO |
+| 1007 | SP-1007 | SHIRMANI Smart Mini Games 1007 | game / Mini Games | छोटे खेल खेलने या बनाने में सहायता | `products/production/sp-1007.html` | NO |
+| 1008 | SP-1008 | SHIRMANI Express Education 1008 | quiz / Education | शिक्षा, अभ्यास और क्विज़ के माध्यम से सीखने में सहायता | `products/production/sp-1008.html` | NO |
+| 1009 | SP-1009 | SHIRMANI Creator Research 1009 | research / Research | शोध और जानकारी व्यवस्थित करने में सहायता | `products/production/sp-1009.html` | NO |
+| 1010 | SP-1010 | SHIRMANI Research Productivity 1010 | productivity / Productivity | दैनिक कार्य और उत्पादकता प्रबंधन में सहायता | `products/production/sp-1010.html` | NO |
+| 1011 | SP-1011 | SHIRMANI Classroom Audio & Media 1011 | media / Audio & Media | ऑडियो और मीडिया सामग्री संबंधी कार्य में सहायता | `products/production/sp-1011.html` | NO |
+| 1012 | SP-1012 | SHIRMANI Mobile Commerce 1012 | commerce / Commerce | वाणिज्य और ऑनलाइन बिक्री-संबंधी कार्य में सहायता | `products/production/sp-1012.html` | NO |
+| 1013 | SP-1013 | SHIRMANI Visual Accessibility 1013 | access / Accessibility | दृश्य/डिजिटल पहुँच-सुगमता में सहायता | `products/production/sp-1013.html` | NO |
+| 1014 | SP-1014 | SHIRMANI Batch Visualization 1014 | visual / Visualization | डेटा या विचारों का दृश्यांकन करने में सहायता | `products/production/sp-1014.html` | NO |
+| 1015 | SP-1015 | SHIRMANI Insight Security & Quality 1015 | quality / Security & Quality | सुरक्षा, गुणवत्ता-जाँच या समीक्षा में सहायता | `products/production/sp-1015.html` | NO |
+| 1016 | SP-1016 | SHIRMANI Toolkit AI Prompt Tools 1016 | ai / AI Prompt Tools | AI prompts तैयार/व्यवस्थित करने में सहायता | `products/production/sp-1016.html` | NO |
+
+## Readiness interpretation
+
+This register lists all existing product identities and their declared intended uses. It does not classify any item as BUY-READY. For each item, inspect its actual source implementation and customer output, then record functional evidence, gaps, buyer fit, delivery terms, approved price, and working payment/delivery path. Do not repeat tests that already passed unless the source changed or a specific failure is reproduced.
