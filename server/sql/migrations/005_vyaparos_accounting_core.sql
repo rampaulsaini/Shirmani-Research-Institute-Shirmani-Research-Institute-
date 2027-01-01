@@ -153,8 +153,13 @@ begin
     end if;
     return old;
   end if;
+
   if exists (select 1 from journal_entries e
-             where e.business_id = old.business_id and e.id = old.journal_entry_id and e.status = 'POSTED') then
+             where e.business_id = new.business_id and e.id = new.journal_entry_id and e.status = 'POSTED')
+     or (tg_op = 'UPDATE' and exists (
+       select 1 from journal_entries e
+        where e.business_id = old.business_id and e.id = old.journal_entry_id and e.status = 'POSTED'
+     )) then
     raise exception 'POSTED_JOURNAL_LINES_IMMUTABLE';
   end if;
   return new;
@@ -168,7 +173,7 @@ for each row execute function sri_vyaparos_guard_posted_journal();
 
 drop trigger if exists journal_lines_guard_posted on journal_lines;
 create trigger journal_lines_guard_posted
-before update or delete on journal_lines
+before insert or update or delete on journal_lines
 for each row execute function sri_vyaparos_guard_posted_journal();
 
 create or replace function sri_vyaparos_assert_posted_journal_balanced()
