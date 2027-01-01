@@ -226,6 +226,7 @@ jobs:
           set -euo pipefail
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 <<'SQL'
           CREATE SCHEMA claim_private AUTHORIZATION sri_verifier_owner;
+          GRANT CREATE ON SCHEMA public TO sri_verifier_owner;
           SET ROLE sri_verifier_owner;
           CREATE TABLE claim_private.signing_keys (
             key_id text PRIMARY KEY,
@@ -292,6 +293,7 @@ jobs:
           REVOKE ALL ON FUNCTION public.verify_tenant_claim(text, bytea, text, text) FROM PUBLIC;
           GRANT EXECUTE ON FUNCTION public.verify_tenant_claim(text, bytea, text, text) TO sri_runtime;
           RESET ROLE;
+          REVOKE CREATE ON SCHEMA public FROM sri_verifier_owner;
           REVOKE ALL ON SCHEMA claim_private FROM PUBLIC, sri_runtime;
           REVOKE ALL ON TABLE claim_private.signing_keys FROM PUBLIC, sri_runtime;
 
