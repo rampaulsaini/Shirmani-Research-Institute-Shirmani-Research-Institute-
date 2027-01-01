@@ -217,3 +217,163 @@ jobs:
         run: |
           echo "PASS: disposable localhost PostgreSQL service only"
           echo "No Neon/Render URL, production secret, migration 005, or production role was used."
+
+      - name: Validate signed assertion claims fail closed (disposable only)
+        env:
+          DATABASE_URL: postgresql://sri_test:sri_test_only@localhost:5432/sri_vyaparos_identity_test
+          RUNTIME_DATABASE_URL: postgresql://sri_runtime:runtime_test_only@localhost:5432/sri_vyaparos_identity_test
+        run: |
+          set -euo pipefail
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 <<'SQL'
+          CREATE SCHEMA claim_private AUTHORIZATION sri_verifier_owner;
+          SET ROLE sri_verifier_owner;
+          CREATE TABLE claim_private.signing_keys (
+            key_id text PRIMARY KEY,
+            secret bytea NOT NULL
+          );
+          INSERT INTO claim_private.signing_keys
+          VALUES ('claim-test-v1', decode(repeat('33', 32), 'hex'));
+
+          CREATE FUNCTION public.verify_tenant_claim(
+            payload text,
+            supplied_signature bytea,
+            expected_subject text,
+            expected_business text
+          )
+          RETURNS boolean
+          LANGUAGE plpgsql
+          SECURITY DEFINER
+          SET search_path = pg_catalog, public
+          AS $function$
+          DECLARE
+            claims text[];
+            issued_at bigint;
+            expires_at bigint;
+            now_epoch bigint := floor(extract(epoch FROM clock_timestamp()))::bigint;
+            expected_signature bytea;
+          BEGIN
+            claims := string_to_array(payload, '|');
+            IF cardinality(claims) <> 8 THEN RETURN false; END IF;
+            IF claims[1] <> 'v1'
+              OR claims[2] <> 'shirmani-social-api'
+              OR claims[3] <> 'sri-vyaparos-db'
+              OR claims[4] IS NULL OR claims[4] = ''
+              OR claims[5] IS NULL OR claims[5] = ''
+              OR claims[8] IS NULL OR claims[8] = '' THEN
+              RETURN false;
+            END IF;
+            IF claims[4] <> expected_subject OR claims[5] <> expected_business THEN
+              RETURN false;
+            END IF;
+            IF claims[6] !~ '^[0-9]{1,12}$' OR claims[7] !~ '^[0-9]{1,12}$' THEN
+              RETURN false;
+            END IF;
+            issued_at := claims[6]::bigint;
+            expires_at := claims[7]::bigint;
+            IF issued_at > now_epoch + 60
+              OR expires_at <= now_epoch
+              OR expires_at <= issued_at
+              OR expires_at > issued_at + 300 THEN
+              RETURN false;
+            END IF;
+            SELECT public.hmac(
+              convert_to(payload, 'UTF8'),
+              k.secret,
+              'sha256'
+            ) INTO expected_signature
+            FROM claim_private.signing_keys AS k
+            WHERE k.key_id = 'claim-test-v1';
+            RETURN expected_signature IS NOT NULL
+              AND supplied_signature = expected_signature;
+          EXCEPTION WHEN OTHERS THEN
+            RETURN false;
+          END
+          $function$;
+          REVOKE ALL ON FUNCTION public.verify_tenant_claim(text, bytea, text, text) FROM PUBLIC;
+          GRANT EXECUTE ON FUNCTION public.verify_tenant_claim(text, bytea, text, text) TO sri_runtime;
+          RESET ROLE;
+          REVOKE ALL ON SCHEMA claim_private FROM PUBLIC, sri_runtime;
+          REVOKE ALL ON TABLE claim_private.signing_keys FROM PUBLIC, sri_runtime;
+
+          CREATE TABLE public.claim_test_vectors (
+            label text PRIMARY KEY,
+            payload text NOT NULL,
+            signature bytea NOT NULL,
+            expected_subject text NOT NULL,
+            expected_business text NOT NULL,
+            expected_valid boolean NOT NULL
+          );
+          DO $vectors$
+          DECLARE
+            n bigint := floor(extract(epoch FROM clock_timestamp()))::bigint;
+            valid_payload text;
+            p text;
+          BEGIN
+            valid_payload := 'v1|shirmani-social-api|sri-vyaparos-db|acct-a|biz-a|' ||
+              n::text || '|' || (n + 180)::text || '|jti-valid';
+            INSERT INTO public.claim_test_vectors
+            VALUES ('valid', valid_payload,
+              public.hmac(convert_to(valid_payload, 'UTF8'), decode(repeat('33', 32), 'hex'), 'sha256'),
+              'acct-a', 'biz-a', true);
+
+            p := replace(valid_payload, '|shirmani-social-api|', '|attacker-issuer|');
+            INSERT INTO public.claim_test_vectors VALUES ('wrong-issuer', p,
+              public.hmac(convert_to(p, 'UTF8'), decode(repeat('33', 32), 'hex'), 'sha256'), 'acct-a', 'biz-a', false);
+            p := replace(valid_payload, '|sri-vyaparos-db|', '|wrong-audience|');
+            INSERT INTO public.claim_test_vectors VALUES ('wrong-audience', p,
+              public.hmac(convert_to(p, 'UTF8'), decode(repeat('33', 32), 'hex'), 'sha256'), 'acct-a', 'biz-a', false);
+            p := 'v1|shirmani-social-api|sri-vyaparos-db|acct-a|biz-a|' ||
+              (n - 600)::text || '|' || (n - 300)::text || '|jti-expired';
+            INSERT INTO public.claim_test_vectors VALUES ('expired', p,
+              public.hmac(convert_to(p, 'UTF8'), decode(repeat('33', 32), 'hex'), 'sha256'), 'acct-a', 'biz-a', false);
+            p := 'v1|shirmani-social-api|sri-vyaparos-db|acct-a|biz-a|' ||
+              (n + 600)::text || '|' || (n + 780)::text || '|jti-future';
+            INSERT INTO public.claim_test_vectors VALUES ('future-issued', p,
+              public.hmac(convert_to(p, 'UTF8'), decode(repeat('33', 32), 'hex'), 'sha256'), 'acct-a', 'biz-a', false);
+            p := replace(valid_payload, 'v1|', 'v2|');
+            INSERT INTO public.claim_test_vectors VALUES ('unsupported-version', p,
+              public.hmac(convert_to(p, 'UTF8'), decode(repeat('33', 32), 'hex'), 'sha256'), 'acct-a', 'biz-a', false);
+            INSERT INTO public.claim_test_vectors VALUES ('subject-mismatch', valid_payload,
+              public.hmac(convert_to(valid_payload, 'UTF8'), decode(repeat('33', 32), 'hex'), 'sha256'), 'acct-b', 'biz-a', false);
+            INSERT INTO public.claim_test_vectors VALUES ('business-mismatch', valid_payload,
+              public.hmac(convert_to(valid_payload, 'UTF8'), decode(repeat('33', 32), 'hex'), 'sha256'), 'acct-a', 'biz-b', false);
+            p := 'v1|shirmani-social-api|sri-vyaparos-db|acct-a|biz-a|not-a-time|' ||
+              (n + 180)::text || '|jti-malformed';
+            INSERT INTO public.claim_test_vectors VALUES ('malformed-time', p,
+              public.hmac(convert_to(p, 'UTF8'), decode(repeat('33', 32), 'hex'), 'sha256'), 'acct-a', 'biz-a', false);
+            INSERT INTO public.claim_test_vectors VALUES ('forged-signature', valid_payload,
+              public.hmac(convert_to(valid_payload, 'UTF8'), decode(repeat('44', 32), 'hex'), 'sha256'), 'acct-a', 'biz-a', false);
+          END
+          $vectors$;
+          GRANT SELECT ON public.claim_test_vectors TO sri_runtime;
+          SQL
+
+          psql "$RUNTIME_DATABASE_URL" -v ON_ERROR_STOP=1 <<'SQL'
+          DO $test$
+          DECLARE
+            v record;
+            actual boolean;
+            total integer := 0;
+          BEGIN
+            FOR v IN SELECT * FROM public.claim_test_vectors ORDER BY label LOOP
+              actual := public.verify_tenant_claim(
+                v.payload, v.signature, v.expected_subject, v.expected_business
+              );
+              IF actual IS DISTINCT FROM v.expected_valid THEN
+                RAISE EXCEPTION 'CLAIM_VALIDATION_MISMATCH: %, expected %, got %',
+                  v.label, v.expected_valid, actual;
+              END IF;
+              total := total + 1;
+            END LOOP;
+            IF total <> 9 THEN
+              RAISE EXCEPTION 'EXPECTED_9_CLAIM_CASES; got %', total;
+            END IF;
+          END
+          $test$;
+          SQL
+          if psql "$RUNTIME_DATABASE_URL" -v ON_ERROR_STOP=1 -c "SELECT secret FROM claim_private.signing_keys;" > "$RUNNER_TEMP/runtime-read-claim-key.log" 2>&1; then
+            echo "Runtime role unexpectedly read claim signing key"
+            exit 1
+          fi
+          grep -Eqi "permission denied" "$RUNNER_TEMP/runtime-read-claim-key.log"
+          echo "PASS: 9 signed-claim cases checked; issuer, audience, subject, business, version, time bounds, malformed claims and forged signature fail closed; runtime cannot read claim key."
