@@ -49,7 +49,7 @@ test("invalid business inputs fail before acquiring a database connection", asyn
   let connected = false;
   const pool = { connect: async () => { connected = true; throw new Error("unexpected"); } };
   await assert.rejects(createBusiness(pool, ownerId, { display_name: "", base_currency: "INR" }), /INVALID_BUSINESS_DISPLAY_NAME/);
-  await assert.rejects(createBusiness(pool, ownerId, { display_name: "Valid", base_currency: "inr" }), /INVALID_BASE_CURRENCY_CODE/);
+  await assert.rejects(createBusiness(pool, ownerId, { display_name: "Valid", base_currency: "XYZ" }), /INVALID_BASE_CURRENCY_CODE/);
   await assert.rejects(createBusiness(pool, ownerId, { display_name: "Valid", base_currency: "INR", timezone: "Mars/Olympus" }), /INVALID_BUSINESS_TIMEZONE/);
   await assert.rejects(createBusiness(pool, ownerId, { display_name: "Valid", base_currency: "INR", legal_name: 42 }), /INVALID_BUSINESS_LEGAL_NAME/);
   await assert.rejects(createBusiness(pool, ownerId, { display_name: "Valid", base_currency: "INR", timezone: 7 }), /INVALID_BUSINESS_TIMEZONE/);
@@ -100,4 +100,16 @@ test("only active OWNER, ADMIN or BOOKKEEPER can create chart accounts", async (
   const row = await createChartAccount(allowed, ownerId, businessId, { account_code: "1000", account_name: "Cash", account_type: "ASSET" });
   assert.equal(row.account_code, "1000");
   assert.ok(allowed.calls.some(call => call.sql === "commit"));
+});
+
+
+test("business base currency uses the shared supported-currency validator and normalizes case", async () => {
+  const pool = fakePool([
+    { rows: [] },
+    { rows: [{ id: businessId, display_name: "SRI Books", base_currency: "INR", timezone: "Asia/Kolkata" }] },
+    { rows: [{ role: "OWNER", status: "ACTIVE" }] },
+    { rows: [] }
+  ]);
+  await createBusiness(pool, ownerId, { display_name: "SRI Books", base_currency: "inr" });
+  assert.equal(pool.calls[1].params[2], "INR");
 });
