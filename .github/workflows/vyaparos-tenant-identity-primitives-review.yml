@@ -74,7 +74,7 @@ jobs:
           DATABASE_URL: postgresql://sri_test:sri_test_only@localhost:5432/sri_vyaparos_identity_test
         run: |
           set -euo pipefail
-          output="$(psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -At <<'SQL'
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 <<'SQL'
           CREATE ROLE sri_runtime NOLOGIN;
           CREATE TABLE public.tenant_guc_probe (
             business_id text PRIMARY KEY,
@@ -89,13 +89,20 @@ jobs:
           GRANT SELECT ON public.tenant_guc_probe TO sri_runtime;
           SET ROLE sri_runtime;
           SELECT set_config('app.business_id', 'tenant-b', false);
-          SELECT count(*) FROM public.tenant_guc_probe WHERE business_id = 'tenant-b';
+          DO $test$
+          DECLARE
+            visible_rows integer;
+          BEGIN
+            SELECT count(*) INTO visible_rows
+            FROM public.tenant_guc_probe WHERE business_id = 'tenant-b';
+            IF visible_rows <> 1 THEN
+              RAISE EXCEPTION 'EXPECTED_GUC_FORGERY_TO_EXPOSE_TENANT_B; got %', visible_rows;
+            END IF;
+          END
+          $test$;
+          RESET ROLE;
+          SELECT 'EXPECTED SECURITY FINDING: caller-set custom GUC allowed the runtime role to select tenant-b';
           SQL
-          )"
-          printf '%s\\n' "$output"
-          printf '%s\\n' "$output" | grep -Fx '1'
-          echo "EXPECTED SECURITY FINDING: caller-set custom GUC allowed the runtime role to select tenant-b."
-          echo "This disposable negative control proves GUC context alone is not authenticated identity."
       - name: Test protected signing-key access and signed assertion verification
         env:
           DATABASE_URL: postgresql://sri_test:sri_test_only@localhost:5432/sri_vyaparos_identity_test
