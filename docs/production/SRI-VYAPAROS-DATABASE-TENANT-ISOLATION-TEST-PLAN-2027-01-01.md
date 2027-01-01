@@ -72,3 +72,38 @@ Until then, report: **API tenant authorization: tested; database-enforced tenant
 ## 6. Explicit non-actions
 
 This plan does not apply migrations, change database roles, grant/revoke privileges, enable RLS, connect to a shared database, deploy, merge, publish, contact customers, or make commercial-readiness claims.
+
+
+## 7. Follow-up threat-model correction — 2027-01-01
+
+A transaction-local custom PostgreSQL setting such as SET LOCAL app.account_id = ... or set_config(..., true) prevents a value from leaking after commit/rollback, but **does not authenticate the value**. A database role that can execute arbitrary SQL can generally set custom two-part configuration parameters itself. Therefore, plain custom-GUC context must not be described as protection against a caller who can issue arbitrary SQL using the application database credentials.
+
+Choose and document the threat boundary explicitly:
+
+- For protection against accidental unscoped application queries, transaction-local context plus RLS can be useful defense-in-depth, provided every request path sets and clears context safely.
+- For protection against a caller who can issue arbitrary SQL as the shared runtime role, context must be independently authenticated by the database (for example, a short-lived signed identity token verified inside the database using a public verification key and strict issuer/audience/expiry checks), or use a separately justified trusted identity broker / database-role isolation model. Merely accepting an account/business ID from a custom GUC is insufficient.
+- RLS cannot protect against a superuser or a role with BYPASSRLS; table ownership also needs explicit handling, including FORCE ROW LEVEL SECURITY where appropriate.
+- A signed-token design still needs review for key rotation, algorithm pinning, token replay lifetime, membership revocation semantics, SECURITY DEFINER function safety, and role grants. Do not implement it by guesswork.
+
+### CI runtime-role correction
+
+The current disposable accounting workflow initializes its PostgreSQL service with POSTGRES_USER: sri_test. The official PostgreSQL container creates that bootstrap user as a superuser. Those existing SQL/API test runs therefore do **not** demonstrate behavior under a least-privilege RLS runtime role. The workflow must create separate migration-owner and application-runtime roles, then run the API and direct-SQL isolation tests using only the latter. Assert role attributes and effective privileges from PostgreSQL catalogs during CI.
+
+### Corrected acceptance tests
+
+Replace any ambiguous “forged context” test with explicit cases:
+
+1. No authenticated identity token/context: fail closed.
+2. A valid signed identity for tenant A: A-only access.
+3. A valid signed identity for tenant B: B-only access.
+4. A raw client-chosen custom GUC with a different account/business ID but no valid signed identity: fail closed.
+5. Expired, wrong-issuer, wrong-audience, malformed, and signature-invalid identity tokens: fail closed.
+6. Attempted SET ROLE, direct role escalation, and access as table owner / superuser / BYPASSRLS role: verify the runtime account cannot obtain those privileges.
+7. Reuse one small connection pool across A, B, no-context, commit, rollback, and thrown-error paths; prove no identity state leaks.
+8. Repeat direct-SQL and authenticated HTTP cases on PostgreSQL 16 and 18.
+
+### Migration workflow clarification
+
+The vyaparos-accounting-persistence-review workflow is the API-integrated 005 candidate test. The separate vyaparos-accounting-postgres-review workflow runs 010 in its own disposable database as an alternative-schema research fixture. The 010 workflow's PASS must not be read as approval or compatibility with the 005 API schema, and the two migrations must never be combined in one database.
+
+Until these tests pass, keep the status: **API tenant authorization: tested; database-enforced tenant isolation: NOT VERIFIED.**
