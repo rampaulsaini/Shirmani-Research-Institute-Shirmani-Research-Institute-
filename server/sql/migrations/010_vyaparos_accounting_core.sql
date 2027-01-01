@@ -195,6 +195,7 @@ declare
   v_business_id uuid;
   v_entry_id uuid;
   v_status text;
+  v_entry_currency text;
 begin
   if tg_op = 'DELETE' then
     v_business_id := old.business_id;
@@ -203,7 +204,7 @@ begin
     v_business_id := new.business_id;
     v_entry_id := new.journal_entry_id;
   end if;
-  select status into v_status
+  select status, currency into v_status, v_entry_currency
     from journal_entries
     where business_id = v_business_id and id = v_entry_id
     for update;
@@ -221,6 +222,9 @@ begin
     end if;
   end if;
   if tg_op <> 'DELETE' then
+    if new.currency <> v_entry_currency then
+      raise exception 'JOURNAL_LINE_CURRENCY_MUST_MATCH_HEADER' using errcode = '23514';
+    end if;
     perform 1 from chart_of_accounts
       where business_id = new.business_id and id = new.account_id
         and currency = new.currency and is_active = true
