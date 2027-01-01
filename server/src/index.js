@@ -268,7 +268,7 @@ app.get("/v1/vyaparos/businesses/:businessId/reports/trial-balance", dbRequired,
   if (!isUuid(req.params.businessId)) return res.status(400).json({ error: "INVALID_BUSINESS_ID" });
   const asOf = req.query.as_of;
   const currency = req.query.currency;
-  if (typeof asOf !== "string" || !/^\\d{4}-\\d{2}-\\d{2}$/.test(asOf) ||
+  if (typeof asOf !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(asOf) ||
       !Number.isFinite(Date.parse(asOf + "T00:00:00Z")) ||
       new Date(asOf + "T00:00:00Z").toISOString().slice(0,10) !== asOf ||
       typeof currency !== "string" || !/^[A-Za-z]{3}$/.test(currency)) {
