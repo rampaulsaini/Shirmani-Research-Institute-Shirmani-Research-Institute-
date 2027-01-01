@@ -71,6 +71,7 @@ function validateReportOptions(options) {
 function stablePayload(input, lines) {
   return {
     businessId: input.businessId,
+    currency: input.currency,
     entryDate: input.entryDate,
     description: input.description.trim(),
     sourceType: input.sourceType ?? null,
@@ -149,6 +150,8 @@ function normalizeLines(lines, accountsById, businessId) {
  */
 export function postJournal(input, { accounts, existingEntries = [] } = {}) {
   const businessId = requiredText(input?.businessId, "businessId");
+  const currency = requiredText(input?.currency, "currency").toUpperCase();
+  if (!/^[A-Z]{3}$/.test(currency)) fail("INVALID_CURRENCY", "currency must be a three-letter ISO currency code.");
   const entryId = requiredText(input?.entryId, "entryId");
   const entryNumber = requiredText(input?.entryNumber, "entryNumber");
   const entryDate = input?.entryDate;
@@ -161,7 +164,7 @@ export function postJournal(input, { accounts, existingEntries = [] } = {}) {
 
   const accountsById = accountIndex(accounts, businessId);
   const normalized = normalizeLines(input.lines, accountsById, businessId);
-  const payload = stablePayload({ ...input, businessId, entryDate, description }, normalized.lines);
+  const payload = stablePayload({ ...input, businessId, currency, entryDate, description }, normalized.lines);
   const payloadHash = hashPayload(payload);
 
   const prior = existingEntries.find(entry =>
@@ -185,6 +188,7 @@ export function postJournal(input, { accounts, existingEntries = [] } = {}) {
       entry.businessId === businessId && entry.entryId === input.reversalOf && entry.status === "POSTED"
     );
     if (!original) fail("INVALID_REVERSAL_TARGET", "A reversal must reference an existing posted entry.");
+    if (original.currency !== currency) fail("REVERSAL_CURRENCY_MISMATCH", "A reversal must use the original journal currency.");
     if (existingEntries.some(entry => entry.businessId === businessId && entry.reversalOf === input.reversalOf)) {
       fail("ALREADY_REVERSED", "This entry already has a recorded reversal.");
     }
@@ -204,6 +208,7 @@ export function postJournal(input, { accounts, existingEntries = [] } = {}) {
   const entry = Object.freeze({
     entryId,
     businessId,
+    currency,
     entryNumber,
     entryDate,
     description,
@@ -230,6 +235,7 @@ export function createReversal(original, metadata) {
   return {
     ...metadata,
     businessId: original.businessId,
+    currency: original.currency,
     entryDate: metadata?.entryDate,
     description: metadata?.description ?? ("Reversal of " + original.entryNumber),
     sourceType: "REVERSAL",
@@ -255,6 +261,8 @@ function inRange(entry, options) {
 export function buildTrialBalance(entries, accounts, options = {}) {
   validateReportOptions(options);
   const businessId = requiredText(options.businessId, "options.businessId");
+  const currency = requiredText(options.currency, "options.currency").toUpperCase();
+  if (!/^[A-Z]{3}$/.test(currency)) fail("INVALID_CURRENCY", "currency must be a three-letter ISO currency code.");
   if (!Array.isArray(entries)) fail("INVALID_ENTRIES", "entries must be an array.");
   if (!Array.isArray(accounts)) fail("INVALID_ACCOUNTS", "accounts must be an array.");
   const accountList = accounts.filter(account => account?.businessId === businessId);
@@ -273,6 +281,10 @@ export function buildTrialBalance(entries, accounts, options = {}) {
   }
   const balances = new Map(accountList.map(account => [account.accountId, { debit: 0, credit: 0 }]));
   for (const entry of entries.filter(entry => inRange(entry, options))) {
+    if (typeof entry.currency !== "string" || !/^[A-Z]{3}$/.test(entry.currency)) {
+      fail("ENTRY_CURRENCY_REQUIRED", "Every posted journal in the report scope must carry a valid currency.");
+    }
+    if (entry.currency !== currency) continue;
     for (const line of entry.lines) {
       const balance = balances.get(line.accountId);
       if (!balance) fail("UNKNOWN_ACCOUNT", "Posted entry references an account outside the report scope.");
@@ -298,7 +310,7 @@ export function buildTrialBalance(entries, accounts, options = {}) {
   const debitTotalMinor = safeSum(rows.map(row => row.debitBalanceMinor), "Trial balance debit total");
   const creditTotalMinor = safeSum(rows.map(row => row.creditBalanceMinor), "Trial balance credit total");
   return {
-    currency: options.currency ?? null,
+    currency,
     startDate: options.startDate ?? null,
     endDate: options.endDate ?? null,
     basis: "POSTED_ENTRIES_ONLY",
