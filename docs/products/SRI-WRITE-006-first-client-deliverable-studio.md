@@ -1,32 +1,34 @@
-# SRI-WRITE-006 — First Client Deliverable Studio
+# SRI-WRITE-006 — Client Brief & Work Plan Builder
 
-**Status:** browser-local working prototype; human review required  
-**Primary use:** prepare a structured first-draft pack for Hindi/English writing, website/blog content, research summaries, explanatory articles, translation/editing, and proposals.
+**Status:** browser-local internal preparation prototype; human review required.  
+**Service identity:** SRI-WRITE-006 is a human-delivered Hindi/English writing and research-summary service. This browser tool supports preparation; it is not the finished service and is not an AI writing engine.
 
-## Current working features
-- Client brief inputs: topic, objective, audience, language, length, deadline, budget, source URLs, constraints and revision allowance.
-- Produces a structured work plan / delivery template with an outline, source notes, scope/terms checklist and next actions. It does **not** write the finished article, website copy or research summary.
-- Copy output, download TXT, print / save PDF.
-- Human release checklist for scope, commercial terms, factual checking, rights, proofreading and delivery record.
-- Responsive, self-contained HTML; no build step or external JavaScript dependency.
+## What the browser tool actually does
+- Captures a brief: topic, objective, audience, language, length, deadline, budget, source URLs, constraints and revision allowance.
+- Produces a structured work plan, outline, source notes, scope/terms checklist and next actions.
+- Supports copy, TXT download and print / save PDF.
+- Runs locally in the browser; no build step or external JavaScript dependency.
 
-## Explicit limitations
-- No connected LLM, automatic web research, independent fact verification, server persistence, email/WhatsApp sending, invoicing, checkout, payment processing or client CRM.
-- Generated output is a work-plan scaffold, not finished customer-facing content or a completed paid client deliverable. The actual writing/research and source review must be completed by a human. All facts, citations, terms and source rights require human review.
-- The browser page does not claim sales, income, customer endorsements, certification or guaranteed outcomes.
+## What the tool does not do
+- It does **not** write the finished article, website copy, translation or research summary.
+- It does not connect to an LLM, conduct automatic web research, independently verify facts, save briefs to a server, send email/WhatsApp, invoice, accept payment or provide CRM.
+- A generated work plan is not a completed customer deliverable, research report, client approval or evidence of a sale.
 
-## Acceptance tests
-1. Submit is blocked by native required validation if topic/objective are empty.
-2. A complete brief generates a structured output including every entered field.
-3. Copy action gives success only when clipboard write succeeds; errors show manual-copy guidance.
-4. TXT export downloads the generated text.
-5. Print action opens the browser print dialog for PDF saving.
-6. Release checklist updates its count when checkboxes change.
-7. Mobile layout uses responsive grid and readable controls.
-8. No secret, external credential, or customer data is transmitted by this page.
+## Human-delivered service workflow
+1. Review the customer's brief and confirm that the requested work is within SRI's actual capability.
+2. Agree in writing on deliverables, word count, source requirements, deadline, revisions, price, payment and exclusions.
+3. Obtain and review source material; record source details and unresolved claims.
+4. Write the actual customer-facing content manually.
+5. Review factual claims, citations, language, originality, rights, privacy and scope.
+6. Deliver the agreed files and retain an appropriate delivery/acceptance record.
 
-## Release next steps
-- Open the HTML locally and test on mobile/desktop.
-- Check console and all controls; correct any defect before publishing.
-- Add a product-specific actual screenshot and recorded demo only after they are genuinely captured.
-- Publish with price basis, enquiry route, terms and support path. Do not call a storyboard a video or a draft a verified research report.
+## Separate demonstration
+The bilingual fictional-business sample is at [SRI-WRITE-006 Demonstration Deliverable v1](../../showroom/SRI-WRITE-006-demonstration-deliverable-v1.md). It is illustrative only, not client work or evidence of commercial readiness.
+
+## Commercial readiness boundary
+**Commercial status: NOT VERIFIED.** The existence of this helper or a demonstration file does not establish repeatable service delivery, customer demand, customer acceptance, a published offer, or income. A real order requires a confirmed brief, approved quote and terms, actual delivery, customer acceptance and payment evidence.
+
+## Release conditions
+- Do not describe the browser helper as an AI writing tool or as a finished deliverable generator.
+- Do not publish a price until scope, time/cost basis, payment and revision terms are approved.
+- Do not claim a sale, customer, testimonial, independent verification or income without source evidence.
