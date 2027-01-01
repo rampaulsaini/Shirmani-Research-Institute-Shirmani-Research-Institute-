@@ -145,6 +145,13 @@ test("requires a real ISO timestamp with an explicit timezone for posting", () =
   assert.equal(accepted.duplicate, false);
 });
 
+test("rejects unsupported three-letter currency codes", () => {
+  mustFail("INVALID_CURRENCY", () => post(base("bad-currency", "BAD-CURRENCY", "bad-currency-key", [
+    { accountId: "cash", debitMinor: 100, creditMinor: 0 },
+    { accountId: "sales", debitMinor: 0, creditMinor: 100 }
+  ], { currency: "XYZ" })));
+});
+
 test("rejects invalid calendar dates", () => {
   mustFail("INVALID_DATE", () => post(base("bad5", "BAD-5", "bad-key-5", [
     { accountId: "cash", debitMinor: 100, creditMinor: 0 },
