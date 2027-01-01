@@ -36,3 +36,20 @@ test("verified income summary rejects invalid currency codes and amounts", () =>
   assert.throws(() => summarizeVerifiedIncome([{ currency: "INR", amount_minor: "not-a-number" }]), /INVALID_MINOR_UNIT_AMOUNT/);
   assert.throws(() => summarizeVerifiedIncome([{ currency: "INR", amount_minor: "-1" }]), /NEGATIVE_MINOR_UNIT_AMOUNT/);
 });
+
+test("verified income rejects ambiguous or precision-unsafe minor-unit inputs", () => {
+  for (const amount of ["", " ", "01", "1.5", "+1", "1e3", " 1", "1 "]) {
+    assert.throws(
+      () => summarizeVerifiedIncome([{ currency: "INR", amount_minor: amount }]),
+      /INVALID_MINOR_UNIT_AMOUNT/
+    );
+  }
+  assert.throws(
+    () => summarizeVerifiedIncome([{ currency: "INR", amount_minor: true }]),
+    /INVALID_MINOR_UNIT_AMOUNT/
+  );
+  assert.throws(
+    () => summarizeVerifiedIncome([{ currency: "INR", amount_minor: 9007199254740992 }]),
+    /INVALID_MINOR_UNIT_AMOUNT/
+  );
+});
