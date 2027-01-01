@@ -13,6 +13,9 @@ on:
       - 'server/sql/migrations/004_delivery_acceptance_evidence.sql'
       - 'server/sql/migrations/005_vyaparos_accounting_core.sql'
       - 'server/sql/tests/005_vyaparos_accounting_*.sql'
+      - 'server/test/vyaparos-journal-postgres.integration.test.js'
+      - 'server/src/vyaparos/journal-service.js'
+      - 'server/package.json'
       - '.github/workflows/vyaparos-accounting-persistence-review.yml'
   push:
     branches:
@@ -94,5 +97,15 @@ jobs:
         run: |
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 --single-transaction -f server/sql/migrations/005_vyaparos_accounting_core.sql
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -Atc "SELECT count(*) FROM information_schema.tables WHERE table_schema='public' AND table_name IN ('businesses','business_memberships','accounting_periods','accounting_accounts','journal_entries','journal_lines');" | grep -Fx '6'
+      - name: Install Node.js for real PostgreSQL service integration tests
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install API dependencies
+        working-directory: server
+        run: npm install --ignore-scripts --no-audit --no-fund
+      - name: Run API unit and real PostgreSQL journal integration tests
+        working-directory: server
+        run: npm test
       - name: Record PostgreSQL server version
         run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -Atc "SHOW server_version;"
