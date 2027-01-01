@@ -23,6 +23,7 @@ const base = (entryId, entryNumber, idempotencyKey, lines, extra = {}) => ({
   entryId,
   entryNumber,
   businessId,
+  currency: "INR",
   entryDate: "2026-12-01",
   description: entryNumber,
   idempotencyKey,
@@ -217,7 +218,7 @@ test("draft and other-business entries do not affect scoped reports", () => {
     { ...posted, entryId: "draft", status: "DRAFT", lines: posted.lines },
     { ...posted, entryId: "other", businessId: "other-business" }
   ];
-  const tb = buildTrialBalance(entries, accounts, { businessId, startDate: "2026-12-01", endDate: "2026-12-31" });
+  const tb = buildTrialBalance(entries, accounts, { businessId, currency: "INR", startDate: "2026-12-01", endDate: "2026-12-31" });
   assert.equal(tb.debitTotalMinor, 100);
   assert.equal(tb.creditTotalMinor, 100);
 });
@@ -238,6 +239,7 @@ test("reversal creates an equal-and-opposite posted journal without mutating ori
   const reversal = post(reversalInput, [original]).entry;
   assert.equal(original.status, "POSTED");
   assert.equal(reversal.reversalOf, original.entryId);
+  assert.equal(reversal.currency, "INR");
   assert.equal(reversal.lines[0].debitMinor, 0);
   assert.equal(reversal.lines[0].creditMinor, 2500);
   assert.equal(reversal.lines[1].debitMinor, 2500);
@@ -364,9 +366,9 @@ test("supports a net loss and carries the negative result into balance-sheet equ
 
 test("reports reject invalid dates and reversed date ranges", () => {
   for (const options of [
-    { businessId, startDate: "2026-02-30" },
-    { businessId, endDate: "2026-13-01" },
-    { businessId, startDate: "2026-12-31", endDate: "2026-12-01" }
+    { businessId, currency: "INR", startDate: "2026-02-30" },
+    { businessId, currency: "INR", endDate: "2026-13-01" },
+    { businessId, currency: "INR", startDate: "2026-12-31", endDate: "2026-12-01" }
   ]) {
     assert.throws(
       () => buildTrialBalance([], accounts, options),
@@ -389,7 +391,7 @@ test("reports reject aggregate totals beyond safe integer precision", () => {
     ])).entry
   ];
   assert.throws(
-    () => buildTrialBalance(entries, accounts, { businessId }),
+    () => buildTrialBalance(entries, accounts, { businessId, currency: "INR" }),
     error => error instanceof LedgerError && error.code === "AMOUNT_OVERFLOW"
   );
 });
@@ -423,4 +425,64 @@ test("reports reject duplicate account IDs inside the requested business", () =>
     duplicateIdAccounts,
     { businessId, currency: "INR" }
   ));
+});
+
+
+test("journal posting requires a valid explicit currency code", () => {
+  const input = base("currency-required", "JE-CURRENCY", "currency-required-key", [
+    { accountId: "cash", debitMinor: 100, creditMinor: 0 },
+    { accountId: "sales", debitMinor: 0, creditMinor: 100 }
+  ]);
+  const missing = { ...input };
+  delete missing.currency;
+  mustFail("INVALID_FIELD", () => post(missing));
+  mustFail("INVALID_CURRENCY", () => post({ ...input, currency: "RUPEES" }));
+});
+
+test("trial balance isolates posted entries by currency", () => {
+  const inr = post(base("currency-inr", "JE-INR", "currency-inr-key", [
+    { accountId: "cash", debitMinor: 100, creditMinor: 0 },
+    { accountId: "sales", debitMinor: 0, creditMinor: 100 }
+  ])).entry;
+  const usd = post(base("currency-usd", "JE-USD", "currency-usd-key", [
+    { accountId: "cash", debitMinor: 900, creditMinor: 0 },
+    { accountId: "sales", debitMinor: 0, creditMinor: 900 }
+  ], { currency: "USD" }), [inr]).entry;
+
+  const inrReport = buildTrialBalance([inr, usd], accounts, { businessId, currency: "INR" });
+  const usdReport = buildTrialBalance([inr, usd], accounts, { businessId, currency: "USD" });
+  assert.equal(inrReport.debitTotalMinor, 100);
+  assert.equal(inrReport.creditTotalMinor, 100);
+  assert.equal(usdReport.debitTotalMinor, 900);
+  assert.equal(usdReport.creditTotalMinor, 900);
+});
+
+test("reports reject legacy posted entries without a currency instead of silently combining them", () => {
+  const entry = post(base("legacy-currency", "JE-LEGACY", "legacy-currency-key", [
+    { accountId: "cash", debitMinor: 100, creditMinor: 0 },
+    { accountId: "sales", debitMinor: 0, creditMinor: 100 }
+  ])).entry;
+  const legacy = { ...entry };
+  delete legacy.currency;
+  mustFail("ENTRY_CURRENCY_REQUIRED", () =>
+    buildTrialBalance([legacy], accounts, { businessId, currency: "INR" })
+  );
+});
+
+test("reversal cannot change the original journal currency", () => {
+  const original = post(base("currency-original", "JE-CURRENCY-ORIGINAL", "currency-original-key", [
+    { accountId: "cash", debitMinor: 100, creditMinor: 0 },
+    { accountId: "sales", debitMinor: 0, creditMinor: 100 }
+  ])).entry;
+  const reversal = createReversal(original, {
+    entryId: "currency-reversal",
+    entryNumber: "JE-CURRENCY-REVERSAL",
+    idempotencyKey: "currency-reversal-key",
+    entryDate: "2026-12-02",
+    postedBy: "test-owner",
+    postedAt: "2026-12-02T10:00:00.000Z"
+  });
+  mustFail("REVERSAL_CURRENCY_MISMATCH", () =>
+    post({ ...reversal, currency: "USD" }, [original])
+  );
 });
