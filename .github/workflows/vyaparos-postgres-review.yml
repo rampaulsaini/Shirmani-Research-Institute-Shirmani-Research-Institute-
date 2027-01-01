@@ -173,20 +173,12 @@ jobs:
       - name: Prepare isolated disposable baseline
         run: |
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f server/sql/schema.review-candidate.sql
-      - name: Inject early platform-hardening failure and verify rollback
+      - name: Apply platform-hardening migration before failure tests
         run: |
           set -euo pipefail
-          awk '1; /on conflict \(agent_key\) do nothing;/ { print "SELECT 1 / 0; -- deliberate failure immediately after migration seed insert"; injected=1 } END { if (!injected) exit 2 }' server/sql/migrations/002_platform_hardening.sql > "$RUNNER_TEMP/002_platform_hardening_fail.sql"
-          before_agents="$(psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -Atc "SELECT count(*) FROM ai_agents;")"
-          test "$before_agents" = "0"
-          if psql "$DATABASE_URL" -v ON_ERROR_STOP=1 --single-transaction -f "$RUNNER_TEMP/002_platform_hardening_fail.sql"; then
-            echo "Expected injected failure did not occur"
-            exit 1
-          fi
-          after_agents="$(psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -Atc "SELECT count(*) FROM ai_agents;")"
-          test "$after_agents" = "0"
-      - name: Retry platform-hardening migration successfully
-        run: |
+          # The selected baseline already contains the hardening tables, indexes and four seed rows.
+          # Migration 002 is therefore a no-op on this baseline and cannot demonstrate rollback
+          # of a novel schema/data effect. Apply it normally, then failure-test migrations 003 and 004.
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 --single-transaction -f server/sql/migrations/002_platform_hardening.sql
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -Atc "SELECT count(*) FROM ai_agents;" | grep -Fx '4'
       - name: Inject failure after payment-proof migration and verify rollback
