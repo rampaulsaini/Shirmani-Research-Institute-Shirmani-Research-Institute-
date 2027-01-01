@@ -1,5 +1,6 @@
+import { normalizeCurrencyCode } from "../accounting/currency-code.js";
+
 const ACCOUNT_TYPES = new Set(["ASSET", "LIABILITY", "EQUITY", "INCOME", "EXPENSE"]);
-const CURRENCY_CODE = /^[A-Z]{3}$/;
 
 function inputError(message = "INVALID_BUSINESS_INPUT") {
   const error = new Error(message);
@@ -16,10 +17,12 @@ function validateBusiness(input = {}) {
   const timezone = typeof input.timezone === "string" && input.timezone.trim() ? input.timezone.trim() : "Asia/Kolkata";
   if (!displayName || displayName.length > 160) throw inputError("INVALID_BUSINESS_DISPLAY_NAME");
   if (legalName !== null && legalName.length > 240) throw inputError("INVALID_BUSINESS_LEGAL_NAME");
-  if (typeof baseCurrency !== "string" || !CURRENCY_CODE.test(baseCurrency)) throw inputError("INVALID_BASE_CURRENCY_CODE");
+  let normalizedBaseCurrency;
+  try { normalizedBaseCurrency = normalizeCurrencyCode(baseCurrency); }
+  catch { throw inputError("INVALID_BASE_CURRENCY_CODE"); }
   try { new Intl.DateTimeFormat("en", { timeZone: timezone }); }
   catch { throw inputError("INVALID_BUSINESS_TIMEZONE"); }
-  return { displayName, legalName, baseCurrency, timezone };
+  return { displayName, legalName, baseCurrency: normalizedBaseCurrency, timezone };
 }
 
 async function activeMembership(client, businessId, accountId, lock = false) {
