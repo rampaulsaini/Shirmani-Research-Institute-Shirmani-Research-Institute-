@@ -51,6 +51,8 @@ test("invalid business inputs fail before acquiring a database connection", asyn
   await assert.rejects(createBusiness(pool, ownerId, { display_name: "", base_currency: "INR" }), /INVALID_BUSINESS_DISPLAY_NAME/);
   await assert.rejects(createBusiness(pool, ownerId, { display_name: "Valid", base_currency: "inr" }), /INVALID_BASE_CURRENCY_CODE/);
   await assert.rejects(createBusiness(pool, ownerId, { display_name: "Valid", base_currency: "INR", timezone: "Mars/Olympus" }), /INVALID_BUSINESS_TIMEZONE/);
+  await assert.rejects(createBusiness(pool, ownerId, { display_name: "Valid", base_currency: "INR", legal_name: 42 }), /INVALID_BUSINESS_LEGAL_NAME/);
+  await assert.rejects(createBusiness(pool, ownerId, { display_name: "Valid", base_currency: "INR", timezone: 7 }), /INVALID_BUSINESS_TIMEZONE/);
   assert.equal(connected, false);
 });
 
