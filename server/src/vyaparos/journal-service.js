@@ -17,7 +17,7 @@ function text(value, code, max) {
 
 function uuid(value, code) {
   if (typeof value !== "string" || !UUID.test(value)) fail(code);
-  return value;
+  return value.toLowerCase();
 }
 
 function isoDate(value) {
@@ -149,8 +149,8 @@ export async function postJournal(pool, businessIdValue, accountIdValue, input) 
         originalLines.every((line, index) => {
           const candidate = value.lines[index];
           return candidate.accountId === line.account_id &&
-            candidate.debitMinor === Number(line.credit_minor) &&
-            candidate.creditMinor === Number(line.debit_minor);
+            BigInt(candidate.debitMinor) === BigInt(line.credit_minor) &&
+            BigInt(candidate.creditMinor) === BigInt(line.debit_minor);
         });
       if (!exactOpposite) fail("INVALID_REVERSAL_LINES");
     }
@@ -176,10 +176,11 @@ export async function postJournal(pool, businessIdValue, accountIdValue, input) 
       );
     }
 
-    await client.query(
+    const posted = await client.query(
       "update journal_entries set status='POSTED',posted_by=$3,posted_at=now() where business_id=$1 and id=$2 and status='DRAFT'",
       [businessId,entryId,accountId]
     );
+    if (posted.rowCount !== 1) fail("JOURNAL_POST_TRANSITION_FAILED");
     const header = await client.query(
       "select id,business_id,period_id,entry_number,entry_date,currency,description,source_type,source_id,reversal_of,idempotency_key,payload_hash,status,created_by,posted_by,created_at,posted_at from journal_entries where business_id=$1 and id=$2",
       [businessId,entryId]
