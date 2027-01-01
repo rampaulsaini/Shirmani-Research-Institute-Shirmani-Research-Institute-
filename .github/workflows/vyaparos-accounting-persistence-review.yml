@@ -16,6 +16,7 @@ on:
       - 'server/test/vyaparos-journal-postgres.integration.test.js'
       - 'server/test/vyaparos-journal-http-postgres.integration.test.js'
       - 'server/test/vyaparos-http-postgres.integration.test.js'
+      - 'server/test/vyaparos-journal-http-postgres.integration.test.js'
       - 'server/src/vyaparos/journal-service.js'
       - 'server/package.json'
       - '.github/workflows/vyaparos-accounting-persistence-review.yml'
