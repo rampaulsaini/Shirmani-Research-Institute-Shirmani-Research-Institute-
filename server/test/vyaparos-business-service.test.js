@@ -88,7 +88,7 @@ test("non-members cannot read another business chart and the read transaction ro
 });
 
 test("only active OWNER, ADMIN or BOOKKEEPER can create chart accounts", async () => {
-  const denied = fakePool([{ rows: [{ role: "VIEWER" }] }, { rows: [] }]);
+  const denied = fakePool([{ rows: [] }, { rows: [{ role: "VIEWER" }] }, { rows: [] }]);
   await assert.rejects(createChartAccount(denied, ownerId, businessId, { account_code: "1000", account_name: "Cash", account_type: "ASSET" }), /BUSINESS_ROLE_FORBIDDEN/);
   assert.ok(denied.calls.some(call => call.sql === "rollback"));
   const allowed = fakePool([
