@@ -96,6 +96,86 @@ jobs:
           printf '%s\\n' "$output" | grep -Fx '1'
           echo "EXPECTED SECURITY FINDING: caller-set custom GUC allowed the runtime role to select tenant-b."
           echo "This disposable negative control proves GUC context alone is not authenticated identity."
+      - name: Test protected signing-key access and signed assertion verification
+        env:
+          DATABASE_URL: postgresql://sri_test:sri_test_only@localhost:5432/sri_vyaparos_identity_test
+        run: |
+          set -euo pipefail
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 <<'SQL'
+          CREATE SCHEMA auth_private;
+          CREATE TABLE auth_private.signing_keys (
+            key_id text PRIMARY KEY,
+            secret bytea NOT NULL
+          );
+          INSERT INTO auth_private.signing_keys
+          VALUES ('test-v1', decode(repeat('11', 32), 'hex'));
+          REVOKE ALL ON SCHEMA auth_private FROM PUBLIC;
+          GRANT USAGE ON SCHEMA auth_private TO sri_runtime;
+          REVOKE ALL ON TABLE auth_private.signing_keys FROM PUBLIC, sri_runtime;
+
+          CREATE FUNCTION public.verify_tenant_assertion(payload text, supplied_signature bytea)
+          RETURNS boolean
+          LANGUAGE sql
+          SECURITY DEFINER
+          SET search_path = pg_catalog, public
+          AS $function$
+            SELECT supplied_signature = public.hmac(
+              convert_to(payload, 'UTF8'),
+              (SELECT secret FROM auth_private.signing_keys WHERE key_id = 'test-v1'),
+              'sha256'
+            )
+          $function$;
+          REVOKE ALL ON FUNCTION public.verify_tenant_assertion(text, bytea) FROM PUBLIC;
+          GRANT EXECUTE ON FUNCTION public.verify_tenant_assertion(text, bytea) TO sri_runtime;
+
+          CREATE TABLE public.assertion_vectors (
+            payload text NOT NULL,
+            valid_signature bytea NOT NULL,
+            forged_signature bytea NOT NULL
+          );
+          INSERT INTO public.assertion_vectors
+          SELECT
+            'v1|shirmani-vyaparos|tenant-api|account-a|business-a|1893456000',
+            public.hmac(
+              convert_to('v1|shirmani-vyaparos|tenant-api|account-a|business-a|1893456000', 'UTF8'),
+              decode(repeat('11', 32), 'hex'),
+              'sha256'
+            ),
+            public.hmac(
+              convert_to('v1|shirmani-vyaparos|tenant-api|account-a|business-a|1893456000', 'UTF8'),
+              decode(repeat('22', 32), 'hex'),
+              'sha256'
+            );
+          GRANT SELECT ON public.assertion_vectors TO sri_runtime;
+
+          SET ROLE sri_runtime;
+          DO $test$
+          DECLARE
+            v public.assertion_vectors%ROWTYPE;
+          BEGIN
+            SELECT * INTO STRICT v FROM public.assertion_vectors;
+            IF NOT public.verify_tenant_assertion(v.payload, v.valid_signature) THEN
+              RAISE EXCEPTION 'VALID_SIGNED_ASSERTION_REJECTED';
+            END IF;
+            IF public.verify_tenant_assertion(v.payload, v.forged_signature) THEN
+              RAISE EXCEPTION 'FORGED_ASSERTION_ACCEPTED';
+            END IF;
+            BEGIN
+              PERFORM secret FROM auth_private.signing_keys;
+              RAISE EXCEPTION 'RUNTIME_ROLE_CAN_READ_SIGNING_KEY';
+            EXCEPTION WHEN insufficient_privilege THEN
+              NULL;
+            END;
+          END
+          $test$;
+          RESET ROLE;
+          SELECT 'PASS: runtime can verify a valid assertion, rejects a forged signature, and cannot read the signing key';
+          SQL
+      - name: Explicitly record prototype limitations
+        run: |
+          echo "This is a disposable cryptographic/privilege prototype only."
+          echo "It does not validate issuer, audience, expiry, nonce/replay, membership revocation, RLS policies, or production key custody."
+          echo "A database superuser/administrator remains outside this runtime-role threat boundary."
       - name: Confirm no shared database or production credentials are used
         run: |
           echo "PASS: disposable localhost PostgreSQL service only"
