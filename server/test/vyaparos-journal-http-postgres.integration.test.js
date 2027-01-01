@@ -6,7 +6,16 @@ import net from "node:net";
 import pg from "pg";
 import jwt from "jsonwebtoken";
 
-const databaseUrl = process.env.DATABASE_URL;
+const databaseUrl = process.env.DATABASE_URL || "";
+const databaseTargetIsDisposable = (() => {
+  try {
+    const parsed = new URL(databaseUrl);
+    return ["localhost", "127.0.0.1", "::1"].includes(parsed.hostname) &&
+      /test|disposable|review/i.test(parsed.pathname);
+  } catch { return false; }
+})();
+const enabled = process.env.SRI_VYAPAROS_HTTP_E2E === "1" &&
+  Boolean(databaseUrl) && databaseTargetIsDisposable;
 const secret = "vyaparos-http-integration-only-secret";
 const { Pool } = pg;
 
@@ -34,7 +43,7 @@ async function waitForHealth(url, child) {
 }
 
 test("HTTP journal route enforces JWT, role and tenant boundaries against PostgreSQL", {
-  skip: !databaseUrl ? "DATABASE_URL is not configured; disposable PostgreSQL CI runs this test" : false,
+  skip: enabled ? false : "Requires SRI_VYAPAROS_HTTP_E2E=1 and a localhost disposable/test PostgreSQL DATABASE_URL",
   timeout: 60000
 }, async () => {
   const pool = new Pool({ connectionString: databaseUrl, max: 6 });
