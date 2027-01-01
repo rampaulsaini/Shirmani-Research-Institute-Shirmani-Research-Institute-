@@ -179,6 +179,31 @@ test("HTTP journal route enforces JWT, role and tenant boundaries against Postgr
     assert.equal(generalLedgerBody.entries[0].debit_minor, "25000");
     assert.equal(generalLedgerBody.totals.closing_debit_balance_minor, "25000");
 
+    const profitAndLoss = await fetch(
+      baseUrl + "/v1/vyaparos/businesses/" + ids.business +
+        "/reports/profit-and-loss?from=2027-01-01&to=2027-12-31&currency=INR",
+      { headers: { authorization: `Bearer ${ownerToken}` } }
+    );
+    assert.equal(profitAndLoss.status, 200);
+    const profitAndLossBody = await profitAndLoss.json();
+    assert.equal(profitAndLossBody.report, "PROFIT_AND_LOSS");
+    assert.equal(profitAndLossBody.totals.income_minor, "25000");
+    assert.equal(profitAndLossBody.totals.expenses_minor, "0");
+    assert.equal(profitAndLossBody.totals.net_profit_minor, "25000");
+
+    const balanceSheet = await fetch(
+      baseUrl + "/v1/vyaparos/businesses/" + ids.business +
+        "/reports/balance-sheet?as_of=2027-12-31&currency=INR",
+      { headers: { authorization: `Bearer ${ownerToken}` } }
+    );
+    assert.equal(balanceSheet.status, 200);
+    const balanceSheetBody = await balanceSheet.json();
+    assert.equal(balanceSheetBody.report, "BALANCE_SHEET");
+    assert.equal(balanceSheetBody.totals.assets_minor, "25000");
+    assert.equal(balanceSheetBody.current_earnings_minor, "25000");
+    assert.equal(balanceSheetBody.balanced, true);
+
+
     const invalidGeneralLedgerDate = await fetch(
       baseUrl + "/v1/vyaparos/businesses/" + ids.business +
         "/reports/general-ledger?account_id=" + ids.cash + "&from=2027-02-30&to=2027-12-31&currency=INR",
