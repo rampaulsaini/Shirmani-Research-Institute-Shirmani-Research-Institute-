@@ -73,7 +73,7 @@ test("chart reads lock active membership and filter rows by business_id in one t
   assert.equal(rows.length, 1);
   assert.equal(pool.calls[0].sql, "begin");
   assert.match(pool.calls[1].sql, /status='ACTIVE'.*for share/);
-  assert.match(pool.calls[2].sql, /where business_id=\\$1/);
+  assert.match(pool.calls[2].sql, /where business_id=\$1/);
   assert.deepEqual(pool.calls[2].params, [businessId]);
   assert.equal(pool.calls[3].sql, "commit");
 });
