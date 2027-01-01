@@ -1,3 +1,4 @@
+import { normalizeCurrencyCode } from "./accounting/currency-code.js";
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 const ID = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,79}$/;
 
@@ -52,8 +53,7 @@ export class LedgerEngine {
   #idempotency = new Map();
 
   constructor({ currency = "INR" } = {}) {
-    if (typeof currency !== "string" || !/^[A-Z]{3}$/.test(currency)) fail("currency must be a three-letter uppercase code");
-    this.currency = currency;
+    this.currency = normalizeCurrencyCode(currency);
   }
 
   createAccount({ accountId, name, type }) {
