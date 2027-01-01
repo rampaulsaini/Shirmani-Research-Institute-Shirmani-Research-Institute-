@@ -1,3 +1,4 @@
+import { normalizeCurrencyCode } from "./currency-code.js";
 import { createHash } from "node:crypto";
 
 export const ACCOUNT_TYPES = Object.freeze(["ASSET", "LIABILITY", "EQUITY", "INCOME", "EXPENSE"]);
@@ -19,6 +20,14 @@ function requiredText(value, field) {
     fail("INVALID_FIELD", field + " is required.");
   }
   return value.trim();
+}
+
+function requiredCurrency(value) {
+  try {
+    return normalizeCurrencyCode(value);
+  } catch {
+    fail("INVALID_CURRENCY", "currency must be a supported ISO 4217 currency code.");
+  }
 }
 
 function validIsoDate(value) {
@@ -150,8 +159,7 @@ function normalizeLines(lines, accountsById, businessId) {
  */
 export function postJournal(input, { accounts, existingEntries = [] } = {}) {
   const businessId = requiredText(input?.businessId, "businessId");
-  const currency = requiredText(input?.currency, "currency").toUpperCase();
-  if (!/^[A-Z]{3}$/.test(currency)) fail("INVALID_CURRENCY", "currency must be a three-letter code.");
+  const currency = requiredCurrency(input?.currency);
   const entryId = requiredText(input?.entryId, "entryId");
   const entryNumber = requiredText(input?.entryNumber, "entryNumber");
   const entryDate = input?.entryDate;
@@ -261,8 +269,7 @@ function inRange(entry, options) {
 export function buildTrialBalance(entries, accounts, options = {}) {
   validateReportOptions(options);
   const businessId = requiredText(options.businessId, "options.businessId");
-  const currency = requiredText(options.currency, "options.currency").toUpperCase();
-  if (!/^[A-Z]{3}$/.test(currency)) fail("INVALID_CURRENCY", "currency must be a three-letter code.");
+  const currency = requiredCurrency(options.currency);
   if (!Array.isArray(entries)) fail("INVALID_ENTRIES", "entries must be an array.");
   if (!Array.isArray(accounts)) fail("INVALID_ACCOUNTS", "accounts must be an array.");
   const accountList = accounts.filter(account => account?.businessId === businessId);
