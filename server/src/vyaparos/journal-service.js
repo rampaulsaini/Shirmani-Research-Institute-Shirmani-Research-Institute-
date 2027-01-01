@@ -122,7 +122,7 @@ export async function postJournal(pool, businessIdValue, accountIdValue, input) 
     }
 
     const period = await client.query(
-      "select start_date,end_date,status from accounting_periods where business_id=$1 and id=$2 for share",
+      "select to_char(start_date,'YYYY-MM-DD') as start_date,to_char(end_date,'YYYY-MM-DD') as end_date,status from accounting_periods where business_id=$1 and id=$2 for share",
       [businessId, value.periodId]
     );
     const p = period.rows[0];
