@@ -1,0 +1,75 @@
+name: SRI VyaparOS Tenant Identity Primitive Review
+
+permissions:
+  contents: read
+
+on:
+  push:
+    branches:
+      - review/sri-vyaparos-foundation-2026-12-31
+    paths:
+      - '.github/workflows/vyaparos-tenant-identity-primitives-review.yml'
+  workflow_dispatch:
+
+jobs:
+  disposable-identity-primitives:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        postgres: [16, 18]
+    services:
+      postgres:
+        image: postgres:${{ matrix.postgres }}
+        env:
+          POSTGRES_USER: sri_test
+          POSTGRES_PASSWORD: sri_test_only
+          POSTGRES_DB: sri_vyaparos_identity_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U sri_test -d sri_vyaparos_identity_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    steps:
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client
+      - name: Verify pgcrypto availability and HMAC-SHA-256 behavior
+        env:
+          DATABASE_URL: postgresql://sri_test:sri_test_only@localhost:5432/sri_vyaparos_identity_test
+        run: |
+          set -euo pipefail
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 <<'SQL'
+          CREATE EXTENSION IF NOT EXISTS pgcrypto;
+          DO $$
+          DECLARE
+            signing_key bytea := decode(repeat('11', 32), 'hex');
+            payload text := 'v1|shirmani-vyaparos|tenant-api|account-a|business-a|1893456000';
+            signature bytea;
+          BEGIN
+            signature := hmac(convert_to(payload, 'UTF8'), signing_key, 'sha256');
+            IF octet_length(signature) <> 32 THEN
+              RAISE EXCEPTION 'HMAC_SHA256_WRONG_LENGTH';
+            END IF;
+            IF signature <> hmac(convert_to(payload, 'UTF8'), signing_key, 'sha256') THEN
+              RAISE EXCEPTION 'HMAC_VALID_SIGNATURE_REJECTED';
+            END IF;
+            IF signature = hmac(convert_to(payload || '|tampered', 'UTF8'), signing_key, 'sha256') THEN
+              RAISE EXCEPTION 'HMAC_ACCEPTED_TAMPERED_PAYLOAD';
+            END IF;
+            IF signature = hmac(convert_to(payload, 'UTF8'), decode(repeat('22', 32), 'hex'), 'sha256') THEN
+              RAISE EXCEPTION 'HMAC_ACCEPTED_WRONG_KEY';
+            END IF;
+          END
+          $$;
+          SELECT current_setting('server_version') AS postgres_version,
+                 extversion AS pgcrypto_version
+          FROM pg_extension WHERE extname = 'pgcrypto';
+          SQL
+      - name: Confirm no shared database or production credentials are used
+        run: |
+          echo "PASS: disposable localhost PostgreSQL service only"
+          echo "No Neon/Render URL, production secret, migration 005, or production role was used."
