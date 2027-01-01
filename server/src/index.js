@@ -10,6 +10,7 @@ import { isValidContactEmail } from "./validation.js";
 import { summarizeVerifiedIncome } from "./accounting/currency-report.js";
 import { createBusiness, listBusinesses, listChartOfAccounts, createChartAccount } from "./vyaparos/business-service.js";
 import { postJournal } from "./vyaparos/journal-service.js";
+import { listPostedJournals, getPostedJournal, listAccountingPeriods, createAccountingPeriod } from "./vyaparos/record-query-service.js";
 import { getTrialBalance } from "./vyaparos/report-service.js";
 import { getGeneralLedger } from "./vyaparos/general-ledger-service.js";
 import { getProfitAndLoss, getBalanceSheet } from "./vyaparos/financial-statement-service.js";
@@ -262,6 +263,63 @@ app.post("/v1/vyaparos/businesses/:businessId/journals", dbRequired, auth, async
       return res.status(422).json({ error: error.code });
     }
     return res.status(503).json({ error: "VYAPAROS_JOURNAL_POST_UNAVAILABLE" });
+  }
+});
+
+// Read-only journal register and detail; only POSTED records are exposed.
+const journalQueryErrors = new Set(["INVALID_ACCOUNT_ID", "INVALID_JOURNAL_ID", "INVALID_JOURNAL_PAGINATION", "INVALID_JOURNAL_DATE_FILTER", "INVALID_JOURNAL_CURRENCY_FILTER"]);
+app.get("/v1/vyaparos/businesses/:businessId/journals", dbRequired, auth, async (req, res) => {
+  if (!isUuid(req.params.businessId)) return res.status(400).json({ error: "INVALID_BUSINESS_ID" });
+  const limit = req.query.limit === undefined ? 50 : Number(req.query.limit);
+  const offset = req.query.offset === undefined ? 0 : Number(req.query.offset);
+  try {
+    const result = await listPostedJournals(pool, req.user.sub, req.params.businessId, {
+      limit, offset, from: req.query.from, to: req.query.to, currency: req.query.currency
+    });
+    return res.json(result);
+  } catch (error) {
+    if (vyaparosAccessErrors.has(error?.code)) return res.status(403).json({ error: error.code });
+    if (journalQueryErrors.has(error?.code)) return res.status(400).json({ error: error.code });
+    return res.status(503).json({ error: "VYAPAROS_JOURNAL_LIST_UNAVAILABLE" });
+  }
+});
+
+app.get("/v1/vyaparos/businesses/:businessId/journals/:journalId", dbRequired, auth, async (req, res) => {
+  if (!isUuid(req.params.businessId) || !isUuid(req.params.journalId)) return res.status(400).json({ error: "INVALID_JOURNAL_SCOPE" });
+  try {
+    const result = await getPostedJournal(pool, req.user.sub, req.params.businessId, req.params.journalId);
+    return res.json(result);
+  } catch (error) {
+    if (vyaparosAccessErrors.has(error?.code)) return res.status(403).json({ error: error.code });
+    if (error?.code === "INVALID_JOURNAL_ID") return res.status(400).json({ error: error.code });
+    if (error?.code === "JOURNAL_NOT_FOUND") return res.status(404).json({ error: error.code });
+    return res.status(503).json({ error: "VYAPAROS_JOURNAL_READ_UNAVAILABLE" });
+  }
+});
+
+// Accounting periods: active members can list; accounting roles can create non-overlapping periods.
+const periodInputErrors = new Set(["INVALID_ACCOUNT_ID", "INVALID_ACCOUNTING_PERIOD_INPUT", "INVALID_ACCOUNTING_PERIOD_NAME", "INVALID_ACCOUNTING_PERIOD_DATES"]);
+app.get("/v1/vyaparos/businesses/:businessId/periods", dbRequired, auth, async (req, res) => {
+  if (!isUuid(req.params.businessId)) return res.status(400).json({ error: "INVALID_BUSINESS_ID" });
+  try {
+    const result = await listAccountingPeriods(pool, req.user.sub, req.params.businessId);
+    return res.json(result);
+  } catch (error) {
+    if (vyaparosAccessErrors.has(error?.code)) return res.status(403).json({ error: error.code });
+    return res.status(503).json({ error: "VYAPAROS_PERIOD_LIST_UNAVAILABLE" });
+  }
+});
+
+app.post("/v1/vyaparos/businesses/:businessId/periods", dbRequired, auth, async (req, res) => {
+  if (!isUuid(req.params.businessId)) return res.status(400).json({ error: "INVALID_BUSINESS_ID" });
+  try {
+    const result = await createAccountingPeriod(pool, req.user.sub, req.params.businessId, req.body || {});
+    return res.status(201).json(result);
+  } catch (error) {
+    if (periodInputErrors.has(error?.code)) return res.status(400).json({ error: error.code });
+    if (vyaparosAccessErrors.has(error?.code)) return res.status(403).json({ error: error.code });
+    if (error?.code === "ACCOUNTING_PERIOD_OVERLAP") return res.status(409).json({ error: error.code });
+    return res.status(503).json({ error: "VYAPAROS_PERIOD_CREATE_UNAVAILABLE" });
   }
 });
 
