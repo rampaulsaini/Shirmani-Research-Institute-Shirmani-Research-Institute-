@@ -46,7 +46,7 @@ jobs:
       - name: Check pgcrypto availability without installing or altering shared databases
         run: |
           set -euo pipefail
-          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -Atc "SELECT name || ':' || default_version FROM pg_available_extensions WHERE name IN ('pgcrypto', 'dblink') ORDER BY name;" | grep -E '^pgcrypto:[0-9]'
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -Atc "SELECT name || ':' || default_version FROM pg_available_extensions WHERE name IN ('pgcrypto', 'dblink') ORDER BY name;" > "$RUNNER_TEMP/extensions.txt"\n          grep -E '^pgcrypto:[0-9]' "$RUNNER_TEMP/extensions.txt"\n          grep -E '^dblink:[0-9]' "$RUNNER_TEMP/extensions.txt"
 
       - name: Install pgcrypto only in this disposable CI database and verify HMAC-SHA256 vector
         run: |
