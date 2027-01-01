@@ -13,6 +13,7 @@ on:
       - 'server/sql/migrations/003_private_income_proof.sql'
       - 'server/sql/migrations/004_delivery_acceptance_evidence.sql'
       - '.github/workflows/vyaparos-postgres-review.yml'
+      - 'docs/production/SRI-VYAPAROS-MIGRATION-MANIFEST-CANDIDATE-2027-01-01.json'
   push:
     branches:
       - review/sri-vyaparos-foundation-2026-12-31
@@ -23,6 +24,7 @@ on:
       - 'server/sql/migrations/003_private_income_proof.sql'
       - 'server/sql/migrations/004_delivery_acceptance_evidence.sql'
       - '.github/workflows/vyaparos-postgres-review.yml'
+      - 'docs/production/SRI-VYAPAROS-MIGRATION-MANIFEST-CANDIDATE-2027-01-01.json'
   workflow_dispatch:
 
 jobs:
@@ -200,3 +202,57 @@ jobs:
         run: |
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 --single-transaction -f server/sql/migrations/004_delivery_acceptance_evidence.sql
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -Atc "SELECT count(*) FROM information_schema.columns WHERE table_schema='public' AND table_name='orders' AND column_name IN ('delivery_reference','delivered_at','customer_acceptance_reference','customer_accepted_at');" | grep -Fx '4'
+
+  migration-manifest-integrity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify migration manifest IDs, dependencies, Git identities and exact-byte SHA-256 checksums
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, pathlib, subprocess
+
+          manifest_path = pathlib.Path("docs/production/SRI-VYAPAROS-MIGRATION-MANIFEST-CANDIDATE-2027-01-01.json")
+          manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+          assert manifest["status"] == "REVIEW_ONLY_NOT_EXECUTABLE"
+          entries = manifest["migrations"]
+          ids = [entry["id"] for entry in entries]
+          paths = [entry["path"] for entry in entries]
+          assert len(ids) == len(set(ids)), "duplicate immutable migration ID"
+          assert len(paths) == len(set(paths)), "duplicate migration path"
+          by_id = {entry["id"]: entry for entry in entries}
+
+          for entry in entries:
+              raw = pathlib.Path(entry["path"]).read_bytes()
+              assert hashlib.sha256(raw).hexdigest() == entry["sha256"], f"SHA-256 mismatch: {entry['path']}"
+              assert len(raw) == entry["utf8_bytes"], f"byte-length mismatch: {entry['path']}"
+              git_blob = subprocess.check_output(["git", "hash-object", entry["path"]], text=True).strip()
+              assert git_blob == entry["git_blob_sha1"], f"Git blob mismatch: {entry['path']}"
+              for dependency in entry["depends_on"]:
+                  if dependency.startswith("postgres-extension:"):
+                      continue
+                  assert dependency in by_id, f"missing dependency: {dependency}"
+
+          visiting, visited = set(), set()
+          def visit(node):
+              if node in visiting:
+                  raise AssertionError(f"dependency cycle at {node}")
+              if node in visited:
+                  return
+              visiting.add(node)
+              for dependency in by_id[node]["depends_on"]:
+                  if dependency in by_id:
+                      visit(dependency)
+              visiting.remove(node)
+              visited.add(node)
+          for node in by_id:
+              visit(node)
+
+          tracked_sql = subprocess.check_output(["git", "ls-files", "*.sql"], text=True).splitlines()
+          excluded = manifest["source_tree_sql_inventory"]["excluded_non_migrations"]
+          assert len(tracked_sql) == manifest["source_tree_sql_inventory"]["tracked_sql_file_count"] == len(entries) + len(excluded)
+          for entry in excluded:
+              blob = subprocess.check_output(["git", "hash-object", entry["path"]], text=True).strip()
+              assert blob == entry["git_blob_sha1"], f"excluded source changed: {entry['path']}"
+          print(f"PASS: {len(entries)} unique migration entries; {len(tracked_sql)} tracked SQL files; checksums and dependency DAG verified.")
+          PY
