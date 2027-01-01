@@ -189,10 +189,12 @@
         "sri.platform.delivery-acceptance.004.v1"
       ],
       "transaction_mode": "runner_owned_single_transaction",
-      "repeatability": "pending disposable PostgreSQL 16/18 replay and failure-recovery tests",
+      "repeatability": "PG16/PG18 disposable install, replay, balanced posting, unbalanced rejection and posted-entry immutability tests passed",
       "minimum_postgres_major_tested": 16,
-      "evidence": [],
-      "status": "REVIEW_PENDING_TEST"
+      "evidence": [
+        "53095889555"
+      ],
+      "status": "DISPOSABLE_TESTED_REVIEW_ONLY"
     }
   ],
   "runner_gates": [
