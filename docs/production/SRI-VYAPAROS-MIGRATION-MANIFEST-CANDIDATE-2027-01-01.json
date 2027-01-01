@@ -4,7 +4,7 @@
   "created_on": "2027-01-01",
   "source_commit": "dbd4561aeaf3226968805c4034d6675287e47e2a",
   "source_tree_sql_inventory": {
-    "tracked_sql_file_count": 10,
+    "tracked_sql_file_count": 15,
     "recursive_tree_complete": true,
     "excluded_non_migrations": [
       {
@@ -21,6 +21,26 @@
         "path": "server/schema.sql",
         "git_blob_sha1": "45d3d2dc031d319f6105bf2422331d26fddfcb78",
         "reason": "compatibility pointer, not an independent migration"
+      },
+      {
+        "path": "server/sql/tests/005_vyaparos_accounting_core.sql",
+        "git_blob_sha1": "e3796ee035215d0cc0d833a4a9fe1ae89ac41f6c",
+        "reason": "disposable SQL verification fixture, not an executable migration"
+      },
+      {
+        "path": "server/sql/tests/005_vyaparos_accounting_unbalanced_expected_failure.sql",
+        "git_blob_sha1": "6bcb8d6f7997f62d82ab58e385879093b630978c",
+        "reason": "expected-failure test fixture, not an executable migration"
+      },
+      {
+        "path": "server/sql/tests/005_vyaparos_accounting_immutable_expected_failure.sql",
+        "git_blob_sha1": "9de687f39581ac3afd65546a37a70d644694a387",
+        "reason": "expected-failure test fixture, not an executable migration"
+      },
+      {
+        "path": "server/sql/tests/005_vyaparos_accounting_insert_after_post_expected_failure.sql",
+        "git_blob_sha1": "0be7eb421b71840ac3b00da7dc6ede8ca1895c7b",
+        "reason": "expected-failure test fixture, not an executable migration"
       }
     ]
   },
@@ -146,6 +166,23 @@
         "53020895237"
       ],
       "status": "SEPARATE_STREAM_DISPOSABLE_TESTED"
+    },
+    {
+      "id": "sri.vyaparos.accounting-core.005.v1",
+      "stream": "sri-vyaparos",
+      "path": "server/sql/migrations/005_vyaparos_accounting_core.sql",
+      "git_blob_sha1": "0c43f24fae417636696012e39a77e15ce5ad93d5",
+      "sha256": "PENDING_COMPUTATION",
+      "utf8_bytes": 0,
+      "depends_on": [
+        "sri.platform.baseline.review-b.v1",
+        "sri.platform.delivery-acceptance.004.v1"
+      ],
+      "transaction_mode": "runner_owned_single_transaction",
+      "repeatability": "pending disposable PostgreSQL 16/18 replay test",
+      "minimum_postgres_major_tested": 16,
+      "evidence": [],
+      "status": "REVIEW_PENDING_TEST"
     }
   ],
   "runner_gates": [
