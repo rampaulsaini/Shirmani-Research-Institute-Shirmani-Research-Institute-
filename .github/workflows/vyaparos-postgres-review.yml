@@ -173,7 +173,20 @@ jobs:
       - name: Prepare isolated disposable baseline
         run: |
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f server/sql/schema.review-candidate.sql
-          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f server/sql/migrations/002_platform_hardening.sql
+      - name: Inject early platform-hardening failure and verify rollback
+        run: |
+          set -euo pipefail
+          awk '1; /^create table if not exists ai_agents \\(/ { in_agents=1; next } in_agents && /^\\);$/ { print "SELECT 1 / 0; -- deliberate failure immediately after ai_agents table creation"; injected=1; in_agents=0 } END { if (!injected) exit 2 }' server/sql/migrations/002_platform_hardening.sql > "$RUNNER_TEMP/002_platform_hardening_fail.sql"
+          if psql "$DATABASE_URL" -v ON_ERROR_STOP=1 --single-transaction -f "$RUNNER_TEMP/002_platform_hardening_fail.sql"; then
+            echo "Expected injected failure did not occur"
+            exit 1
+          fi
+          ai_agents="$(psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -Atc "SELECT to_regclass('public.ai_agents') IS NOT NULL;")"
+          test "$ai_agents" = "f"
+      - name: Retry platform-hardening migration successfully
+        run: |
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 --single-transaction -f server/sql/migrations/002_platform_hardening.sql
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -Atc "SELECT to_regclass('public.ai_agents') IS NOT NULL;" | grep -Fx 't'
       - name: Inject failure after payment-proof migration and verify rollback
         run: |
           set -euo pipefail
