@@ -62,21 +62,27 @@ test("business list is always scoped to the authenticated account's active membe
   assert.match(pool.calls[0].sql, /m\.status='ACTIVE'/);
 });
 
-test("chart reads require active membership and filter rows by business_id", async () => {
+test("chart reads lock active membership and filter rows by business_id in one transaction", async () => {
   const pool = fakePool([
+    { rows: [] },
     { rows: [{ role: "VIEWER" }] },
-    { rows: [{ id: "account-1", business_id: businessId, account_code: "1000" }] }
+    { rows: [{ id: "account-1", business_id: businessId, account_code: "1000" }] },
+    { rows: [] }
   ]);
   const rows = await listChartOfAccounts(pool, ownerId, businessId);
   assert.equal(rows.length, 1);
-  assert.match(pool.calls[1].sql, /where business_id=\$1/);
-  assert.deepEqual(pool.calls[1].params, [businessId]);
+  assert.equal(pool.calls[0].sql, "begin");
+  assert.match(pool.calls[1].sql, /status='ACTIVE'.*for share/);
+  assert.match(pool.calls[2].sql, /where business_id=\\$1/);
+  assert.deepEqual(pool.calls[2].params, [businessId]);
+  assert.equal(pool.calls[3].sql, "commit");
 });
 
-test("non-members cannot read another business chart", async () => {
-  const pool = fakePool([{ rows: [] }]);
+test("non-members cannot read another business chart and the read transaction rolls back", async () => {
+  const pool = fakePool([{ rows: [] }, { rows: [] }, { rows: [] }]);
   await assert.rejects(listChartOfAccounts(pool, ownerId, businessId), /BUSINESS_ACCESS_DENIED/);
-  assert.equal(pool.calls.length, 1);
+  assert.ok(pool.calls.some(call => call.sql === "rollback"));
+  assert.ok(!pool.calls.some(call => call.sql === "commit"));
 });
 
 test("only active OWNER, ADMIN or BOOKKEEPER can create chart accounts", async () => {
