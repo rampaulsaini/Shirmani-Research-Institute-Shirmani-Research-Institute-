@@ -1,3 +1,5 @@
+import { normalizeCurrencyCode } from "./currency-code.js";
+
 /**
  * Exact minor-unit aggregation for verified payment exports.
  * Never sum amounts across currencies and never infer FX conversion.
@@ -6,10 +8,7 @@ export function summarizeVerifiedIncome(rows) {
   const totals = new Map();
 
   for (const row of rows) {
-    const currency = String(row.currency || "").trim().toUpperCase();
-    if (!/^[A-Z]{3}$/.test(currency)) {
-      throw new TypeError("INVALID_CURRENCY_CODE");
-    }
+    const currency = normalizeCurrencyCode(row.currency);
 
     // PostgreSQL BIGINT values arrive as decimal strings. Reject JS numbers:
     // precision may already have been lost before this function receives them.
