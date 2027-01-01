@@ -14,6 +14,7 @@ on:
       - 'server/sql/migrations/005_vyaparos_accounting_core.sql'
       - 'server/sql/tests/005_vyaparos_accounting_*.sql'
       - 'server/test/vyaparos-journal-postgres.integration.test.js'
+      - 'server/test/vyaparos-http-postgres.integration.test.js'
       - 'server/src/vyaparos/journal-service.js'
       - 'server/package.json'
       - '.github/workflows/vyaparos-accounting-persistence-review.yml'
@@ -27,6 +28,7 @@ on:
       - 'server/sql/migrations/004_delivery_acceptance_evidence.sql'
       - 'server/sql/migrations/005_vyaparos_accounting_core.sql'
       - 'server/sql/tests/005_vyaparos_accounting_*.sql'
+      - 'server/test/vyaparos-http-postgres.integration.test.js'
       - '.github/workflows/vyaparos-accounting-persistence-review.yml'
   workflow_dispatch:
 
@@ -53,6 +55,7 @@ jobs:
           --health-retries 20
     env:
       DATABASE_URL: postgresql://sri_test:sri_test_only@localhost:5432/sri_vyaparos_accounting_test
+      SRI_VYAPAROS_HTTP_E2E: '1'
     steps:
       - uses: actions/checkout@v4
       - name: Install PostgreSQL client
