@@ -5,14 +5,14 @@
 
 ## Current working features
 - Client brief inputs: topic, objective, audience, language, length, deadline, budget, source URLs, constraints and revision allowance.
-- Produces a structured deliverable pack with draft outline, source notes, scope/terms checklist and next actions.
+- Produces a structured work plan / delivery template with an outline, source notes, scope/terms checklist and next actions. It does **not** write the finished article, website copy or research summary.
 - Copy output, download TXT, print / save PDF.
 - Human release checklist for scope, commercial terms, factual checking, rights, proofreading and delivery record.
 - Responsive, self-contained HTML; no build step or external JavaScript dependency.
 
 ## Explicit limitations
 - No connected LLM, automatic web research, independent fact verification, server persistence, email/WhatsApp sending, invoicing, checkout, payment processing or client CRM.
-- Generated content is a scaffold, not a completed paid client deliverable. All facts, citations, terms and source rights require human review.
+- Generated output is a work-plan scaffold, not finished customer-facing content or a completed paid client deliverable. The actual writing/research and source review must be completed by a human. All facts, citations, terms and source rights require human review.
 - The browser page does not claim sales, income, customer endorsements, certification or guaranteed outcomes.
 
 ## Acceptance tests
