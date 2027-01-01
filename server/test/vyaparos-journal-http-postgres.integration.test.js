@@ -154,6 +154,25 @@ test("HTTP journal route enforces JWT, role and tenant boundaries against Postgr
       [ids.business, `${prefix}-persist`]
     );
     assert.equal(persisted.rows[0].count, 1);
+
+    const trialBalance = await fetch(
+      baseUrl + "/v1/vyaparos/businesses/" + ids.business + "/reports/trial-balance?as_of=2027-01-01&currency=INR",
+      { headers: { authorization: `Bearer ${ownerToken}` } }
+    );
+    assert.equal(trialBalance.status, 200);
+    const trialBalanceBody = await trialBalance.json();
+    assert.equal(trialBalanceBody.report, "TRIAL_BALANCE");
+    assert.equal(trialBalanceBody.balanced, true);
+    assert.equal(trialBalanceBody.totals.total_debit_minor, "25000");
+    assert.equal(trialBalanceBody.totals.total_credit_minor, "25000");
+    assert.equal(trialBalanceBody.accounts.length, 2);
+
+    const foreignToken = jwt.sign({ sub: ids.otherOwner }, secret, { issuer: "shirmani-social-api", expiresIn: "5m" });
+    const foreignReport = await fetch(
+      baseUrl + "/v1/vyaparos/businesses/" + ids.business + "/reports/trial-balance?as_of=2027-01-01&currency=INR",
+      { headers: { authorization: `Bearer ${foreignToken}` } }
+    );
+    assert.equal(foreignReport.status, 403);
   } finally {
     if (child && child.exitCode === null) {
       child.kill("SIGTERM");
