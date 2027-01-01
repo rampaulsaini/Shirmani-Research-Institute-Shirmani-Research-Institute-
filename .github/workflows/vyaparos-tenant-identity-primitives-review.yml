@@ -213,7 +213,9 @@ jobs:
       - name: Explicitly record prototype limitations
         run: |
           echo "This is a disposable cryptographic/privilege prototype only."
-          echo "It does not validate issuer, audience, expiry, nonce/replay, membership revocation, RLS policies, or production key custody."
+          echo "The basic HMAC verifier step does not validate issuer, audience, expiry, nonce/replay, membership revocation, RLS policies, or production key custody."
+          echo "A separate following disposable-only claim test checks issuer, audience, subject, business, version, time bounds, malformed claims, and forged signatures."
+          echo "Neither prototype implements nonce/replay protection, membership revocation, tenant-table RLS integration, or production key custody."
           echo "A database superuser/administrator remains outside this runtime-role threat boundary."
       - name: Confirm no shared database or production credentials are used
         run: |
