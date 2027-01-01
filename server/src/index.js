@@ -738,6 +738,7 @@ app.get("/api/status", async (_req, res) => {
   let database = "NOT_CONFIGURED";
   const tables = { client_enquiries: "NOT_CHECKED", paid_orders: "NOT_CHECKED" };
   const counters = { enquiries: null, paid_orders: null, income_inr_minor: null };
+  let currencyTotals = null;
 
   if (pool) {
     try {
@@ -766,9 +767,17 @@ app.get("/api/status", async (_req, res) => {
       const result = await pool.query("select to_regclass('public.paid_orders') is not null as ready");
       if (result.rows[0]?.ready) {
         tables.paid_orders = "READY";
-        const paid = await pool.query("select count(*)::int as count, coalesce(sum(amount_minor),0)::bigint as income_inr_minor from paid_orders where verification_status='verified' and customer_consent=true and currency='INR'");
-        counters.paid_orders = paid.rows[0].count;
-        counters.income_inr_minor = String(paid.rows[0].income_inr_minor);
+        const paid = await pool.query(
+          "select currency, count(*)::int as verified_paid_orders, coalesce(sum(amount_minor),0)::text as total_minor_units from paid_orders where verification_status='verified' and customer_consent=true group by currency order by currency"
+        );
+        currencyTotals = paid.rows.map(row => ({
+          currency: String(row.currency).trim().toUpperCase(),
+          verified_paid_orders: row.verified_paid_orders,
+          total_minor_units: String(row.total_minor_units)
+        }));
+        counters.paid_orders = currencyTotals.reduce((total, row) => total + row.verified_paid_orders, 0);
+        const inr = currencyTotals.find(row => row.currency === "INR");
+        counters.income_inr_minor = inr ? inr.total_minor_units : "0";
       } else {
         tables.paid_orders = "MISSING";
       }
@@ -777,14 +786,19 @@ app.get("/api/status", async (_req, res) => {
     }
   }
 
+  // Format INR directly from integer minor units; never convert large totals to Number.
   const income = counters.income_inr_minor === null
     ? "UNAVAILABLE"
-    : "₹" + (Number(counters.income_inr_minor) / 100).toFixed(2);
+    : (() => {
+        const minor = BigInt(counters.income_inr_minor);
+        return "₹" + (minor / 100n).toString() + "." + (minor % 100n).toString().padStart(2, "0");
+      })();
   return res.status(database === "READY" ? 200 : 503).json({
     service: "shirmani-social-api",
     database,
     tables,
     counters,
+    currency_totals: currencyTotals,
     payment: "PENDING_UNLESS_VERIFIED_CONSENTED_PAYMENT_PROOF_EXISTS",
     income,
     generated_at: new Date().toISOString()
