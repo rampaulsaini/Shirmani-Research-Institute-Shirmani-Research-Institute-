@@ -14,7 +14,13 @@ export function summarizeVerifiedIncome(rows) {
     // PostgreSQL BIGINT values arrive as decimal strings. Reject JS numbers:
     // precision may already have been lost before this function receives them.
     const rawAmount = row.amount_minor;
-    if (typeof rawAmount !== "string" || !/^(0|[1-9][0-9]*)$/.test(rawAmount)) {
+    if (typeof rawAmount !== "string") {
+      throw new TypeError("INVALID_MINOR_UNIT_AMOUNT");
+    }
+    if (/^-[0-9]+$/.test(rawAmount)) {
+      throw new RangeError("NEGATIVE_MINOR_UNIT_AMOUNT");
+    }
+    if (!/^(0|[1-9][0-9]*)$/.test(rawAmount)) {
       throw new TypeError("INVALID_MINOR_UNIT_AMOUNT");
     }
     const amount = BigInt(rawAmount);
