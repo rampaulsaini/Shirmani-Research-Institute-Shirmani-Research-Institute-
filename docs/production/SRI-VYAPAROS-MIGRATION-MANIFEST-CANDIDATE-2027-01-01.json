@@ -172,14 +172,14 @@
       "stream": "sri-vyaparos",
       "path": "server/sql/migrations/005_vyaparos_accounting_core.sql",
       "git_blob_sha1": "0c43f24fae417636696012e39a77e15ce5ad93d5",
-      "sha256": "PENDING_COMPUTATION",
-      "utf8_bytes": 0,
+      "sha256": "136035b34b4116cd5a5694a294e57423fcf16e26dfbb65f8a0e5bac520f7a1c0",
+      "utf8_bytes": 11449,
       "depends_on": [
         "sri.platform.baseline.review-b.v1",
         "sri.platform.delivery-acceptance.004.v1"
       ],
       "transaction_mode": "runner_owned_single_transaction",
-      "repeatability": "pending disposable PostgreSQL 16/18 replay test",
+      "repeatability": "pending disposable PostgreSQL 16/18 replay and failure-recovery tests",
       "minimum_postgres_major_tested": 16,
       "evidence": [],
       "status": "REVIEW_PENDING_TEST"
