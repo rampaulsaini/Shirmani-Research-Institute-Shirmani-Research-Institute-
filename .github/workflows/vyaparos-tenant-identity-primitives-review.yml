@@ -69,6 +69,33 @@ jobs:
                  extversion AS pgcrypto_version
           FROM pg_extension WHERE extname = 'pgcrypto';
           SQL
+      - name: Demonstrate why a caller-set tenant GUC is not authentication
+        env:
+          DATABASE_URL: postgresql://sri_test:sri_test_only@localhost:5432/sri_vyaparos_identity_test
+        run: |
+          set -euo pipefail
+          output="$(psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -At <<'SQL'
+          CREATE ROLE sri_runtime NOLOGIN;
+          CREATE TABLE public.tenant_guc_probe (
+            business_id text PRIMARY KEY,
+            private_marker text NOT NULL
+          );
+          INSERT INTO public.tenant_guc_probe VALUES
+            ('tenant-a', 'A-only'), ('tenant-b', 'B-only');
+          ALTER TABLE public.tenant_guc_probe ENABLE ROW LEVEL SECURITY;
+          ALTER TABLE public.tenant_guc_probe FORCE ROW LEVEL SECURITY;
+          CREATE POLICY tenant_guc_probe_policy ON public.tenant_guc_probe
+            USING (business_id = current_setting('app.business_id', true));
+          GRANT SELECT ON public.tenant_guc_probe TO sri_runtime;
+          SET ROLE sri_runtime;
+          SELECT set_config('app.business_id', 'tenant-b', false);
+          SELECT count(*) FROM public.tenant_guc_probe WHERE business_id = 'tenant-b';
+          SQL
+          )"
+          printf '%s\\n' "$output"
+          printf '%s\\n' "$output" | grep -Fx '1'
+          echo "EXPECTED SECURITY FINDING: caller-set custom GUC allowed the runtime role to select tenant-b."
+          echo "This disposable negative control proves GUC context alone is not authenticated identity."
       - name: Confirm no shared database or production credentials are used
         run: |
           echo "PASS: disposable localhost PostgreSQL service only"
