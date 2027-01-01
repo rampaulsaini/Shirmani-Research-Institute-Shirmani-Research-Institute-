@@ -107,3 +107,52 @@ Replace any ambiguous “forged context” test with explicit cases:
 The vyaparos-accounting-persistence-review workflow is the API-integrated 005 candidate test. The separate vyaparos-accounting-postgres-review workflow runs 010 in its own disposable database as an alternative-schema research fixture. The 010 workflow's PASS must not be read as approval or compatibility with the 005 API schema, and the two migrations must never be combined in one database.
 
 Until these tests pass, keep the status: **API tenant authorization: tested; database-enforced tenant isolation: NOT VERIFIED.**
+
+
+## 8. Source-path audit — 2027-01-01
+
+The following source paths were inspected on the review branch:
+
+- `server/src/index.js`: JWT is verified by the API using `JWT_SECRET` and issuer `shirmani-social-api`; the authenticated subject is `req.user.sub`. VyaparOS routes pass that subject and the route's business ID into service functions.
+- `server/src/vyaparos/journal-service.js`: journal posting opens a transaction, checks active membership with a row lock, checks periods/accounts within the business, and writes journal header/lines atomically.
+- `server/src/vyaparos/general-ledger-service.js`, `report-service.js`, and `financial-statement-service.js`: report paths use transactions and active membership checks before tenant-filtered queries.
+- `server/src/vyaparos/record-query-service.js`: period and journal read/write paths use a transaction and active membership check.
+- `server/src/vyaparos/business-service.js`: chart-of-account paths use a transaction and membership check; business listing is a direct pool query scoped by account ID.
+- `server/src/index.js`: the shared pool is created with a maximum of 10 connections. The reviewed VyaparOS route handlers call service functions; the inspected service paths use client transactions for the core accounting reads/writes.
+
+This is a source review, not proof that every future route or all SQL execution paths are covered. Before enabling RLS, enumerate all tables and every direct pool/client query in the complete repository, including jobs, scripts, admin routes, tests, views, triggers, and functions.
+
+### Findings and limits
+
+1. The API identity originates from a JWT verified in Node.js. PostgreSQL does not currently verify that JWT or receive a database-verifiable identity assertion.
+2. The business ID is a route parameter. It is safe only when paired with the authenticated subject's active membership check; it is not itself an identity credential.
+3. Transactional membership checks are a useful API authorization layer, but direct SQL under the shared runtime role can bypass those application checks because migration 005 has no RLS.
+4. A transaction-local custom GUC alone does not close that gap. A caller with arbitrary SQL capability as the shared role can set a custom GUC.
+5. Existing CI API tests are not a substitute for direct-SQL tests using the actual restricted runtime role.
+
+## 9. Identity-propagation design decision — NOT SELECTED
+
+Do not select or implement a cryptographic design until the following options are tested against the repository's PostgreSQL 16/18 environments and operational constraints.
+
+| Candidate | Strength | Main risk / unresolved requirement |
+|---|---|---|
+| Transaction-local custom GUC + RLS | Prevents accidental unscoped queries and pooled-session leakage when used correctly | Does not authenticate the GUC against arbitrary SQL issued as the shared runtime role |
+| Database-verifiable short-lived signed assertion | Can authenticate account identity independently of a caller-chosen GUC | Requires a supported verification primitive, key custody/rotation, strict token validation, and a carefully audited database entry point |
+| Separate database role per tenant | Strong database-native identity boundary | Connection management, tenant scale, provisioning, and pool complexity may be prohibitive |
+| Dedicated trusted identity broker / narrowly scoped database functions | Can keep arbitrary table access away from the application role | Requires complete query migration to functions and rigorous function privilege/search_path review |
+
+### Required design questions
+
+- Can PostgreSQL 16 and 18 verify the chosen signature algorithm using already-approved extensions or a small audited native component? Do not assume an extension is installed.
+- Where is the signing key held, who can read it, and how is rotation performed without downtime?
+- Are issuer, audience, algorithm, subject, business ID, issued-at, expiry, and token identifier all validated?
+- What is the maximum assertion lifetime, and how quickly must membership revocation take effect?
+- Can the application runtime role read protected tables directly, or must all tenant data access go through a restricted function/API boundary?
+- Are SECURITY DEFINER functions unavoidable? If so, use a fixed safe search_path, schema-qualified object references, minimal EXECUTE grants, and tests proving callers cannot alter function resolution or escalate roles.
+- Can the role SET ROLE, inherit a privileged role, create objects, alter policies, disable triggers, or access owner/bypass credentials? Each must be tested, not assumed.
+
+### Next safe implementation gate
+
+First create a disposable-only prototype matrix for the candidate identity mechanisms. Do not alter migration 005 or production roles yet. Select a design only after a direct-SQL attacker test demonstrates that a caller with the runtime role cannot forge another account/business context, and pool-reuse tests demonstrate no identity leakage. Record the exact PostgreSQL versions, extension availability, role attributes, grants, and test outputs.
+
+Status remains: **API tenant authorization: tested; database-enforced tenant isolation: NOT VERIFIED.**
