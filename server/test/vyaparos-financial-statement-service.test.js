@@ -9,7 +9,7 @@ function poolWith(responses) {
   const calls = [];
   const client = {
     async query(sql, params = []) {
-      calls.push({ sql: sql.replace(/\\s+/g, " ").trim(), params });
+      calls.push({ sql: sql.replace(/\s+/g, " ").trim(), params });
       const next = responses.shift();
       if (next instanceof Error) throw next;
       return next || { rows: [] };
@@ -35,7 +35,7 @@ test("profit and loss separates income and expense normal balances exactly", asy
   assert.equal(report.totals.expenses_minor, "300");
   assert.equal(report.totals.net_profit_minor, "9007199254740693");
   assert.match(pool.calls[2].sql, /e.status='POSTED'/);
-  assert.match(pool.calls[2].sql, /e.currency=\\$2/);
+  assert.match(pool.calls[2].sql, /e.currency=\$2/);
   assert.equal(pool.calls.at(-2).sql, "commit");
 });
 
