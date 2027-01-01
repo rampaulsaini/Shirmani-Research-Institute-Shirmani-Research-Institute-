@@ -35,8 +35,8 @@ export async function getTrialBalance(pool, accountId, businessId, asOfValue, cu
 
     const result = await client.query(
       `select a.id as account_id,a.account_code,a.account_name,a.account_type,
-              coalesce(sum(l.debit_minor),0)::text as total_debit_minor,
-              coalesce(sum(l.credit_minor),0)::text as total_credit_minor
+              coalesce(sum(case when e.id is not null then l.debit_minor else 0 end),0)::text as total_debit_minor,
+              coalesce(sum(case when e.id is not null then l.credit_minor else 0 end),0)::text as total_credit_minor
          from accounting_accounts a
          left join journal_lines l
            on l.business_id=a.business_id and l.account_id=a.id
