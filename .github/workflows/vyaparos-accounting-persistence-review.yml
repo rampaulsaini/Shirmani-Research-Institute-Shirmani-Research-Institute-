@@ -114,6 +114,9 @@ jobs:
         run: |
           set -euo pipefail
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 <<'SQL'
+          -- Test-only trigger/function DDL is created through the bootstrap connection.
+          -- Keep this privilege out of the application runtime role.
+          GRANT CREATE ON SCHEMA public TO sri_test;
           CREATE ROLE sri_vyaparos_runtime
             LOGIN PASSWORD 'runtime_test_only'
             NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOREPLICATION NOBYPASSRLS;
