@@ -110,6 +110,43 @@ jobs:
       - name: Install API dependencies
         working-directory: server
         run: npm install --ignore-scripts --no-audit --no-fund
+      - name: Create and audit a least-privilege application runtime role
+        run: |
+          set -euo pipefail
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 <<'SQL'
+          CREATE ROLE sri_vyaparos_runtime
+            LOGIN PASSWORD 'runtime_test_only'
+            NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOREPLICATION NOBYPASSRLS;
+          GRANT CONNECT ON DATABASE sri_vyaparos_accounting_test TO sri_vyaparos_runtime;
+          GRANT USAGE ON SCHEMA public TO sri_vyaparos_runtime;
+          GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO sri_vyaparos_runtime;
+          GRANT USAGE, SELECT, UPDATE ON ALL SEQUENCES IN SCHEMA public TO sri_vyaparos_runtime;
+          GRANT EXECUTE ON ALL FUNCTIONS IN SCHEMA public TO sri_vyaparos_runtime;
+          SQL
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -Atc "SELECT
+            (NOT r.rolsuper AND NOT r.rolcreatedb AND NOT r.rolcreaterole AND NOT r.rolbypassrls
+             AND NOT has_schema_privilege(r.rolname, 'public', 'CREATE')
+             AND NOT pg_has_role(r.rolname, 'sri_test', 'MEMBER')
+             AND NOT EXISTS (
+               SELECT 1 FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace
+               WHERE n.nspname='public'
+                 AND c.relname IN ('businesses','business_memberships','accounting_periods','accounting_accounts','journal_entries','journal_lines')
+                 AND c.relowner=r.oid
+             ))
+            FROM pg_roles r WHERE r.rolname='sri_vyaparos_runtime';" | grep -Fx 't'
+          RUNTIME_DATABASE_URL='postgresql://sri_vyaparos_runtime:runtime_test_only@localhost:5432/sri_vyaparos_accounting_test'
+          if psql "$RUNTIME_DATABASE_URL" -v ON_ERROR_STOP=1 -c "SET ROLE sri_test" > "$RUNNER_TEMP/runtime-set-role.log" 2>&1; then
+            echo "Runtime role unexpectedly escalated to the bootstrap role"
+            exit 1
+          fi
+          grep -Eqi "permission denied|cannot set role" "$RUNNER_TEMP/runtime-set-role.log"
+          psql "$RUNTIME_DATABASE_URL" -v ON_ERROR_STOP=1 -Atc "SELECT current_user;" | grep -Fx 'sri_vyaparos_runtime'
+      - name: Run authenticated HTTP integration tests as the least-privilege runtime role
+        working-directory: server
+        env:
+          DATABASE_URL: postgresql://sri_vyaparos_runtime:runtime_test_only@localhost:5432/sri_vyaparos_accounting_test
+          SRI_VYAPAROS_HTTP_E2E: '1'
+        run: node --test test/vyaparos-http-postgres.integration.test.js test/vyaparos-journal-http-postgres.integration.test.js test/vyaparos-journal-http-nonmember.integration.test.js
       - name: Run API unit and real PostgreSQL journal integration tests
         working-directory: server
         run: npm test
