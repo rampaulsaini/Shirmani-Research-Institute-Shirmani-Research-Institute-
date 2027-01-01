@@ -80,7 +80,9 @@ jobs:
         run: |
           set -euo pipefail
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 <<'SQL'
-          CREATE ROLE sri_runtime NOLOGIN;
+          CREATE ROLE sri_runtime LOGIN PASSWORD 'runtime_test_only' NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOREPLICATION NOBYPASSRLS;
+          GRANT CONNECT ON DATABASE sri_vyaparos_identity_test TO sri_runtime;
+          GRANT USAGE ON SCHEMA public TO sri_runtime;
           CREATE TABLE public.tenant_guc_probe (
             business_id text PRIMARY KEY,
             private_marker text NOT NULL
@@ -108,22 +110,25 @@ jobs:
           RESET ROLE;
           SELECT 'EXPECTED SECURITY FINDING: caller-set custom GUC allowed the runtime role to select tenant-b';
           SQL
-      - name: Test protected signing-key access and signed assertion verification
+      - name: Test non-login verifier ownership and protected signed assertion verification
         env:
           DATABASE_URL: postgresql://sri_test:sri_test_only@localhost:5432/sri_vyaparos_identity_test
+          RUNTIME_DATABASE_URL: postgresql://sri_runtime:runtime_test_only@localhost:5432/sri_vyaparos_identity_test
         run: |
           set -euo pipefail
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 <<'SQL'
-          CREATE SCHEMA auth_private;
+          CREATE ROLE sri_verifier_owner
+            NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOREPLICATION NOBYPASSRLS;
+          CREATE SCHEMA auth_private AUTHORIZATION sri_verifier_owner;
+          GRANT CREATE ON SCHEMA public TO sri_verifier_owner;
+
+          SET ROLE sri_verifier_owner;
           CREATE TABLE auth_private.signing_keys (
             key_id text PRIMARY KEY,
             secret bytea NOT NULL
           );
           INSERT INTO auth_private.signing_keys
           VALUES ('test-v1', decode(repeat('11', 32), 'hex'));
-          REVOKE ALL ON SCHEMA auth_private FROM PUBLIC;
-          GRANT USAGE ON SCHEMA auth_private TO sri_runtime;
-          REVOKE ALL ON TABLE auth_private.signing_keys FROM PUBLIC, sri_runtime;
 
           CREATE FUNCTION public.verify_tenant_assertion(payload text, supplied_signature bytea)
           RETURNS boolean
@@ -139,6 +144,11 @@ jobs:
           $function$;
           REVOKE ALL ON FUNCTION public.verify_tenant_assertion(text, bytea) FROM PUBLIC;
           GRANT EXECUTE ON FUNCTION public.verify_tenant_assertion(text, bytea) TO sri_runtime;
+          RESET ROLE;
+
+          REVOKE CREATE ON SCHEMA public FROM sri_verifier_owner;
+          REVOKE ALL ON SCHEMA auth_private FROM PUBLIC, sri_runtime;
+          REVOKE ALL ON TABLE auth_private.signing_keys FROM PUBLIC, sri_runtime;
 
           CREATE TABLE public.assertion_vectors (
             payload text NOT NULL,
@@ -159,11 +169,13 @@ jobs:
               'sha256'
             );
           GRANT SELECT ON public.assertion_vectors TO sri_runtime;
+          SQL
 
-          SET ROLE sri_runtime;
+          psql "$RUNTIME_DATABASE_URL" -v ON_ERROR_STOP=1 <<'SQL'
           DO $test$
           DECLARE
             v public.assertion_vectors%ROWTYPE;
+            verifier_owner text;
           BEGIN
             SELECT * INTO STRICT v FROM public.assertion_vectors;
             IF NOT public.verify_tenant_assertion(v.payload, v.valid_signature) THEN
@@ -172,17 +184,34 @@ jobs:
             IF public.verify_tenant_assertion(v.payload, v.forged_signature) THEN
               RAISE EXCEPTION 'FORGED_ASSERTION_ACCEPTED';
             END IF;
-            BEGIN
-              PERFORM secret FROM auth_private.signing_keys;
-              RAISE EXCEPTION 'RUNTIME_ROLE_CAN_READ_SIGNING_KEY';
-            EXCEPTION WHEN insufficient_privilege THEN
-              NULL;
-            END;
+
+            SELECT pg_get_userbyid(p.proowner) INTO verifier_owner
+            FROM pg_proc p
+            WHERE p.oid = 'public.verify_tenant_assertion(text,bytea)'::regprocedure;
+            IF verifier_owner <> 'sri_verifier_owner' THEN
+              RAISE EXCEPTION 'UNEXPECTED_VERIFIER_FUNCTION_OWNER: %', verifier_owner;
+            END IF;
+
+            IF has_table_privilege(current_user, 'auth_private.signing_keys', 'SELECT')
+               OR has_schema_privilege(current_user, 'auth_private', 'USAGE')
+               OR pg_has_role(current_user, 'sri_verifier_owner', 'MEMBER') THEN
+              RAISE EXCEPTION 'RUNTIME_HAS_PRIVATE_VERIFIER_ACCESS';
+            END IF;
           END
           $test$;
-          RESET ROLE;
-          SELECT 'PASS: runtime can verify a valid assertion, rejects a forged signature, and cannot read the signing key';
           SQL
+
+          if psql "$RUNTIME_DATABASE_URL" -v ON_ERROR_STOP=1 -c "SET ROLE sri_verifier_owner;" > "$RUNNER_TEMP/runtime-set-verifier-role.log" 2>&1; then
+            echo "Runtime role unexpectedly escalated to the verifier owner"
+            exit 1
+          fi
+          grep -Eqi "permission denied|cannot set role" "$RUNNER_TEMP/runtime-set-verifier-role.log"
+          if psql "$RUNTIME_DATABASE_URL" -v ON_ERROR_STOP=1 -c "SELECT secret FROM auth_private.signing_keys;" > "$RUNNER_TEMP/runtime-read-key.log" 2>&1; then
+            echo "Runtime role unexpectedly read the private signing key"
+            exit 1
+          fi
+          grep -Eqi "permission denied" "$RUNNER_TEMP/runtime-read-key.log"
+          echo "PASS: verifier function is owned by a non-login role; runtime verifies valid signatures, rejects forged signatures, cannot read key material, and cannot SET ROLE to verifier owner."
       - name: Explicitly record prototype limitations
         run: |
           echo "This is a disposable cryptographic/privilege prototype only."
