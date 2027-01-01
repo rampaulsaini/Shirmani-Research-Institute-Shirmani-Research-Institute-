@@ -8,6 +8,7 @@ import pg from "pg";
 import { governancePolicy } from "./governance-policy.js";
 import { isValidContactEmail } from "./validation.js";
 import { summarizeVerifiedIncome } from "./accounting/currency-report.js";
+import { createBusiness, listBusinesses, listChartOfAccounts, createChartAccount } from "./vyaparos/business-service.js";
 
 const { Pool } = pg;
 const app = express();
@@ -174,6 +175,59 @@ app.post("/v1/auth/login", dbRequired, async (req, res) => {
   if (!rows[0] || !(await bcrypt.compare(password, rows[0].password_hash))) return res.status(401).json({ error: "INVALID_CREDENTIALS" });
   const token = jwt.sign({ sub: rows[0].id }, secret, { expiresIn: "7d", issuer: "shirmani-social-api" });
   res.json({ token, account: { id: rows[0].id, email: rows[0].email } });
+});
+
+// VyaparOS Phase A: tenant bootstrap and chart-of-accounts access.
+// Every read is scoped to an active business membership; writes require an accounting role.
+const isUuid = value => typeof value === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value);
+const vyaparosInputErrors = new Set([
+  "INVALID_BUSINESS_DISPLAY_NAME", "INVALID_BUSINESS_LEGAL_NAME", "INVALID_BASE_CURRENCY_CODE",
+  "INVALID_BUSINESS_TIMEZONE", "INVALID_ACCOUNT_CODE", "INVALID_ACCOUNT_NAME", "INVALID_ACCOUNT_TYPE"
+]);
+const vyaparosAccessErrors = new Set(["BUSINESS_ACCESS_DENIED", "BUSINESS_ROLE_FORBIDDEN"]);
+
+app.get("/v1/vyaparos/businesses", dbRequired, auth, async (req, res) => {
+  try {
+    const items = await listBusinesses(pool, req.user.sub);
+    return res.json({ items, count: items.length });
+  } catch {
+    return res.status(503).json({ error: "VYAPAROS_BUSINESS_LIST_UNAVAILABLE" });
+  }
+});
+
+app.post("/v1/vyaparos/businesses", dbRequired, auth, async (req, res) => {
+  try {
+    const business = await createBusiness(pool, req.user.sub, req.body || {});
+    return res.status(201).json({ business, owner_membership: "ACTIVE" });
+  } catch (error) {
+    if (vyaparosInputErrors.has(error?.code)) return res.status(400).json({ error: error.code });
+    if (error?.code === "23505") return res.status(409).json({ error: "BUSINESS_CONFLICT" });
+    return res.status(503).json({ error: "VYAPAROS_BUSINESS_CREATE_UNAVAILABLE" });
+  }
+});
+
+app.get("/v1/vyaparos/businesses/:businessId/accounts", dbRequired, auth, async (req, res) => {
+  if (!isUuid(req.params.businessId)) return res.status(400).json({ error: "INVALID_BUSINESS_ID" });
+  try {
+    const items = await listChartOfAccounts(pool, req.user.sub, req.params.businessId);
+    return res.json({ items, count: items.length, business_id: req.params.businessId });
+  } catch (error) {
+    if (vyaparosAccessErrors.has(error?.code)) return res.status(403).json({ error: error.code });
+    return res.status(503).json({ error: "VYAPAROS_CHART_READ_UNAVAILABLE" });
+  }
+});
+
+app.post("/v1/vyaparos/businesses/:businessId/accounts", dbRequired, auth, async (req, res) => {
+  if (!isUuid(req.params.businessId)) return res.status(400).json({ error: "INVALID_BUSINESS_ID" });
+  try {
+    const account = await createChartAccount(pool, req.user.sub, req.params.businessId, req.body || {});
+    return res.status(201).json({ account });
+  } catch (error) {
+    if (vyaparosInputErrors.has(error?.code)) return res.status(400).json({ error: error.code });
+    if (vyaparosAccessErrors.has(error?.code)) return res.status(403).json({ error: error.code });
+    if (error?.code === "ACCOUNT_CODE_ALREADY_EXISTS") return res.status(409).json({ error: error.code });
+    return res.status(503).json({ error: "VYAPAROS_CHART_CREATE_UNAVAILABLE" });
+  }
 });
 
 app.get("/v1/capabilities/status", (_req, res) => {
