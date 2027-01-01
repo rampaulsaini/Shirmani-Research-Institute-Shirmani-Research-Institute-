@@ -193,11 +193,21 @@ declare
   v_posted_by uuid;
 begin
   if tg_table_name = 'journal_entries' then
-    v_business_id := coalesce(new.business_id, old.business_id);
-    v_entry_id := coalesce(new.id, old.id);
+    if tg_op = 'DELETE' then
+      v_business_id := old.business_id;
+      v_entry_id := old.id;
+    else
+      v_business_id := new.business_id;
+      v_entry_id := new.id;
+    end if;
   else
-    v_business_id := coalesce(new.business_id, old.business_id);
-    v_entry_id := coalesce(new.journal_entry_id, old.journal_entry_id);
+    if tg_op = 'DELETE' then
+      v_business_id := old.business_id;
+      v_entry_id := old.journal_entry_id;
+    else
+      v_business_id := new.business_id;
+      v_entry_id := new.journal_entry_id;
+    end if;
   end if;
 
   select e.status, e.period_id, e.entry_date, e.posted_by
