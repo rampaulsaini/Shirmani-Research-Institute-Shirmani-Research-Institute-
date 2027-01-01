@@ -9,6 +9,7 @@ import { governancePolicy } from "./governance-policy.js";
 import { isValidContactEmail } from "./validation.js";
 import { summarizeVerifiedIncome } from "./accounting/currency-report.js";
 import { createBusiness, listBusinesses, listChartOfAccounts, createChartAccount } from "./vyaparos/business-service.js";
+import { postJournal } from "./vyaparos/journal-service.js";
 
 const { Pool } = pg;
 const app = express();
@@ -227,6 +228,37 @@ app.post("/v1/vyaparos/businesses/:businessId/accounts", dbRequired, auth, async
     if (vyaparosAccessErrors.has(error?.code)) return res.status(403).json({ error: error.code });
     if (error?.code === "ACCOUNT_CODE_ALREADY_EXISTS") return res.status(409).json({ error: error.code });
     return res.status(503).json({ error: "VYAPAROS_CHART_CREATE_UNAVAILABLE" });
+  }
+});
+
+// Journal posting is one database transaction: header, lines and POSTED transition commit together.
+const journalInputErrors = new Set([
+  "INVALID_BUSINESS_ID", "INVALID_ACCOUNT_ID", "INVALID_JOURNAL_INPUT", "INVALID_JOURNAL_CURRENCY",
+  "INVALID_JOURNAL_DATE", "INVALID_ACCOUNTING_PERIOD_ID", "INVALID_ENTRY_NUMBER",
+  "INVALID_JOURNAL_DESCRIPTION", "INVALID_IDEMPOTENCY_KEY", "INVALID_SOURCE_TYPE",
+  "INVALID_SOURCE_ID", "INVALID_REVERSAL_TARGET", "INVALID_JOURNAL_LINES",
+  "INVALID_JOURNAL_LINE", "INVALID_JOURNAL_ACCOUNT_ID", "INVALID_JOURNAL_LINE_AMOUNT",
+  "INVALID_JOURNAL_NARRATION", "JOURNAL_AMOUNT_OVERFLOW", "UNBALANCED_JOURNAL"
+]);
+const journalConflictErrors = new Set([
+  "JOURNAL_CONFLICT", "IDEMPOTENCY_CONFLICT", "IDEMPOTENCY_INCOMPLETE_RECORD",
+  "JOURNAL_IDEMPOTENCY_RETRY_REQUIRED", "ACCOUNTING_PERIOD_NOT_OPEN",
+  "REVERSAL_CURRENCY_MISMATCH", "INVALID_REVERSAL_LINES", "ALREADY_REVERSED"
+]);
+
+app.post("/v1/vyaparos/businesses/:businessId/journals", dbRequired, auth, async (req, res) => {
+  if (!isUuid(req.params.businessId)) return res.status(400).json({ error: "INVALID_BUSINESS_ID" });
+  try {
+    const result = await postJournal(pool, req.params.businessId, req.user.sub, req.body || {});
+    return res.status(result.duplicate ? 200 : 201).json(result);
+  } catch (error) {
+    if (journalInputErrors.has(error?.code)) return res.status(400).json({ error: error.code });
+    if (vyaparosAccessErrors.has(error?.code)) return res.status(403).json({ error: error.code });
+    if (journalConflictErrors.has(error?.code)) return res.status(409).json({ error: error.code });
+    if (error?.code === "JOURNAL_ACCOUNT_UNAVAILABLE" || error?.code === "INVALID_REVERSAL_TARGET") {
+      return res.status(422).json({ error: error.code });
+    }
+    return res.status(503).json({ error: "VYAPAROS_JOURNAL_POST_UNAVAILABLE" });
   }
 });
 
