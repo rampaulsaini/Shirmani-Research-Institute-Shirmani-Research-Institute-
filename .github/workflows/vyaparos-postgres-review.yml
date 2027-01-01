@@ -176,7 +176,7 @@ jobs:
       - name: Inject early platform-hardening failure and verify rollback
         run: |
           set -euo pipefail
-          awk '1; /^create table if not exists ai_agents \\(/ { in_agents=1; next } in_agents && /^\\);$/ { print "SELECT 1 / 0; -- deliberate failure immediately after ai_agents table creation"; injected=1; in_agents=0 } END { if (!injected) exit 2 }' server/sql/migrations/002_platform_hardening.sql > "$RUNNER_TEMP/002_platform_hardening_fail.sql"
+          awk '1; index($0,"create table if not exists ai_agents") { in_agents=1; next } in_agents && index($0,");") { print "SELECT 1 / 0; -- deliberate failure immediately after ai_agents table creation"; injected=1; in_agents=0 } END { if (!injected) exit 2 }' server/sql/migrations/002_platform_hardening.sql > "$RUNNER_TEMP/002_platform_hardening_fail.sql"
           if psql "$DATABASE_URL" -v ON_ERROR_STOP=1 --single-transaction -f "$RUNNER_TEMP/002_platform_hardening_fail.sql"; then
             echo "Expected injected failure did not occur"
             exit 1
