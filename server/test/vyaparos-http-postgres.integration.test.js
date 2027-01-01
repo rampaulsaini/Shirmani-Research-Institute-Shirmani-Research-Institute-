@@ -239,6 +239,34 @@ test("VyaparOS HTTP routes enforce authentication, tenant scope and PostgreSQL j
     });
     assert.equal(secondReversal.status, 409);
     assert.equal(secondReversal.payload.error, "JOURNAL_CONFLICT");
+
+    // Trial Balance is served through the authenticated HTTP API and must
+    // aggregate only POSTED entries for the requested currency and cutoff.
+    const trialBalance = await request(
+      `/v1/vyaparos/businesses/${businessA}/reports/trial-balance?as_of=2027-01-01&currency=INR`,
+      { bearer: ownerToken }
+    );
+    assert.equal(trialBalance.status, 200, JSON.stringify(trialBalance.payload));
+    assert.equal(trialBalance.payload.report, "TRIAL_BALANCE");
+    assert.equal(trialBalance.payload.business_id, businessA);
+    assert.equal(trialBalance.payload.currency, "INR");
+    assert.equal(trialBalance.payload.balanced, true);
+    assert.equal(trialBalance.payload.totals.total_debit_minor, "16800");
+    assert.equal(trialBalance.payload.totals.total_credit_minor, "16800");
+
+    const otherCurrency = await request(
+      `/v1/vyaparos/businesses/${businessA}/reports/trial-balance?as_of=2027-01-01&currency=USD`,
+      { bearer: ownerToken }
+    );
+    assert.equal(otherCurrency.status, 200, JSON.stringify(otherCurrency.payload));
+    assert.equal(otherCurrency.payload.totals.total_debit_minor, "0");
+    assert.equal(otherCurrency.payload.totals.total_credit_minor, "0");
+
+    const invalidReportDate = await request(
+      `/v1/vyaparos/businesses/${businessA}/reports/trial-balance?as_of=2027-02-30&currency=INR`,
+      { bearer: ownerToken }
+    );
+    assert.equal(invalidReportDate.status, 400);
   } finally {
     child.kill("SIGTERM");
     if (child.exitCode === null) {
