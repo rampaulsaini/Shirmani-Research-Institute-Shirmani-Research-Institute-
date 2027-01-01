@@ -163,6 +163,17 @@ test("VyaparOS HTTP routes enforce authentication, tenant scope and PostgreSQL j
     assert.equal(denied.status, 422);
     assert.equal(denied.payload.error, "JOURNAL_ACCOUNT_UNAVAILABLE");
 
+    const missingReversal = journalInput("missing-reversal", {
+      reversal_of: "50000000-0000-4000-8000-000000000099",
+      lines: [
+        { account_id: cashA.payload.account.id, debit_minor: 0, credit_minor: 4200, narration: "Reverse missing original" },
+        { account_id: incomeA.payload.account.id, debit_minor: 4200, credit_minor: 0, narration: "Reverse missing original" }
+      ]
+    });
+    const missingReversalResponse = await request(route, { method: "POST", bearer: ownerToken, body: missingReversal });
+    assert.equal(missingReversalResponse.status, 422);
+    assert.equal(missingReversalResponse.payload.error, "INVALID_REVERSAL_TARGET");
+
     const posted = await request(route, { method: "POST", bearer: ownerToken, body: journalInput("posted") });
     assert.equal(posted.status, 201, JSON.stringify(posted.payload));
     assert.equal(posted.payload.entry.status, "POSTED");
