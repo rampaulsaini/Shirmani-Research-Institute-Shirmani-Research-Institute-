@@ -72,12 +72,18 @@ export async function listBusinesses(pool, accountId) {
 export async function listChartOfAccounts(pool, accountId, businessId) {
   const client = await pool.connect();
   try {
-    await activeMembership(client, businessId, accountId);
+    await client.query("begin");
+    // Hold the membership row lock through the read so revocation cannot race this request.
+    await activeMembership(client, businessId, accountId, true);
     const { rows } = await client.query(
       "select id,business_id,account_code,account_name,account_type,is_active,created_at from accounting_accounts where business_id=$1 order by account_code asc,id asc",
       [businessId]
     );
+    await client.query("commit");
     return rows;
+  } catch (error) {
+    try { await client.query("rollback"); } catch {}
+    throw error;
   } finally {
     client.release();
   }
