@@ -47,7 +47,8 @@ function normalizeInput(businessId, accountId, input = {}) {
   let debitTotal = 0;
   let creditTotal = 0;
   const lines = input.lines.map((line, index) => {
-    const accountId = uuid(line?.account_id, "INVALID_JOURNAL_ACCOUNT_ID");
+    if (!line || typeof line !== "object" || Array.isArray(line)) fail("INVALID_JOURNAL_LINE");
+    const accountId = uuid(line.account_id, "INVALID_JOURNAL_ACCOUNT_ID");
     const debitMinor = line?.debit_minor;
     const creditMinor = line?.credit_minor;
     if (!Number.isSafeInteger(debitMinor) || debitMinor < 0 ||
@@ -188,11 +189,10 @@ export async function postJournal(pool, businessIdValue, accountIdValue, input) 
     return { entry: { ...header.rows[0], lines }, duplicate: false };
   } catch (error) {
     try { await client.query("rollback"); } catch {}
-    if (error?.code === "23505" && error?.constraint === "journal_entries_business_entry_number_key") {
-      fail("ENTRY_NUMBER_ALREADY_EXISTS");
-    }
-    if (error?.code === "23505" && error?.constraint === "journal_entries_one_reversal_per_original_idx") {
-      fail("ALREADY_REVERSED");
+    if (error?.code === "23505") {
+      const conflict = new Error("JOURNAL_CONFLICT");
+      conflict.code = "JOURNAL_CONFLICT";
+      throw conflict;
     }
     throw error;
   } finally {
