@@ -267,6 +267,25 @@ test("VyaparOS HTTP routes enforce authentication, tenant scope and PostgreSQL j
       { bearer: ownerToken }
     );
     assert.equal(invalidReportDate.status, 400);
+
+    const generalLedger = await request(
+      `/v1/vyaparos/businesses/${businessA}/reports/general-ledger?account_id=${cashA.payload.account.id}&from=2027-01-01&to=2027-01-31&currency=INR`,
+      { bearer: ownerToken }
+    );
+    assert.equal(generalLedger.status, 200, JSON.stringify(generalLedger.payload));
+    assert.equal(generalLedger.payload.report, "GENERAL_LEDGER");
+    assert.equal(generalLedger.payload.entries.length, 2);
+    assert.equal(generalLedger.payload.totals.debit_minor, "4200");
+    assert.equal(generalLedger.payload.totals.credit_minor, "4200");
+    assert.equal(generalLedger.payload.totals.closing_debit_balance_minor, "0");
+    assert.equal(generalLedger.payload.totals.closing_credit_balance_minor, "0");
+
+    const crossTenantLedger = await request(
+      `/v1/vyaparos/businesses/${businessA}/reports/general-ledger?account_id=${cashB.payload.account.id}&from=2027-01-01&to=2027-01-31&currency=INR`,
+      { bearer: ownerToken }
+    );
+    assert.equal(crossTenantLedger.status, 404);
+    assert.equal(crossTenantLedger.payload.error, "LEDGER_ACCOUNT_NOT_FOUND");
   } finally {
     child.kill("SIGTERM");
     if (child.exitCode === null) {
