@@ -23,6 +23,7 @@ function requiredText(value, field) {
 }
 
 function requiredCurrency(value) {
+  if (value === undefined) fail("INVALID_FIELD", "currency is required.");
   try {
     return normalizeCurrencyCode(value);
   } catch {
