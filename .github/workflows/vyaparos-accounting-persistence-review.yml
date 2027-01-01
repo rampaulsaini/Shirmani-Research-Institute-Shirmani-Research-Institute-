@@ -146,6 +146,7 @@ jobs:
         env:
           DATABASE_URL: postgresql://sri_vyaparos_runtime:runtime_test_only@localhost:5432/sri_vyaparos_accounting_test
           SRI_VYAPAROS_HTTP_E2E: '1'
+          E2E_SETUP_DATABASE_URL: postgresql://sri_test:sri_test_only@localhost:5432/sri_vyaparos_accounting_test
         run: node --test test/vyaparos-http-postgres.integration.test.js test/vyaparos-journal-http-postgres.integration.test.js test/vyaparos-journal-http-nonmember.integration.test.js
       - name: Run API unit and real PostgreSQL journal integration tests
         working-directory: server
