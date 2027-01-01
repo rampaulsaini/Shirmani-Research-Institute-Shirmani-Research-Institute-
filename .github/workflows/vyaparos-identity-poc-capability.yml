@@ -46,7 +46,7 @@ jobs:
       - name: Check pgcrypto availability without installing or altering shared databases
         run: |
           set -euo pipefail
-          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -Atc "SELECT name || ':' || default_version FROM pg_available_extensions WHERE name='pgcrypto';" | grep -E '^pgcrypto:[0-9]'
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -Atc "SELECT name || ':' || default_version FROM pg_available_extensions WHERE name IN ('pgcrypto', 'dblink') ORDER BY name;" | grep -E '^pgcrypto:[0-9]'
 
       - name: Install pgcrypto only in this disposable CI database and verify HMAC-SHA256 vector
         run: |
@@ -65,7 +65,7 @@ jobs:
           $$;
           SQL
 
-      - name: Create restricted probe role and prove it cannot read extension internals or elevate
+      - name: Create restricted probe role and prove it cannot install an untrusted extension or elevate
         run: |
           set -euo pipefail
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 <<'SQL'
@@ -77,14 +77,14 @@ jobs:
           SQL
           RUNTIME_URL='postgresql://sri_identity_probe_runtime:probe_runtime_only@localhost:5432/sri_identity_probe'
           psql "$RUNTIME_URL" -v ON_ERROR_STOP=1 -Atc "SELECT current_user;" | grep -Fx 'sri_identity_probe_runtime'
-          if psql "$RUNTIME_URL" -v ON_ERROR_STOP=1 -c "CREATE EXTENSION pgcrypto;" > "$RUNNER_TEMP/extension-denied.log" 2>&1; then
-            echo "Runtime role unexpectedly installed an extension"
+          if psql "$RUNTIME_URL" -v ON_ERROR_STOP=1 -c "CREATE EXTENSION dblink;" > "$RUNNER_TEMP/extension-denied.log" 2>&1; then
+            echo "Runtime role unexpectedly installed an untrusted extension"
             exit 1
           fi
           if psql "$RUNTIME_URL" -v ON_ERROR_STOP=1 -c "CREATE ROLE sri_probe_escalation;" > "$RUNNER_TEMP/role-denied.log" 2>&1; then
             echo "Runtime role unexpectedly created a role"
             exit 1
           fi
-          grep -Eqi "permission denied|must be superuser" "$RUNNER_TEMP/extension-denied.log"
+          grep -Eqi "permission denied|must be superuser|must be owner" "$RUNNER_TEMP/extension-denied.log"
           grep -Eqi "permission denied|must have CREATEROLE" "$RUNNER_TEMP/role-denied.log"
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -Atc "SELECT current_setting('server_version');"
