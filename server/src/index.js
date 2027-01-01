@@ -269,7 +269,7 @@ app.get("/v1/vyaparos/businesses/:businessId/reports/general-ledger", dbRequired
   if (!isUuid(req.params.businessId)) return res.status(400).json({ error: "INVALID_BUSINESS_ID" });
   const { account_id: ledgerAccountId, from, to, currency } = req.query;
   const validDate = value => typeof value === "string" &&
-    /^\\d{4}-\\d{2}-\\d{2}$/.test(value) &&
+    /^\d{4}-\d{2}-\d{2}$/.test(value) &&
     Number.isFinite(Date.parse(value + "T00:00:00Z")) &&
     new Date(value + "T00:00:00Z").toISOString().slice(0,10) === value;
   if (!isUuid(ledgerAccountId) || !validDate(from) || !validDate(to) || from > to ||
