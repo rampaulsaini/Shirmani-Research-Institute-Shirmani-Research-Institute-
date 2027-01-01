@@ -196,6 +196,7 @@ declare
   v_entry_id uuid;
   v_status text;
   v_entry_currency text;
+  v_account_active boolean;
 begin
   if tg_op = 'DELETE' then
     v_business_id := old.business_id;
@@ -225,13 +226,15 @@ begin
     if new.currency <> v_entry_currency then
       raise exception 'JOURNAL_LINE_CURRENCY_MUST_MATCH_HEADER' using errcode = '23514';
     end if;
-    perform 1 from chart_of_accounts
+    select is_active into v_account_active
+      from chart_of_accounts
       where business_id = new.business_id and id = new.account_id
-        and currency = new.currency and is_active = true
       for share;
-    if not found then
-      raise exception 'POSTING_TO_INACTIVE_OR_UNKNOWN_ACCOUNT' using errcode = '23514';
+    if found and not v_account_active then
+      raise exception 'POSTING_TO_INACTIVE_ACCOUNT' using errcode = '23514';
     end if;
+    -- Unknown, cross-business or wrong-currency account references are rejected
+    -- by the composite foreign key after this BEFORE trigger returns.
   end if;
   if tg_op = 'DELETE' then return old; end if;
   return new;
