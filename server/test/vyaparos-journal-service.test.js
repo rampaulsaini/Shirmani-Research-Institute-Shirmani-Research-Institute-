@@ -125,3 +125,91 @@ test("rejects a journal that references an account outside the active business c
   assert.ok(pool.calls.some(call => call.sql === "rollback"));
   assert.ok(!pool.calls.some(call => call.sql.startsWith("insert into journal_entries")));
 });
+
+
+test("returns the original posted journal for an identical idempotent retry", async () => {
+  const prior = {
+    id: entryId, business_id: businessId, period_id: periodId,
+    entry_number: "JV-0001", entry_date: "2027-01-01", currency: "INR",
+    description: "Opening service income", idempotency_key: "request-0001",
+    payload_hash: (await import("node:crypto")).createHash("sha256").update(JSON.stringify({
+      businessId, currency: "INR", periodId, entryDate: "2027-01-01",
+      entryNumber: "JV-0001", description: "Opening service income",
+      sourceType: null, sourceId: null, reversalOf: null,
+      lines: [
+        { accountId: cashId, debitMinor: 10000, creditMinor: 0, narration: "Cash received" },
+        { accountId: incomeId, debitMinor: 0, creditMinor: 10000, narration: "Service income" }
+      ]
+    })).digest("hex"),
+    status: "POSTED", created_by: ownerId, posted_by: ownerId
+  };
+  const pool = fakePool([
+    { rows: [] },
+    { rows: [{ role: "OWNER" }] },
+    { rows: [prior] },
+    { rows: [
+      { line_number: 1, account_id: cashId, debit_minor: "10000", credit_minor: "0" },
+      { line_number: 2, account_id: incomeId, debit_minor: "0", credit_minor: "10000" }
+    ] },
+    { rows: [] }
+  ]);
+  const result = await postJournal(pool, businessId, ownerId, validInput());
+  assert.equal(result.duplicate, true);
+  assert.equal(result.entry.id, entryId);
+  assert.equal(pool.calls.some(call => call.sql.startsWith("insert into journal_entries")), false);
+  assert.equal(pool.calls.at(-2).sql, "commit");
+});
+
+test("rejects an idempotency key reused with a different payload", async () => {
+  const pool = fakePool([
+    { rows: [] },
+    { rows: [{ role: "OWNER" }] },
+    { rows: [{
+      id: entryId, business_id: businessId, idempotency_key: "request-0001",
+      payload_hash: "0".repeat(64), status: "POSTED"
+    }] },
+    { rows: [] }
+  ]);
+  await assert.rejects(postJournal(pool, businessId, ownerId, validInput()), /IDEMPOTENCY_CONFLICT/);
+  assert.ok(pool.calls.some(call => call.sql === "rollback"));
+  assert.equal(pool.calls.some(call => call.sql.startsWith("insert into journal_entries")), false);
+});
+
+test("requires a reversal to reproduce the original lines in exact opposite amounts", async () => {
+  const reversalId = "50000000-0000-4000-8000-000000000009";
+  const pool = fakePool([
+    { rows: [] },
+    { rows: [{ role: "OWNER" }] },
+    { rows: [] },
+    { rows: [{ start_date: "2027-01-01", end_date: "2027-12-31", status: "OPEN" }] },
+    { rows: [{ id: cashId }, { id: incomeId }] },
+    { rows: [{ id: entryId, currency: "INR" }] },
+    { rows: [
+      { line_number: 1, account_id: cashId, debit_minor: "10000", credit_minor: "0" },
+      { line_number: 2, account_id: incomeId, debit_minor: "0", credit_minor: "10000" }
+    ] },
+    { rows: [{ id: reversalId }] },
+    { rows: [] },
+    { rows: [] },
+    { rows: [], rowCount: 1 },
+    { rows: [{ id: reversalId, status: "POSTED", currency: "INR" }] },
+    { rows: [
+      { line_number: 1, account_id: cashId, debit_minor: "0", credit_minor: "10000" },
+      { line_number: 2, account_id: incomeId, debit_minor: "10000", credit_minor: "0" }
+    ] },
+    { rows: [] }
+  ]);
+  const result = await postJournal(pool, businessId, ownerId, validInput({
+    entry_number: "JV-0002",
+    idempotency_key: "request-reversal-0001",
+    reversal_of: entryId,
+    description: "Reverse original journal",
+    lines: [
+      { account_id: cashId, debit_minor: 0, credit_minor: 10000 },
+      { account_id: incomeId, debit_minor: 10000, credit_minor: 0 }
+    ]
+  }));
+  assert.equal(result.duplicate, false);
+  assert.equal(result.entry.id, reversalId);
+  assert.ok(pool.calls.some(call => call.sql.includes("from journal_entries where business_id=$1 and id=$2 and status='POSTED'")));
+});
