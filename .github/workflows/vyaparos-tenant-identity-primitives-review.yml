@@ -192,18 +192,7 @@ jobs:
               RAISE EXCEPTION 'UNEXPECTED_VERIFIER_FUNCTION_OWNER: %', verifier_owner;
             END IF;
 
-            IF EXISTS (
-                 SELECT 1
-                 FROM pg_class c
-                 JOIN pg_namespace n ON n.oid = c.relnamespace
-                 WHERE n.nspname = 'auth_private'
-                   AND c.relname = 'signing_keys'
-                   AND has_table_privilege(current_user, c.oid, 'SELECT')
-               )
-               OR has_schema_privilege(current_user, 'auth_private', 'USAGE')
-               OR pg_has_role(current_user, 'sri_verifier_owner', 'MEMBER') THEN
-              RAISE EXCEPTION 'RUNTIME_HAS_PRIVATE_VERIFIER_ACCESS';
-            END IF;
+            -- Access denial is asserted by separate direct SQL and SET ROLE negative tests below.
           END
           $test$;
           SQL
