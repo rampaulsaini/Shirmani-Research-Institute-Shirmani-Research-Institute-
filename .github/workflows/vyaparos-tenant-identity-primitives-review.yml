@@ -130,6 +130,8 @@ jobs:
           INSERT INTO auth_private.signing_keys
           VALUES ('test-v1', decode(repeat('11', 32), 'hex'));
 
+          GRANT USAGE ON SCHEMA auth_private TO sri_verifier_owner;
+
           CREATE FUNCTION public.verify_tenant_assertion(payload text, supplied_signature bytea)
           RETURNS boolean
           LANGUAGE sql
