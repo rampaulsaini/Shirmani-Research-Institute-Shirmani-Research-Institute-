@@ -1,0 +1,95 @@
+name: SRI VyaparOS Database Identity Capability Probe
+
+permissions:
+  contents: read
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/vyaparos-db-identity-capability-probe.yml'
+      - 'docs/production/SRI-VYAPAROS-SIGNED-DATABASE-IDENTITY-PROTOTYPE-2027-01-01.md'
+  push:
+    branches:
+      - review/sri-vyaparos-foundation-2026-12-31
+    paths:
+      - '.github/workflows/vyaparos-db-identity-capability-probe.yml'
+      - 'docs/production/SRI-VYAPAROS-SIGNED-DATABASE-IDENTITY-PROTOTYPE-2027-01-01.md'
+  workflow_dispatch:
+
+jobs:
+  disposable-crypto-capability:
+    name: PostgreSQL ${{ matrix.postgres }} disposable capability probe
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        postgres: [16, 18]
+    services:
+      postgres:
+        image: postgres:${{ matrix.postgres }}
+        env:
+          POSTGRES_USER: sri_probe
+          POSTGRES_PASSWORD: probe_only_password
+          POSTGRES_DB: sri_identity_probe
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U sri_probe -d sri_identity_probe"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    steps:
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client
+      - name: Inspect extension capability and verify RFC 4231 HMAC-SHA256 vector
+        env:
+          DATABASE_URL: postgresql://sri_probe:probe_only_password@localhost:5432/sri_identity_probe
+        run: |
+          set -euo pipefail
+          echo "PostgreSQL version:"
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -Atc "SHOW server_version;"
+          echo "pgcrypto availability:"
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -Atc \
+            "SELECT name || ':' || default_version || ':' || installed_version FROM pg_available_extensions WHERE name='pgcrypto';" \
+            | grep -E '^pgcrypto:[^:]+:$'
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 <<'SQL'
+          CREATE SCHEMA sri_crypto_probe;
+          CREATE EXTENSION pgcrypto WITH SCHEMA sri_crypto_probe;
+          DO $$
+          DECLARE
+            actual text;
+            expected constant text := '5bdcc146bf60754e6a042426089575c75a003f089d2739839dec58b964ec3843';
+          BEGIN
+            actual := encode(
+              sri_crypto_probe.hmac(
+                convert_to('what do ya want for nothing?', 'UTF8'),
+                convert_to('Jefe', 'UTF8'),
+                'sha256'
+              ),
+              'hex'
+            );
+            IF actual <> expected THEN
+              RAISE EXCEPTION 'HMAC-SHA256 known-answer test failed: %', actual;
+            END IF;
+            RAISE NOTICE 'HMAC-SHA256 RFC 4231 known-answer test passed';
+          END
+          $$;
+          SQL
+          echo "Extension location:"
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -Atc \
+            "SELECT n.nspname || '.' || p.proname FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace WHERE p.proname='hmac' AND n.nspname='sri_crypto_probe';" \
+            | grep -Fx 'sri_crypto_probe.hmac'
+      - name: Confirm probe made no tenant tables or application roles
+        env:
+          DATABASE_URL: postgresql://sri_probe:probe_only_password@localhost:5432/sri_identity_probe
+        run: |
+          set -euo pipefail
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -Atc \
+            "SELECT count(*) FROM pg_tables WHERE schemaname='public' AND tablename IN ('businesses','business_memberships','accounting_periods','accounting_accounts','journal_entries','journal_lines');" \
+            | grep -Fx '0'
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -Atc \
+            "SELECT count(*) FROM pg_roles WHERE rolname IN ('sri_vyaparos_runtime','sri_vyaparos_verifier','sri_vyaparos_migrator');" \
+            | grep -Fx '0'
