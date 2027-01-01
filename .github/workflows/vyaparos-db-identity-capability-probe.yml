@@ -53,7 +53,7 @@ jobs:
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -Atc "SHOW server_version;"
           echo "pgcrypto availability:"
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -Atc \
-            "SELECT name || ':' || default_version || ':' || installed_version FROM pg_available_extensions WHERE name='pgcrypto';" \
+            "SELECT name || ':' || default_version || ':' || COALESCE(installed_version, '') FROM pg_available_extensions WHERE name='pgcrypto';" \
             | grep -E '^pgcrypto:[^:]+:$'
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 <<'SQL'
           CREATE SCHEMA sri_crypto_probe;
