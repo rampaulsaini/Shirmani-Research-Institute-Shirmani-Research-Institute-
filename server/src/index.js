@@ -11,6 +11,7 @@ import { summarizeVerifiedIncome } from "./accounting/currency-report.js";
 import { createBusiness, listBusinesses, listChartOfAccounts, createChartAccount } from "./vyaparos/business-service.js";
 import { postJournal } from "./vyaparos/journal-service.js";
 import { getTrialBalance } from "./vyaparos/report-service.js";
+import { getGeneralLedger } from "./vyaparos/general-ledger-service.js";
 
 const { Pool } = pg;
 const app = express();
@@ -260,6 +261,29 @@ app.post("/v1/vyaparos/businesses/:businessId/journals", dbRequired, auth, async
       return res.status(422).json({ error: error.code });
     }
     return res.status(503).json({ error: "VYAPAROS_JOURNAL_POST_UNAVAILABLE" });
+  }
+});
+
+// General Ledger is read-only and returns exact minor-unit balances for one account.
+app.get("/v1/vyaparos/businesses/:businessId/reports/general-ledger", dbRequired, auth, async (req, res) => {
+  if (!isUuid(req.params.businessId)) return res.status(400).json({ error: "INVALID_BUSINESS_ID" });
+  const { account_id: ledgerAccountId, from, to, currency } = req.query;
+  const validDate = value => typeof value === "string" &&
+    /^\\d{4}-\\d{2}-\\d{2}$/.test(value) &&
+    Number.isFinite(Date.parse(value + "T00:00:00Z")) &&
+    new Date(value + "T00:00:00Z").toISOString().slice(0,10) === value;
+  if (!isUuid(ledgerAccountId) || !validDate(from) || !validDate(to) || from > to ||
+      typeof currency !== "string" || !/^[A-Za-z]{3}$/.test(currency)) {
+    return res.status(400).json({ error: "GENERAL_LEDGER_REQUIRES_ACCOUNT_DATE_RANGE_AND_CURRENCY" });
+  }
+  try {
+    const report = await getGeneralLedger(pool, req.user.sub, req.params.businessId, ledgerAccountId, from, to, currency);
+    return res.json(report);
+  } catch (error) {
+    if (vyaparosAccessErrors.has(error?.code)) return res.status(403).json({ error: error.code });
+    if (error?.code === "LEDGER_ACCOUNT_NOT_FOUND") return res.status(404).json({ error: error.code });
+    if (error?.code === "INVALID_LEDGER_CURRENCY") return res.status(400).json({ error: error.code });
+    return res.status(503).json({ error: "VYAPAROS_GENERAL_LEDGER_UNAVAILABLE" });
   }
 });
 
