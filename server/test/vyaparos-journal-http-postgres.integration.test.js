@@ -167,6 +167,25 @@ test("HTTP journal route enforces JWT, role and tenant boundaries against Postgr
     assert.equal(trialBalanceBody.totals.total_credit_minor, "25000");
     assert.equal(trialBalanceBody.accounts.length, 2);
 
+    const generalLedger = await fetch(
+      baseUrl + "/v1/vyaparos/businesses/" + ids.business +
+        "/reports/general-ledger?account_id=" + ids.cash + "&from=2027-01-01&to=2027-12-31&currency=INR",
+      { headers: { authorization: `Bearer ${ownerToken}` } }
+    );
+    assert.equal(generalLedger.status, 200);
+    const generalLedgerBody = await generalLedger.json();
+    assert.equal(generalLedgerBody.report, "GENERAL_LEDGER");
+    assert.equal(generalLedgerBody.entries.length, 1);
+    assert.equal(generalLedgerBody.entries[0].debit_minor, "25000");
+    assert.equal(generalLedgerBody.totals.closing_debit_balance_minor, "25000");
+
+    const invalidGeneralLedgerDate = await fetch(
+      baseUrl + "/v1/vyaparos/businesses/" + ids.business +
+        "/reports/general-ledger?account_id=" + ids.cash + "&from=2027-02-30&to=2027-12-31&currency=INR",
+      { headers: { authorization: `Bearer ${ownerToken}` } }
+    );
+    assert.equal(invalidGeneralLedgerDate.status, 400);
+
     const foreignToken = jwt.sign({ sub: ids.otherOwner }, secret, { issuer: "shirmani-social-api", expiresIn: "5m" });
     const foreignReport = await fetch(
       baseUrl + "/v1/vyaparos/businesses/" + ids.business + "/reports/trial-balance?as_of=2027-01-01&currency=INR",
