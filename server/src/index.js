@@ -10,6 +10,7 @@ import { isValidContactEmail } from "./validation.js";
 import { summarizeVerifiedIncome } from "./accounting/currency-report.js";
 import { createBusiness, listBusinesses, listChartOfAccounts, createChartAccount } from "./vyaparos/business-service.js";
 import { postJournal } from "./vyaparos/journal-service.js";
+import { getTrialBalance } from "./vyaparos/report-service.js";
 
 const { Pool } = pg;
 const app = express();
@@ -259,6 +260,27 @@ app.post("/v1/vyaparos/businesses/:businessId/journals", dbRequired, auth, async
       return res.status(422).json({ error: error.code });
     }
     return res.status(503).json({ error: "VYAPAROS_JOURNAL_POST_UNAVAILABLE" });
+  }
+});
+
+// Trial balance is read-only, tenant-scoped, and never combines currencies.
+app.get("/v1/vyaparos/businesses/:businessId/reports/trial-balance", dbRequired, auth, async (req, res) => {
+  if (!isUuid(req.params.businessId)) return res.status(400).json({ error: "INVALID_BUSINESS_ID" });
+  const asOf = req.query.as_of;
+  const currency = req.query.currency;
+  if (typeof asOf !== "string" || !/^\\d{4}-\\d{2}-\\d{2}$/.test(asOf) ||
+      !Number.isFinite(Date.parse(asOf + "T00:00:00Z")) ||
+      new Date(asOf + "T00:00:00Z").toISOString().slice(0,10) !== asOf ||
+      typeof currency !== "string" || !/^[A-Za-z]{3}$/.test(currency)) {
+    return res.status(400).json({ error: "TRIAL_BALANCE_REQUIRES_VALID_AS_OF_DATE_AND_CURRENCY" });
+  }
+  try {
+    const report = await getTrialBalance(pool, req.user.sub, req.params.businessId, asOf, currency);
+    return res.json(report);
+  } catch (error) {
+    if (vyaparosAccessErrors.has(error?.code)) return res.status(403).json({ error: error.code });
+    if (error?.code === "INVALID_REPORT_CURRENCY") return res.status(400).json({ error: error.code });
+    return res.status(503).json({ error: "VYAPAROS_TRIAL_BALANCE_UNAVAILABLE" });
   }
 });
 
