@@ -35,6 +35,9 @@ def is_local_target(page: Path, raw: str) -> tuple[Path | None, str | None]:
     # A leading slash is interpreted as repository-root-relative for this check.
     candidate = Path(path.lstrip("/")) if path.startswith("/") else page.parent / path
     candidate = Path(__import__("os").path.normpath(str(candidate)))
+    if path.endswith("/") and candidate.is_dir():
+        # A trailing-slash directory prefix is valid for runtime-generated asset names.
+        return candidate, None
     if candidate.is_dir():
         candidate = candidate / "index.html"
     if candidate.exists():
