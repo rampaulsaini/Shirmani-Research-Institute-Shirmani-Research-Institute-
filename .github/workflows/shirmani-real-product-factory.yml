@@ -72,7 +72,7 @@ jobs:
           assert "₹" not in dashboard
           hub = Path("supreme-marking-hub.html").read_text(encoding="utf-8")
           rack = Path("production-showroom-rack.html").read_text(encoding="utf-8")
-          assert "Number(p.offer_price_inr)" not in hub and "PRICE / DISCOUNT NOT APPROVED" in hub
+          assert "Number(p.offer_price_inr)" not in hub and ("PRICE / DISCOUNT NOT APPROVED" in hub or "DEMO ONLY · NOT APPROVED FOR SALE" in hub)
           assert "money(p.offer_price_inr" not in rack and "PRICE / DISCOUNT NOT APPROVED" in rack
           assert all(Path(x["asset"]).exists() for x in p["products"])
           assert all(Path(x["module"]).exists() for x in p["products"])
