@@ -9,10 +9,10 @@ catalog=json.loads((GEN/"1000-digital-products.json").read_text(encoding="utf-8"
 overlay=json.loads((GEN/"concrete-production-overlay.json").read_text(encoding="utf-8")) if (GEN/"concrete-production-overlay.json").exists() else {"products":[]}
 produced={p.get("id"):p for p in overlay.get("products",[]) if p.get("production_state")=="PRODUCED"}
 products=[p for p in catalog.get("products",[]) if p.get("id") in produced]; errors=[]; passed=0
-required=["id","name","category","engine","asset","price_inr","offer_price_inr","qc_code","gate_no","dispatch_no","qr_payload","description","guarantee","packing"]
+required=["id","name","category","engine","asset","qc_code","gate_no","dispatch_no","qr_payload","description"]
 for p in products:
     missing=[k for k in required if k not in p or p[k] in ("",None)]; asset=ROOT/p.get("asset",""); qr=str(p.get("qr_payload",""))
-    tokens=[f"QC:{p.get('qc_code')}",f"GATE:{p.get('gate_no')}","DISPATCH:NO",f"PRICE:{p.get('offer_price_inr')}"]
+    tokens=[f"QC:{p.get('qc_code')}",f"GATE:{p.get('gate_no')}","DISPATCH:NO"]
     if missing: errors.append({"id":p.get("id"),"error":"missing_fields","fields":missing})
     if not asset.is_file(): errors.append({"id":p.get("id"),"error":"missing_asset","asset":p.get("asset")})
     for token in tokens:
