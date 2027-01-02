@@ -51,7 +51,10 @@ jobs:
           assert p["product_count"] == target
           assert len(p["products"]) == target
           assert len(p["family_definitions"]) == 25
-          assert all(x["status"] == "READY_FOR_QC" for x in p["products"])
+          assert all(x["status"] == "BROWSER_DEMO_ASSET" for x in p["products"])
+          assert all(x["commercial_status"] == "NOT_APPROVED_DEMO_ONLY" for x in p["products"])
+          assert all(x["price_inr"] is None and x["offer_price_inr"] is None for x in p["products"])
+          assert all(x["dispatch_no"] == "NO" for x in p["products"])
           assert all(Path(x["asset"]).exists() for x in p["products"])
           assert all(Path(x["module"]).exists() for x in p["products"])
           assert Path("generated/PRODUCT-PASSPORTS.jsonl").exists()
@@ -68,7 +71,8 @@ jobs:
           print("concrete assets:",len(list(Path("products/production").glob("*.html"))))
           print("modules:",len(list(Path("products/modules").glob("*.html"))))
           print("VIP screenshots:",vip_state["vip_screenshot_assets"],"/",target)
-          print("QC gate: READY_FOR_QC")
+          print("Commercial readiness: NOT APPROVED — DEMO ONLY")
+          print("Customer delivery: NOT VERIFIED")
           print("dispatch: NO")
           print("verification: DOWNSTREAM")
           PY
@@ -186,9 +190,10 @@ jobs:
             echo "- Modules: 25 executable family modules"
             echo "- 4K visual identity: product-specific"
             echo "- VIP screenshot: product-specific, QR + short description + usage/demo routes"
-            echo "- QC state: READY_FOR_QC"
+            echo "- Commercial readiness: NOT APPROVED — DEMO ONLY"
+            echo "- Customer delivery: NOT VERIFIED"
             echo "- Dispatch: NO"
             echo "- Verification: downstream"
-            echo "- Public showroom: production-dashboard.html + products/production-launch-center.html"
+            echo "- Public demo library: supreme-marking-hub.html + products/production-launch-center.html"
             echo "- Cycle: every 5 minutes"
           } >> "$GITHUB_STEP_SUMMARY"
