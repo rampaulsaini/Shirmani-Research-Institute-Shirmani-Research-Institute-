@@ -7,6 +7,13 @@ import jwt from "jsonwebtoken";
 import pg from "pg";
 import { governancePolicy } from "./governance-policy.js";
 import { isValidContactEmail } from "./validation.js";
+import { summarizeVerifiedIncome } from "./accounting/currency-report.js";
+import { createBusiness, listBusinesses, listChartOfAccounts, createChartAccount } from "./vyaparos/business-service.js";
+import { postJournal } from "./vyaparos/journal-service.js";
+import { listPostedJournals, getPostedJournal, listAccountingPeriods, createAccountingPeriod } from "./vyaparos/record-query-service.js";
+import { getTrialBalance } from "./vyaparos/report-service.js";
+import { getGeneralLedger } from "./vyaparos/general-ledger-service.js";
+import { getProfitAndLoss, getBalanceSheet } from "./vyaparos/financial-statement-service.js";
 
 const { Pool } = pg;
 const app = express();
@@ -173,6 +180,238 @@ app.post("/v1/auth/login", dbRequired, async (req, res) => {
   if (!rows[0] || !(await bcrypt.compare(password, rows[0].password_hash))) return res.status(401).json({ error: "INVALID_CREDENTIALS" });
   const token = jwt.sign({ sub: rows[0].id }, secret, { expiresIn: "7d", issuer: "shirmani-social-api" });
   res.json({ token, account: { id: rows[0].id, email: rows[0].email } });
+});
+
+// VyaparOS Phase A: tenant bootstrap and chart-of-accounts access.
+// Every read is scoped to an active business membership; writes require an accounting role.
+const isUuid = value => typeof value === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value);
+const vyaparosInputErrors = new Set([
+  "INVALID_BUSINESS_DISPLAY_NAME", "INVALID_BUSINESS_LEGAL_NAME", "INVALID_BASE_CURRENCY_CODE",
+  "INVALID_BUSINESS_TIMEZONE", "INVALID_ACCOUNT_CODE", "INVALID_ACCOUNT_NAME", "INVALID_ACCOUNT_TYPE"
+]);
+const vyaparosAccessErrors = new Set(["BUSINESS_ACCESS_DENIED", "BUSINESS_ROLE_FORBIDDEN"]);
+
+app.get("/v1/vyaparos/businesses", dbRequired, auth, async (req, res) => {
+  try {
+    const items = await listBusinesses(pool, req.user.sub);
+    return res.json({ items, count: items.length });
+  } catch {
+    return res.status(503).json({ error: "VYAPAROS_BUSINESS_LIST_UNAVAILABLE" });
+  }
+});
+
+app.post("/v1/vyaparos/businesses", dbRequired, auth, async (req, res) => {
+  try {
+    const business = await createBusiness(pool, req.user.sub, req.body || {});
+    return res.status(201).json({ business, owner_membership: "ACTIVE" });
+  } catch (error) {
+    if (vyaparosInputErrors.has(error?.code)) return res.status(400).json({ error: error.code });
+    if (error?.code === "23505") return res.status(409).json({ error: "BUSINESS_CONFLICT" });
+    return res.status(503).json({ error: "VYAPAROS_BUSINESS_CREATE_UNAVAILABLE" });
+  }
+});
+
+app.get("/v1/vyaparos/businesses/:businessId/accounts", dbRequired, auth, async (req, res) => {
+  if (!isUuid(req.params.businessId)) return res.status(400).json({ error: "INVALID_BUSINESS_ID" });
+  try {
+    const items = await listChartOfAccounts(pool, req.user.sub, req.params.businessId);
+    return res.json({ items, count: items.length, business_id: req.params.businessId });
+  } catch (error) {
+    if (vyaparosAccessErrors.has(error?.code)) return res.status(403).json({ error: error.code });
+    return res.status(503).json({ error: "VYAPAROS_CHART_READ_UNAVAILABLE" });
+  }
+});
+
+app.post("/v1/vyaparos/businesses/:businessId/accounts", dbRequired, auth, async (req, res) => {
+  if (!isUuid(req.params.businessId)) return res.status(400).json({ error: "INVALID_BUSINESS_ID" });
+  try {
+    const account = await createChartAccount(pool, req.user.sub, req.params.businessId, req.body || {});
+    return res.status(201).json({ account });
+  } catch (error) {
+    if (vyaparosInputErrors.has(error?.code)) return res.status(400).json({ error: error.code });
+    if (vyaparosAccessErrors.has(error?.code)) return res.status(403).json({ error: error.code });
+    if (error?.code === "ACCOUNT_CODE_ALREADY_EXISTS") return res.status(409).json({ error: error.code });
+    return res.status(503).json({ error: "VYAPAROS_CHART_CREATE_UNAVAILABLE" });
+  }
+});
+
+// Journal posting is one database transaction: header, lines and POSTED transition commit together.
+const journalInputErrors = new Set([
+  "INVALID_BUSINESS_ID", "INVALID_ACCOUNT_ID", "INVALID_JOURNAL_INPUT", "INVALID_JOURNAL_CURRENCY",
+  "INVALID_JOURNAL_DATE", "INVALID_ACCOUNTING_PERIOD_ID", "INVALID_ENTRY_NUMBER",
+  "INVALID_JOURNAL_DESCRIPTION", "INVALID_IDEMPOTENCY_KEY", "INVALID_SOURCE_TYPE",
+  "INVALID_SOURCE_ID", "INVALID_JOURNAL_LINES",
+  "INVALID_JOURNAL_LINE", "INVALID_JOURNAL_ACCOUNT_ID", "INVALID_JOURNAL_LINE_AMOUNT",
+  "INVALID_JOURNAL_NARRATION", "JOURNAL_AMOUNT_OVERFLOW", "UNBALANCED_JOURNAL"
+]);
+const journalConflictErrors = new Set([
+  "JOURNAL_CONFLICT", "IDEMPOTENCY_CONFLICT", "IDEMPOTENCY_INCOMPLETE_RECORD",
+  "JOURNAL_IDEMPOTENCY_RETRY_REQUIRED", "ACCOUNTING_PERIOD_NOT_OPEN",
+  "REVERSAL_CURRENCY_MISMATCH", "INVALID_REVERSAL_LINES", "ALREADY_REVERSED"
+]);
+
+app.post("/v1/vyaparos/businesses/:businessId/journals", dbRequired, auth, async (req, res) => {
+  if (!isUuid(req.params.businessId)) return res.status(400).json({ error: "INVALID_BUSINESS_ID" });
+  try {
+    const result = await postJournal(pool, req.params.businessId, req.user.sub, req.body || {});
+    return res.status(result.duplicate ? 200 : 201).json(result);
+  } catch (error) {
+    if (journalInputErrors.has(error?.code)) return res.status(400).json({ error: error.code });
+    if (vyaparosAccessErrors.has(error?.code)) return res.status(403).json({ error: error.code });
+    if (journalConflictErrors.has(error?.code)) return res.status(409).json({ error: error.code });
+    if (error?.code === "JOURNAL_ACCOUNT_UNAVAILABLE" || error?.code === "INVALID_REVERSAL_TARGET") {
+      return res.status(422).json({ error: error.code });
+    }
+    return res.status(503).json({ error: "VYAPAROS_JOURNAL_POST_UNAVAILABLE" });
+  }
+});
+
+// Read-only journal register and detail; only POSTED records are exposed.
+const journalQueryErrors = new Set(["INVALID_ACCOUNT_ID", "INVALID_JOURNAL_ID", "INVALID_JOURNAL_PAGINATION", "INVALID_JOURNAL_DATE_FILTER", "INVALID_JOURNAL_CURRENCY_FILTER"]);
+app.get("/v1/vyaparos/businesses/:businessId/journals", dbRequired, auth, async (req, res) => {
+  if (!isUuid(req.params.businessId)) return res.status(400).json({ error: "INVALID_BUSINESS_ID" });
+  const limit = req.query.limit === undefined ? 50 : Number(req.query.limit);
+  const offset = req.query.offset === undefined ? 0 : Number(req.query.offset);
+  try {
+    const result = await listPostedJournals(pool, req.user.sub, req.params.businessId, {
+      limit, offset, from: req.query.from, to: req.query.to, currency: req.query.currency
+    });
+    return res.json(result);
+  } catch (error) {
+    if (vyaparosAccessErrors.has(error?.code)) return res.status(403).json({ error: error.code });
+    if (journalQueryErrors.has(error?.code)) return res.status(400).json({ error: error.code });
+    return res.status(503).json({ error: "VYAPAROS_JOURNAL_LIST_UNAVAILABLE" });
+  }
+});
+
+app.get("/v1/vyaparos/businesses/:businessId/journals/:journalId", dbRequired, auth, async (req, res) => {
+  if (!isUuid(req.params.businessId) || !isUuid(req.params.journalId)) return res.status(400).json({ error: "INVALID_JOURNAL_SCOPE" });
+  try {
+    const result = await getPostedJournal(pool, req.user.sub, req.params.businessId, req.params.journalId);
+    return res.json(result);
+  } catch (error) {
+    if (vyaparosAccessErrors.has(error?.code)) return res.status(403).json({ error: error.code });
+    if (error?.code === "INVALID_JOURNAL_ID") return res.status(400).json({ error: error.code });
+    if (error?.code === "JOURNAL_NOT_FOUND") return res.status(404).json({ error: error.code });
+    return res.status(503).json({ error: "VYAPAROS_JOURNAL_READ_UNAVAILABLE" });
+  }
+});
+
+// Accounting periods: active members can list; accounting roles can create non-overlapping periods.
+const periodInputErrors = new Set(["INVALID_ACCOUNT_ID", "INVALID_ACCOUNTING_PERIOD_INPUT", "INVALID_ACCOUNTING_PERIOD_NAME", "INVALID_ACCOUNTING_PERIOD_DATES"]);
+app.get("/v1/vyaparos/businesses/:businessId/periods", dbRequired, auth, async (req, res) => {
+  if (!isUuid(req.params.businessId)) return res.status(400).json({ error: "INVALID_BUSINESS_ID" });
+  try {
+    const result = await listAccountingPeriods(pool, req.user.sub, req.params.businessId);
+    return res.json(result);
+  } catch (error) {
+    if (vyaparosAccessErrors.has(error?.code)) return res.status(403).json({ error: error.code });
+    return res.status(503).json({ error: "VYAPAROS_PERIOD_LIST_UNAVAILABLE" });
+  }
+});
+
+app.post("/v1/vyaparos/businesses/:businessId/periods", dbRequired, auth, async (req, res) => {
+  if (!isUuid(req.params.businessId)) return res.status(400).json({ error: "INVALID_BUSINESS_ID" });
+  try {
+    const result = await createAccountingPeriod(pool, req.user.sub, req.params.businessId, req.body || {});
+    return res.status(201).json(result);
+  } catch (error) {
+    if (periodInputErrors.has(error?.code)) return res.status(400).json({ error: error.code });
+    if (vyaparosAccessErrors.has(error?.code)) return res.status(403).json({ error: error.code });
+    if (error?.code === "ACCOUNTING_PERIOD_OVERLAP") return res.status(409).json({ error: error.code });
+    return res.status(503).json({ error: "VYAPAROS_PERIOD_CREATE_UNAVAILABLE" });
+  }
+});
+
+// General Ledger is read-only and returns exact minor-unit balances for one account.
+app.get("/v1/vyaparos/businesses/:businessId/reports/general-ledger", dbRequired, auth, async (req, res) => {
+  if (!isUuid(req.params.businessId)) return res.status(400).json({ error: "INVALID_BUSINESS_ID" });
+  const { account_id: ledgerAccountId, from, to, currency } = req.query;
+  const validDate = value => typeof value === "string" &&
+    /^\d{4}-\d{2}-\d{2}$/.test(value) &&
+    Number.isFinite(Date.parse(value + "T00:00:00Z")) &&
+    new Date(value + "T00:00:00Z").toISOString().slice(0,10) === value;
+  if (!isUuid(ledgerAccountId) || !validDate(from) || !validDate(to) || from > to ||
+      typeof currency !== "string" || !/^[A-Za-z]{3}$/.test(currency)) {
+    return res.status(400).json({ error: "GENERAL_LEDGER_REQUIRES_ACCOUNT_DATE_RANGE_AND_CURRENCY" });
+  }
+  try {
+    const report = await getGeneralLedger(pool, req.user.sub, req.params.businessId, ledgerAccountId, from, to, currency);
+    return res.json(report);
+  } catch (error) {
+    if (vyaparosAccessErrors.has(error?.code)) return res.status(403).json({ error: error.code });
+    if (error?.code === "LEDGER_ACCOUNT_NOT_FOUND") return res.status(404).json({ error: error.code });
+    if (error?.code === "INVALID_LEDGER_CURRENCY") return res.status(400).json({ error: error.code });
+    return res.status(503).json({ error: "VYAPAROS_GENERAL_LEDGER_UNAVAILABLE" });
+  }
+});
+
+// Trial balance is read-only, tenant-scoped, and never combines currencies.
+app.get("/v1/vyaparos/businesses/:businessId/reports/trial-balance", dbRequired, auth, async (req, res) => {
+  if (!isUuid(req.params.businessId)) return res.status(400).json({ error: "INVALID_BUSINESS_ID" });
+  const asOf = req.query.as_of;
+  const currency = req.query.currency;
+  if (typeof asOf !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(asOf) ||
+      !Number.isFinite(Date.parse(asOf + "T00:00:00Z")) ||
+      new Date(asOf + "T00:00:00Z").toISOString().slice(0,10) !== asOf ||
+      typeof currency !== "string" || !/^[A-Za-z]{3}$/.test(currency)) {
+    return res.status(400).json({ error: "TRIAL_BALANCE_REQUIRES_VALID_AS_OF_DATE_AND_CURRENCY" });
+  }
+  try {
+    const report = await getTrialBalance(pool, req.user.sub, req.params.businessId, asOf, currency);
+    return res.json(report);
+  } catch (error) {
+    if (vyaparosAccessErrors.has(error?.code)) return res.status(403).json({ error: error.code });
+    if (error?.code === "INVALID_REPORT_CURRENCY") return res.status(400).json({ error: error.code });
+    return res.status(503).json({ error: "VYAPAROS_TRIAL_BALANCE_UNAVAILABLE" });
+  }
+});
+
+// Profit & Loss uses posted entries for the requested inclusive date range and one currency.
+app.get("/v1/vyaparos/businesses/:businessId/reports/profit-and-loss", dbRequired, auth, async (req, res) => {
+  if (!isUuid(req.params.businessId)) return res.status(400).json({ error: "INVALID_BUSINESS_ID" });
+  const { from, to, currency } = req.query;
+  const validDate = value => typeof value === "string" &&
+    /^\d{4}-\d{2}-\d{2}$/.test(value) &&
+    Number.isFinite(Date.parse(value + "T00:00:00Z")) &&
+    new Date(value + "T00:00:00Z").toISOString().slice(0,10) === value;
+  if (!validDate(from) || !validDate(to) || from > to ||
+      typeof currency !== "string" || !/^[A-Za-z]{3}$/.test(currency)) {
+    return res.status(400).json({ error: "PROFIT_AND_LOSS_REQUIRES_DATE_RANGE_AND_CURRENCY" });
+  }
+  try {
+    const report = await getProfitAndLoss(pool, req.user.sub, req.params.businessId, from, to, currency);
+    return res.json(report);
+  } catch (error) {
+    if (vyaparosAccessErrors.has(error?.code)) return res.status(403).json({ error: error.code });
+    if (error?.code === "INVALID_STATEMENT_CURRENCY" || error?.code === "INVALID_STATEMENT_DATE_RANGE") {
+      return res.status(400).json({ error: error.code });
+    }
+    return res.status(503).json({ error: "VYAPAROS_PROFIT_AND_LOSS_UNAVAILABLE" });
+  }
+});
+
+// Balance Sheet is point-in-time; current earnings include all posted history through as_of.
+app.get("/v1/vyaparos/businesses/:businessId/reports/balance-sheet", dbRequired, auth, async (req, res) => {
+  if (!isUuid(req.params.businessId)) return res.status(400).json({ error: "INVALID_BUSINESS_ID" });
+  const { as_of: asOf, currency } = req.query;
+  const validDate = value => typeof value === "string" &&
+    /^\d{4}-\d{2}-\d{2}$/.test(value) &&
+    Number.isFinite(Date.parse(value + "T00:00:00Z")) &&
+    new Date(value + "T00:00:00Z").toISOString().slice(0,10) === value;
+  if (!validDate(asOf) || typeof currency !== "string" || !/^[A-Za-z]{3}$/.test(currency)) {
+    return res.status(400).json({ error: "BALANCE_SHEET_REQUIRES_AS_OF_DATE_AND_CURRENCY" });
+  }
+  try {
+    const report = await getBalanceSheet(pool, req.user.sub, req.params.businessId, asOf, currency);
+    return res.json(report);
+  } catch (error) {
+    if (vyaparosAccessErrors.has(error?.code)) return res.status(403).json({ error: error.code });
+    if (error?.code === "INVALID_STATEMENT_CURRENCY" || error?.code === "INVALID_STATEMENT_DATE") {
+      return res.status(400).json({ error: error.code });
+    }
+    return res.status(503).json({ error: "VYAPAROS_BALANCE_SHEET_UNAVAILABLE" });
+  }
 });
 
 app.get("/v1/capabilities/status", (_req, res) => {
@@ -737,6 +976,7 @@ app.get("/api/status", async (_req, res) => {
   let database = "NOT_CONFIGURED";
   const tables = { client_enquiries: "NOT_CHECKED", paid_orders: "NOT_CHECKED" };
   const counters = { enquiries: null, paid_orders: null, income_inr_minor: null };
+  let currencyTotals = null;
 
   if (pool) {
     try {
@@ -765,9 +1005,17 @@ app.get("/api/status", async (_req, res) => {
       const result = await pool.query("select to_regclass('public.paid_orders') is not null as ready");
       if (result.rows[0]?.ready) {
         tables.paid_orders = "READY";
-        const paid = await pool.query("select count(*)::int as count, coalesce(sum(amount_minor),0)::bigint as income_inr_minor from paid_orders where verification_status='verified' and customer_consent=true and currency='INR'");
-        counters.paid_orders = paid.rows[0].count;
-        counters.income_inr_minor = String(paid.rows[0].income_inr_minor);
+        const paid = await pool.query(
+          "select currency, count(*)::int as verified_paid_orders, coalesce(sum(amount_minor),0)::text as total_minor_units from paid_orders where verification_status='verified' and customer_consent=true group by currency order by currency"
+        );
+        currencyTotals = paid.rows.map(row => ({
+          currency: String(row.currency).trim().toUpperCase(),
+          verified_paid_orders: row.verified_paid_orders,
+          total_minor_units: String(row.total_minor_units)
+        }));
+        counters.paid_orders = currencyTotals.reduce((total, row) => total + row.verified_paid_orders, 0);
+        const inr = currencyTotals.find(row => row.currency === "INR");
+        counters.income_inr_minor = inr ? inr.total_minor_units : "0";
       } else {
         tables.paid_orders = "MISSING";
       }
@@ -776,14 +1024,19 @@ app.get("/api/status", async (_req, res) => {
     }
   }
 
+  // Format INR directly from integer minor units; never convert large totals to Number.
   const income = counters.income_inr_minor === null
     ? "UNAVAILABLE"
-    : "₹" + (Number(counters.income_inr_minor) / 100).toFixed(2);
+    : (() => {
+        const minor = BigInt(counters.income_inr_minor);
+        return "₹" + (minor / 100n).toString() + "." + (minor % 100n).toString().padStart(2, "0");
+      })();
   return res.status(database === "READY" ? 200 : 503).json({
     service: "shirmani-social-api",
     database,
     tables,
     counters,
+    currency_totals: currencyTotals,
     payment: "PENDING_UNLESS_VERIFIED_CONSENTED_PAYMENT_PROOF_EXISTS",
     income,
     generated_at: new Date().toISOString()
@@ -813,9 +1066,8 @@ app.get("/api/export-enquiries", dbRequired, auth, ownerOnly, async (_req, res) 
 app.get("/api/export-income", dbRequired, auth, ownerOnly, async (req, res) => {
   try {
     const { rows } = await pool.query("select id,order_id,amount_minor,currency,payment_id,upi_ref,screenshot_url,customer_consent,verification_status,verification_method,verified_at,created_at from paid_orders where verification_status='verified' and customer_consent=true order by verified_at asc");
-    const totalMinor = rows.reduce((sum, row) => sum + BigInt(row.amount_minor), 0n);
-    const totalInr = (totalMinor / 100n).toString() + "." + (totalMinor % 100n).toString().padStart(2, "0");
-    const report = { status: rows.length ? "AVAILABLE" : "UNAVAILABLE", currency: "INR", verified_paid_orders: rows.length, total_minor_units: totalMinor.toString(), total_inr: totalInr, verification_basis: "owner_attested_bank_match_or_provider_verified", generated_at: new Date().toISOString(), records: rows };
+    const currencyTotals = summarizeVerifiedIncome(rows);
+    const report = { status: rows.length ? "AVAILABLE" : "UNAVAILABLE", verified_paid_orders: rows.length, currency_totals: currencyTotals, verification_basis: "owner_attested_bank_match_or_provider_verified", generated_at: new Date().toISOString(), records: rows };
     res.setHeader("Cache-Control", "private, no-store, max-age=0");
     if (req.query.format === "csv") return sendCsv(res, "income.csv", ["id","order_id","amount_minor","currency","payment_id","upi_ref","screenshot_url","customer_consent","verification_status","verification_method","verified_at","created_at"], rows);
     return res.status(200).json(report);

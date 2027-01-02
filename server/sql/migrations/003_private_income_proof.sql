@@ -24,6 +24,11 @@ create table if not exists paid_orders (
 );
 create index if not exists paid_orders_verified_idx
   on paid_orders(verified_at desc) where verification_status='verified';
+create index if not exists paid_orders_order_idx
+  on paid_orders(order_id,created_at desc);
+create index if not exists paid_orders_verified_income_idx
+  on paid_orders(currency,verified_at desc)
+  where verification_status='verified' and customer_consent=true;
 comment on table paid_orders is
 'Private evidence ledger. Only consented records with a recorded verification method contribute to reported income; owner bank-statement checks are explicitly not independent audits.';
 comment on column paid_orders.screenshot_url is

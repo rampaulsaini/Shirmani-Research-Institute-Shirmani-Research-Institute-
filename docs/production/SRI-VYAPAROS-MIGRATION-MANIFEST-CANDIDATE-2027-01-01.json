@@ -1,0 +1,217 @@
+{
+  "schema_version": "sri.migration-manifest.candidate.v1",
+  "status": "REVIEW_ONLY_NOT_EXECUTABLE",
+  "created_on": "2027-01-01",
+  "source_commit": "dbd4561aeaf3226968805c4034d6675287e47e2a",
+  "source_tree_sql_inventory": {
+    "tracked_sql_file_count": 17,
+    "recursive_tree_complete": true,
+    "excluded_non_migrations": [
+      {
+        "path": "server/sql/schema.sql",
+        "git_blob_sha1": "7243c1a1eccd00b784ab8f046e1969624e37207b",
+        "reason": "malformed historical baseline; do not execute"
+      },
+      {
+        "path": "server/sql/schema.review-candidate.sql",
+        "git_blob_sha1": "c83944e40adfbdb694b8d24a2b86bd9a875f8c1c",
+        "reason": "alternative review candidate A; candidate B selected only for disposable review tests"
+      },
+      {
+        "path": "server/schema.sql",
+        "git_blob_sha1": "45d3d2dc031d319f6105bf2422331d26fddfcb78",
+        "reason": "compatibility pointer, not an independent migration"
+      },
+      {
+        "path": "server/sql/tests/005_vyaparos_accounting_core.sql",
+        "git_blob_sha1": "e3796ee035215d0cc0d833a4a9fe1ae89ac41f6c",
+        "reason": "disposable SQL verification fixture, not an executable migration"
+      },
+      {
+        "path": "server/sql/tests/005_vyaparos_accounting_unbalanced_expected_failure.sql",
+        "git_blob_sha1": "6bcb8d6f7997f62d82ab58e385879093b630978c",
+        "reason": "expected-failure test fixture, not an executable migration"
+      },
+      {
+        "path": "server/sql/tests/005_vyaparos_accounting_immutable_expected_failure.sql",
+        "git_blob_sha1": "9de687f39581ac3afd65546a37a70d644694a387",
+        "reason": "expected-failure test fixture, not an executable migration"
+      },
+      {
+        "path": "server/sql/tests/005_vyaparos_accounting_insert_after_post_expected_failure.sql",
+        "git_blob_sha1": "0be7eb421b71840ac3b00da7dc6ede8ca1895c7b",
+        "reason": "expected-failure test fixture, not an executable migration"
+      },
+      {
+        "path": "server/sql/migrations/010_vyaparos_accounting_core.sql",
+        "git_blob_sha1": "2d588b0517f8748fd340cfc2f684bfb0da643d12",
+        "reason": "unselected competing VyaparOS accounting migration candidate; not part of the canonical review manifest until owner-level schema selection"
+      },
+      {
+        "path": "server/sql/tests/vyaparos_accounting_core.review.sql",
+        "git_blob_sha1": "1903b1ac8a1e246009e236232ce581e404921729",
+        "reason": "disposable SQL review fixture for the competing candidate; not an executable migration"
+      }
+    ]
+  },
+  "checksum_policy": "sha256 values independently recomputed by disposable GitHub Actions CI from exact checked-out raw bytes; any byte change requires a new immutable migration ID and review.",
+  "migrations": [
+    {
+      "id": "sri.platform.baseline.review-b.v1",
+      "stream": "sri-platform",
+      "path": "server/sql/review-candidates/schema.review-candidate.sql",
+      "git_blob_sha1": "7f462bff86f8ebe33481f4c48ffd000d19c97a05",
+      "sha256": "57236e7f66a2e24a718fddc58d27fa3fc02ac363447e9371bddabd26bbdb584e",
+      "utf8_bytes": 13706,
+      "depends_on": [],
+      "transaction_mode": "runner_owned_per_file_candidate",
+      "repeatability": "replay-tested",
+      "minimum_postgres_major_tested": 16,
+      "evidence": [
+        "53087232922"
+      ],
+      "status": "DISPOSABLE_TESTED_REVIEW_ONLY"
+    },
+    {
+      "id": "sri.platform.hardening.002.v1",
+      "stream": "sri-platform",
+      "path": "server/sql/migrations/002_platform_hardening.sql",
+      "git_blob_sha1": "2b0b1f3947d1b784527202c8c49ef4e7bf0703c4",
+      "sha256": "69a1f57408ed6e2c372f7663eff41c2163d0d6858eb4cae9a31dd00b989b1bbd",
+      "utf8_bytes": 3993,
+      "depends_on": [
+        "sri.platform.baseline.review-b.v1"
+      ],
+      "transaction_mode": "runner_owned_per_file_candidate",
+      "repeatability": "replay-tested",
+      "minimum_postgres_major_tested": 16,
+      "evidence": [
+        "53087232922"
+      ],
+      "status": "DISPOSABLE_TESTED_REVIEW_ONLY"
+    },
+    {
+      "id": "sri.platform.private-income-proof.003.v1",
+      "stream": "sri-platform",
+      "path": "server/sql/migrations/003_private_income_proof.sql",
+      "git_blob_sha1": "21c7d8a13b29850422d6e13bf285068eda2280b2",
+      "sha256": "c7d0f30d23229fc182af4a93cdf8709b72204344ebd5351e31183993c5f49af7",
+      "utf8_bytes": 2093,
+      "depends_on": [
+        "sri.platform.baseline.review-b.v1",
+        "sri.platform.hardening.002.v1"
+      ],
+      "transaction_mode": "runner_owned_per_file_candidate",
+      "repeatability": "replay-tested; injected early failure rolled back and retry passed",
+      "minimum_postgres_major_tested": 16,
+      "evidence": [
+        "53087232922"
+      ],
+      "status": "DISPOSABLE_TESTED_REVIEW_ONLY"
+    },
+    {
+      "id": "sri.platform.delivery-acceptance.004.v1",
+      "stream": "sri-platform",
+      "path": "server/sql/migrations/004_delivery_acceptance_evidence.sql",
+      "git_blob_sha1": "f0dd5a03050ca374d9ab8b8b20f591255a99b872",
+      "sha256": "45199f4bc6f16b7c4ea67e3da128c1f709e3992b642f3e9cc12f32d7b5c66a6c",
+      "utf8_bytes": 1709,
+      "depends_on": [
+        "sri.platform.private-income-proof.003.v1"
+      ],
+      "transaction_mode": "runner_owned_per_file_candidate",
+      "repeatability": "replay-tested; injected early failure rolled back and retry passed",
+      "minimum_postgres_major_tested": 16,
+      "evidence": [
+        "53087232922"
+      ],
+      "status": "DISPOSABLE_TESTED_REVIEW_ONLY"
+    },
+    {
+      "id": "yatharth.identity.genesis-registry.004.v1",
+      "stream": "yatharth-identity",
+      "path": "server/sql/migrations/004_yatharth_genesis_account_registry.sql",
+      "git_blob_sha1": "2ca98f9ff7fe573d550f5ac8e95e93ba1606fa99",
+      "sha256": "be0d4133f6b22617bdd398574fa484295d2b6d1577220247d0bb7d86adf9f948",
+      "utf8_bytes": 3989,
+      "depends_on": [],
+      "transaction_mode": "self_managed_transaction",
+      "repeatability": "disposable replay-tested",
+      "minimum_postgres_major_tested": 16,
+      "evidence": [
+        "53020895237"
+      ],
+      "status": "SEPARATE_STREAM_DISPOSABLE_TESTED"
+    },
+    {
+      "id": "yatharth.identity.public-verification.005.v1",
+      "stream": "yatharth-identity",
+      "path": "server/sql/migrations/005_yatharth_public_verification.sql",
+      "git_blob_sha1": "29e2e4e517d36b80608e17ba5feb8cef63357e05",
+      "sha256": "7d7c2ded4787bc481bb73dad5ab4f593c816ab85da28bb6fa936e28e569011f4",
+      "utf8_bytes": 498,
+      "depends_on": [],
+      "transaction_mode": "self_managed_transaction",
+      "repeatability": "disposable replay-tested",
+      "minimum_postgres_major_tested": 16,
+      "evidence": [
+        "53020895237"
+      ],
+      "status": "SEPARATE_STREAM_DISPOSABLE_TESTED"
+    },
+    {
+      "id": "yatharth.mudra.verification.20261102.v1",
+      "stream": "yatharth-mudra",
+      "path": "database/migrations/20261102_yatharth_mudra_verification.sql",
+      "git_blob_sha1": "30f27c6f565cc422b69d38aadf7b0604b40755e9",
+      "sha256": "282717f87103343e78736f0cbd87a5bb40e9545dd500fd95b231cf2cb621bffc",
+      "utf8_bytes": 6970,
+      "depends_on": [
+        "postgres-extension:pgcrypto"
+      ],
+      "transaction_mode": "UNSELECTED_NOT_RUNNER_READY",
+      "repeatability": "disposable replay-tested; transaction wrapper/failure recovery not tested",
+      "minimum_postgres_major_tested": 16,
+      "evidence": [
+        "53020895237"
+      ],
+      "status": "SEPARATE_STREAM_DISPOSABLE_TESTED"
+    },
+    {
+      "id": "sri.vyaparos.accounting-core.005.v1",
+      "stream": "sri-vyaparos",
+      "path": "server/sql/migrations/005_vyaparos_accounting_core.sql",
+      "git_blob_sha1": "ce4f3bf30a3aeb3fa017e8e1e9d67fcc96ef2975",
+      "sha256": "2f5bb0df154dc8a8949bb2b620d70fd29603c2938e512c954bac1ec278e379e0",
+      "utf8_bytes": 11603,
+      "depends_on": [
+        "sri.platform.baseline.review-b.v1",
+        "sri.platform.delivery-acceptance.004.v1"
+      ],
+      "transaction_mode": "runner_owned_single_transaction",
+      "repeatability": "PG16/PG18 disposable install, replay, balanced posting, unbalanced rejection and posted-entry immutability tests passed",
+      "minimum_postgres_major_tested": 16,
+      "evidence": [
+        "53095889555"
+      ],
+      "status": "DISPOSABLE_TESTED_REVIEW_ONLY"
+    }
+  ],
+  "runner_gates": [
+    "Do not execute this manifest; it is a review artifact only.",
+    "Recompute SHA-256 from checked-out raw file bytes in CI before any runner work; reject any mismatch.",
+    "Reject duplicate immutable IDs, duplicate path/version, missing dependencies and dependency cycles.",
+    "Keep Yatharth streams isolated until ownership and cross-stream dependency decisions are approved.",
+    "Test concurrent runner lock, interrupted process, checksum mismatch, duplicate ID, missing dependency, dependency cycle, and self-managed transaction behavior.",
+    "Reconcile actual Render/Neon target identity and historical applied state from operator/deployment records before shared-environment work.",
+    "No shared database execution, migration-history writes, merge or deployment without explicit owner approval."
+  ],
+  "not_proven": [
+    "Manifest execution or migration-history table",
+    "Historical applied state in Render or Neon",
+    "PostgreSQL 18 compatibility",
+    "Accounting journal schema/API persistence",
+    "Tenant isolation and authorization",
+    "Commercial readiness or income"
+  ]
+}

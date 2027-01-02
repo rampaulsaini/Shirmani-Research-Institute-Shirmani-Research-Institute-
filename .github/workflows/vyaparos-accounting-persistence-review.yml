@@ -1,0 +1,158 @@
+name: SRI VyaparOS Accounting Persistence Review
+
+permissions:
+  contents: read
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'server/sql/review-candidates/schema.review-candidate.sql'
+      - 'server/sql/migrations/002_platform_hardening.sql'
+      - 'server/sql/migrations/003_private_income_proof.sql'
+      - 'server/sql/migrations/004_delivery_acceptance_evidence.sql'
+      - 'server/sql/migrations/005_vyaparos_accounting_core.sql'
+      - 'server/sql/tests/005_vyaparos_accounting_*.sql'
+      - 'server/test/vyaparos-journal-postgres.integration.test.js'
+      - 'server/test/vyaparos-journal-http-postgres.integration.test.js'
+      - 'server/test/vyaparos-http-postgres.integration.test.js'
+      - 'server/test/vyaparos-journal-http-postgres.integration.test.js'
+      - 'server/src/vyaparos/journal-service.js'
+      - 'server/package.json'
+      - '.github/workflows/vyaparos-accounting-persistence-review.yml'
+  push:
+    branches:
+      - review/sri-vyaparos-foundation-2026-12-31
+    paths:
+      - 'server/sql/review-candidates/schema.review-candidate.sql'
+      - 'server/sql/migrations/002_platform_hardening.sql'
+      - 'server/sql/migrations/003_private_income_proof.sql'
+      - 'server/sql/migrations/004_delivery_acceptance_evidence.sql'
+      - 'server/sql/migrations/005_vyaparos_accounting_core.sql'
+      - 'server/sql/tests/005_vyaparos_accounting_*.sql'
+      - 'server/test/vyaparos-http-postgres.integration.test.js'
+      - 'server/test/vyaparos-journal-http-postgres.integration.test.js'
+      - '.github/workflows/vyaparos-accounting-persistence-review.yml'
+  workflow_dispatch:
+
+jobs:
+  disposable-accounting-postgres:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        postgres: [16, 18]
+    services:
+      postgres:
+        image: postgres:${{ matrix.postgres }}
+        env:
+          POSTGRES_USER: sri_test
+          POSTGRES_PASSWORD: sri_test_only
+          POSTGRES_DB: sri_vyaparos_accounting_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U sri_test -d sri_vyaparos_accounting_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      DATABASE_URL: postgresql://sri_test:sri_test_only@localhost:5432/sri_vyaparos_accounting_test
+      SRI_VYAPAROS_HTTP_E2E: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client
+      - name: Apply known review-only platform baseline and migrations
+        run: |
+          set -euo pipefail
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f server/sql/review-candidates/schema.review-candidate.sql
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 --single-transaction -f server/sql/migrations/002_platform_hardening.sql
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 --single-transaction -f server/sql/migrations/003_private_income_proof.sql
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 --single-transaction -f server/sql/migrations/004_delivery_acceptance_evidence.sql
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 --single-transaction -f server/sql/migrations/005_vyaparos_accounting_core.sql
+      - name: Test tenant bootstrap and atomic balanced journal posting
+        run: |
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f server/sql/tests/005_vyaparos_accounting_core.sql
+      - name: Prove an unbalanced journal cannot commit
+        run: |
+          set -euo pipefail
+          if psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f server/sql/tests/005_vyaparos_accounting_unbalanced_expected_failure.sql > "$RUNNER_TEMP/unbalanced.log" 2>&1; then
+            echo "An unbalanced journal unexpectedly committed"
+            exit 1
+          fi
+          grep -q "POSTED_JOURNAL_NOT_BALANCED" "$RUNNER_TEMP/unbalanced.log"
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -Atc "SELECT count(*) FROM journal_entries WHERE id='50000000-0000-4000-8000-000000000002';" | grep -Fx '0'
+      - name: Prove posted journal headers and lines are immutable
+        run: |
+          set -euo pipefail
+          if psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f server/sql/tests/005_vyaparos_accounting_immutable_expected_failure.sql > "$RUNNER_TEMP/immutable-header.log" 2>&1; then
+            echo "A posted journal header was unexpectedly mutable"
+            exit 1
+          fi
+          grep -q "POSTED_JOURNAL_IMMUTABLE" "$RUNNER_TEMP/immutable-header.log"
+          if psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f server/sql/tests/005_vyaparos_accounting_insert_after_post_expected_failure.sql > "$RUNNER_TEMP/immutable-lines.log" 2>&1; then
+            echo "A journal line was unexpectedly inserted after posting"
+            exit 1
+          fi
+          grep -q "POSTED_JOURNAL_LINES_IMMUTABLE" "$RUNNER_TEMP/immutable-lines.log"
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -Atc "SELECT description FROM journal_entries WHERE id='50000000-0000-4000-8000-000000000001';" | grep -Fx 'Synthetic balanced journal'
+      - name: Replay accounting migration to test idempotent DDL
+        run: |
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 --single-transaction -f server/sql/migrations/005_vyaparos_accounting_core.sql
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -Atc "SELECT count(*) FROM information_schema.tables WHERE table_schema='public' AND table_name IN ('businesses','business_memberships','accounting_periods','accounting_accounts','journal_entries','journal_lines');" | grep -Fx '6'
+      - name: Install Node.js for real PostgreSQL service integration tests
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install API dependencies
+        working-directory: server
+        run: npm install --ignore-scripts --no-audit --no-fund
+      - name: Create and audit a least-privilege application runtime role
+        run: |
+          set -euo pipefail
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 <<'SQL'
+          -- Test-only trigger/function DDL is created through the bootstrap connection.
+          -- Keep this privilege out of the application runtime role.
+          GRANT CREATE ON SCHEMA public TO sri_test;
+          CREATE ROLE sri_vyaparos_runtime
+            LOGIN PASSWORD 'runtime_test_only'
+            NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOREPLICATION NOBYPASSRLS;
+          GRANT CONNECT ON DATABASE sri_vyaparos_accounting_test TO sri_vyaparos_runtime;
+          GRANT USAGE ON SCHEMA public TO sri_vyaparos_runtime;
+          GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO sri_vyaparos_runtime;
+          GRANT USAGE, SELECT, UPDATE ON ALL SEQUENCES IN SCHEMA public TO sri_vyaparos_runtime;
+          GRANT EXECUTE ON ALL FUNCTIONS IN SCHEMA public TO sri_vyaparos_runtime;
+          SQL
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -Atc "SELECT
+            (NOT r.rolsuper AND NOT r.rolcreatedb AND NOT r.rolcreaterole AND NOT r.rolbypassrls
+             AND NOT has_schema_privilege(r.rolname, 'public', 'CREATE')
+             AND NOT pg_has_role(r.rolname, 'sri_test', 'MEMBER')
+             AND NOT EXISTS (
+               SELECT 1 FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace
+               WHERE n.nspname='public'
+                 AND c.relname IN ('businesses','business_memberships','accounting_periods','accounting_accounts','journal_entries','journal_lines')
+                 AND c.relowner=r.oid
+             ))
+            FROM pg_roles r WHERE r.rolname='sri_vyaparos_runtime';" | grep -Fx 't'
+          RUNTIME_DATABASE_URL='postgresql://sri_vyaparos_runtime:runtime_test_only@localhost:5432/sri_vyaparos_accounting_test'
+          if psql "$RUNTIME_DATABASE_URL" -v ON_ERROR_STOP=1 -c "SET ROLE sri_test" > "$RUNNER_TEMP/runtime-set-role.log" 2>&1; then
+            echo "Runtime role unexpectedly escalated to the bootstrap role"
+            exit 1
+          fi
+          grep -Eqi "permission denied|cannot set role" "$RUNNER_TEMP/runtime-set-role.log"
+          psql "$RUNTIME_DATABASE_URL" -v ON_ERROR_STOP=1 -Atc "SELECT current_user;" | grep -Fx 'sri_vyaparos_runtime'
+      - name: Run authenticated HTTP integration tests as the least-privilege runtime role
+        working-directory: server
+        env:
+          DATABASE_URL: postgresql://sri_vyaparos_runtime:runtime_test_only@localhost:5432/sri_vyaparos_accounting_test
+          SRI_VYAPAROS_HTTP_E2E: '1'
+          E2E_SETUP_DATABASE_URL: postgresql://sri_test:sri_test_only@localhost:5432/sri_vyaparos_accounting_test
+        run: node --test test/vyaparos-http-postgres.integration.test.js test/vyaparos-journal-http-postgres.integration.test.js test/vyaparos-journal-http-nonmember.integration.test.js
+      - name: Run API unit and real PostgreSQL journal integration tests
+        working-directory: server
+        run: npm test
+      - name: Record PostgreSQL server version
+        run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -Atc "SHOW server_version;"

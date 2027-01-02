@@ -1,0 +1,273 @@
+name: SRI VyaparOS PostgreSQL Review Gate
+
+permissions:
+  contents: read
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'server/sql/schema.review-candidate.sql'
+      - 'server/sql/review-candidates/schema.review-candidate.sql'
+      - 'server/sql/migrations/002_platform_hardening.sql'
+      - 'server/sql/migrations/003_private_income_proof.sql'
+      - 'server/sql/migrations/004_delivery_acceptance_evidence.sql'
+      - '.github/workflows/vyaparos-postgres-review.yml'
+      - 'docs/production/SRI-VYAPAROS-MIGRATION-MANIFEST-CANDIDATE-2027-01-01.json'
+  push:
+    branches:
+      - review/sri-vyaparos-foundation-2026-12-31
+    paths:
+      - 'server/sql/schema.review-candidate.sql'
+      - 'server/sql/review-candidates/schema.review-candidate.sql'
+      - 'server/sql/migrations/002_platform_hardening.sql'
+      - 'server/sql/migrations/003_private_income_proof.sql'
+      - 'server/sql/migrations/004_delivery_acceptance_evidence.sql'
+      - '.github/workflows/vyaparos-postgres-review.yml'
+      - 'docs/production/SRI-VYAPAROS-MIGRATION-MANIFEST-CANDIDATE-2027-01-01.json'
+  workflow_dispatch:
+
+jobs:
+  disposable-postgres:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: sri_test
+          POSTGRES_PASSWORD: sri_test_only
+          POSTGRES_DB: sri_vyaparos_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U sri_test -d sri_vyaparos_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      DATABASE_URL: postgresql://sri_test:sri_test_only@localhost:5432/sri_vyaparos_test
+      RESTORE_DATABASE_URL: postgresql://sri_test:sri_test_only@localhost:5432/sri_vyaparos_restore_test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client
+      - name: Apply review baseline to disposable database
+        run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f server/sql/schema.review-candidate.sql
+      - name: Apply migrations in declared dependency order
+        run: |
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f server/sql/migrations/002_platform_hardening.sql
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f server/sql/migrations/003_private_income_proof.sql
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f server/sql/migrations/004_delivery_acceptance_evidence.sql
+      - name: Verify required schema objects and delivery columns
+        run: |
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -Atc "SELECT to_regclass('public.accounts'), to_regclass('public.orders'), to_regclass('public.paid_orders'), to_regclass('public.ai_agents');" | grep -Fx 'accounts|orders|paid_orders|ai_agents'
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -Atc "SELECT count(*) FROM information_schema.columns WHERE table_schema='public' AND table_name='orders' AND column_name IN ('delivery_reference','delivered_at','customer_acceptance_reference','customer_accepted_at');" | grep -Fx '4'
+      - name: Replay baseline and migrations to test idempotency
+        run: |
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f server/sql/schema.review-candidate.sql
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f server/sql/migrations/002_platform_hardening.sql
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f server/sql/migrations/003_private_income_proof.sql
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f server/sql/migrations/004_delivery_acceptance_evidence.sql
+      - name: Back up and restore into a fresh disposable database
+        run: |
+          set -euo pipefail
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -c "CREATE DATABASE sri_vyaparos_restore_test"
+          # Match the PostgreSQL 16 server major version; newer pg_dump emits settings PG16 cannot restore.
+          docker run --rm --network host -v "$RUNNER_TEMP:/backup" postgres:16 \
+            pg_dump --format=custom --no-owner --no-acl "$DATABASE_URL" --file=/backup/sri_vyaparos.dump
+          docker run --rm --network host -v "$RUNNER_TEMP:/backup" postgres:16 \
+            pg_restore --exit-on-error --no-owner --no-acl --dbname="$RESTORE_DATABASE_URL" /backup/sri_vyaparos.dump
+          source_tables="$(psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -Atc "SELECT count(*) FROM information_schema.tables WHERE table_schema='public' AND table_type='BASE TABLE';")"
+          restored_tables="$(psql "$RESTORE_DATABASE_URL" -v ON_ERROR_STOP=1 -Atc "SELECT count(*) FROM information_schema.tables WHERE table_schema='public' AND table_type='BASE TABLE';")"
+          test "$source_tables" = "$restored_tables"
+          source_agents="$(psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -Atc "SELECT count(*) FROM ai_agents;")"
+          restored_agents="$(psql "$RESTORE_DATABASE_URL" -v ON_ERROR_STOP=1 -Atc "SELECT count(*) FROM ai_agents;")"
+          test "$source_agents" = "$restored_agents"
+          test "$restored_agents" = "4"
+
+  disposable-postgres-deduplicated-candidate:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: sri_test
+          POSTGRES_PASSWORD: sri_test_only
+          POSTGRES_DB: sri_vyaparos_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U sri_test -d sri_vyaparos_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      DATABASE_URL: postgresql://sri_test:sri_test_only@localhost:5432/sri_vyaparos_test
+      RESTORE_DATABASE_URL: postgresql://sri_test:sri_test_only@localhost:5432/sri_vyaparos_restore_test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client
+      - name: Apply deduplicated review baseline to disposable database
+        run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f server/sql/review-candidates/schema.review-candidate.sql
+      - name: Apply migrations in declared dependency order
+        run: |
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f server/sql/migrations/002_platform_hardening.sql
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f server/sql/migrations/003_private_income_proof.sql
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f server/sql/migrations/004_delivery_acceptance_evidence.sql
+      - name: Verify required schema objects and delivery columns
+        run: |
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -Atc "SELECT to_regclass('public.accounts'), to_regclass('public.orders'), to_regclass('public.paid_orders'), to_regclass('public.ai_agents');" | grep -Fx 'accounts|orders|paid_orders|ai_agents'
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -Atc "SELECT count(*) FROM information_schema.columns WHERE table_schema='public' AND table_name='orders' AND column_name IN ('delivery_reference','delivered_at','customer_acceptance_reference','customer_accepted_at');" | grep -Fx '4'
+      - name: Replay deduplicated baseline and migrations to test idempotency
+        run: |
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f server/sql/review-candidates/schema.review-candidate.sql
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f server/sql/migrations/002_platform_hardening.sql
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f server/sql/migrations/003_private_income_proof.sql
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f server/sql/migrations/004_delivery_acceptance_evidence.sql
+      - name: Back up and restore into a fresh disposable database
+        run: |
+          set -euo pipefail
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -c "CREATE DATABASE sri_vyaparos_restore_test"
+          # Match the PostgreSQL 16 server major version; newer pg_dump emits settings PG16 cannot restore.
+          docker run --rm --network host -v "$RUNNER_TEMP:/backup" postgres:16 \
+            pg_dump --format=custom --no-owner --no-acl "$DATABASE_URL" --file=/backup/sri_vyaparos.dump
+          docker run --rm --network host -v "$RUNNER_TEMP:/backup" postgres:16 \
+            pg_restore --exit-on-error --no-owner --no-acl --dbname="$RESTORE_DATABASE_URL" /backup/sri_vyaparos.dump
+          source_tables="$(psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -Atc "SELECT count(*) FROM information_schema.tables WHERE table_schema='public' AND table_type='BASE TABLE';")"
+          restored_tables="$(psql "$RESTORE_DATABASE_URL" -v ON_ERROR_STOP=1 -Atc "SELECT count(*) FROM information_schema.tables WHERE table_schema='public' AND table_type='BASE TABLE';")"
+          test "$source_tables" = "$restored_tables"
+          source_agents="$(psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -Atc "SELECT count(*) FROM ai_agents;")"
+          restored_agents="$(psql "$RESTORE_DATABASE_URL" -v ON_ERROR_STOP=1 -Atc "SELECT count(*) FROM ai_agents;")"
+          test "$source_agents" = "$restored_agents"
+          test "$restored_agents" = "4"
+
+  disposable-postgres-failure-recovery:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: sri_test
+          POSTGRES_PASSWORD: sri_test_only
+          POSTGRES_DB: sri_vyaparos_failure_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U sri_test -d sri_vyaparos_failure_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      DATABASE_URL: postgresql://sri_test:sri_test_only@localhost:5432/sri_vyaparos_failure_test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client
+      - name: Prepare isolated disposable baseline
+        run: |
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f server/sql/schema.review-candidate.sql
+      - name: Apply platform-hardening migration before failure tests
+        run: |
+          set -euo pipefail
+          # The selected baseline already contains the hardening tables, indexes and four seed rows.
+          # Migration 002 is therefore a no-op on this baseline and cannot demonstrate rollback
+          # of a novel schema/data effect. Apply it normally, then failure-test migrations 003 and 004.
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 --single-transaction -f server/sql/migrations/002_platform_hardening.sql
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -Atc "SELECT count(*) FROM ai_agents;" | grep -Fx '4'
+      - name: Inject failure after payment-proof migration and verify rollback
+        run: |
+          set -euo pipefail
+          awk '1; !injected && /^\);$/ { print "SELECT 1 / 0; -- deliberate failure immediately after table creation"; injected=1 } END { if (!injected) exit 2 }' server/sql/migrations/003_private_income_proof.sql > "$RUNNER_TEMP/003_private_income_proof_fail.sql"
+          if psql "$DATABASE_URL" -v ON_ERROR_STOP=1 --single-transaction -f "$RUNNER_TEMP/003_private_income_proof_fail.sql"; then
+            echo "Expected injected failure did not occur"
+            exit 1
+          fi
+          paid_orders="$(psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -Atc "SELECT to_regclass('public.paid_orders') IS NOT NULL;")"
+          test "$paid_orders" = "f"
+      - name: Retry payment-proof migration successfully
+        run: |
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 --single-transaction -f server/sql/migrations/003_private_income_proof.sql
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -Atc "SELECT to_regclass('public.paid_orders') IS NOT NULL;" | grep -Fx 't'
+      - name: Inject failure after delivery migration and verify column rollback
+        run: |
+          set -euo pipefail
+          awk '1; !injected && /customer_accepted_at timestamptz;/ { print "SELECT 1 / 0; -- deliberate failure immediately after adding delivery columns"; injected=1 } END { if (!injected) exit 2 }' server/sql/migrations/004_delivery_acceptance_evidence.sql > "$RUNNER_TEMP/004_delivery_acceptance_fail.sql"
+          if psql "$DATABASE_URL" -v ON_ERROR_STOP=1 --single-transaction -f "$RUNNER_TEMP/004_delivery_acceptance_fail.sql"; then
+            echo "Expected injected failure did not occur"
+            exit 1
+          fi
+          delivery_columns="$(psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -Atc "SELECT count(*) FROM information_schema.columns WHERE table_schema='public' AND table_name='orders' AND column_name IN ('delivery_reference','delivered_at','customer_acceptance_reference','customer_accepted_at');")"
+          test "$delivery_columns" = "0"
+      - name: Retry delivery migration successfully
+        run: |
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 --single-transaction -f server/sql/migrations/004_delivery_acceptance_evidence.sql
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -Atc "SELECT count(*) FROM information_schema.columns WHERE table_schema='public' AND table_name='orders' AND column_name IN ('delivery_reference','delivered_at','customer_acceptance_reference','customer_accepted_at');" | grep -Fx '4'
+
+  migration-manifest-integrity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify migration manifest IDs, dependencies, Git identities and exact-byte SHA-256 checksums
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, pathlib, subprocess
+
+          manifest_path = pathlib.Path("docs/production/SRI-VYAPAROS-MIGRATION-MANIFEST-CANDIDATE-2027-01-01.json")
+          manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+          assert manifest["status"] == "REVIEW_ONLY_NOT_EXECUTABLE"
+          entries = manifest["migrations"]
+          ids = [entry["id"] for entry in entries]
+          paths = [entry["path"] for entry in entries]
+          assert len(ids) == len(set(ids)), "duplicate immutable migration ID"
+          assert len(paths) == len(set(paths)), "duplicate migration path"
+          by_id = {entry["id"]: entry for entry in entries}
+
+          errors = []
+          for entry in entries:
+              raw = pathlib.Path(entry["path"]).read_bytes()
+              actual_sha256 = hashlib.sha256(raw).hexdigest()
+              print(f"CHECKSUM {entry['path']} sha256={actual_sha256} bytes={len(raw)}")
+              if actual_sha256 != entry["sha256"]:
+                  errors.append(f"SHA-256 mismatch: {entry['path']} (manifest {entry['sha256']}; actual {actual_sha256})")
+              if len(raw) != entry["utf8_bytes"]:
+                  errors.append(f"byte-length mismatch: {entry['path']} (manifest {entry['utf8_bytes']}; actual {len(raw)})")
+              git_blob = subprocess.check_output(["git", "hash-object", entry["path"]], text=True).strip()
+              if git_blob != entry["git_blob_sha1"]:
+                  errors.append(f"Git blob mismatch: {entry['path']} (manifest {entry['git_blob_sha1']}; actual {git_blob})")
+              for dependency in entry["depends_on"]:
+                  if not dependency.startswith("postgres-extension:") and dependency not in by_id:
+                      errors.append(f"missing dependency: {dependency}")
+
+          visiting, visited = set(), set()
+          def visit(node):
+              if node in visiting:
+                  raise AssertionError(f"dependency cycle at {node}")
+              if node in visited:
+                  return
+              visiting.add(node)
+              for dependency in by_id[node]["depends_on"]:
+                  if dependency in by_id:
+                      visit(dependency)
+              visiting.remove(node)
+              visited.add(node)
+          for node in by_id:
+              visit(node)
+
+          tracked_sql = subprocess.check_output(["git", "ls-files", "*.sql"], text=True).splitlines()
+          excluded = manifest["source_tree_sql_inventory"]["excluded_non_migrations"]
+          assert len(tracked_sql) == manifest["source_tree_sql_inventory"]["tracked_sql_file_count"] == len(entries) + len(excluded)
+          for entry in excluded:
+              blob = subprocess.check_output(["git", "hash-object", entry["path"]], text=True).strip()
+              if blob != entry["git_blob_sha1"]:
+                  errors.append(f"excluded source changed: {entry['path']} (manifest {entry['git_blob_sha1']}; actual {blob})")
+          if errors:
+              raise AssertionError("\\n".join(errors))
+          print(f"PASS: {len(entries)} unique migration entries; {len(tracked_sql)} tracked SQL files; checksums and dependency DAG verified.")
+          PY

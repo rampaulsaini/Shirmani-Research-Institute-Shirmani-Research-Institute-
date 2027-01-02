@@ -36,3 +36,11 @@ test("CSV serialization protects against spreadsheet formula injection", () => {
   assert.ok(source.includes('/^[\\s]*[=+\\-@]/'));
   assert.ok(source.includes('text.replace(/"/g, \'""\')'));
 });
+
+test("income export uses currency-separated exact totals instead of a global INR sum", () => {
+  const source = fs.readFileSync(new URL("../src/index.js", import.meta.url), "utf8");
+  assert.ok(source.includes("summarizeVerifiedIncome(rows)"));
+  assert.ok(source.includes("currency_totals: currencyTotals"));
+  assert.ok(!source.includes("const totalMinor = rows.reduce"));
+  assert.ok(!source.includes('currency: "INR", verified_paid_orders'));
+});
