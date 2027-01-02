@@ -19,13 +19,13 @@ const value=JSON.parse(raw);
 const formatted=JSON.stringify(value,null,2);
 const summary=Array.isArray(value)?{root_type:'array',items:value.length}:value!==null&&typeof value==='object'?{root_type:'object',keys:Object.keys(value).length}:{root_type:value===null?'null':typeof value};
 const truncated=formatted.length>60000;
-out({type:'JSON_VALIDATION',...passport(),valid:true,status:'VALID',...summary,formatted_json:truncated?formatted.slice(0,60000)+'\\n...[preview truncated]':formatted,preview_truncated:truncated});
+out({type:'JSON_VALIDATION',...passport(),valid:true,status:'VALID',...summary,formatted_json:truncated?formatted.slice(0,60000)+'\n...[preview truncated]':formatted,preview_truncated:truncated});
 }catch(e){
-const match=String(e.message).match(/position\\s+(\\d+)/i);
+const match=String(e.message).match(/position\s+(\d+)/i);
 const pos=match?Math.min(Number(match[1]),raw.length):null;
 const before=pos===null?null:raw.slice(0,pos);
-const line=before===null?null:(before.match(/\\n/g)||[]).length+1;
-const column=before===null?null:pos-(before.lastIndexOf('\\n')+1)+1;
+const line=before===null?null:(before.match(/\n/g)||[]).length+1;
+const column=before===null?null:pos-(before.lastIndexOf('\n')+1)+1;
 out({type:'JSON_VALIDATION',...passport(),valid:false,status:'INVALID',error:e.message,line,column});
 }
 }
