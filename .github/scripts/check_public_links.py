@@ -64,8 +64,14 @@ def main() -> int:
         for line in diff.splitlines():
             if not line.startswith("+") or line.startswith("+++"):
                 continue
-            for match in ATTR.finditer(line[1:]):
+            added_line = line[1:]
+            for match in ATTR.finditer(added_line):
                 raw = match.group(1)
+                # A directory prefix immediately concatenated with a JavaScript
+                # expression is a dynamic asset base, not a navigable directory link.
+                # Keep validating ordinary trailing-slash links as directory/index routes.
+                if raw.endswith("/") and added_line[match.end():].lstrip().startswith("+"):
+                    continue
                 target, error = is_local_target(page, raw)
                 if target is None and error is None:
                     continue
