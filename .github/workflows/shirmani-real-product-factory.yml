@@ -55,6 +55,16 @@ jobs:
           assert all(x["commercial_status"] == "NOT_APPROVED_DEMO_ONLY" for x in p["products"])
           assert all(x["price_inr"] is None and x["offer_price_inr"] is None for x in p["products"])
           assert all(x["dispatch_no"] == "NO" for x in p["products"])
+          assert all(x["price_inr"] is None and x["offer_price_inr"] is None for x in p["products"])
+          assert all("PRICE:" not in x["qr_payload"] for x in p["products"])
+          assert all(x["commercial_status"] == "NOT_APPROVED_DEMO_ONLY" for x in p["products"])
+          dashboard = Path("production-dashboard.html").read_text(encoding="utf-8")
+          assert "BROWSER DEMO ONLY" in dashboard and "NOT APPROVED FOR SALE" in dashboard
+          assert "₹" not in dashboard
+          hub = Path("supreme-marking-hub.html").read_text(encoding="utf-8")
+          rack = Path("production-showroom-rack.html").read_text(encoding="utf-8")
+          assert "Number(p.offer_price_inr)" not in hub and "PRICE / DISCOUNT NOT APPROVED" in hub
+          assert "money(p.offer_price_inr" not in rack and "PRICE / DISCOUNT NOT APPROVED" in rack
           assert all(Path(x["asset"]).exists() for x in p["products"])
           assert all(Path(x["module"]).exists() for x in p["products"])
           assert Path("generated/PRODUCT-PASSPORTS.jsonl").exists()
