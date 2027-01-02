@@ -203,7 +203,7 @@ jobs:
             IF accepted IS DISTINCT FROM true THEN
               RAISE EXCEPTION 'FIRST_VALID_ASSERTION_NOT_ACCEPTED';
             END IF;
-            accepted := public.consume_tenant_assertion(v.payload, v.signature, 'acct-a', 'biz-a');
+            accepted := auth_api.consume_tenant_assertion(v.payload, v.signature, 'acct-a', 'biz-a');
             IF accepted IS DISTINCT FROM false THEN
               RAISE EXCEPTION 'REPLAYED_ASSERTION_ACCEPTED';
             END IF;
@@ -224,7 +224,7 @@ jobs:
             accepted boolean;
           BEGIN
             SELECT * INTO STRICT v FROM public.assertion_vectors WHERE label = 'revoked';
-            accepted := public.consume_tenant_assertion(v.payload, v.signature, 'acct-a', 'biz-a');
+            accepted := auth_api.consume_tenant_assertion(v.payload, v.signature, 'acct-a', 'biz-a');
             IF accepted IS DISTINCT FROM false THEN
               RAISE EXCEPTION 'REVOKED_MEMBERSHIP_ASSERTION_ACCEPTED';
             END IF;
