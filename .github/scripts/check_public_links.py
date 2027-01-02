@@ -67,6 +67,11 @@ def main() -> int:
             added_line = line[1:]
             for match in ATTR.finditer(added_line):
                 raw = match.group(1)
+                # HTML fragments assembled by JavaScript contain expressions rather
+                # than literal repository paths; their final destinations are runtime data.
+                # Do not misclassify these fragments as broken static links.
+                if re.match(r"""^\\s*['"]?\\s*\\+\\s*(?:esc|encodeURIComponent|String)\\s*\\(""", raw):
+                    continue
                 # A directory prefix immediately concatenated with a JavaScript
                 # expression is a dynamic asset base, not a navigable directory link.
                 # Keep validating ordinary trailing-slash links as directory/index routes.
