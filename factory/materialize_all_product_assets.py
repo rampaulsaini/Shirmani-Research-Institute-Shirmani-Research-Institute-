@@ -2,7 +2,7 @@ from pathlib import Path
 import json, html
 ROOT=Path(__file__).resolve().parents[1]
 GEN=ROOT/"generated"; OUT=ROOT/"products/production"
-ENG={"calculator":"calculator","engineering":"calculator","text":"text","nlp":"text","knowledge":"text","seo":"seo","marketing":"seo","data":"data","files":"data","draw":"visual","pixel":"visual","visual":"visual","game":"game","quiz":"planner","productivity":"planner","time":"planner","research":"research","quality":"research","ai":"package","creator":"package","media":"package","commerce":"package","quantum":"quantum","access":"planner","nature":"package","ai":"prompt","commerce":"quote"}
+ENG={"calculator":"calculator","engineering":"calculator","text":"text","nlp":"text","knowledge":"text","seo":"seo","marketing":"seo","data":"data","files":"data","draw":"visual","pixel":"visual","visual":"visual","game":"game","quiz":"planner","productivity":"planner","time":"planner","research":"research","quality":"research","ai":"prompt","creator":"package","media":"package","commerce":"quote","quantum":"quantum","access":"planner","nature":"package"}
 TOOLS={
 "calculator":'<input id=a type=number value=10><input id=b type=number value=5><select id=o><option>+</option><option>-</option><option>*</option><option>/</option><option>%</option></select><button onclick="run()">Run</button>',
 "text":'<textarea id=x rows=8 placeholder="Text"></textarea><button onclick="run()">Analyze</button>',
