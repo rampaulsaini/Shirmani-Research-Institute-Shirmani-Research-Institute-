@@ -59,7 +59,7 @@ def visual_svg(p):
 
 def make(p):
  g=ENG.get(p["engine"],"package"); inp=TOOLS[g]
- data=json.dumps({k:p.get(k) for k in ["id","name","category","engine","description","qc_code","gate_no","dispatch_no","qc_code","gate_no","dispatch_no"]},ensure_ascii=False)
+ data=json.dumps({k:p.get(k) for k in ["id","name","category","engine","description","qc_code","gate_no","dispatch_no"]},ensure_ascii=False)
  js="""function run(){const byId=id=>document.getElementById(id);const val=id=>(byId(id)?.value||'').trim();const base={product_id:P.id,tool_family:P.engine,dispatch:'NO',commercial_status:'NOT_APPROVED',result_state:'DEMO_OUTPUT'};const emit=x=>O({...base,...x});}
 """
  if g=="calculator": js="""function run(){const a=Number(document.getElementById('a').value),b=Number(document.getElementById('b').value),o=document.getElementById('o').value;let r;if(!Number.isFinite(a)||!Number.isFinite(b))return O({error:'Enter two valid finite numbers.'});if((o=='/'||o=='%')&&b===0)return O({error:'Division or remainder by zero is not allowed.'});r=o=='+'?a+b:o=='-'?a-b:o=='*'?a*b:o=='/'?a/b:a%b;O({tool:'calculator',inputs:{a,b,operation:o},result:r,result_state:'DEMO_OUTPUT',dispatch:'NO'})}"""
