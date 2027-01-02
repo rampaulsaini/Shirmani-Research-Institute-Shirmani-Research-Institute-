@@ -10,9 +10,9 @@
         "generated/verse-corpus.jsonl.gz"
       ],
       "encoding": "gzip",
-      "original_bytes": 145250319,
-      "stored_bytes": 12302957,
-      "original_sha256": "42f19266ee800d652f2a5e74f04c4399730f0ea2ff2d39cbe46ae92bbf017e2e"
+      "original_bytes": 145244505,
+      "stored_bytes": 12208934,
+      "original_sha256": "f28b896de004d214eb9250681382564386e2a749495f934aa802dfec5a5e307c"
     },
     {
       "source": "generated/claim-evidence.jsonl",
@@ -20,9 +20,9 @@
         "generated/claim-evidence.jsonl.gz"
       ],
       "encoding": "gzip",
-      "original_bytes": 191013703,
-      "stored_bytes": 18306671,
-      "original_sha256": "e420f978ddc975c84614964eaaac88719511e3f4ab8bb4fe3427f96bff747fa0"
+      "original_bytes": 191065333,
+      "stored_bytes": 18135353,
+      "original_sha256": "f3bb9142fd837253c3188ce18a5751ca92ab0f5e8f717ec21e9b938cc71b8f9a"
     },
     {
       "source": "generated/formulation-records.jsonl",
@@ -30,9 +30,9 @@
         "generated/formulation-records.jsonl.gz"
       ],
       "encoding": "gzip",
-      "original_bytes": 114134019,
-      "stored_bytes": 6437335,
-      "original_sha256": "ed10a77601d3429606a04049496fc23cd9ba00fd2631d36e7bc557bd545cb61c"
+      "original_bytes": 114133686,
+      "stored_bytes": 6436519,
+      "original_sha256": "4e800eb90228d4c9203df8d03cf22ff411341599d4dc204a022c5c3bf9e27699"
     },
     {
       "source": "generated/reasoning-manifest.jsonl",
@@ -40,9 +40,9 @@
         "generated/reasoning-manifest.jsonl.gz"
       ],
       "encoding": "gzip",
-      "original_bytes": 333219631,
-      "stored_bytes": 20424337,
-      "original_sha256": "8388ea82a3567cda9eee2d8528b1b672970722dd5e8f918426e0e514809b7d06"
+      "original_bytes": 333223943,
+      "stored_bytes": 20291992,
+      "original_sha256": "7e188b42a572d35548380b8d6659484cc6940a870255bfc68c29836d277c7003"
     },
     {
       "source": "generated/research-evidence-graph.json",
@@ -50,29 +50,9 @@
         "generated/research-evidence-graph.json.gz"
       ],
       "encoding": "gzip",
-      "original_bytes": 192240696,
-      "stored_bytes": 21649482,
-      "original_sha256": "03e99ced24cd9651e6380288c385f22df7d49c23c72bdf6e4c00e9a7bd304f67"
-    },
-    {
-      "source": "generated/independent-verification-queue.jsonl",
-      "storage": [
-        "generated/independent-verification-queue.jsonl.gz"
-      ],
-      "encoding": "gzip",
-      "original_bytes": 72158324,
-      "stored_bytes": 2553105,
-      "original_sha256": "cdbf77bcfc3829dcc46ac7524d5b292fdd53742a5130b7f7e34fde477aa712c9"
-    },
-    {
-      "source": "generated/independent-verification-registry.jsonl",
-      "storage": [
-        "generated/independent-verification-registry.jsonl.gz"
-      ],
-      "encoding": "gzip",
-      "original_bytes": 67626895,
-      "stored_bytes": 7912911,
-      "original_sha256": "e30f06a9383c4c34a509ac3e754636df7b7480e0d39283520089bfa4f6cc882b"
+      "original_bytes": 130637923,
+      "stored_bytes": 13688742,
+      "original_sha256": "34697270e1752c7a060919feb20b84f0e56eed6d3d4c3bf1a6d36729ba74e9f0"
     }
   ]
 }

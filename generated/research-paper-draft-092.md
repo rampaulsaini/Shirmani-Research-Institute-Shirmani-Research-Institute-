@@ -4,7 +4,7 @@
 यह स्वचालित प्रारूप उपलब्ध स्रोत-सामग्री को व्यवस्थित करता है।
 
 ## Research question
-Browser-runnable demo; QC and dispatch remain explicitly unapproved until tested.
+> **युग बदलने से पहले दृष्टिकोण बदलता है; > दृष्टिकोण बदलने से पहले निरीक्षण जागता है।** --- ## 8.
 
 ## Method
 स्रोत-संग्रह, पाठ-सफाई, वाक्य-खंडन और स्रोत-ट्रेसिंग।
@@ -13,4 +13,4 @@ Browser-runnable demo; QC and dispatch remain explicitly unapproved until tested
 Draft generated automatically. स्वतंत्र peer review, empirical testing और source verification आवश्यक हैं।
 
 ## Source
-rampaulsaini/my-omniverse-store:supreme-public-showroom.html
+rampaulsaini/Nishpaksh-Samaj-Omniverse-Truth:YATHARTH-SIDDHANT-YATHARTH-YUG.md

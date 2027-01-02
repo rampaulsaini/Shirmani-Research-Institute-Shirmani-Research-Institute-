@@ -4,7 +4,7 @@
 यह स्वचालित प्रारूप उपलब्ध स्रोत-सामग्री को व्यवस्थित करता है।
 
 ## Research question
-QC code, QR identity और dispatch gate को product package से जोड़ना।
+हिंदी और अंग्रेज़ी framework दोनों मौजूद हैं; उन्हें अलग language variants माना गया है, न कि प्रमाणित शब्दशः अनुवाद।
 
 ## Method
 स्रोत-संग्रह, पाठ-सफाई, वाक्य-खंडन और स्रोत-ट्रेसिंग।
@@ -13,4 +13,4 @@ QC code, QR identity और dispatch gate को product package से जो�
 Draft generated automatically. स्वतंत्र peer review, empirical testing और source verification आवश्यक हैं।
 
 ## Source
-rampaulsaini/my-omniverse-store:funding.html
+rampaulsaini/Nishpaksh-Samaj-Omniverse-Truth:SOURCE-MASTER-REGISTER.md
