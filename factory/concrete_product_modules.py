@@ -27,7 +27,7 @@ def page(p):
       "calculator":'<input id="a" type="number" value="10"><input id="b" type="number" value="5"><select id="op"><option>+</option><option>-</option><option>*</option><option>/</option><option>%</option></select><button onclick="runCalc()">Run calculator</button>',
       "text":'<textarea id="tx" rows="8" placeholder="Enter text / language material"></textarea><button onclick="runText()">Analyze NLP</button>',
       "seo":'<input id="st" placeholder="Title"><textarea id="sd" rows="5" placeholder="Description"></textarea><button onclick="runSeo()">Build SEO package</button>',
-      "data":'<textarea id="jx" rows="8" placeholder="Paste JSON here (max 1 MB)"></textarea><button onclick="runData()">Inspect data</button>',
+      "data":'<textarea id="jx" rows="8" placeholder="Paste JSON here (max 1 MB)"></textarea><button onclick="runData()">Validate JSON</button>',
       "visual":'<textarea id="vb" rows="7" placeholder="Visual brief"></textarea><button onclick="runVisual()">Build visual specification</button>',
       "game":'<button onclick="newGame()">New game</button><div id="board"></div>',
       "planner":'<input id="topic" placeholder="Topic / task"><textarea id="notes" rows="6"></textarea><button onclick="runPlan()">Build plan</button>',
