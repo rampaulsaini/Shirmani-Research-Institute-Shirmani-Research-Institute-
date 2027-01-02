@@ -40,8 +40,8 @@ def page(p):
     script=f"""
 const P={data};
 const out=x=>document.getElementById('out').textContent=JSON.stringify(x,null,2);
-const localDate=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
-const localStamp=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0'),String(d.getHours()).padStart(2,'0'),String(d.getMinutes()).padStart(2,'0'),String(d.getSeconds()).padStart(2,'0')].join('')};
+const localDate=()=>{{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}};
+const localStamp=()=>{{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0'),String(d.getHours()).padStart(2,'0'),String(d.getMinutes()).padStart(2,'0'),String(d.getSeconds()).padStart(2,'0')].join('')}};
 const passport=()=>({{product_id:P.id,qc_code:P.qc_code,gate_no:P.gate_no,dispatch_no:P.dispatch_no,commercial_status:"NOT_APPROVED_DEMO_ONLY"}});
 function runCalc(){{let a=Number(document.getElementById('a').value),b=Number(document.getElementById('b').value),o=document.getElementById('op').value;if(!Number.isFinite(a)||!Number.isFinite(b))return out({{error:'Enter valid finite numbers.'}});if((o==='/'||o==='%')&&b===0)return out({{error:'Division or remainder by zero is not allowed.'}});let r=o==='+'?a+b:o==='-'?a-b:o==='*'?a*b:o==='/'?a/b:a%b;out({{type:'CALCULATION',...passport(),a,b,operation:o,result:r,status:'DEMO_OUTPUT'}})}}
 function runText(){{let t=document.getElementById('tx').value.replace(/\r\n?/g,'\n');let words=t.trim()?t.trim().split(/\s+/u):[];out({{type:'TEXT_INSPECTION',...passport(),characters:t.length,words:words.length,lines:t?t.split('\n').length:0,non_empty_lines:t.split('\n').filter(x=>x.trim()).length,preview:t.slice(0,500),status:'DEMO_OUTPUT'}})}}
