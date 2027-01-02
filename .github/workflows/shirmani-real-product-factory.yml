@@ -9,6 +9,15 @@ on:
       - "factory/vip_screenshot_factory.py"
       - "factory/production_dashboard.py"
       - ".github/workflows/shirmani-real-product-factory.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "factory/real_product_factory.py"
+      - "factory/concrete_product_modules.py"
+      - "factory/product_visual_identity_factory.py"
+      - "factory/vip_screenshot_factory.py"
+      - "factory/production_dashboard.py"
+      - ".github/workflows/shirmani-real-product-factory.yml"
   workflow_dispatch:
 permissions:
   actions: read
@@ -30,18 +39,18 @@ jobs:
           python-version: "3.x"
       - name: Institute discovery and product catalogue
         run: python3 factory/real_product_factory.py
-      - name: Factory — materialize every concrete product
+      - name: Factory — materialize browser demo pages
         run: python3 factory/concrete_product_modules.py
-      - name: Build persistent 4K product visual identities
+      - name: Build product-labelled 4K identity templates (not bespoke artwork)
         run: python3 factory/product_visual_identity_factory.py
-      - name: Build product-specific VIP screenshot assets
+      - name: Build generated VIP identity preview templates
         env:
           VIP_SCREENSHOT_BATCH: "5000"
           VIP_REBUILD: "1"
         run: python3 factory/vip_screenshot_factory.py
       - name: Build public production dashboard
         run: python3 factory/production_dashboard.py
-      - name: Production QC structure check
+      - name: Browser demo asset structure check
         run: |
           python3 - <<'PY'
           import json, os
@@ -51,11 +60,33 @@ jobs:
           assert p["product_count"] == target
           assert len(p["products"]) == target
           assert len(p["family_definitions"]) == 25
-          assert all(x["status"] == "READY_FOR_QC" for x in p["products"])
+          assert all(x["status"] == "BROWSER_DEMO_ASSET" for x in p["products"])
+          assert all(x["commercial_status"] == "NOT_APPROVED_DEMO_ONLY" for x in p["products"])
+          assert all(x["price_inr"] is None and x["offer_price_inr"] is None for x in p["products"])
+          assert all(x["dispatch_no"] == "NO" for x in p["products"])
+          assert all(x["price_inr"] is None and x["offer_price_inr"] is None for x in p["products"])
+          assert all("PRICE:" not in x["qr_payload"] for x in p["products"])
+          assert all(x["commercial_status"] == "NOT_APPROVED_DEMO_ONLY" for x in p["products"])
+          dashboard = Path("production-dashboard.html").read_text(encoding="utf-8")
+          assert "BROWSER DEMO ONLY" in dashboard and "NOT APPROVED FOR SALE" in dashboard
+          assert "₹" not in dashboard
+          hub = Path("supreme-marking-hub.html").read_text(encoding="utf-8")
+          rack = Path("production-showroom-rack.html").read_text(encoding="utf-8")
+          assert "Number(p.offer_price_inr)" not in hub and ("PRICE / DISCOUNT NOT APPROVED" in hub or "DEMO ONLY · NOT APPROVED FOR SALE" in hub)
+          assert "money(p.offer_price_inr" not in rack and "PRICE / DISCOUNT NOT APPROVED" in rack
           assert all(Path(x["asset"]).exists() for x in p["products"])
           assert all(Path(x["module"]).exists() for x in p["products"])
-          assert Path("generated/PRODUCT-PASSPORTS.jsonl").exists()
-          assert len(list(Path("products/production").glob("*.html"))) == target
+          passport_path=Path("generated/PRODUCT-PASSPORTS.jsonl")
+          assert passport_path.exists()
+          passports=[json.loads(line) for line in passport_path.read_text(encoding="utf-8").splitlines() if line.strip()]
+          assert len(passports) == target
+          assert all(x.get("price_inr") is None and x.get("offer_price_inr") is None for x in passports)
+          assert all("PRICE:" not in x.get("qr_payload","") for x in passports)
+          product_pages=list(Path("products/production").glob("*.html"))
+          assert len(product_pages) == target
+          forbidden=("CATALOG READY","Base price","Offer price","PRICE:","₹")
+          stale=[str(page) for page in product_pages if any(term in page.read_text(encoding="utf-8") for term in forbidden)]
+          assert not stale, "Stale commercial claims in generated product pages: "+", ".join(stale[:20])
           assert len(list(Path("products/modules").glob("*.html"))) == 25
           vip=Path("generated/vip-screenshot-assets.json")
           assert vip.exists()
@@ -63,12 +94,13 @@ jobs:
           assert vip_state["vip_screenshot_assets"] == target
           assert vip_state["coverage_percent"] == 100
           assert Path("production-dashboard.html").exists()
-          print("PRODUCTION PASS")
+          print("DEMO ASSET STRUCTURE PASS")
           print("products:",len(p["products"]),"/",target)
           print("concrete assets:",len(list(Path("products/production").glob("*.html"))))
           print("modules:",len(list(Path("products/modules").glob("*.html"))))
           print("VIP screenshots:",vip_state["vip_screenshot_assets"],"/",target)
-          print("QC gate: READY_FOR_QC")
+          print("Commercial readiness: NOT APPROVED — DEMO ONLY")
+          print("Customer delivery: NOT VERIFIED")
           print("dispatch: NO")
           print("verification: DOWNSTREAM")
           PY
@@ -155,13 +187,14 @@ jobs:
               raise SystemExit("DAILY_AUTOMISSION_REPORT_ASSET_COUNT_MISMATCH")
           PY
       - name: Publish production results through PR
+        if: github.event_name != 'pull_request'
         uses: peter-evans/create-pull-request@v7
         with:
           commit-message: "chore(products): publish concrete production and VIP media"
           title: "Automission: publish concrete production and VIP media"
           body: |
             Continuous production batch generated by SHIRMANI Real Product Factory.
-            Includes concrete product assets, product visuals and product-specific VIP presentation media.
+            Includes browser demo pages and generated identity templates; no sale, customer delivery or independent verification is claimed.
             Production output is customer-facing artifact state; QC, dispatch, payment and independent verification remain separate downstream states.
           branch: "automission/real-product-production"
           delete-branch: false
@@ -182,13 +215,14 @@ jobs:
           {
             echo "## SHIRMANI Production"
             echo "- Institute discovery: active"
-            echo "- Factory target: 5,000 concrete product assets"
-            echo "- Modules: 25 executable family modules"
-            echo "- 4K visual identity: product-specific"
-            echo "- VIP screenshot: product-specific, QR + short description + usage/demo routes"
-            echo "- QC state: READY_FOR_QC"
+            echo "- Catalogue target: 5,000 browser demo pages"
+            echo "- Categories: 25 families mapped to 10 shared demo behaviours"
+            echo "- 4K identity templates: product-labelled, not bespoke customer artwork"
+            echo "- VIP previews: generated identity templates, not independent customer screenshots"
+            echo "- Commercial readiness: NOT APPROVED — DEMO ONLY"
+            echo "- Customer delivery: NOT VERIFIED"
             echo "- Dispatch: NO"
-            echo "- Verification: downstream"
-            echo "- Public showroom: production-dashboard.html + products/production-launch-center.html"
-            echo "- Cycle: every 5 minutes"
+            echo "- Independent verification: NOT PERFORMED"
+            echo "- Public demo library: supreme-marking-hub.html + products/production-launch-center.html"
+            echo "- Trigger: main-branch push or manual workflow dispatch; no scheduled cadence"
           } >> "$GITHUB_STEP_SUMMARY"
