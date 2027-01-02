@@ -9,6 +9,15 @@ on:
       - "factory/vip_screenshot_factory.py"
       - "factory/production_dashboard.py"
       - ".github/workflows/shirmani-real-product-factory.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "factory/real_product_factory.py"
+      - "factory/concrete_product_modules.py"
+      - "factory/product_visual_identity_factory.py"
+      - "factory/vip_screenshot_factory.py"
+      - "factory/production_dashboard.py"
+      - ".github/workflows/shirmani-real-product-factory.yml"
   workflow_dispatch:
 permissions:
   actions: read
@@ -67,8 +76,17 @@ jobs:
           assert "money(p.offer_price_inr" not in rack and "PRICE / DISCOUNT NOT APPROVED" in rack
           assert all(Path(x["asset"]).exists() for x in p["products"])
           assert all(Path(x["module"]).exists() for x in p["products"])
-          assert Path("generated/PRODUCT-PASSPORTS.jsonl").exists()
-          assert len(list(Path("products/production").glob("*.html"))) == target
+          passport_path=Path("generated/PRODUCT-PASSPORTS.jsonl")
+          assert passport_path.exists()
+          passports=[json.loads(line) for line in passport_path.read_text(encoding="utf-8").splitlines() if line.strip()]
+          assert len(passports) == target
+          assert all(x.get("price_inr") is None and x.get("offer_price_inr") is None for x in passports)
+          assert all("PRICE:" not in x.get("qr_payload","") for x in passports)
+          product_pages=list(Path("products/production").glob("*.html"))
+          assert len(product_pages) == target
+          forbidden=("CATALOG READY","Base price","Offer price","PRICE:","₹")
+          stale=[str(page) for page in product_pages if any(term in page.read_text(encoding="utf-8") for term in forbidden)]
+          assert not stale, "Stale commercial claims in generated product pages: "+", ".join(stale[:20])
           assert len(list(Path("products/modules").glob("*.html"))) == 25
           vip=Path("generated/vip-screenshot-assets.json")
           assert vip.exists()
@@ -169,6 +187,7 @@ jobs:
               raise SystemExit("DAILY_AUTOMISSION_REPORT_ASSET_COUNT_MISMATCH")
           PY
       - name: Publish production results through PR
+        if: github.event_name != 'pull_request'
         uses: peter-evans/create-pull-request@v7
         with:
           commit-message: "chore(products): publish concrete production and VIP media"
