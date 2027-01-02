@@ -56,6 +56,7 @@ jobs:
           CREATE ROLE sri_verifier_owner NOLOGIN NOSUPERUSER NOCREATEDB
             NOCREATEROLE NOINHERIT NOREPLICATION NOBYPASSRLS;
           CREATE SCHEMA auth_private AUTHORIZATION sri_verifier_owner;
+          CREATE SCHEMA auth_api AUTHORIZATION sri_verifier_owner;
           SET ROLE sri_verifier_owner;
           CREATE TABLE auth_private.signing_keys (
             key_id text PRIMARY KEY,
@@ -80,7 +81,7 @@ jobs:
             PRIMARY KEY (issuer, jti)
           );
 
-          CREATE FUNCTION public.consume_tenant_assertion(
+          CREATE FUNCTION auth_api.consume_tenant_assertion(
             payload text,
             supplied_signature bytea,
             expected_subject text,
@@ -147,13 +148,14 @@ jobs:
               RETURN false;
           END
           $function$;
-          REVOKE ALL ON FUNCTION public.consume_tenant_assertion(text, bytea, text, text) FROM PUBLIC;
-          GRANT EXECUTE ON FUNCTION public.consume_tenant_assertion(text, bytea, text, text) TO sri_runtime;
+          REVOKE ALL ON FUNCTION auth_api.consume_tenant_assertion(text, bytea, text, text) FROM PUBLIC;
+          GRANT EXECUTE ON FUNCTION auth_api.consume_tenant_assertion(text, bytea, text, text) TO sri_runtime;
           RESET ROLE;
 
           REVOKE ALL ON SCHEMA auth_private FROM PUBLIC, sri_runtime;
           REVOKE ALL ON ALL TABLES IN SCHEMA auth_private FROM PUBLIC, sri_runtime;
           GRANT USAGE ON SCHEMA public TO sri_runtime;
+          GRANT USAGE ON SCHEMA auth_api TO sri_runtime;
           SQL
 
       - name: Exercise one-time use and membership revocation
@@ -197,7 +199,7 @@ jobs:
             accepted boolean;
           BEGIN
             SELECT * INTO STRICT v FROM public.assertion_vectors WHERE label = 'one-time';
-            accepted := public.consume_tenant_assertion(v.payload, v.signature, 'acct-a', 'biz-a');
+            accepted := auth_api.consume_tenant_assertion(v.payload, v.signature, 'acct-a', 'biz-a');
             IF accepted IS DISTINCT FROM true THEN
               RAISE EXCEPTION 'FIRST_VALID_ASSERTION_NOT_ACCEPTED';
             END IF;
