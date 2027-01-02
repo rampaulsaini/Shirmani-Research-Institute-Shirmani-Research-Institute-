@@ -5,6 +5,12 @@ from datetime import datetime, timezone
 
 
 STATES = ("DISCOVERED", "CONFIGURED", "HEALTH_CHECKED", "AUTHORIZED", "READY", "DISABLED")
+NEXT_STATE = {
+    "DISCOVERED": "CONFIGURED",
+    "CONFIGURED": "HEALTH_CHECKED",
+    "HEALTH_CHECKED": "AUTHORIZED",
+    "AUTHORIZED": "READY",
+}
 
 
 def utc_now():
@@ -59,12 +65,32 @@ class AdapterRegistry:
             raise ValueError("invalid_adapter_state")
         with self._connect() as db:
             row = db.execute(
-                "SELECT authorization_required FROM adapters WHERE adapter_key=?", (key,)
+                "SELECT state, authorization_required FROM adapters WHERE adapter_key=?", (key,)
             ).fetchone()
             if not row:
                 raise KeyError("unknown_adapter")
-            if state in {"AUTHORIZED", "READY"} and row[0] != 1:
+
+            current, authorization_required = row
+            if state in {"AUTHORIZED", "READY"} and authorization_required != 1:
                 raise ValueError("authorization_policy_corrupt")
+
+            # Only the next verified lifecycle stage is accepted. DISABLED is
+            # an emergency stop; re-enabling requires a fresh lifecycle.
+            allowed_next = NEXT_STATE.get(current)
+            if state == "DISABLED":
+                pass
+            elif current == "DISABLED" and state == "DISCOVERED":
+                pass
+            elif state != allowed_next:
+                raise ValueError("invalid_adapter_state_transition")
+
+            if state == "HEALTH_CHECKED" and not (isinstance(health, dict) and health.get("ok") is True):
+                raise ValueError("health_check_evidence_required")
+            if state == "AUTHORIZED" and not (isinstance(health, dict) and health.get("approved") is True):
+                raise ValueError("explicit_authorization_evidence_required")
+            if state == "READY" and not (isinstance(health, dict) and health.get("ok") is True):
+                raise ValueError("ready_health_evidence_required")
+
             db.execute(
                 "UPDATE adapters SET state=?, health_json=?, updated_at=? WHERE adapter_key=?",
                 (state, json.dumps(health, sort_keys=True) if health is not None else None, utc_now(), key),
