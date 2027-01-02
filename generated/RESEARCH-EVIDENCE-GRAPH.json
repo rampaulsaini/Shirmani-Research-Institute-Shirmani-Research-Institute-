@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "nodes": 605755,
-  "edges": 713568,
-  "graph_sha256": "893a5ec557763a3588735546db0fc2fb96082bbe75c811a6ab070b266e4b431d",
+  "nodes": 405431,
+  "edges": 513138,
+  "graph_sha256": "50aff9c0cd9e7a0bef8ebe479a7e8ec6dd916f0efaecd8adb03cb6003df3c04d",
   "publication_gate": "CHECK",
   "independent_verification_claimed": false,
   "explicit_evidence_nodes": 100200

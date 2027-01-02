@@ -4,7 +4,7 @@
 यह स्वचालित प्रारूप उपलब्ध स्रोत-सामग्री को व्यवस्थित करता है।
 
 ## Research question
-Source-based case (38–48s):** Add a source URL and concise evidence notes; rebuild and show “SOURCE-BASED · NOT INDEPENDENTLY VERIFIED”.
+इसके अनुसार किसी भी विचार को केवल इसलिए स्वीकार नहीं किया जाना चाहिए कि वह परंपरा, अधिकार, समूह, गुरु, पुस्तक या बहुमत से आया है।
 
 ## Method
 स्रोत-संग्रह, पाठ-सफाई, वाक्य-खंडन और स्रोत-ट्रेसिंग।
@@ -13,4 +13,4 @@ Source-based case (38–48s):** Add a source URL and concise evidence notes; reb
 Draft generated automatically. स्वतंत्र peer review, empirical testing और source verification आवश्यक हैं।
 
 ## Source
-rampaulsaini/my-omniverse-store:SH-UT007-demo-script.md
+rampaulsaini/Nishpaksh-Samaj-Omniverse-Truth:YATHARTH-SIDDHANT-YATHARTH-YUG.md
