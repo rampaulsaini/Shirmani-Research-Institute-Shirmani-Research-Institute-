@@ -17,9 +17,11 @@ for p in products:
     if not asset.is_file(): errors.append({"id":p.get("id"),"error":"missing_asset","asset":p.get("asset")})
     for token in tokens:
         if token not in qr: errors.append({"id":p.get("id"),"error":"qr_missing","token":token})
-    if not missing and asset.is_file() and all(t in qr for t in tokens): passed+=1
+    price_free = "PRICE:" not in qr
+    if not price_free: errors.append({"id":p.get("id"),"error":"unapproved_price_in_qr_payload"})
+    if not missing and asset.is_file() and price_free and all(t in qr for t in tokens): passed+=1
 ids={e["id"] for e in errors}
-payload={"generated_at":datetime.now(timezone.utc).isoformat(),"gate":"PRODUCT-QC-GATE","scope":"PRODUCED_PRODUCTS_ONLY","catalog_count":len(catalog.get("products",[])),"produced_count":len(products),"qc_passed":passed,"qc_failed":len(ids),"pass_percent":round(passed/len(products)*100,2) if products else 0,"dispatch_default":"NO","release_state":"QC_PASS_READY_FOR_DISPATCH" if not errors else "QC_REVIEW_REQUIRED","checks":["catalog identity fields","browser demo asset exists","QR QC code","Gate No.","Dispatch No.","description"],"commercial_state":"NOT_APPROVED","dispatch_authorized":False,"integrity":{"deterministic_qc":True,"commercial_approval":False,"independent_scientific_verification":False,"sale_claim":False},"errors":errors[:500]}
+payload={"generated_at":datetime.now(timezone.utc).isoformat(),"gate":"PRODUCT-QC-GATE","scope":"PRODUCED_PRODUCTS_ONLY","catalog_count":len(catalog.get("products",[])),"produced_count":len(products),"qc_passed":passed,"qc_failed":len(ids),"pass_percent":round(passed/len(products)*100,2) if products else 0,"dispatch_default":"NO","release_state":"QC_PASS_READY_FOR_DISPATCH" if not errors else "QC_REVIEW_REQUIRED","checks":["catalog identity fields","browser demo asset exists","QR QC code","Gate No.","Dispatch No.","description","QR excludes unapproved commercial price"],"commercial_state":"NOT_APPROVED","dispatch_authorized":False,"integrity":{"deterministic_qc":True,"commercial_approval":False,"independent_scientific_verification":False,"sale_claim":False},"errors":errors[:500]}
 (GEN/"product-qc-gate.json").write_text(json.dumps(payload,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 import sys
 sys.path.insert(0, str(ROOT))
