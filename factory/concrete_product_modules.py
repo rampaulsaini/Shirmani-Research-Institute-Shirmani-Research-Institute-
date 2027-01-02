@@ -27,7 +27,7 @@ def page(p):
       "calculator":'<input id="a" type="number" value="10"><input id="b" type="number" value="5"><select id="op"><option>+</option><option>-</option><option>*</option><option>/</option><option>%</option></select><button onclick="runCalc()">Run calculator</button>',
       "text":'<textarea id="tx" rows="8" placeholder="Enter text / language material"></textarea><button onclick="runText()">Analyze NLP</button>',
       "seo":'<input id="st" placeholder="Title"><textarea id="sd" rows="5" placeholder="Description"></textarea><button onclick="runSeo()">Build SEO package</button>',
-      "data":'<textarea id="jx" rows="8" placeholder="JSON or CSV"></textarea><button onclick="runData()">Inspect data</button>',
+      "data":'<textarea id="jx" rows="8" placeholder="Paste JSON here (max 1 MB)"></textarea><button onclick="runData()">Inspect data</button>',
       "visual":'<textarea id="vb" rows="7" placeholder="Visual brief"></textarea><button onclick="runVisual()">Build visual specification</button>',
       "game":'<button onclick="newGame()">New game</button><div id="board"></div>',
       "planner":'<input id="topic" placeholder="Topic / task"><textarea id="notes" rows="6"></textarea><button onclick="runPlan()">Build plan</button>',
@@ -42,7 +42,25 @@ const passport=()=>({{product_id:P.id,qc_code:P.qc_code,gate_no:P.gate_no,dispat
 function runCalc(){{let a=+aEl.value,b=+bEl.value,o=op.value;let r=o==='+'?a+b:o==='-'?a-b:o==='*'?a*b:o==='/'?(b?a/b:'DIV0'):a%b;out({{type:'CALCULATION',...passport(),a,b,operation:o,result:r,status:'PRODUCED'}})}}
 function runText(){{let t=tx.value;out({{type:'NLP_ANALYSIS',...passport(),characters:t.length,words:(t.match(/\\S+/g)||[]).length,lines:t.split(/\\n/).length,status:'PRODUCED'}})}}
 function runSeo(){{out({{type:'SEO_PACKAGE',...passport(),title:st.value,description:sd.value.slice(0,160),status:'PRODUCED'}})}}
-function runData(){{let x=jx.value;try{{out({{type:'JSON_INSPECTION',...passport(),valid:true,data:JSON.parse(x),status:'PRODUCED'}})}}catch(e){{out({{type:'DATA_INSPECTION',...passport(),valid:false,rows:x.split(/\\n/).filter(Boolean).length,status:'PRODUCED'}})}}}}
+function runData(){{
+  const raw=jx.value;
+  if(raw.length>1000000){{out({{type:'JSON_VALIDATION',...passport(),valid:false,status:'INVALID',error:'Input exceeds the 1,000,000 character limit'}});return}}
+  if(!raw.trim()){{out({{type:'JSON_VALIDATION',...passport(),valid:false,status:'INVALID',error:'Enter JSON data',line:1,column:1}});return}}
+  try{{
+    const value=JSON.parse(raw);
+    const formatted=JSON.stringify(value,null,2);
+    const summary=Array.isArray(value)?{{root_type:'array',items:value.length}}:value!==null&&typeof value==='object'?{{root_type:'object',keys:Object.keys(value).length}}:{{root_type:value===null?'null':typeof value}};
+    const truncated=formatted.length>60000;
+    out({{type:'JSON_VALIDATION',...passport(),valid:true,status:'VALID',...summary,formatted_json:truncated?formatted.slice(0,60000)+'\\n...[preview truncated]':formatted,preview_truncated:truncated}});
+  }}catch(e){{
+    const match=String(e.message).match(/position\\s+(\\d+)/i);
+    const pos=match?Math.min(Number(match[1]),raw.length):null;
+    const before=pos===null?null:raw.slice(0,pos);
+    const line=before===null?null:(before.match(/\\n/g)||[]).length+1;
+    const column=before===null?null:pos-(before.lastIndexOf('\\n')+1)+1;
+    out({{type:'JSON_VALIDATION',...passport(),valid:false,status:'INVALID',error:e.message,line,column}});
+  }}
+}}
 function runVisual(){{out({{type:'VISUAL_PRODUCTION_SPEC',...passport(),brief:vb.value,stages:['concept','layout','asset-list','export-spec'],status:'PRODUCED'}})}}
 function runPlan(){{out({{type:'PRODUCTIVITY_OUTPUT',...passport(),topic:topic.value,notes:notes.value,stages:['objective','steps','output','QC','archive'],status:'PRODUCED'}})}}
 function runResearch(){{out({{type:'RESEARCH_QC_RECORD',...passport(),claim:claim.value,source:source.value,evidence:evidence.value,verification:'DOWNSTREAM',status:'PRODUCED'}})}}
